@@ -1513,9 +1513,9 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateDerivFieldOnCoordField)
     MultipatchIdxRange
             idx_range_evals(idx_range_eval_periodic_rtheta1, idx_range_eval_periodic_rtheta2);
 
-    MultipatchFieldMemOf<DerivFieldMemOnPatch, Patch1, Patch2> eval_functions_and_derivs_alloc(
+    DMultipatchDerivFieldMem<MultipatchIdxRangeDeriv, 1> eval_functions_and_derivs_alloc(
             idx_range_evals);
-    MultipatchFieldOf<DerivFieldOnPatch, Patch1, Patch2> eval_functions_and_derivs(
+    DMultipatchDerivField<MultipatchIdxRangeDeriv> eval_functions_and_derivs(
             eval_functions_and_derivs_alloc);
 
     // Evaluate the functions at the evaluation points.
@@ -1599,9 +1599,9 @@ TEST_F(InterpolationEvaluator2DCollectionTest, DerivativesDerivFieldOnCoordField
     // Evaluated functions
     MultipatchIdxRange idx_range_evals(idx_range_eval_rtheta1, idx_range_eval_rtheta2);
 
-    MultipatchFieldMemOf<DerivFieldMemOnPatch, Patch1, Patch2> eval_functions_and_derivs_alloc(
+    DMultipatchDerivFieldMem<MultipatchIdxRangeDeriv, 1> eval_functions_and_derivs_alloc(
             idx_range_evals);
-    MultipatchFieldOf<DerivFieldOnPatch, Patch1, Patch2> eval_functions_and_derivs(
+    DMultipatchDerivField<MultipatchIdxRangeDeriv> eval_functions_and_derivs(
             eval_functions_and_derivs_alloc);
 
     // Derivative orders.
