@@ -50,6 +50,9 @@ template <typename ExecSpace>
 using MultipatchSplineRThetaEvaluator =
         typename MultipatchSplineRThetaInterpolation<ExecSpace>::EvaluatorType;
 
+static_assert(concepts::Interpolation<MultipatchSplineRThetaInterpolation<DeviceExecSpace>>);
+static_assert(concepts::Interpolation<MultipatchSplineRThetaInterpolation<HostExecSpace>>);
+
 class InterpolationEvaluator2DCollectionTest : public MultipatchSplineOnionShapeTest
 {
 protected:
@@ -536,6 +539,8 @@ using MultipatchLagrangeInterpolation = MultipatchLagrangeInterpolator2D<
         LagBasisTheta>;
 
 using LagrangeEvaluatorCollection = MultipatchLagrangeInterpolation::EvaluatorType;
+
+static_assert(concepts::Interpolation<MultipatchLagrangeInterpolation>);
 
 /**
  * Initialise the (non-uniform) grids of a patch with uniformly spaced points and the
