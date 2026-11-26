@@ -605,17 +605,6 @@ DFieldMem<IdxRangeLagrangeCoeff<Patch>> build_lagrange_coeffs(
     return coeffs_alloc;
 }
 
-/// Create the Lagrange evaluator of a patch.
-template <class Patch>
-LagrangeEvaluatorRTheta<Patch> make_lagrange_evaluator()
-{
-    ddc::NullExtrapolationRule const null_extrap;
-    ddc::PeriodicExtrapolationRule<typename Patch::Dim2> const periodic_extrap;
-    LagrangeEvaluatorR<Patch> const evaluator_r(null_extrap, null_extrap);
-    LagrangeEvaluatorTheta<Patch> const evaluator_theta(periodic_extrap, periodic_extrap);
-    return LagrangeEvaluatorRTheta<Patch>(evaluator_r, evaluator_theta);
-}
-
 /**
  * @brief Google test class to define the Lagrange interpolations on an Onion shape
  * domain with 2 patches.
