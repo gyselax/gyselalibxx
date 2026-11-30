@@ -527,12 +527,6 @@ template <class Patch>
 using IdxRangeLagrangeCoeff =
         typename InterpolationEvaluatorTraits<LagrangeEvaluatorRTheta<Patch>>::coeff_idx_range_type;
 
-template <class Patch>
-using LagrangeCoeffMemOnPatch = DFieldMem<IdxRangeLagrangeCoeff<Patch>>;
-
-template <class Patch>
-using LagrangeConstCoeffOnPatch = DConstField<IdxRangeLagrangeCoeff<Patch>>;
-
 using MultipatchIdxRangeL = MultipatchType<IdxRangeLagrangeCoeff, Patch1, Patch2>;
 
 using MultipatchLagrangeInterpolation = MultipatchLagrangeInterpolator2D<
@@ -576,7 +570,7 @@ typename Patch::IdxRange12 init_lagrange_patch(
  * on the given patch.
  */
 template <class Patch>
-LagrangeCoeffMemOnPatch<Patch> build_lagrange_coeffs(
+DFieldMem<IdxRangeLagrangeCoeff<Patch>> build_lagrange_coeffs(
         typename Patch::IdxRange12 const& idx_range,
         int const power)
 {
@@ -598,7 +592,8 @@ LagrangeCoeffMemOnPatch<Patch> build_lagrange_coeffs(
                   typename InterpolationBuilderTraits<LagrangeBuilderRTheta<Patch>>::
                           template batched_basis_idx_range_type<typename Patch::IdxRange12>,
                   IdxRangeLagrangeCoeff<Patch>>);
-    LagrangeCoeffMemOnPatch<Patch> coeffs_alloc(batched_basis_idx_range(builder, idx_range));
+    DFieldMem<IdxRangeLagrangeCoeff<Patch>> coeffs_alloc(
+            batched_basis_idx_range(builder, idx_range));
     builder(get_field(coeffs_alloc), get_const_field(values_alloc));
     return coeffs_alloc;
 }
@@ -626,9 +621,9 @@ protected:
 
     // Lagrange coefficients of f(r, theta) = r sin(theta) on Patch1
     // and f(r, theta) = r^2 sin(theta) on Patch2.
-    LagrangeCoeffMemOnPatch<Patch1> const function_1_coef_alloc;
-    LagrangeCoeffMemOnPatch<Patch2> const function_2_coef_alloc;
-    MultipatchFieldOf<LagrangeConstCoeffOnPatch, Patch1, Patch2> const coeffs;
+    DFieldMem<IdxRangeLagrangeCoeff<Patch1>> const function_1_coef_alloc;
+    DFieldMem<IdxRangeLagrangeCoeff<Patch2>> const function_2_coef_alloc;
+    MultipatchDConstField<MultipatchIdxRangeL> const coeffs;
 
     MultipatchIdxRange const all_idx_ranges;
     LogicalToPhysicalMapping const to_physical_mapping;
@@ -734,8 +729,8 @@ void check_lagrange_on_single_coords(
                 eval_coords,
         MultipatchDConstField<MultipatchIdxRangeL> const& coeffs)
 {
-    LagrangeConstCoeffOnPatch<Patch1> const coeffs_1 = coeffs.get<Patch1>();
-    LagrangeConstCoeffOnPatch<Patch2> const coeffs_2 = coeffs.get<Patch2>();
+    DConstField<IdxRangeLagrangeCoeff<Patch1>> const coeffs_1 = coeffs.get<Patch1>();
+    DConstField<IdxRangeLagrangeCoeff<Patch2>> const coeffs_2 = coeffs.get<Patch2>();
     // The interface between the patches is at r = 1 and the outer boundary at r = 2.
     double max_error = 0;
     Kokkos::parallel_reduce(
