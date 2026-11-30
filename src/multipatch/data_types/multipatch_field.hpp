@@ -249,8 +249,7 @@ using MultipatchFieldOf
  * @tparam PatchSeq A ddc::TypeSeq of the patches of the objects.
  */
 template <template <typename P> typename T, ddc::concepts::type_seq PatchSeq>
-using MultipatchFieldOfFromSeq =
-        typename detail::MultipatchFromPatchSeq<detail::MultipatchField, T, PatchSeq>::type;
+using MultipatchFieldOfFromSeq = detail::MultipatchField<PatchSeq, type_seq_transform_t<T, PatchSeq>>;
 
 namespace detail {
 

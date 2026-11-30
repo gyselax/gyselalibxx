@@ -4,6 +4,7 @@
 #include "ddc_alias_inline_functions.hpp"
 #include "ddc_aliases.hpp"
 #include "patch.hpp"
+#include "type_seq_tools.hpp"
 #include "types.hpp"
 
 template <class T>
@@ -106,13 +107,14 @@ public:
     KOKKOS_FUNCTION MultipatchType(MultipatchType<OPatchSeq, OTypeSeq> const& other)
         : m_tuple(other.template get<Patches>()...)
     {
+        using OType = MultipatchType<OPatchSeq, OTypeSeq>;
         static_assert(
                 ddc::type_seq_contains_v<PatchOrdering, OPatchSeq>,
                 "The type being copied does not contain all the required patches");
         static_assert(
                 std::is_same_v<
                         InternalTypeOrdering,
-                        ddc::TypeSeq<decltype(other.template get<Patches>())...>>,
+                        ddc::TypeSeq<typename OType::template TypeOnPatch<Patches>...>>,
                 "MultipatchTypes are not equivalent");
     }
 
@@ -133,7 +135,7 @@ public:
      * @return The object on the given patch.
      */
     template <concepts::Patch Patch>
-    KOKKOS_FUNCTION TypeOnPatch<Patch> get() const
+    KOKKOS_FUNCTION TypeOnPatch<Patch> const& get() const
             requires(!has_data_access_methods_v<TypeOnPatch<Patch>>)
     {
         return std::get<ddc::type_seq_rank_v<Patch, PatchOrdering>>(m_tuple);
@@ -157,34 +159,6 @@ public:
     {
         return m_tuple;
     }
-};
-
-/**
- * @brief A helper to build a multipatch class from a type template and a TypeSeq of patches.
- *
- * @tparam MultipatchClass The detail:: multipatch class template (e.g. detail::MultipatchType).
- * @tparam T The type template which gives the type of the object stored on a patch.
- * @tparam PatchSeq A ddc::TypeSeq of the patches.
- */
-template <
-        template <class, class>
-        class MultipatchClass,
-        template <typename P>
-        typename T,
-        class PatchSeq>
-struct MultipatchFromPatchSeq;
-
-/// @brief Specialisation of MultipatchFromPatchSeq to unpack the patches.
-template <
-        template <class, class>
-        class MultipatchClass,
-        template <typename P>
-        typename T,
-        class... Patches>
-struct MultipatchFromPatchSeq<MultipatchClass, T, ddc::TypeSeq<Patches...>>
-{
-    /// The multipatch class defined on the patches.
-    using type = MultipatchClass<ddc::TypeSeq<Patches...>, ddc::TypeSeq<T<Patches>...>>;
 };
 
 } // namespace detail
@@ -219,5 +193,4 @@ using MultipatchType
  * @tparam PatchSeq A ddc::TypeSeq of the patches of the objects.
  */
 template <template <typename P> typename T, ddc::concepts::type_seq PatchSeq>
-using MultipatchTypeFromSeq =
-        typename detail::MultipatchFromPatchSeq<detail::MultipatchType, T, PatchSeq>::type;
+using MultipatchTypeFromSeq = detail::MultipatchType<PatchSeq, type_seq_transform_t<T, PatchSeq>>;
