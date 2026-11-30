@@ -574,6 +574,11 @@ public:
      */
     struct GridCoordProvider
     {
+        /**
+         * @brief Get the coordinate at the provided index.
+         * @param[in] idx The index of the point.
+         * @return The coordinate at the index.
+         */
         template <class... GridTypes>
         KOKKOS_FUNCTION Coord<CDim1, CDim2> operator()(Idx<GridTypes...> const& idx) const
         {
