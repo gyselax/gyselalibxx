@@ -363,7 +363,7 @@ def search_for_bad_memory(file):
                 if var_idx is None:
                     # No variable found
                     continue
-                var = config.data[var_idx]
+                var = line[var_idx]
                 linenr = var['linenr']
                 scope = var['scope']
                 var_id = var['variable']
