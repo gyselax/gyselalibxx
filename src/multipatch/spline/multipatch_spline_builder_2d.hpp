@@ -13,7 +13,9 @@
 #include "interfaces_exact_derivative_calculator.hpp"
 #include "multipatch_type.hpp"
 #include "spline_builder_2d_collection.hpp"
+#include "type_seq_tools.hpp"
 #include "types.hpp"
+
 
 enum class DerivApproxType { APPROXIMATION, EXACT };
 
@@ -64,6 +66,7 @@ struct CrossDeriv
 template <class... DirectionDerivs>
 struct DerivList
 {
+    using type = ddc::TypeSeq<DirectionDerivs...>;
 };
 
 
@@ -89,7 +92,7 @@ struct ToDerivativeCalculatorSeq<DerivApprox, Connectivity, ddc::TypeSeq<Directi
                     DirectionDeriv::closure_bound_min,
                     DirectionDeriv::closure_bound_max>>;
 
-    using type = ddc::TypeSeq<DerivativeCalculator<DirectionDerivs>...>;
+    using type = type_seq_unique_t<ddc::TypeSeq<DerivativeCalculator<DirectionDerivs>...>>;
 };
 
 template <DerivApproxType DerivApprox, class Connectivity, class DirectionDerivSeq>
@@ -144,8 +147,11 @@ template <
         typename ValuesOnPatch,
         class DerivListType,
         DerivApproxType DerivApprox,
-        class DerivativeCalculatorSeq = multipatch_spline_builder_details::
-                derivative_calculator_seq_t<DerivApprox, Connectivity, DerivListType>,
+        class DerivativeCalculatorSeq
+        = multipatch_spline_builder_details::derivative_calculator_seq_t<
+                DerivApprox,
+                Connectivity,
+                typename DerivListType::type>,
         ddc::concepts::type_seq PatchesSeq = typename Connectivity::all_patches>
 class MultipatchSplineBuilder2D;
 

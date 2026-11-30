@@ -289,7 +289,7 @@ TEST_F(MultipatchSplineBuilder2DTest, CheckForPeriodicAndGrevilleBC)
             ddc::SplineSolver::LAPACK,
             DConstFieldOnPatch,
             DerivsToCompute,
-            DerivativePrecision::APPROXIMATION,
+            DerivApproxType::APPROXIMATION
             //     ddc::TypeSeq<
             //             InterfacesDerivativeCalculator<Connectivity, GridX<1>>,
             //             InterfacesDerivativeCalculator<Connectivity, GridX<4>>,
