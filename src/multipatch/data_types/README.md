@@ -15,7 +15,7 @@ So after defining
 
 ```cpp
 template<class Patch>
-using IdxFieldOnPatch = typename Patch::IdxRange12;
+using IdxRangeOnPatch = typename Patch::IdxRange12;
 ```
 
 we could then have three index ranges `idx_range1`, `idx_range2` and `idx_range3` on
@@ -23,7 +23,7 @@ patches 1,2 and 3 respectively. The `MultipatchType` object would then
 be initialised as
 
 ```cpp
-MultipatchType<IdxFieldOnPatch, Patch1, Patch2, Patch3> multipatch_idx_range(idx_range1, idx_range2, idx_range3);
+MultipatchType<IdxRangeOnPatch, Patch1, Patch2, Patch3> multipatch_idx_range(idx_range1, idx_range2, idx_range3);
 ```
 
 and the index range on patch 3 can be retrieved via
