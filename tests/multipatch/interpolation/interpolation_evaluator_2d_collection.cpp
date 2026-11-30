@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MIT
+#include <array>
+
 #include <ddc/ddc.hpp>
 #include <ddc/kernels/splines.hpp>
 
@@ -6,65 +8,49 @@
 
 #include "2patches_2d_onion_shape_non_uniform.hpp"
 #include "constant_extrapolation_rules_onion.hpp"
+#include "i_interpolation_builder.hpp"
+#include "i_interpolation_evaluator.hpp"
+#include "interpolation_evaluator_2d_collection.hpp"
+#include "l_norm_tools.hpp"
+#include "lagrange_basis_non_uniform.hpp"
+#include "lagrange_evaluator.hpp"
 #include "mesh_builder.hpp"
 #include "multipatch_field.hpp"
 #include "multipatch_field_mem.hpp"
-#include "multipatch_spline_evaluator_2d.hpp"
+#include "multipatch_lagrange_interpolation.hpp"
+#include "multipatch_spline_interpolation.hpp"
 #include "multipatch_type.hpp"
+#include "nd_identity_interpolation_builder.hpp"
+#include "nd_lagrange_evaluator.hpp"
+#include "null_extrapolation_rules.hpp"
 #include "onion_patch_locator.hpp"
 #include "physical_geometry.hpp"
 #include "spline_testing_tools.hpp"
 #include "types.hpp"
 
+template <class Patch>
+struct LagBasisR : NonUniformLagrangeBasis<typename Patch::Dim1, 3>
+{
+};
+template <class Patch>
+struct LagBasisTheta : NonUniformLagrangeBasis<typename Patch::Dim2, 3>
+{
+};
+
 
 namespace {
-using DeviceMultipatchSplineRThetaEvaluator = MultipatchSplineEvaluator2D<
-        DeviceExecSpace,
-        typename DeviceExecSpace::memory_space,
-        BSplines1OnPatch,
-        BSplines2OnPatch,
-        Grid1OnPatch,
-        Grid2OnPatch,
-        ConstantExtrapolationRuleOnion<PatchLocator<DeviceExecSpace>>,
-        DFieldOnPatch,
-        PatchLocator<DeviceExecSpace>,
-        Patch1,
-        Patch2>;
-
-using HostMultipatchSplineRThetaEvaluator = MultipatchSplineEvaluator2D<
-        HostExecSpace,
-        typename HostExecSpace::memory_space,
-        BSplines1OnPatch,
-        BSplines2OnPatch,
-        Grid1OnPatch,
-        Grid2OnPatch,
-        ConstantExtrapolationRuleOnion<PatchLocator<HostExecSpace>>,
-        DFieldOnPatch_host,
-        PatchLocator<HostExecSpace>,
-        Patch1,
-        Patch2>;
+template <typename ExecSpace>
+using MultipatchSplineRThetaInterpolation = MultipatchSplineInterpolator2D<
+        PatchLocator<ExecSpace>,
+        ConstantExtrapolationRuleOnion<PatchLocator<ExecSpace>>,
+        SplineBoundaryClosure::Greville_Greville,
+        SplineBoundaryClosure::Periodic>;
 
 template <typename ExecSpace>
-using MultipatchSplineRThetaEvaluator = std::conditional_t<
-        std::is_same_v<ExecSpace, DeviceExecSpace>,
-        DeviceMultipatchSplineRThetaEvaluator,
-        HostMultipatchSplineRThetaEvaluator>;
+using MultipatchSplineRThetaEvaluator =
+        typename MultipatchSplineRThetaInterpolation<ExecSpace>::EvaluatorType;
 
-
-using MultipatchSplineEvaluatorDerivField = MultipatchSplineEvaluator2D<
-        DeviceExecSpace,
-        typename DeviceExecSpace::memory_space,
-        BSplines1OnPatch,
-        BSplines2OnPatch,
-        Grid1OnPatch,
-        Grid2OnPatch,
-        ConstantExtrapolationRuleOnion<PatchLocator<DeviceExecSpace>>,
-        DerivFieldOnPatch,
-        PatchLocator<DeviceExecSpace>,
-        Patch1,
-        Patch2>;
-
-class MultipatchSplineEvaluatorTest : public MultipatchSplineOnionShapeTest
+class InterpolationEvaluator2DCollectionTest : public MultipatchSplineOnionShapeTest
 {
 protected:
     // Index ranges
@@ -87,7 +73,8 @@ protected:
     ddc::ConstantExtrapolationRule<R> const bc_r_max_2;
     ddc::PeriodicExtrapolationRule<Theta> const bc_theta;
 
-    // Evaluators on single patch
+    // Reference evaluators on single patch. They use constant extrapolation so they match
+    // the ConstantExtrapolationRuleOnion outside of the global domain.
     SplineRThetaEvaluator<1, DeviceExecSpace> const evaluator_1;
     SplineRThetaEvaluator<2, DeviceExecSpace> const evaluator_2;
 
@@ -101,8 +88,16 @@ protected:
     LogicalToPhysicalMapping const to_physical_mapping;
     PhysicalToLogicalMapping const to_logical_mapping;
 
+    // Interpolations on every patch on device and host
+    MultipatchSplineRThetaInterpolation<DeviceExecSpace> const interpolation;
+    MultipatchSplineRThetaInterpolation<HostExecSpace> const interpolation_host;
+
+    // Evaluators on every patch
+    MultipatchSplineRThetaEvaluator<DeviceExecSpace> const& evaluators;
+    MultipatchSplineRThetaEvaluator<HostExecSpace> const& evaluators_host;
+
 public:
-    MultipatchSplineEvaluatorTest()
+    InterpolationEvaluator2DCollectionTest()
         // Idx ranges
         : idx_range_r1(SplineInterpPointsR<1>::get_domain<GridR<1>>())
         , idx_range_theta1(SplineInterpPointsTheta<1>::get_domain<GridTheta<1>>())
@@ -131,6 +126,18 @@ public:
         , function_2_coef(get_field(function_2_coef_alloc))
         , to_physical_mapping()
         , to_logical_mapping()
+        , interpolation(
+                  all_idx_ranges,
+                  PatchLocator<
+                          DeviceExecSpace>(all_idx_ranges, to_physical_mapping, to_logical_mapping),
+                  ConstantExtrapolationRuleOnion<PatchLocator<DeviceExecSpace>>(r1_min, r2_max))
+        , interpolation_host(
+                  all_idx_ranges,
+                  PatchLocator<
+                          HostExecSpace>(all_idx_ranges, to_physical_mapping, to_logical_mapping),
+                  ConstantExtrapolationRuleOnion<PatchLocator<HostExecSpace>>(r1_min, r2_max))
+        , evaluators(interpolation.get_evaluator())
+        , evaluators_host(interpolation_host.get_evaluator())
     {
     }
 };
@@ -159,8 +166,22 @@ void set_eval_points_2D(
             });
 }
 
+/// Initialise f(r, theta) = r^power sin(theta) on the interpolation grid of a patch.
+template <class Patch>
+void initialise_function(DField<typename Patch::IdxRange12> values, int const power)
+{
+    ddc::parallel_for_each(
+            Kokkos::DefaultExecutionSpace(),
+            get_idx_range(values),
+            KOKKOS_LAMBDA(typename Patch::Idx12 const idx) {
+                double const r = ddc::coordinate(typename Patch::Idx1(idx));
+                double const theta = ddc::coordinate(typename Patch::Idx2(idx));
+                values(idx) = Kokkos::pow(r, power) * Kokkos::sin(theta);
+            });
+}
+
 // Checking functions ----------------------------------------------------------------------------
-// One function per method of MultipatchSplineEvaluator tested.
+// One function per method of InterpolationEvaluator2DCollection tested.
 // Test operator() ...............................................................................
 void test_operator_assignment(
         MultipatchSplineRThetaEvaluator<DeviceExecSpace> const& evaluators,
@@ -462,21 +483,278 @@ void check_cross_deriv_match(
     }
 };
 
+// Non-spline (Lagrange) evaluators ------------------------------------------------------------
+template <class Patch>
+using LagrangeEvaluatorR = LagrangeEvaluator<
+        DeviceExecSpace,
+        typename DeviceExecSpace::memory_space,
+        double,
+        LagBasisR<Patch>,
+        typename Patch::Grid1,
+        ddc::NullExtrapolationRule,
+        ddc::NullExtrapolationRule>;
+
+template <class Patch>
+using LagrangeEvaluatorTheta = LagrangeEvaluator<
+        DeviceExecSpace,
+        typename DeviceExecSpace::memory_space,
+        double,
+        LagBasisTheta<Patch>,
+        typename Patch::Grid2,
+        ddc::PeriodicExtrapolationRule<typename Patch::Dim2>,
+        ddc::PeriodicExtrapolationRule<typename Patch::Dim2>>;
+
+template <class Patch>
+using LagrangeEvaluatorRTheta
+        = NDLagrangeEvaluator<LagrangeEvaluatorR<Patch>, LagrangeEvaluatorTheta<Patch>>;
+
+template <class Patch>
+using LagrangeBuilderRTheta = NDIdentityInterpolationBuilder<
+        DeviceExecSpace,
+        typename DeviceExecSpace::memory_space,
+        double,
+        typename Patch::IdxRange12,
+        IdxRange<LagBasisR<Patch>, LagBasisTheta<Patch>>>;
+
+template <class Patch>
+using IdxRangeLagrangeCoeff =
+        typename InterpolationEvaluatorTraits<LagrangeEvaluatorRTheta<Patch>>::coeff_idx_range_type;
+
+template <class Patch>
+using LagrangeCoeffMemOnPatch = DFieldMem<IdxRangeLagrangeCoeff<Patch>>;
+
+template <class Patch>
+using LagrangeConstCoeffOnPatch = DConstField<IdxRangeLagrangeCoeff<Patch>>;
+
+using MultipatchLagrangeInterpolation = MultipatchLagrangeInterpolator2D<
+        PatchLocator<DeviceExecSpace>,
+        NullExtrapolationRule,
+        LagBasisR,
+        LagBasisTheta>;
+
+using LagrangeEvaluatorCollection = MultipatchLagrangeInterpolation::EvaluatorType;
+
+/**
+ * Initialise the (non-uniform) grids of a patch with uniformly spaced points and the
+ * Lagrange bases defined on these grids. The second dimension is periodic on [0, 2pi].
+ * @return The index range of the interpolation points (without the last periodic point).
+ */
+template <class Patch>
+typename Patch::IdxRange12 init_lagrange_patch(
+        typename Patch::Coord1 r_min,
+        typename Patch::Coord1 r_max,
+        std::size_t r_ncells,
+        std::size_t theta_ncells)
+{
+    using Grid1 = typename Patch::Grid1;
+    using Grid2 = typename Patch::Grid2;
+    typename Patch::Coord2 const theta_min(0.0);
+    typename Patch::Coord2 const theta_max(2 * M_PI);
+    ddc::init_discrete_space<Grid1>(
+            build_uniform_break_points(r_min, r_max, IdxStep<Grid1>(r_ncells)));
+    ddc::init_discrete_space<Grid2>(
+            build_uniform_break_points(theta_min, theta_max, IdxStep<Grid2>(theta_ncells)));
+    IdxRange<Grid1> idx_range1(Idx<Grid1>(0), IdxStep<Grid1>(r_ncells + 1));
+    IdxRange<Grid2> idx_range2(Idx<Grid2>(0), IdxStep<Grid2>(theta_ncells + 1));
+    ddc::init_discrete_space<LagBasisR<Patch>>(idx_range1);
+    ddc::init_discrete_space<LagBasisTheta<Patch>>(idx_range2);
+    // The last point in the periodic dimension is the same as the first point.
+    return typename Patch::IdxRange12(idx_range1, idx_range2.remove_last(IdxStep<Grid2>(1)));
+}
+
+/**
+ * Build the Lagrange coefficients of the function f(r, theta) = r^power sin(theta)
+ * on the given patch.
+ */
+template <class Patch>
+LagrangeCoeffMemOnPatch<Patch> build_lagrange_coeffs(
+        typename Patch::IdxRange12 const& idx_range,
+        int const power)
+{
+    DFieldMem<typename Patch::IdxRange12> values_alloc(idx_range);
+    DField<typename Patch::IdxRange12> values = get_field(values_alloc);
+    ddc::parallel_for_each(
+            Kokkos::DefaultExecutionSpace(),
+            idx_range,
+            KOKKOS_LAMBDA(typename Patch::Idx12 const idx) {
+                typename Patch::Idx1 const idx_r(idx);
+                typename Patch::Idx2 const idx_theta(idx);
+                double const r = ddc::coordinate(idx_r);
+                double const theta = ddc::coordinate(idx_theta);
+                values(idx) = Kokkos::pow(r, power) * Kokkos::sin(theta);
+            });
+
+    LagrangeBuilderRTheta<Patch> const builder;
+    static_assert(std::is_same_v<
+                  typename InterpolationBuilderTraits<LagrangeBuilderRTheta<Patch>>::
+                          template batched_basis_idx_range_type<typename Patch::IdxRange12>,
+                  IdxRangeLagrangeCoeff<Patch>>);
+    LagrangeCoeffMemOnPatch<Patch> coeffs_alloc(batched_basis_idx_range(builder, idx_range));
+    builder(get_field(coeffs_alloc), get_const_field(values_alloc));
+    return coeffs_alloc;
+}
+
+/// Create the Lagrange evaluator of a patch.
+template <class Patch>
+LagrangeEvaluatorRTheta<Patch> make_lagrange_evaluator()
+{
+    ddc::NullExtrapolationRule const null_extrap;
+    ddc::PeriodicExtrapolationRule<typename Patch::Dim2> const periodic_extrap;
+    LagrangeEvaluatorR<Patch> const evaluator_r(null_extrap, null_extrap);
+    LagrangeEvaluatorTheta<Patch> const evaluator_theta(periodic_extrap, periodic_extrap);
+    return LagrangeEvaluatorRTheta<Patch>(evaluator_r, evaluator_theta);
+}
+
+/**
+ * @brief Google test class to define the Lagrange interpolations on an Onion shape
+ * domain with 2 patches.
+ */
+class InterpolationEvaluator2DCollectionLagrangeTest : public ::testing::Test
+{
+protected:
+    Patch1::IdxRange12 const idx_range_rtheta1;
+    Patch2::IdxRange12 const idx_range_rtheta2;
+
+    // Lagrange coefficients of f(r, theta) = r sin(theta) on Patch1
+    // and f(r, theta) = r^2 sin(theta) on Patch2.
+    LagrangeCoeffMemOnPatch<Patch1> const function_1_coef_alloc;
+    LagrangeCoeffMemOnPatch<Patch2> const function_2_coef_alloc;
+    MultipatchField<LagrangeConstCoeffOnPatch, Patch1, Patch2> const coeffs;
+
+    MultipatchIdxRange const all_idx_ranges;
+    LogicalToPhysicalMapping const to_physical_mapping;
+    PhysicalToLogicalMapping const to_logical_mapping;
+
+    // Interpolations on every patch (the NullExtrapolationRule is default-constructed)
+    MultipatchLagrangeInterpolation const interpolation;
+
+    // Evaluators on every patch
+    LagrangeEvaluatorCollection const& evaluators;
+
+    // Evaluators on single patch
+    LagrangeEvaluatorRTheta<Patch1> const& evaluator_1;
+    LagrangeEvaluatorRTheta<Patch2> const& evaluator_2;
+
+public:
+    InterpolationEvaluator2DCollectionLagrangeTest()
+        : idx_range_rtheta1(
+                init_lagrange_patch<Patch1>(Patch1::Coord1(0.25), Patch1::Coord1(1.0), 16, 10))
+        , idx_range_rtheta2(
+                  init_lagrange_patch<Patch2>(Patch2::Coord1(1.0), Patch2::Coord1(2.0), 8, 12))
+        , function_1_coef_alloc(build_lagrange_coeffs<Patch1>(idx_range_rtheta1, 1))
+        , function_2_coef_alloc(build_lagrange_coeffs<Patch2>(idx_range_rtheta2, 2))
+        , coeffs(get_const_field(function_1_coef_alloc), get_const_field(function_2_coef_alloc))
+        , all_idx_ranges(idx_range_rtheta1, idx_range_rtheta2)
+        , to_physical_mapping()
+        , to_logical_mapping()
+        , interpolation(
+                  all_idx_ranges,
+                  PatchLocator<
+                          DeviceExecSpace>(all_idx_ranges, to_physical_mapping, to_logical_mapping))
+        , evaluators(interpolation.get_evaluator())
+        , evaluator_1(interpolation.get_interpolation<Patch1>().get_evaluator())
+        , evaluator_2(interpolation.get_interpolation<Patch2>().get_evaluator())
+    {
+    }
+};
+
+/**
+ * Check the collection against the evaluator of each patch on fields of coordinates
+ * (each coordinate is located on its storing patch).
+ */
+template <class... DerivDims>
+void check_lagrange_on_coord_field(
+        Idx<DerivDims...> const& deriv_order,
+        LagrangeEvaluatorCollection const& evaluators,
+        LagrangeEvaluatorRTheta<Patch1> const& evaluator_1,
+        LagrangeEvaluatorRTheta<Patch2> const& evaluator_2,
+        MultipatchField<CoordConstFieldOnPatch, Patch1, Patch2> const& eval_points,
+        MultipatchField<LagrangeConstCoeffOnPatch, Patch1, Patch2> const& coeffs)
+{
+    Patch1::IdxRange12 const idx_range_eval_1 = get_idx_range(eval_points.get<Patch1>());
+    Patch2::IdxRange12 const idx_range_eval_2 = get_idx_range(eval_points.get<Patch2>());
+
+    MultipatchType<IdxRangeOnPatch, Patch1, Patch2> idx_range(idx_range_eval_1, idx_range_eval_2);
+
+    MultipatchFieldMem<DFieldMemOnPatch, Patch1, Patch2> eval_alloc(idx_range);
+    MultipatchFieldMem<DFieldMemOnPatch, Patch1, Patch2> expected_alloc(idx_range);
+
+    MultipatchField<DFieldOnPatch, Patch1, Patch2> const eval_values = get_field(eval_alloc);
+
+    if constexpr (sizeof...(DerivDims) == 0) {
+        evaluators(eval_values, eval_points, coeffs);
+        evaluator_1(expected_alloc.get<Patch1>(), eval_points.get<Patch1>(), coeffs.get<Patch1>());
+        evaluator_2(expected_alloc.get<Patch2>(), eval_points.get<Patch2>(), coeffs.get<Patch2>());
+    } else {
+        evaluators.deriv(deriv_order, eval_values, eval_points, coeffs);
+        evaluator_1
+                .deriv(deriv_order,
+                       expected_alloc.get<Patch1>(),
+                       eval_points.get<Patch1>(),
+                       coeffs.get<Patch1>());
+        evaluator_2
+                .deriv(deriv_order,
+                       expected_alloc.get<Patch2>(),
+                       eval_points.get<Patch2>(),
+                       coeffs.get<Patch2>());
+    }
+
+    EXPECT_LE(
+            error_norm_inf(
+                    Kokkos::DefaultExecutionSpace(),
+                    get_const_field(eval_alloc.get<Patch1>()),
+                    get_const_field(expected_alloc.get<Patch1>())),
+            1e-12);
+    EXPECT_LE(
+            error_norm_inf(
+                    Kokkos::DefaultExecutionSpace(),
+                    get_const_field(eval_alloc.get<Patch2>()),
+                    get_const_field(expected_alloc.get<Patch2>())),
+            1e-12);
+}
+
+/**
+ * Check the collection against the evaluator of the patch where each coordinate is
+ * physically located. Outside the domain the null extrapolation rule is expected.
+ */
+void check_lagrange_on_single_coords(
+        LagrangeEvaluatorCollection const& evaluators,
+        LagrangeEvaluatorRTheta<Patch1> const& evaluator_1,
+        LagrangeEvaluatorRTheta<Patch2> const& evaluator_2,
+        Kokkos::View<Coord<R, Theta>*, Kokkos::DefaultExecutionSpace::memory_space> const&
+                eval_coords,
+        MultipatchField<LagrangeConstCoeffOnPatch, Patch1, Patch2> const& coeffs)
+{
+    LagrangeConstCoeffOnPatch<Patch1> const coeffs_1 = coeffs.get<Patch1>();
+    LagrangeConstCoeffOnPatch<Patch2> const coeffs_2 = coeffs.get<Patch2>();
+    // The interface between the patches is at r = 1 and the outer boundary at r = 2.
+    double max_error = 0;
+    Kokkos::parallel_reduce(
+            eval_coords.extent(0),
+            KOKKOS_LAMBDA(int i, double& err) {
+                Coord<R, Theta> const coord = eval_coords(i);
+                double const eval_function = evaluators(coord, coeffs);
+                double expected_function = 0.0;
+                double const r = ddc::get<R>(coord);
+                if (r < 1.0) {
+                    expected_function = evaluator_1(coord, coeffs_1);
+                } else if (r <= 2.0) {
+                    expected_function = evaluator_2(coord, coeffs_2);
+                }
+                err = Kokkos::max(Kokkos::abs(eval_function - expected_function), err);
+            },
+            Kokkos::Max<double>(max_error));
+    EXPECT_LE(max_error, 1e-12);
+}
+
 } // namespace
 
 
 /* -----------------------------------------------------------------------------------------------
     Test operator() for a single coordinate on host.
     --------------------------------------------------------------------------------------------*/
-TEST_F(MultipatchSplineEvaluatorTest, HostEvaluateOnSingleCoord)
+TEST_F(InterpolationEvaluator2DCollectionTest, HostEvaluateOnSingleCoord)
 {
-    // Definition of MultipatchSplineEvaluator2D
-    PatchLocator<HostExecSpace> const
-            patch_locator(all_idx_ranges, to_physical_mapping, to_logical_mapping);
-    ConstantExtrapolationRuleOnion<PatchLocator<HostExecSpace>> extrapolation_rule(r1_min, r2_max);
-    MultipatchSplineRThetaEvaluator<HostExecSpace> const
-            evaluators(patch_locator, extrapolation_rule);
-
     // Compare the evaluated functions with the expected functions.
     // Evaluation points
     // --- patch 1
@@ -499,24 +777,24 @@ TEST_F(MultipatchSplineEvaluatorTest, HostEvaluateOnSingleCoord)
             get_const_field(function_2_coef_host));
 
     // Check assignment operator on host.
-    double eval_function = evaluators(eval_coord_P1_on_patch_1, splines_host);
+    double eval_function = evaluators_host(eval_coord_P1_on_patch_1, splines_host);
     double expected_function
             = evaluator_1_host(eval_coord_P1_on_patch_1, const_function_1_coef_host);
     EXPECT_NEAR(eval_function, expected_function, 1e-12);
 
-    eval_function = evaluators(eval_coord_P1_on_patch_2, splines_host);
+    eval_function = evaluators_host(eval_coord_P1_on_patch_2, splines_host);
     expected_function = evaluator_2_host(eval_coord_P1_on_patch_2, const_function_2_coef_host);
     EXPECT_NEAR(eval_function, expected_function, 1e-12);
 
-    eval_function = evaluators(eval_coord_P2_on_patch_1, splines_host);
+    eval_function = evaluators_host(eval_coord_P2_on_patch_1, splines_host);
     expected_function = evaluator_1_host(eval_coord_P2_on_patch_1, const_function_1_coef_host);
     EXPECT_NEAR(eval_function, expected_function, 1e-12);
 
-    eval_function = evaluators(eval_coord_P2_on_patch_2, splines_host);
+    eval_function = evaluators_host(eval_coord_P2_on_patch_2, splines_host);
     expected_function = evaluator_2_host(eval_coord_P2_on_patch_2, const_function_2_coef_host);
     EXPECT_NEAR(eval_function, expected_function, 1e-12);
 
-    eval_function = evaluators(eval_coord_P2_outside, splines_host);
+    eval_function = evaluators_host(eval_coord_P2_outside, splines_host);
     expected_function = evaluator_2_host(eval_coord_P2_outside, const_function_2_coef_host);
     EXPECT_NEAR(eval_function, expected_function, 1e-12);
 
@@ -531,16 +809,8 @@ TEST_F(MultipatchSplineEvaluatorTest, HostEvaluateOnSingleCoord)
 /* -----------------------------------------------------------------------------------------------
     Test operator() for a single coordinate on device.
     --------------------------------------------------------------------------------------------*/
-TEST_F(MultipatchSplineEvaluatorTest, DeviceEvaluateOnSingleCoord)
+TEST_F(InterpolationEvaluator2DCollectionTest, DeviceEvaluateOnSingleCoord)
 {
-    // Definition of MultipatchSplineEvaluator2D
-    PatchLocator<DeviceExecSpace> const
-            patch_locator(all_idx_ranges, to_physical_mapping, to_logical_mapping);
-    ConstantExtrapolationRuleOnion<PatchLocator<DeviceExecSpace>>
-            extrapolation_rule(r1_min, r2_max);
-    MultipatchSplineRThetaEvaluator<DeviceExecSpace> const
-            evaluators(patch_locator, extrapolation_rule);
-
     // Compare the evaluated functions with the expected functions.
     // Evaluation points
     // --- patch 1
@@ -585,7 +855,7 @@ TEST_F(MultipatchSplineEvaluatorTest, DeviceEvaluateOnSingleCoord)
 /* -----------------------------------------------------------------------------------------------
     Test operator() for fields of coordinates called from host but stored on device.
     --------------------------------------------------------------------------------------------*/
-TEST_F(MultipatchSplineEvaluatorTest, EvaluateOnCoordField)
+TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateOnCoordField)
 {
     // Evaluation points
     // --- patch 1
@@ -622,13 +892,31 @@ TEST_F(MultipatchSplineEvaluatorTest, EvaluateOnCoordField)
             eval_functions(eval_function_1, eval_function_2);
 
 
-    // Definition of MultipatchSplineEvaluator2D
-    PatchLocator<DeviceExecSpace> const
-            patch_locator(all_idx_ranges, to_physical_mapping, to_logical_mapping);
-    ConstantExtrapolationRuleOnion<PatchLocator<DeviceExecSpace>>
-            extrapolation_rule(r1_min, r2_max);
-    MultipatchSplineRThetaEvaluator<DeviceExecSpace> const
-            evaluators(patch_locator, extrapolation_rule);
+    // The builder collection owned by the interpolation must give the spline coefficients
+    // built in the fixture by hand-built builders (f = r sin(theta) and f = r^2 sin(theta)).
+    MultipatchFieldMem<DFieldMemOnPatch, Patch1, Patch2> values_alloc(all_idx_ranges);
+    initialise_function<Patch1>(values_alloc.get<Patch1>(), 1);
+    initialise_function<Patch2>(values_alloc.get<Patch2>(), 2);
+    MultipatchField<DConstFieldOnPatch, Patch1, Patch2> const values
+            = get_const_field(values_alloc);
+
+    MultipatchFieldMem<SplineCoeffMemOnPatch_2D, Patch1, Patch2> coeffs_alloc(
+            interpolation.get_builder().batched_basis_idx_ranges(all_idx_ranges));
+    MultipatchField<SplineCoeffOnPatch_2D, Patch1, Patch2> const coeffs = get_field(coeffs_alloc);
+    interpolation.get_builder()(coeffs, values);
+
+    EXPECT_LE(
+            error_norm_inf(
+                    Kokkos::DefaultExecutionSpace(),
+                    get_const_field(coeffs_alloc.get<Patch1>()),
+                    splines.get<Patch1>()),
+            1e-14);
+    EXPECT_LE(
+            error_norm_inf(
+                    Kokkos::DefaultExecutionSpace(),
+                    get_const_field(coeffs_alloc.get<Patch2>()),
+                    splines.get<Patch2>()),
+            1e-14);
 
     // Evaluate the functions at the evaluation points.
     evaluators(eval_functions, eval_points, splines);
@@ -669,18 +957,156 @@ TEST_F(MultipatchSplineEvaluatorTest, EvaluateOnCoordField)
 }
 
 
+namespace {
+
+/**
+ * @brief An exact function used to test the operators evaluating at the default
+ * coordinates.
+ *
+ * The function is exactly representable in the spline spaces of both patches:
+ * it is a cubic polynomial in r (a spline on any knot sequence) times a periodic
+ * C^2 piecewise-cubic function of theta whose only breakpoints, 0 and pi, are
+ * knots of the theta grids of both patches. The interpolations built on each
+ * patch are therefore equal to the function (and to its derivatives) to machine
+ * precision everywhere, so that both patches give the same values on their
+ * interface.
+ *
+ * @param r The radial coordinate.
+ * @param theta The poloidal coordinate in [0, 2pi).
+ * @returns The value of the function at (r, theta).
+ */
+KOKKOS_FUNCTION double exact_function(double const r, double const theta)
+{
+    // Cubic polynomial in r.
+    double const g = r * r * r - 2. * r + 0.5;
+    // Periodic C^2 piecewise cubic in theta: smoothstep on [0, pi] mirrored on
+    // [pi, 2pi].
+    double const t = theta <= M_PI ? theta : 2. * M_PI - theta;
+    double const x = t / M_PI;
+    double const h = 3. * x * x - 2. * x * x * x;
+    return g * h;
+}
+
+/**
+ * @brief The cross-derivative @f$ d^2f/(dr\,dtheta) @f$ of exact_function().
+ *
+ * @param r The radial coordinate.
+ * @param theta The poloidal coordinate in [0, 2pi).
+ * @returns The value of the cross-derivative at (r, theta).
+ */
+KOKKOS_FUNCTION double exact_function_cross_deriv(double const r, double const theta)
+{
+    // Derivative of the cubic polynomial in r.
+    double const g_r = 3. * r * r - 2.;
+    // Derivative of the periodic piecewise cubic in theta.
+    double const t = theta <= M_PI ? theta : 2. * M_PI - theta;
+    double const h_t = 6. * t / (M_PI * M_PI) - 6. * t * t / (M_PI * M_PI * M_PI);
+    double const h_theta = theta <= M_PI ? h_t : -h_t;
+    return g_r * h_theta;
+}
+
+/**
+ * @brief Build the spline coefficients interpolating exact_function() on the
+ * grid of the given patch.
+ *
+ * As exact_function() belongs to the spline space of the patch, the resulting
+ * spline is equal to the function to machine precision.
+ *
+ * @tparam PatchIdx The index of the patch.
+ * @param[in] idx_range_rtheta The index range of the grid of the patch.
+ * @param[out] function_coef The field of spline coefficients to compute.
+ */
+template <int PatchIdx>
+void build_exact_spline(
+        IdxRange<GridR<PatchIdx>, GridTheta<PatchIdx>> const& idx_range_rtheta,
+        DField<IdxRange<BSplinesR<PatchIdx>, BSplinesTheta<PatchIdx>>> function_coef)
+{
+    SplineRThetaBuilder_host<PatchIdx, DeviceExecSpace> const builder(idx_range_rtheta);
+
+    DFieldMem<IdxRange<GridR<PatchIdx>, GridTheta<PatchIdx>>> function_alloc(idx_range_rtheta);
+    DField<IdxRange<GridR<PatchIdx>, GridTheta<PatchIdx>>> function = get_field(function_alloc);
+
+    ddc::parallel_for_each(
+            Kokkos::DefaultExecutionSpace(),
+            idx_range_rtheta,
+            KOKKOS_LAMBDA(Idx<GridR<PatchIdx>, GridTheta<PatchIdx>> const idx) {
+                double const r = ddc::coordinate(Idx<GridR<PatchIdx>>(idx));
+                double const theta = ddc::coordinate(Idx<GridTheta<PatchIdx>>(idx));
+                function(idx) = exact_function(r, theta);
+            });
+
+    builder(function_coef, get_const_field(function));
+}
+
+} // namespace
+
+
+/* -----------------------------------------------------------------------------------------------
+    Test operator() at the default coordinates (the grid points of the meshes).
+    --------------------------------------------------------------------------------------------*/
+TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateOnDefaultCoords)
+{
+    // Splines of a function exactly representable in the spline spaces of both
+    // patches: both patches' interpolations are exact, in particular on the
+    // patch interface where they therefore agree to machine precision.
+    DFieldMem<Patch1::IdxRangeBS12> exact_function_1_coef_alloc(spline_idx_range_rtheta1);
+    DField<Patch1::IdxRangeBS12> exact_function_1_coef = get_field(exact_function_1_coef_alloc);
+
+    DFieldMem<Patch2::IdxRangeBS12> exact_function_2_coef_alloc(spline_idx_range_rtheta2);
+    DField<Patch2::IdxRangeBS12> exact_function_2_coef = get_field(exact_function_2_coef_alloc);
+
+    build_exact_spline<1>(idx_range_rtheta1, exact_function_1_coef);
+    build_exact_spline<2>(idx_range_rtheta2, exact_function_2_coef);
+
+    MultipatchField<ConstSplineCoeffOnPatch_2D, Patch1, Patch2> const exact_splines(
+            get_const_field(exact_function_1_coef),
+            get_const_field(exact_function_2_coef));
+
+
+    // Evaluated functions
+    // --- patch 1
+    DFieldMem<Patch1::IdxRange12> eval_function_1_alloc(idx_range_rtheta1);
+    DField<Patch1::IdxRange12> eval_function_1 = get_field(eval_function_1_alloc);
+
+    // --- patch 2
+    DFieldMem<Patch2::IdxRange12> eval_function_2_alloc(idx_range_rtheta2);
+    DField<Patch2::IdxRange12> eval_function_2 = get_field(eval_function_2_alloc);
+
+    // --- collection
+    MultipatchField<DFieldOnPatch, Patch1, Patch2> const
+            eval_functions(eval_function_1, eval_function_2);
+
+
+    // Evaluate the functions at the default coordinates (the grid points).
+    evaluators(eval_functions, exact_splines);
+
+
+    // Compare the evaluated functions with the exact function at the grid coordinates.
+    // --- put the functions on host
+    auto const eval_function_1_host = ddc::create_mirror_and_copy(eval_function_1);
+    auto const eval_function_2_host = ddc::create_mirror_and_copy(eval_function_2);
+
+    // --- check errors
+    // The grid points lie on their own patch, except on the interface
+    // r = r1_max = r2_min where both patches give the same exact value.
+    ddc::host_for_each(idx_range_rtheta1, [&](typename Patch1::Idx12 const idx) {
+        double const r = ddc::coordinate(Patch1::Idx1(idx));
+        double const theta = ddc::coordinate(Patch1::Idx2(idx));
+        EXPECT_NEAR(eval_function_1_host(idx), exact_function(r, theta), 1e-12);
+    });
+    ddc::host_for_each(idx_range_rtheta2, [&](typename Patch2::Idx12 const idx) {
+        double const r = ddc::coordinate(Patch2::Idx1(idx));
+        double const theta = ddc::coordinate(Patch2::Idx2(idx));
+        EXPECT_NEAR(eval_function_2_host(idx), exact_function(r, theta), 1e-12);
+    });
+}
+
+
 /* -----------------------------------------------------------------------------------------------
     Test deriv() for a single coordinate on host.
     --------------------------------------------------------------------------------------------*/
-TEST_F(MultipatchSplineEvaluatorTest, HostDerivativesOnSingleCoord)
+TEST_F(InterpolationEvaluator2DCollectionTest, HostDerivativesOnSingleCoord)
 {
-    // Definition of MultipatchSplineEvaluator2D
-    PatchLocator<HostExecSpace> const
-            patch_locator(all_idx_ranges, to_physical_mapping, to_logical_mapping);
-    ConstantExtrapolationRuleOnion<PatchLocator<HostExecSpace>> extrapolation_rule(r1_min, r2_max);
-    MultipatchSplineRThetaEvaluator<HostExecSpace> const
-            evaluators(patch_locator, extrapolation_rule);
-
     // Compare the evaluated functions with the expected functions.
     // Evaluation points
     // --- patch 1
@@ -711,7 +1137,7 @@ TEST_F(MultipatchSplineEvaluatorTest, HostDerivativesOnSingleCoord)
 
     // Check deriv() on host.
     test_deriv<ConstSplineCoeffOnPatch_2D_host>(
-            evaluators,
+            evaluators_host,
             evaluator_1_host,
             evaluator_2_host,
             coords_host,
@@ -724,16 +1150,8 @@ TEST_F(MultipatchSplineEvaluatorTest, HostDerivativesOnSingleCoord)
 /* -----------------------------------------------------------------------------------------------
     Test deriv for a single coordinate on device.
     --------------------------------------------------------------------------------------------*/
-TEST_F(MultipatchSplineEvaluatorTest, DeviceDerivativesOnSingleCoord)
+TEST_F(InterpolationEvaluator2DCollectionTest, DeviceDerivativesOnSingleCoord)
 {
-    // Definition of MultipatchSplineEvaluator2D
-    PatchLocator<DeviceExecSpace> const
-            patch_locator(all_idx_ranges, to_physical_mapping, to_logical_mapping);
-    ConstantExtrapolationRuleOnion<PatchLocator<DeviceExecSpace>>
-            extrapolation_rule(r1_min, r2_max);
-    MultipatchSplineRThetaEvaluator<DeviceExecSpace> const
-            evaluators(patch_locator, extrapolation_rule);
-
     // Compare the evaluated functions with the expected functions.
     // Evaluation points
     // --- patch 1
@@ -770,16 +1188,8 @@ TEST_F(MultipatchSplineEvaluatorTest, DeviceDerivativesOnSingleCoord)
     Test deriv() for single coordinates outside of the domain. The operators are supposed to
     return an error.
     --------------------------------------------------------------------------------------------*/
-TEST_F(MultipatchSplineEvaluatorTest, DerivativesOnSingleCoordDeathTest)
+TEST_F(InterpolationEvaluator2DCollectionTest, DerivativesOnSingleCoordDeathTest)
 {
-    // Definition of MultipatchSplineEvaluator2D
-    PatchLocator<DeviceExecSpace> const
-            patch_locator(all_idx_ranges, to_physical_mapping, to_logical_mapping);
-    ConstantExtrapolationRuleOnion<PatchLocator<DeviceExecSpace>>
-            extrapolation_rule(r1_min, r2_max);
-    MultipatchSplineRThetaEvaluator<DeviceExecSpace> const
-            evaluators(patch_locator, extrapolation_rule);
-
     // Evaluation points
     typename Patch1::Coord12 const eval_coord_P1_outside(2.5, 0.0);
     typename Patch2::Coord12 const eval_coord_P2_outside(2.5, 0.0);
@@ -831,7 +1241,7 @@ TEST_F(MultipatchSplineEvaluatorTest, DerivativesOnSingleCoordDeathTest)
 /* -----------------------------------------------------------------------------------------------
     Test deriv() for fields of coordinates called from host and stored on device.
     --------------------------------------------------------------------------------------------*/
-TEST_F(MultipatchSplineEvaluatorTest, DerivativesOnCoordField)
+TEST_F(InterpolationEvaluator2DCollectionTest, DerivativesOnCoordField)
 {
     // Evaluation points
     // --- patch 1
@@ -885,14 +1295,6 @@ TEST_F(MultipatchSplineEvaluatorTest, DerivativesOnCoordField)
     MultipatchField<DFieldOnPatch, Patch1, Patch2> const
             eval_derivs_12(eval_derivs_12_patch_1, eval_derivs_12_patch_2);
 
-
-    // Definition of MultipatchSplineEvaluator2D
-    PatchLocator<DeviceExecSpace> const
-            patch_locator(all_idx_ranges, to_physical_mapping, to_logical_mapping);
-    ConstantExtrapolationRuleOnion<PatchLocator<DeviceExecSpace>>
-            extrapolation_rule(r1_min, r2_max);
-    MultipatchSplineRThetaEvaluator<DeviceExecSpace> const
-            evaluators(patch_locator, extrapolation_rule);
 
     // Derivative orders (arbitrary between 1 and 2)
     Idx<ddc::Deriv<R>> d_r(1);
@@ -998,9 +1400,74 @@ TEST_F(MultipatchSplineEvaluatorTest, DerivativesOnCoordField)
 
 
 /* -----------------------------------------------------------------------------------------------
+    Test deriv() at the default coordinates (the grid points of the meshes).
+    --------------------------------------------------------------------------------------------*/
+TEST_F(InterpolationEvaluator2DCollectionTest, DerivativesOnDefaultCoords)
+{
+    // Splines of a function exactly representable in the spline spaces of both
+    // patches: both patches' interpolations are exact, in particular on the
+    // patch interface where they therefore agree to machine precision.
+    DFieldMem<Patch1::IdxRangeBS12> exact_function_1_coef_alloc(spline_idx_range_rtheta1);
+    DField<Patch1::IdxRangeBS12> exact_function_1_coef = get_field(exact_function_1_coef_alloc);
+
+    DFieldMem<Patch2::IdxRangeBS12> exact_function_2_coef_alloc(spline_idx_range_rtheta2);
+    DField<Patch2::IdxRangeBS12> exact_function_2_coef = get_field(exact_function_2_coef_alloc);
+
+    build_exact_spline<1>(idx_range_rtheta1, exact_function_1_coef);
+    build_exact_spline<2>(idx_range_rtheta2, exact_function_2_coef);
+
+    MultipatchField<ConstSplineCoeffOnPatch_2D, Patch1, Patch2> const exact_splines(
+            get_const_field(exact_function_1_coef),
+            get_const_field(exact_function_2_coef));
+
+
+    // Evaluated derivatives
+    // --- patch 1
+    DFieldMem<Patch1::IdxRange12> eval_derivs_12_patch_1_alloc(idx_range_rtheta1);
+    DField<Patch1::IdxRange12> eval_derivs_12_patch_1 = get_field(eval_derivs_12_patch_1_alloc);
+
+    // --- patch 2
+    DFieldMem<Patch2::IdxRange12> eval_derivs_12_patch_2_alloc(idx_range_rtheta2);
+    DField<Patch2::IdxRange12> eval_derivs_12_patch_2 = get_field(eval_derivs_12_patch_2_alloc);
+
+    // ----- collections
+    MultipatchField<DFieldOnPatch, Patch1, Patch2> const
+            eval_derivs_12(eval_derivs_12_patch_1, eval_derivs_12_patch_2);
+
+
+    // Derivative order (cross-derivative).
+    Idx<ddc::Deriv<R>, ddc::Deriv<Theta>> d_r_d_theta(1, 1);
+
+    // Evaluate the derivatives at the default coordinates (the grid points).
+    evaluators.deriv(d_r_d_theta, eval_derivs_12, exact_splines);
+
+
+    // Compare the evaluated derivatives with the exact cross-derivative at the
+    // grid coordinates.
+    // --- put the functions on host
+    auto const eval_derivs_12_patch_1_host = ddc::create_mirror_and_copy(eval_derivs_12_patch_1);
+    auto const eval_derivs_12_patch_2_host = ddc::create_mirror_and_copy(eval_derivs_12_patch_2);
+
+    // --- check errors
+    // The grid points lie on their own patch, except on the interface
+    // r = r1_max = r2_min where both patches give the same exact derivative.
+    ddc::host_for_each(idx_range_rtheta1, [&](typename Patch1::Idx12 const idx) {
+        double const r = ddc::coordinate(Patch1::Idx1(idx));
+        double const theta = ddc::coordinate(Patch1::Idx2(idx));
+        EXPECT_NEAR(eval_derivs_12_patch_1_host(idx), exact_function_cross_deriv(r, theta), 1e-10);
+    });
+    ddc::host_for_each(idx_range_rtheta2, [&](typename Patch2::Idx12 const idx) {
+        double const r = ddc::coordinate(Patch2::Idx1(idx));
+        double const theta = ddc::coordinate(Patch2::Idx2(idx));
+        EXPECT_NEAR(eval_derivs_12_patch_2_host(idx), exact_function_cross_deriv(r, theta), 1e-10);
+    });
+}
+
+
+/* -----------------------------------------------------------------------------------------------
     Test integrate() on host.
     --------------------------------------------------------------------------------------------*/
-TEST_F(MultipatchSplineEvaluatorTest, HostIntegrateOnCoordField)
+TEST_F(InterpolationEvaluator2DCollectionTest, HostIntegrateOnCoordField)
 {
     auto function_1_coef_host = ddc::create_mirror_and_copy(function_1_coef);
     auto function_2_coef_host = ddc::create_mirror_and_copy(function_2_coef);
@@ -1008,16 +1475,9 @@ TEST_F(MultipatchSplineEvaluatorTest, HostIntegrateOnCoordField)
             get_const_field(function_1_coef_host),
             get_const_field(function_2_coef_host));
 
-    // Definition of MultipatchSplineEvaluator2D
-    PatchLocator<HostExecSpace> const
-            patch_locator(all_idx_ranges, to_physical_mapping, to_logical_mapping);
-    ConstantExtrapolationRuleOnion<PatchLocator<HostExecSpace>> extrapolation_rule(r1_min, r2_max);
-    MultipatchSplineRThetaEvaluator<HostExecSpace> const
-            evaluators(patch_locator, extrapolation_rule);
-
     // Evaluate the functions at the evaluation points.
     Kokkos::View<double[2], HostExecSpace> eval_integrals("eval_integrals", 2);
-    evaluators.integrate(eval_integrals, splines_host);
+    evaluators_host.integrate(eval_integrals, splines_host);
 
     // Expected functions
     double const expected_integral_1 = 0.0;
@@ -1037,7 +1497,7 @@ TEST_F(MultipatchSplineEvaluatorTest, HostIntegrateOnCoordField)
 /* -----------------------------------------------------------------------------------------------
     Test operator() for DerivField and fields of coordinates called from host but stored on device.
     --------------------------------------------------------------------------------------------*/
-TEST_F(MultipatchSplineEvaluatorTest, EvaluateDerivFieldOnCoordField)
+TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateDerivFieldOnCoordField)
 {
     // Evaluation points
     // --- patch 1
@@ -1068,13 +1528,6 @@ TEST_F(MultipatchSplineEvaluatorTest, EvaluateDerivFieldOnCoordField)
             idx_range_evals);
     MultipatchField<DerivFieldOnPatch, Patch1, Patch2> eval_functions_and_derivs(
             eval_functions_and_derivs_alloc);
-
-    // Definition of MultipatchSplineEvaluator2D
-    PatchLocator<DeviceExecSpace> const
-            patch_locator(all_idx_ranges, to_physical_mapping, to_logical_mapping);
-    ConstantExtrapolationRuleOnion<PatchLocator<DeviceExecSpace>>
-            extrapolation_rule(r1_min, r2_max);
-    MultipatchSplineEvaluatorDerivField const evaluators(patch_locator, extrapolation_rule);
 
     // Evaluate the functions at the evaluation points.
     evaluators(eval_functions_and_derivs, eval_points, splines);
@@ -1135,7 +1588,7 @@ TEST_F(MultipatchSplineEvaluatorTest, EvaluateDerivFieldOnCoordField)
 /* -----------------------------------------------------------------------------------------------
     Test deriv() for DerivField and fields of coordinates called from host and stored on device.
     --------------------------------------------------------------------------------------------*/
-TEST_F(MultipatchSplineEvaluatorTest, DerivativesDerivFieldOnCoordField)
+TEST_F(InterpolationEvaluator2DCollectionTest, DerivativesDerivFieldOnCoordField)
 {
     // Evaluation points
     // --- patch 1
@@ -1162,13 +1615,6 @@ TEST_F(MultipatchSplineEvaluatorTest, DerivativesDerivFieldOnCoordField)
             idx_range_evals);
     MultipatchField<DerivFieldOnPatch, Patch1, Patch2> eval_functions_and_derivs(
             eval_functions_and_derivs_alloc);
-
-    // Definition of MultipatchSplineEvaluator2D
-    PatchLocator<DeviceExecSpace> const
-            patch_locator(all_idx_ranges, to_physical_mapping, to_logical_mapping);
-    ConstantExtrapolationRuleOnion<PatchLocator<DeviceExecSpace>>
-            extrapolation_rule(r1_min, r2_max);
-    MultipatchSplineEvaluatorDerivField const evaluators(patch_locator, extrapolation_rule);
 
     // Derivative orders.
     Idx<ddc::Deriv<R>> d_r(1);
@@ -1228,4 +1674,87 @@ TEST_F(MultipatchSplineEvaluatorTest, DerivativesDerivFieldOnCoordField)
             eval_functions_and_derivs.template get<Patch2>(),
             evaluator_2,
             const_spline_2);
+}
+
+
+/* -----------------------------------------------------------------------------------------------
+    Test operator() for single coordinates with non-spline (Lagrange) evaluators.
+    The coordinates are located on different patches, outside the periodic domain and
+    outside the global domain.
+    --------------------------------------------------------------------------------------------*/
+TEST_F(InterpolationEvaluator2DCollectionLagrangeTest, EvaluateOnSingleCoord)
+{
+    std::array<Coord<R, Theta>, 5> const eval_coords_array {
+            Coord<R, Theta>(0.5, 0.0),
+            Coord<R, Theta>(1.1, M_PI),
+            Coord<R, Theta>(0.5, 3 / 2. * M_PI),
+            Coord<R, Theta>(1.9, 4 * M_PI),
+            Coord<R, Theta>(2.3, -M_PI)};
+
+    Kokkos::View<Coord<R, Theta>*, Kokkos::DefaultExecutionSpace::memory_space>
+            coords("coords", eval_coords_array.size());
+    Kokkos::View<Coord<R, Theta>*, Kokkos::HostSpace>
+            coords_host("coords_host", eval_coords_array.size());
+    for (std::size_t i(0); i < eval_coords_array.size(); ++i) {
+        coords_host(i) = eval_coords_array[i];
+    }
+    Kokkos::deep_copy(coords, coords_host);
+
+    check_lagrange_on_single_coords(evaluators, evaluator_1, evaluator_2, coords, coeffs);
+}
+
+
+/* -----------------------------------------------------------------------------------------------
+    Test operator() and deriv() for fields of coordinates with non-spline (Lagrange) evaluators.
+    --------------------------------------------------------------------------------------------*/
+TEST_F(InterpolationEvaluator2DCollectionLagrangeTest, EvaluateOnCoordField)
+{
+    // Evaluation points
+    Patch1::IdxRange12 const idx_range_eval_1(
+            Patch1::IdxRange1(idx_range_rtheta1).remove_last(Patch1::IdxStep1(1)),
+            Patch1::IdxRange2(idx_range_rtheta1));
+    Patch2::IdxRange12 const idx_range_eval_2(
+            Patch2::IdxRange1(idx_range_rtheta2).remove_last(Patch2::IdxStep1(1)),
+            Patch2::IdxRange2(idx_range_rtheta2));
+
+    MultipatchType<IdxRangeOnPatch, Patch1, Patch2> idx_range(idx_range_eval_1, idx_range_eval_2);
+
+    MultipatchFieldMem<CoordFieldMemOnPatch, Patch1, Patch2> eval_points_alloc(idx_range);
+    set_eval_points_2D<Patch1::Grid1, Patch1::Grid2>(eval_points_alloc.get<Patch1>());
+    set_eval_points_2D<Patch2::Grid1, Patch2::Grid2>(eval_points_alloc.get<Patch2>());
+
+    MultipatchField<CoordConstFieldOnPatch, Patch1, Patch2> const eval_points
+            = get_const_field(eval_points_alloc);
+
+    // Values
+    check_lagrange_on_coord_field(
+            Idx<>(),
+            evaluators,
+            evaluator_1,
+            evaluator_2,
+            eval_points,
+            coeffs);
+
+    // Derivatives
+    check_lagrange_on_coord_field(
+            Idx<ddc::Deriv<R>>(1),
+            evaluators,
+            evaluator_1,
+            evaluator_2,
+            eval_points,
+            coeffs);
+    check_lagrange_on_coord_field(
+            Idx<ddc::Deriv<Theta>>(2),
+            evaluators,
+            evaluator_1,
+            evaluator_2,
+            eval_points,
+            coeffs);
+    check_lagrange_on_coord_field(
+            Idx<ddc::Deriv<R>, ddc::Deriv<Theta>>(1, 1),
+            evaluators,
+            evaluator_1,
+            evaluator_2,
+            eval_points,
+            coeffs);
 }

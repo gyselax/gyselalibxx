@@ -46,12 +46,78 @@ struct MultipatchSplineBuilder2DTest
 {
 };
 
+constexpr ddc::SplineBuilderClosure SBC_H = ddc::SplineBuilderClosure::HERMITE;
+constexpr ddc::SplineBuilderClosure SBC_G = ddc::SplineBuilderClosure::GREVILLE;
+constexpr ddc::SplineBuilderClosure SBC_P = ddc::SplineBuilderClosure::PERIODIC;
+
 template <
-        class P,
-        ddc::SplineBuilderClosure BC1min,
-        ddc::SplineBuilderClosure BC1max,
-        ddc::SplineBuilderClosure BC2min,
-        ddc::SplineBuilderClosure BC2max>
+        ddc::SplineBuilderClosure SBC_Tor1Min,
+        ddc::SplineBuilderClosure SBC_Tor1Max,
+        ddc::SplineBuilderClosure SBC_Tor2Min,
+        ddc::SplineBuilderClosure SBC_Tor2Max>
+struct ClosureConditions
+{
+    static constexpr ddc::SplineBuilderClosure BC1min = SBC_Tor1Min;
+    static constexpr ddc::SplineBuilderClosure BC1max = SBC_Tor1Max;
+    static constexpr ddc::SplineBuilderClosure BC2min = SBC_Tor2Min;
+    static constexpr ddc::SplineBuilderClosure BC2max = SBC_Tor2Max;
+    static_assert(
+            (BC1min == SBC_P) == (BC1max == SBC_P),
+            "If Tor1 is periodic, it has to be on both sides.");
+    static_assert(
+            (BC2min == SBC_P) == (BC2max == SBC_P),
+            "If Tor2 is periodic, it has to be on both sides.");
+};
+
+template <class P>
+struct ClosurePatch;
+
+template <>
+struct ClosurePatch<Patch1> : ClosureConditions<SBC_H, SBC_H, SBC_H, SBC_G>
+{
+};
+
+template <>
+struct ClosurePatch<Patch2> : ClosureConditions<SBC_H, SBC_H, SBC_H, SBC_G>
+{
+};
+
+template <>
+struct ClosurePatch<Patch3> : ClosureConditions<SBC_H, SBC_H, SBC_H, SBC_G>
+{
+};
+
+template <>
+struct ClosurePatch<Patch4> : ClosureConditions<SBC_H, SBC_H, SBC_H, SBC_H>
+{
+};
+
+template <>
+struct ClosurePatch<Patch5> : ClosureConditions<SBC_H, SBC_H, SBC_H, SBC_H>
+{
+};
+
+template <>
+struct ClosurePatch<Patch6> : ClosureConditions<SBC_H, SBC_H, SBC_H, SBC_H>
+{
+};
+
+template <>
+struct ClosurePatch<Patch7> : ClosureConditions<SBC_H, SBC_H, SBC_G, SBC_H>
+{
+};
+
+template <>
+struct ClosurePatch<Patch8> : ClosureConditions<SBC_H, SBC_H, SBC_G, SBC_H>
+{
+};
+
+template <>
+struct ClosurePatch<Patch9> : ClosureConditions<SBC_H, SBC_H, SBC_G, SBC_H>
+{
+};
+
+template <class P>
 using LocalSplineBuilder = ddc::SplineBuilder2D<
         Kokkos::DefaultExecutionSpace,
         Kokkos::DefaultExecutionSpace::memory_space,
@@ -59,10 +125,10 @@ using LocalSplineBuilder = ddc::SplineBuilder2D<
         BSplines2OnPatch<P>,
         Grid1OnPatch<P>,
         Grid2OnPatch<P>,
-        BC1min,
-        BC1max,
-        BC2min,
-        BC2max,
+        ClosurePatch<P>::BC1min,
+        ClosurePatch<P>::BC1max,
+        ClosurePatch<P>::BC2min,
+        ClosurePatch<P>::BC2max,
         ddc::SplineSolver::LAPACK>;
 
 template <class P>
@@ -227,18 +293,15 @@ TEST_F(MultipatchSplineBuilder2DTest, CheckForPeriodicAndGrevilleBC)
     initialise_all_functions<Xg, Yg>(functions_and_derivs, this->coord_transforms);
     initialise_2D_function(function_g);
 
-    constexpr ddc::SplineBuilderClosure SBC_H = ddc::SplineBuilderClosure::HERMITE;
-    constexpr ddc::SplineBuilderClosure SBC_G = ddc::SplineBuilderClosure::GREVILLE;
-
-    LocalSplineBuilder<Patch1, SBC_H, SBC_H, SBC_H, SBC_G> builder1(idx_range_xy1);
-    LocalSplineBuilder<Patch2, SBC_H, SBC_H, SBC_H, SBC_G> builder2(idx_range_xy2);
-    LocalSplineBuilder<Patch3, SBC_H, SBC_H, SBC_H, SBC_G> builder3(idx_range_xy3);
-    LocalSplineBuilder<Patch4, SBC_H, SBC_H, SBC_H, SBC_H> builder4(idx_range_xy4);
-    LocalSplineBuilder<Patch5, SBC_H, SBC_H, SBC_H, SBC_H> builder5(idx_range_xy5);
-    LocalSplineBuilder<Patch6, SBC_H, SBC_H, SBC_H, SBC_H> builder6(idx_range_xy6);
-    LocalSplineBuilder<Patch7, SBC_H, SBC_H, SBC_G, SBC_H> builder7(idx_range_xy7);
-    LocalSplineBuilder<Patch8, SBC_H, SBC_H, SBC_G, SBC_H> builder8(idx_range_xy8);
-    LocalSplineBuilder<Patch9, SBC_H, SBC_H, SBC_G, SBC_H> builder9(idx_range_xy9);
+    LocalSplineBuilder<Patch1> builder1(idx_range_xy1);
+    LocalSplineBuilder<Patch2> builder2(idx_range_xy2);
+    LocalSplineBuilder<Patch3> builder3(idx_range_xy3);
+    LocalSplineBuilder<Patch4> builder4(idx_range_xy4);
+    LocalSplineBuilder<Patch5> builder5(idx_range_xy5);
+    LocalSplineBuilder<Patch6> builder6(idx_range_xy6);
+    LocalSplineBuilder<Patch7> builder7(idx_range_xy7);
+    LocalSplineBuilder<Patch8> builder8(idx_range_xy8);
+    LocalSplineBuilder<Patch9> builder9(idx_range_xy9);
 
     ddc::NullExtrapolationRule null_bc;
     LocalSplineEvaluator<Patch1> evaluator1(null_bc, null_bc, null_bc, null_bc);
@@ -274,30 +337,11 @@ TEST_F(MultipatchSplineBuilder2DTest, CheckForPeriodicAndGrevilleBC)
             CrossDeriv<GridY<3>>>;
 
     MultipatchSplineBuilder2D<
-            Kokkos::DefaultExecutionSpace,
-            Kokkos::DefaultExecutionSpace::memory_space,
-            BSplines1OnPatch,
-            BSplines2OnPatch,
-            Grid1OnPatch,
-            Grid2OnPatch,
-            ddc::SplineBuilderClosure::GREVILLE,
-            ddc::SplineBuilderClosure::GREVILLE,
-            ddc::SplineBuilderClosure::GREVILLE,
-            ddc::SplineBuilderClosure::GREVILLE,
-            ddc::SplineBuilderClosure::HERMITE,
+            LocalSplineBuilder,
             Connectivity,
-            ddc::SplineSolver::LAPACK,
             DConstFieldOnPatch,
             DerivsToCompute,
-            DerivApproxType::APPROXIMATION
-            //     ddc::TypeSeq<
-            //             InterfacesDerivativeCalculator<Connectivity, GridX<1>>,
-            //             InterfacesDerivativeCalculator<Connectivity, GridX<4>>,
-            //             InterfacesDerivativeCalculator<Connectivity, GridX<7>>,
-            //             InterfacesDerivativeCalculator<Connectivity, GridY<1>>,
-            //             InterfacesDerivativeCalculator<Connectivity, GridY<2>>,
-            //             InterfacesDerivativeCalculator<Connectivity, GridY<3>>>
-            >
+            DerivApproxType::APPROXIMATION>
             builders(
                     builder1,
                     builder2,

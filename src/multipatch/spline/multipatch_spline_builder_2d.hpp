@@ -12,7 +12,8 @@
 #include "interfaces_derivative_calculator.hpp"
 #include "interfaces_exact_derivative_calculator.hpp"
 #include "multipatch_type.hpp"
-#include "spline_builder_2d_collection.hpp"
+// #include "spline_builder_2d_collection.hpp"
+#include "interpolation_builder_2d_collection.hpp"
 #include "type_seq_tools.hpp"
 #include "types.hpp"
 
@@ -105,19 +106,7 @@ using derivative_calculator_seq_t =
  * @brief A class to set all the needed interface derivatives and 
  * to call all the builders of all the patches once.
  *
- * @tparam ExecSpace The space (CPU/GPU) where the calculations are carried out.
- * @tparam MemorySpace The space (CPU/GPU) where the coefficients and values are stored.
- * @tparam BSpline1OnPatch A type alias which provides the first BSpline type along which the splines are built.
- * @tparam BSpline2OnPatch A type alias which provides the second BSpline type along which the splines are built.
- * @tparam Grid1OnPatch A type alias which provides the first Grid type along which the interpolation points of the splines are found.
- * @tparam Grid2OnPatch A type alias which provides the second Grid type along which the interpolation points of the splines are found.
- * @tparam SBCLower1 The lower spline closure on the first dimension.
- * @tparam SBCUpper1 The upper spline closure on the first dimension.
- * @tparam SBCLower2 The lower spline closure on the second dimension.
- * @tparam SBCUpper2 The upper spline closure on the second dimension.
- * @tparam BcTransition The boundary condition used at the interface between 2 patches.
  * @tparam Connectivity A MultipatchConnectivity object describing the interfaces between patches.
- * @tparam Solver The SplineSolver giving the backend used to perform the spline approximation. See DDC for more details.
  * @tparam ValuesOnPatch A type alias which provides the field type which will be used to pass the values of the function
  *                      at the interpolation points. The index range of this field type should contain any batch dimensions.
  * @tparam DerivListType A DerivList type that stores the sorted DerivPerp and/or CrossDeriv.
@@ -126,23 +115,9 @@ using derivative_calculator_seq_t =
  * @tparam PatchesSeq A TypeSeq of patches.
  */
 template <
-        class ExecSpace,
-        class MemorySpace,
-        template <typename P>
-        typename BSpline1OnPatch,
-        template <typename P>
-        typename BSpline2OnPatch,
-        template <typename P>
-        typename Grid1OnPatch,
-        template <typename P>
-        typename Grid2OnPatch,
-        ddc::SplineBuilderClosure SBCLower1,
-        ddc::SplineBuilderClosure SBCUpper1,
-        ddc::SplineBuilderClosure SBCLower2,
-        ddc::SplineBuilderClosure SBCUpper2,
-        ddc::SplineBuilderClosure BcTransition,
+        template <class P>
+        typename LocalBuilder,
         class Connectivity,
-        ddc::SplineSolver Solver,
         template <typename P>
         typename ValuesOnPatch,
         class DerivListType,
@@ -159,19 +134,7 @@ class MultipatchSplineBuilder2D;
  * @brief A class to set all the needed interface derivatives and 
  * to call all the builders of all the patches once.
  *
- * @tparam ExecSpace The space (CPU/GPU) where the calculations are carried out.
- * @tparam MemorySpace The space (CPU/GPU) where the coefficients and values are stored.
- * @tparam BSpline1OnPatch A type alias which provides the first BSpline type along which the splines are built.
- * @tparam BSpline2OnPatch A type alias which provides the second BSpline type along which the splines are built.
- * @tparam Grid1OnPatch A type alias which provides the first Grid type along which the interpolation points of the splines are found.
- * @tparam Grid2OnPatch A type alias which provides the second Grid type along which the interpolation points of the splines are found.
- * @tparam SBCLower1 The lower spline closure on the first dimension.
- * @tparam SBCUpper1 The upper spline closure on the first dimension.
- * @tparam SBCLower2 The lower spline closure on the second dimension.
- * @tparam SBCUpper2 The upper spline closure on the second dimension.
- * @tparam BcTransition The boundary condition used at the interface between 2 patches.
  * @tparam Connectivity A MultipatchConnectivity object describing the interfaces between patches.
- * @tparam Solver The SplineSolver giving the backend used to perform the spline approximation. See DDC for more details.
  * @tparam ValuesOnPatch A type alias which provides the field type which will be used to pass the values of the function
  *                      at the interpolation points. The index range of this field type should contain any batch dimensions.
  * @tparam DirectionDerivs Sorted DerivPerp and/or CrossDeriv.
@@ -180,23 +143,9 @@ class MultipatchSplineBuilder2D;
  * @tparam PatchesSeq Tags for patches.
  */
 template <
-        class ExecSpace,
-        class MemorySpace,
-        template <typename P>
-        typename BSpline1OnPatch,
-        template <typename P>
-        typename BSpline2OnPatch,
-        template <typename P>
-        typename Grid1OnPatch,
-        template <typename P>
-        typename Grid2OnPatch,
-        ddc::SplineBuilderClosure SBCLower1,
-        ddc::SplineBuilderClosure SBCUpper1,
-        ddc::SplineBuilderClosure SBCLower2,
-        ddc::SplineBuilderClosure SBCUpper2,
-        ddc::SplineBuilderClosure BcTransition,
+        template <class P>
+        typename LocalBuilder,
         class Connectivity,
-        ddc::SplineSolver Solver,
         template <typename P>
         typename ValuesOnPatch,
         class... DirectionDerivs,
@@ -204,19 +153,8 @@ template <
         class... DerivativeCalculators,
         class... Patches>
 class MultipatchSplineBuilder2D<
-        ExecSpace,
-        MemorySpace,
-        BSpline1OnPatch,
-        BSpline2OnPatch,
-        Grid1OnPatch,
-        Grid2OnPatch,
-        SBCLower1,
-        SBCUpper1,
-        SBCLower2,
-        SBCUpper2,
-        BcTransition,
+        LocalBuilder,
         Connectivity,
-        Solver,
         ValuesOnPatch,
         DerivList<DirectionDerivs...>,
         DerivApprox,
@@ -249,23 +187,14 @@ class MultipatchSplineBuilder2D<
             "No derivative calculator found for one of the DirectionDeriv grid_direction.");
 
 
-    using SplineBuilderCollection = SplineBuilder2DCollection<
-            ExecSpace,
-            MemorySpace,
-            BSpline1OnPatch,
-            BSpline2OnPatch,
-            Grid1OnPatch,
-            Grid2OnPatch,
-            SBCLower1,
-            SBCUpper1,
-            SBCLower2,
-            SBCUpper2,
-            BcTransition,
-            Connectivity,
-            Solver,
-            ValuesOnPatch,
-            Patches...>;
+    using SplineBuilderCollection = InterpolationBuilder2DCollection<
+            ddc::TypeSeq<Patches...>,
+            ddc::TypeSeq<LocalBuilder<Patches>...>>;
 
+public:
+    using memory_space = typename SplineBuilderCollection::memory_space;
+
+private:
     using MultipatchSplineCoeffs = typename SplineBuilderCollection::multipatch_spline_type;
 
     template <class P>
@@ -276,7 +205,7 @@ class MultipatchSplineBuilder2D<
                     typename P::Grid1,
                     ddc::Deriv<typename P::Dim2>,
                     typename P::Grid2>,
-            MemorySpace>;
+            memory_space>;
 
     using MultipatchDerivField = MultipatchField<DerivFieldOnPatch, Patches...>;
 
@@ -297,6 +226,22 @@ class MultipatchSplineBuilder2D<
             ddc::TypeSeq<batched_spline_domain_type_on_patch<
                     Patches,
                     typename MultipatchIdxRangeBatched::template TypeOnPatch<Patches>>...>>;
+
+    // template <class Patch, class ValuesType>
+    // using CoeffsOnPatch
+    //         = Field<data_type,
+    //                 typename Traits<Patch>::template batched_basis_idx_range_type<
+    //                         typename ValuesIdxRange<ValuesType>::type>,
+    //                 memory_space>;
+
+    // template <class MultipatchValues>
+    // using MultipatchCoeffs = detail::MultipatchField<
+    //         ddc::TypeSeq<Patches...>,
+    //         ddc::TypeSeq<CoeffsOnPatch<
+    //                 Patches,
+    //                 typename MultipatchValues::template TypeOnPatch<Patches>>...>>;
+
+    // using MultipatchSplineCoeffs = MultipatchField<>;
 
 
 private:
@@ -360,8 +305,7 @@ public:
      *      in a given direction.
      */
     MultipatchSplineBuilder2D(
-            typename SplineBuilderCollection::template builder_type_on_patch<
-                    Patches> const&... builders,
+            LocalBuilder<Patches> const&... builders,
             DerivativeCalculators&... deriv_calculators)
         : m_builders_collection(builders...)
         , m_deriv_calculator_collection(deriv_calculators...) {};
