@@ -328,7 +328,7 @@ template <
         class MultipatchIdxRange,
         class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space,
         class LayoutStridedPolicy = Kokkos::layout_right>
-using DMultipatchField
+using MultipatchDField
         = MultipatchField<double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy>;
 
 /**
@@ -360,7 +360,7 @@ template <
         class MultipatchIdxRange,
         class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space,
         class LayoutStridedPolicy = Kokkos::layout_right>
-using DMultipatchConstField
+using MultipatchDConstField
         = MultipatchConstField<double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy>;
 
 template <class... VectorFieldType, class PatchTypeSeq>

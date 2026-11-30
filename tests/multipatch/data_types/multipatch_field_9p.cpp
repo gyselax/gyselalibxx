@@ -94,7 +94,7 @@ TEST(MultipatchFieldMorePatches, ConstantOnEveryOne)
     ddc::parallel_fill(Kokkos::DefaultExecutionSpace(), field5, 5.0);
     ddc::parallel_fill(Kokkos::DefaultExecutionSpace(), field7, 7.0);
 
-    DMultipatchField<MultipatchIdxRange357> global_field(field3, field5, field7);
+    MultipatchDField<MultipatchIdxRange357> global_field(field3, field5, field7);
 
     // Act
     Field3 field3_from_multipatch = global_field.get<Patch3>();
@@ -171,10 +171,10 @@ TEST(MultipatchFieldMorePatches, SubpatchesField)
             Patch7::IdxRange2(Patch7::Idx2(0), y7_size));
 
     MultipatchIdxRange357 idx_ranges(index_range_xy3, index_range_xy5, index_range_xy7);
-    DMultipatchFieldMem<MultipatchIdxRange357> fields_alloc(idx_ranges);
-    DMultipatchField<MultipatchIdxRange357> fields(fields_alloc);
+    MultipatchDFieldMem<MultipatchIdxRange357> fields_alloc(idx_ranges);
+    MultipatchDField<MultipatchIdxRange357> fields(fields_alloc);
 
-    DMultipatchField<MultipatchIdxRange37> subset_fields(fields);
+    MultipatchDField<MultipatchIdxRange37> subset_fields(fields);
 
     // Set the value of field on patch k to constant k.
     ddc::parallel_fill(Kokkos::DefaultExecutionSpace(), fields.template get<Patch3>(), 3.0);

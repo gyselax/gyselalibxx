@@ -135,7 +135,7 @@ TEST_F(MultiPatchField2Patches, ZeroOnFirstPatchOneOnSecond)
     ddc::parallel_fill(Kokkos::DefaultExecutionSpace(), field1, 0.0);
     ddc::parallel_fill(Kokkos::DefaultExecutionSpace(), field2, 1.0);
 
-    DMultipatchField<MultipatchIdxRange> global_field(field1, field2);
+    MultipatchDField<MultipatchIdxRange> global_field(field1, field2);
 
     // Act
     Field1 field1_from_multipatch = global_field.get<Patch1>();
@@ -161,7 +161,7 @@ TEST_F(MultiPatchField2Patches, Polynomials)
 
     initialise_non_const_fields(field1, field2);
 
-    DMultipatchField<MultipatchIdxRange> global_field(field1, field2);
+    MultipatchDField<MultipatchIdxRange> global_field(field1, field2);
 
     // Act
     Field1 field1_from_multipatch = global_field.get<Patch1>();
@@ -191,7 +191,7 @@ TEST_F(MultiPatchField2Patches, GetIdxRange)
 
     initialise_non_const_fields(field1, field2);
 
-    DMultipatchField<MultipatchIdxRange> global_field(field1, field2);
+    MultipatchDField<MultipatchIdxRange> global_field(field1, field2);
 
     MultipatchIdxRange all_idx_ranges(get_idx_range(global_field));
 
@@ -207,9 +207,9 @@ TEST_F(MultiPatchField2Patches, ConstField)
 
     initialise_non_const_fields(field1, field2);
 
-    DMultipatchField<MultipatchIdxRange> global_field(field1, field2);
+    MultipatchDField<MultipatchIdxRange> global_field(field1, field2);
 
-    DMultipatchConstField<MultipatchIdxRange> global_const_field(global_field.get_const_field());
+    MultipatchDConstField<MultipatchIdxRange> global_const_field(global_field.get_const_field());
 
     // Act
     ConstField1 field1_from_multipatch = global_const_field.get<Patch1>();

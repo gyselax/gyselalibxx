@@ -42,9 +42,9 @@ Fields defined on each patch are stored in a `MultipatchField` (references to th
 using MultipatchIdxRange = MultipatchType<IdxRangeOnPatch, Patch1, Patch2>;
 
 MultipatchIdxRange idx_ranges(idx_range_1, idx_range_2);
-DMultipatchFieldMem<MultipatchIdxRange> fields_alloc(idx_ranges);
-DMultipatchField<MultipatchIdxRange> fields(fields_alloc);
-DMultipatchConstField<MultipatchIdxRange> const_fields(fields.get_const_field());
+MultipatchDFieldMem<MultipatchIdxRange> fields_alloc(idx_ranges);
+MultipatchDField<MultipatchIdxRange> fields(fields_alloc);
+MultipatchDConstField<MultipatchIdxRange> const_fields(fields.get_const_field());
 MultipatchConstField<Coord<R, Theta>, MultipatchIdxRange> coords(coords_1, coords_2);
 ```
 

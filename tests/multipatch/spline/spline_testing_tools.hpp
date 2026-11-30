@@ -134,7 +134,7 @@ protected:
 
     /// @brief MultipatchType of const fields of the spline coefficients of the function
     // on the patches.
-    DMultipatchConstField<MultipatchIdxRangeBS> const splines;
+    MultipatchDConstField<MultipatchIdxRangeBS> const splines;
 
     /// @brief MultipatchType of index ranges on the patches.
     MultipatchIdxRange const all_idx_ranges;

@@ -66,8 +66,8 @@ TEST(MultiPatchField2PatchesOnion, VectorField)
 
     MultipatchFieldOf<DVectorFieldOnPatch, Patch1, Patch2> global_field(vec_field1, vec_field2);
 
-    DMultipatchField<MultipatchIdxRange> global_field_r = ddcHelper::get<R>(global_field);
-    DMultipatchField<MultipatchIdxRange> global_field_theta = ddcHelper::get<Theta>(global_field);
+    MultipatchDField<MultipatchIdxRange> global_field_r = ddcHelper::get<R>(global_field);
+    MultipatchDField<MultipatchIdxRange> global_field_theta = ddcHelper::get<Theta>(global_field);
 
     EXPECT_EQ(
             global_field_r.template get<Patch1>().data_handle(),

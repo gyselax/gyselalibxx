@@ -47,14 +47,14 @@ using MultipatchIdxRange = MultipatchType<IdxRangeOnPatch, Patch1, Patch2>;
 using MultipatchIdxRangeCoeffs = BuilderCollectionType::batched_basis_idx_range_type<MultipatchIdxRange>;
 
 MultipatchIdxRange idx_ranges(idx_range_1, idx_range_2);
-DMultipatchFieldMem<MultipatchIdxRangeCoeffs> coeffs_alloc(builder.batched_basis_idx_ranges(idx_ranges));
-DMultipatchField<MultipatchIdxRangeCoeffs> coeffs(coeffs_alloc);
+MultipatchDFieldMem<MultipatchIdxRangeCoeffs> coeffs_alloc(builder.batched_basis_idx_ranges(idx_ranges));
+MultipatchDField<MultipatchIdxRangeCoeffs> coeffs(coeffs_alloc);
 ```
 
 We store the values of the function on each patch,
 
 ```cpp
-DMultipatchConstField<MultipatchIdxRange> values(get_const_field(values_1), get_const_field(values_2));
+MultipatchDConstField<MultipatchIdxRange> values(get_const_field(values_1), get_const_field(values_2));
 ```
 
 And we build the interpolation coefficients on every patch using,

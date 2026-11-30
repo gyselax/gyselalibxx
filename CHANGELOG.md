@@ -48,11 +48,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add copy operators for `MultipatchType` and `MultipatchField`.
 - Add multipatch aliases templated like their non-multipatch equivalents:
   - `MultipatchField`
-  - `DMultipatchField`
+  - `MultipatchDField`
   - `MultipatchConstField`
-  - `DMultipatchConstField`
+  - `MultipatchDConstField`
   - `MultipatchFieldMem`
-  - `DMultipatchFieldMem`
+  - `MultipatchDFieldMem`
 
 ### Fixed
 

@@ -168,7 +168,7 @@ void test_operator_assignment(
         SplineRThetaEvaluator<2, DeviceExecSpace> const& single_evaluator_2,
         Kokkos::View<Coord<R, Theta>*, Kokkos::DefaultExecutionSpace::memory_space> const&
                 eval_coords,
-        DMultipatchConstField<MultipatchIdxRangeBS> const& splines,
+        MultipatchDConstField<MultipatchIdxRangeBS> const& splines,
         DConstField<Patch1::IdxRangeBS12> const& spline_patch_1,
         DConstField<Patch2::IdxRangeBS12> const& spline_patch_2)
 {
@@ -240,7 +240,7 @@ void test_deriv_at_order(
         SplineRThetaEvaluator<1, ExecSpace> const& single_evaluator_1,
         SplineRThetaEvaluator<2, ExecSpace> const& single_evaluator_2,
         Kokkos::View<Coord<R, Theta>*, typename ExecSpace::memory_space> const& eval_coords,
-        DMultipatchConstField<MultipatchIdxRangeBS, typename ExecSpace::memory_space> const&
+        MultipatchDConstField<MultipatchIdxRangeBS, typename ExecSpace::memory_space> const&
                 splines,
         DConstField<Patch1::IdxRangeBS12, typename ExecSpace::memory_space> spline_patch_1,
         DConstField<Patch2::IdxRangeBS12, typename ExecSpace::memory_space> spline_patch_2,
@@ -277,7 +277,7 @@ void test_deriv(
         SplineRThetaEvaluator<1, ExecSpace> const& single_evaluator_1,
         SplineRThetaEvaluator<2, ExecSpace> const& single_evaluator_2,
         Kokkos::View<Coord<R, Theta>*, typename ExecSpace::memory_space> const& eval_coords,
-        DMultipatchConstField<MultipatchIdxRangeBS, typename ExecSpace::memory_space> const&
+        MultipatchDConstField<MultipatchIdxRangeBS, typename ExecSpace::memory_space> const&
                 splines,
         DConstField<Patch1::IdxRangeBS12, typename ExecSpace::memory_space> const& spline_patch_1,
         DConstField<Patch2::IdxRangeBS12, typename ExecSpace::memory_space> const& spline_patch_2)
@@ -497,7 +497,7 @@ TEST_F(MultipatchSplineEvaluatorTest, HostEvaluateOnSingleCoord)
 
     auto const function_1_coef_host = ddc::create_mirror_and_copy(function_1_coef);
     auto const function_2_coef_host = ddc::create_mirror_and_copy(function_2_coef);
-    DMultipatchConstField<MultipatchIdxRangeBS, Kokkos::HostSpace> const
+    MultipatchDConstField<MultipatchIdxRangeBS, Kokkos::HostSpace> const
             splines_host(get_field(function_1_coef_host), get_field(function_2_coef_host));
 
     host_t<DConstField<IdxRange<BSplinesR<1>, BSplinesTheta<1>>>> const const_function_1_coef_host(
@@ -625,7 +625,7 @@ TEST_F(MultipatchSplineEvaluatorTest, EvaluateOnCoordField)
     DField<Patch2::IdxRange12> eval_function_2 = get_field(eval_function_2_alloc);
 
     // --- collection
-    DMultipatchField<MultipatchIdxRange> const eval_functions(eval_function_1, eval_function_2);
+    MultipatchDField<MultipatchIdxRange> const eval_functions(eval_function_1, eval_function_2);
 
 
     // Definition of MultipatchSplineEvaluator2D
@@ -700,7 +700,7 @@ TEST_F(MultipatchSplineEvaluatorTest, HostDerivativesOnSingleCoord)
 
     auto const function_1_coef_host = ddc::create_mirror_and_copy(function_1_coef);
     auto const function_2_coef_host = ddc::create_mirror_and_copy(function_2_coef);
-    DMultipatchConstField<MultipatchIdxRangeBS, Kokkos::HostSpace> const
+    MultipatchDConstField<MultipatchIdxRangeBS, Kokkos::HostSpace> const
             splines_host(get_field(function_1_coef_host), get_field(function_2_coef_host));
 
     DConstField<Patch1::IdxRangeBS12, Kokkos::HostSpace> const spline_1_host(
@@ -884,11 +884,11 @@ TEST_F(MultipatchSplineEvaluatorTest, DerivativesOnCoordField)
     DField<Patch2::IdxRange12> eval_derivs_12_patch_2 = get_field(eval_derivs_12_patch_2_alloc);
 
     // ----- collections
-    DMultipatchField<MultipatchIdxRange> const
+    MultipatchDField<MultipatchIdxRange> const
             eval_derivs_1(eval_derivs_1_patch_1, eval_derivs_1_patch_2);
-    DMultipatchField<MultipatchIdxRange> const
+    MultipatchDField<MultipatchIdxRange> const
             eval_derivs_2(eval_derivs_2_patch_1, eval_derivs_2_patch_2);
-    DMultipatchField<MultipatchIdxRange> const
+    MultipatchDField<MultipatchIdxRange> const
             eval_derivs_12(eval_derivs_12_patch_1, eval_derivs_12_patch_2);
 
 
@@ -1010,7 +1010,7 @@ TEST_F(MultipatchSplineEvaluatorTest, HostIntegrateOnCoordField)
 {
     auto function_1_coef_host = ddc::create_mirror_and_copy(function_1_coef);
     auto function_2_coef_host = ddc::create_mirror_and_copy(function_2_coef);
-    DMultipatchConstField<MultipatchIdxRangeBS, Kokkos::HostSpace> const splines_host(
+    MultipatchDConstField<MultipatchIdxRangeBS, Kokkos::HostSpace> const splines_host(
             get_const_field(function_1_coef_host),
             get_const_field(function_2_coef_host));
 

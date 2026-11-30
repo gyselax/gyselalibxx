@@ -171,7 +171,7 @@ private:
 
     // MultipatchTypes
     using MultipatchValues = MultipatchFieldOf<ValuesOnPatch, Patches...>;
-    using MultipatchSplineCoeff = DMultipatchConstField<MultipatchIdxRangeSpline, MemorySpace>;
+    using MultipatchSplineCoeff = MultipatchDConstField<MultipatchIdxRangeSpline, MemorySpace>;
 
     // Patches
     using PatchOrdering = ddc::TypeSeq<Patches...>;

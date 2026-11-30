@@ -14,7 +14,7 @@
 /*
     List of aliases useful to store data in MultipatchType or MultipatchFieldOf.
     Fields of doubles or coordinates on each patch should rather be stored using the aliases
-    MultipatchField, DMultipatchField, MultipatchFieldMem, etc. with a MultipatchType of the
+    MultipatchField, MultipatchDField, MultipatchFieldMem, etc. with a MultipatchType of the
     index range aliases below.
 */
 

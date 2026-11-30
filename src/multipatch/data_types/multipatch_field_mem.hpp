@@ -268,4 +268,4 @@ using MultipatchFieldMem = typename detail::
  * @tparam MemorySpace The memory space (CPU/GPU) where the data is saved.
  */
 template <class MultipatchIdxRange, class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space>
-using DMultipatchFieldMem = MultipatchFieldMem<double, MultipatchIdxRange, MemorySpace>;
+using MultipatchDFieldMem = MultipatchFieldMem<double, MultipatchIdxRange, MemorySpace>;

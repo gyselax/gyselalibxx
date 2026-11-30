@@ -221,7 +221,7 @@ public:
 
     // Test method -------------------------------------------------------------------------------
     void check_if_equal_to_expected(
-            DMultipatchField<MultipatchIdxRangeSplineCoeff> const& function_coef,
+            MultipatchDField<MultipatchIdxRangeSplineCoeff> const& function_coef,
             DField<typename Patch1::IdxRangeBS12> function_1_coef_expected,
             DField<typename Patch2::IdxRangeBS12> function_2_coef_expected)
     {
@@ -307,7 +307,7 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2D)
     initialise_2D_functions(function_1, function_2);
 
     // --- collection of values of the function on each patch
-    DMultipatchConstField<MultipatchIdxRange12>
+    MultipatchDConstField<MultipatchIdxRange12>
             function_values(get_const_field(function_1), get_const_field(function_2));
 
 
@@ -334,7 +334,7 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2D)
             = get_field(function_2_coef_expected_alloc);
 
     // --- collection
-    DMultipatchField<MultipatchIdxRangeSplineCoeff> function_coef(function_1_coef, function_2_coef);
+    MultipatchDField<MultipatchIdxRangeSplineCoeff> function_coef(function_1_coef, function_2_coef);
 
 
     // Build the spline representations on each patch
@@ -392,7 +392,7 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2DHermite)
     initialise_2D_functions(function_1, function_2);
 
     // --- collection of values of the function on each patch
-    DMultipatchConstField<MultipatchIdxRange12>
+    MultipatchDConstField<MultipatchIdxRange12>
             function_values(get_const_field(function_1), get_const_field(function_2));
 
     // Derivatives Patch1
@@ -548,7 +548,7 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2DHermite)
             = get_field(function_2_coef_expected_alloc);
 
     // --- collection
-    DMultipatchField<MultipatchIdxRangeSplineCoeff> function_coef(function_1_coef, function_2_coef);
+    MultipatchDField<MultipatchIdxRangeSplineCoeff> function_coef(function_1_coef, function_2_coef);
 
 
     // Build the spline representations on each patch
@@ -743,9 +743,9 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2DHermiteWithDerivField)
 
     // --- collection
     MultipatchIdxRange12 idx_ranges(idx_range_xy1, idx_range_xy2);
-    DMultipatchFieldMem<MultipatchIdxRangeSplineCoeff> function_coef_alloc(
+    MultipatchDFieldMem<MultipatchIdxRangeSplineCoeff> function_coef_alloc(
             builder.batched_basis_idx_ranges(idx_ranges));
-    DMultipatchField<MultipatchIdxRangeSplineCoeff> function_coef(function_coef_alloc);
+    MultipatchDField<MultipatchIdxRangeSplineCoeff> function_coef(function_coef_alloc);
 
 
     // Build the spline representations on each patch
@@ -817,14 +817,14 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2DNonSplineBuilder)
 
     initialise_2D_functions(function_1, function_2);
 
-    DMultipatchConstField<MultipatchIdxRange12>
+    MultipatchDConstField<MultipatchIdxRange12>
             function_values(get_const_field(function_1), get_const_field(function_2));
 
     // Interpolation coefficients
     MultipatchIdxRange12 idx_ranges(idx_range_xy1, idx_range_xy2);
-    DMultipatchFieldMem<MultipatchIdxRangeIdentityCoeff> function_coef_alloc(
+    MultipatchDFieldMem<MultipatchIdxRangeIdentityCoeff> function_coef_alloc(
             builder.batched_basis_idx_ranges(idx_ranges));
-    DMultipatchField<MultipatchIdxRangeIdentityCoeff> function_coef(function_coef_alloc);
+    MultipatchDField<MultipatchIdxRangeIdentityCoeff> function_coef(function_coef_alloc);
 
     DFieldMem<IdxRangeIdentityCoeff<Patch1>> function_1_coef_expected_alloc(
             batched_basis_idx_range(builder1, idx_range_xy1));
@@ -894,9 +894,9 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2DNonSplineBuilderWithDer
 
     // Interpolation coefficients
     MultipatchIdxRange12 idx_ranges(idx_range_xy1, idx_range_xy2);
-    DMultipatchFieldMem<MultipatchIdxRangeIdentityCoeff> function_coef_alloc(
+    MultipatchDFieldMem<MultipatchIdxRangeIdentityCoeff> function_coef_alloc(
             builder.batched_basis_idx_ranges(idx_ranges));
-    DMultipatchField<MultipatchIdxRangeIdentityCoeff> function_coef(function_coef_alloc);
+    MultipatchDField<MultipatchIdxRangeIdentityCoeff> function_coef(function_coef_alloc);
 
     DFieldMem<IdxRangeIdentityCoeff<Patch1>> function_1_coef_expected_alloc(
             batched_basis_idx_range(builder1, idx_range_xy1));
