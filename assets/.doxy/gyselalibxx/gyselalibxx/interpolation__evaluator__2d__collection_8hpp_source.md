@@ -241,9 +241,8 @@ public:
     }
 
     // Assignment operators ----------------------------------------------------------------------
-    template <class Coord>
     KOKKOS_FUNCTION data_type
-    operator()(Coord const coord_eval, MultipatchCoeffs const& patches_coeffs) const
+    operator()(Coord<CDim1, CDim2> const coord_eval, MultipatchCoeffs const& patches_coeffs) const
     {
         int const patch_idx = get_patch_idx(coord_eval);
         return recursive_dispatch_patch_function(Idx<>(), coord_eval, patches_coeffs, patch_idx);
@@ -256,10 +255,22 @@ public:
             MultipatchCoeffs const& patches_coeffs) const
             requires(is_multipatch_field_v<MultipatchValues>)
     {
-        (apply_evaluator_field<Patches>(
+        (apply_evaluator_field_impl<Patches>(
                  Idx<>(),
                  patches_values.template get<Patches>(),
                  patches_coords.template get<Patches>(),
+                 patches_coeffs),
+         ...);
+    }
+
+    template <class MultipatchValues>
+    void operator()(MultipatchValues const& patches_values, MultipatchCoeffs const& patches_coeffs)
+            const requires(is_multipatch_field_v<MultipatchValues>)
+    {
+        (apply_evaluator_field_impl<Patches>(
+                 Idx<>(),
+                 patches_values.template get<Patches>(),
+                 GridCoordProvider(),
                  patches_coeffs),
          ...);
     }
@@ -302,17 +313,46 @@ public:
                 "(same dimensions for all the patches).");
         if constexpr ((is_deriv_field_v<
                                typename MultipatchValues::template TypeOnPatch<Patches>> && ...)) {
-            (apply_evaluator_deriv_field<Patches>(
+            (apply_evaluator_deriv_field_impl<Patches>(
                      deriv_order,
                      patches_deriv.template get<Patches>(),
                      patches_coords.template get<Patches>(),
                      patches_coeffs),
              ...);
         } else {
-            (apply_evaluator_field<Patches>(
+            (apply_evaluator_field_impl<Patches>(
                      deriv_order,
                      patches_deriv.template get<Patches>(),
                      patches_coords.template get<Patches>(),
+                     patches_coeffs),
+             ...);
+        }
+    }
+
+    template <class MultipatchValues, class... DerivDims>
+    void deriv(
+            Idx<DerivDims...> const& deriv_order,
+            MultipatchValues const& patches_deriv,
+            MultipatchCoeffs const& patches_coeffs) const
+            requires(is_multipatch_field_v<MultipatchValues>)
+    {
+        static_assert(
+                (ddc::in_tags_v<DerivDims, ddc::TypeSeq<DerivDim1, DerivDim2>> && ...),
+                "Please provide a deriv_order indexed on the derivative dimensions of the patches "
+                "(same dimensions for all the patches).");
+        if constexpr ((is_deriv_field_v<
+                               typename MultipatchValues::template TypeOnPatch<Patches>> && ...)) {
+            (apply_evaluator_deriv_field_impl<Patches>(
+                     deriv_order,
+                     patches_deriv.template get<Patches>(),
+                     GridCoordProvider(),
+                     patches_coeffs),
+             ...);
+        } else {
+            (apply_evaluator_field_impl<Patches>(
+                     deriv_order,
+                     patches_deriv.template get<Patches>(),
+                     GridCoordProvider(),
                      patches_coeffs),
              ...);
         }
@@ -331,18 +371,28 @@ public:
     }
 
 
-public:
-    // Apply functions to manage the values on each patch. ---------------------------------------
+    // Apply functions on each patch ----------------------------------------------
 
-    template <class StoringPatch, class ValuesField, class... DerivDims>
-    void apply_evaluator_field(
+    struct GridCoordProvider
+    {
+        template <class... GridTypes>
+        KOKKOS_FUNCTION Coord<CDim1, CDim2> operator()(Idx<GridTypes...> const& idx) const
+        {
+            return ddc::coordinate(idx);
+        }
+    };
+
+    template <class StoringPatch, class ValuesField, class CoordProvider, class... DerivDims>
+    void apply_evaluator_field_impl(
             Idx<DerivDims...> const& deriv_order,
             ValuesField const& patch_values,
-            CoordConstFieldOnPatch<StoringPatch> const& patch_coords,
+            CoordProvider get_coord,
             MultipatchCoeffs const patches_coeffs) const
     {
         check_values_field_type<StoringPatch, ValuesField>();
-        assert(get_idx_range(patch_values) == get_idx_range(patch_coords));
+        if constexpr (!std::is_same_v<CoordProvider, GridCoordProvider>) {
+            assert(get_idx_range(patch_values) == get_idx_range(get_coord));
+        }
 
         using Index =
                 typename batched_evaluation_idx_range_type<ValuesField>::discrete_element_type;
@@ -356,24 +406,25 @@ public:
                 exec_space(),
                 idx_range,
                 KOKKOS_CLASS_LAMBDA(Index const& idx) {
-                    int const patch_idx = get_patch_idx(patch_coords(idx));
+                    Coord<CDim1, CDim2> const coord = get_coord(idx);
+                    int const patch_idx = get_patch_idx(coord);
                     if (patch_idx < 0 && is_derivative) {
                         Kokkos::abort("The evaluation coordinate has to be on a patch."
                                       "No extrapolation rule for derivatives. \n");
                     }
                     patch_values(idx) = recursive_dispatch_patch_function(
                             deriv_order,
-                            patch_coords(idx),
+                            coord,
                             patches_coeffs,
                             patch_idx);
                 });
     }
 
-    template <class StoringPatch, class ValuesField, class... DerivDims>
-    void apply_evaluator_deriv_field(
+    template <class StoringPatch, class ValuesField, class CoordProvider, class... DerivDims>
+    void apply_evaluator_deriv_field_impl(
             Idx<DerivDims...> const& deriv_order,
             ValuesField const& patch_values,
-            CoordConstFieldOnPatch<StoringPatch> const& patch_coords,
+            CoordProvider get_coord,
             MultipatchCoeffs const patches_coeffs) const
     {
         static_assert(is_deriv_field_v<ValuesField>, "The values field must be a DerivField.");
@@ -434,14 +485,15 @@ public:
                 exec_space(),
                 idx_range,
                 KOKKOS_CLASS_LAMBDA(Idx<PGrid1, PGrid2> const& idx) {
-                    int const patch_idx = get_patch_idx(patch_coords(idx));
+                    Coord<CDim1, CDim2> const coord = get_coord(idx);
+                    int const patch_idx = get_patch_idx(coord);
                     if (patch_idx < 0 && is_derivative) {
                         Kokkos::abort("The evaluation coordinate has to be on a patch."
                                       "No extrapolation rule for derivatives. \n");
                     }
                     patch_values(deriv_order, idx) = recursive_dispatch_patch_function(
                             deriv_order,
-                            patch_coords(idx),
+                            coord,
                             patches_coeffs,
                             patch_idx);
                 });
@@ -577,9 +629,15 @@ private:
 
     KOKKOS_INLINE_FUNCTION int get_patch_idx(Coord<CDim1, CDim2> const coord) const
     {
-        using Mapping = typename PatchLocator::template get_mapping_on_logical_dim_t<CDim1, CDim2>;
-        Mapping const mapping(m_patch_locator.template get_mapping_on_logical_dim<CDim1, CDim2>());
-        return m_patch_locator(mapping(coord));
+        if constexpr (std::is_invocable_v<PatchLocator, Coord<CDim1, CDim2>>) {
+            return m_patch_locator(coord);
+        } else {
+            using Mapping =
+                    typename PatchLocator::template get_mapping_on_logical_dim_t<CDim1, CDim2>;
+            Mapping const mapping(
+                    m_patch_locator.template get_mapping_on_logical_dim<CDim1, CDim2>());
+            return m_patch_locator(mapping(coord));
+        }
     }
 
     template <class Patch>

@@ -86,7 +86,7 @@ We define an "onion" geometry a set of patches mapping to the physical domain in
 We also suppose that we can define a global logical grid that we can split into the different logical grids of the patches.
 
 
-This operator locates on which patch a given physical coordinate is.
+This operator locates on which patch a given physical or logical coordinate is.
 
 
 

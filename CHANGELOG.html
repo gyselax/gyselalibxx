@@ -774,6 +774,9 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Add <code>type_seq_transform_t</code> to apply a type template to every element of a <code>ddc::TypeSeq</code>.</li>
 <li>Add <code>MultipatchInterpolation2D</code> to construct and own the 2D interpolations of every patch and save references to the matching <code>InterpolationBuilder2DCollection</code> and <code>InterpolationEvaluator2DCollection</code>.</li>
 <li>Add <code>MultipatchSplineInterpolator2D</code> and <code>MultipatchLagrangeInterpolator2D</code> aliases to define a <code>MultipatchInterpolation2D</code> using spline or Lagrange interpolation on every patch.</li>
+<li>Add <code>InterpolationEvaluator2DCollection::operator()</code> and <code>InterpolationEvaluator2DCollection::deriv()</code> overloads which evaluate the interpolations on meshes at the default coordinates, i.e. the coordinates of the grid points on which the values are defined.</li>
+<li>Add tolerance to <code>OnionPatchLocator</code> near domain boundary.</li>
+<li>Add an <code>OnionPatchLocator::operator()</code> overload taking a logical <code>Coord&lt;R, Theta&gt;</code> which locates the patch without round trip through the physical domain.</li>
 </ul>
 <h3 id="fixed">Fixed</h3>
 <ul>
@@ -823,6 +826,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Rename <code>MultipatchSplineEvaluator2D</code> to <code>InterpolationEvaluator2DCollection</code> and move it to <code>src/multipatch/interpolation/</code>.</li>
 <li><code>InterpolationEvaluator2DCollection</code> is no longer templated on the values type (the type of the values is deduced in each method).</li>
 <li><code>InterpolationEvaluator2DCollection</code> accepts any 2D interpolation evaluator (see <code>concepts::InterpolationEvaluator</code>) and is now templated on a <code>ddc::TypeSeq</code> of the patches, a <code>ddc::TypeSeq</code> of the evaluators, the patch locator and the extrapolation rule. The evaluators are passed to the constructor.</li>
+<li><code>InterpolationEvaluator2DCollection</code> can locate the patch of a coordinate from its logical value instead of round-tripping through the physical domain.</li>
 </ul>
 <h3 id="deprecated">Deprecated</h3>
 <h3 id="removed">Removed</h3>

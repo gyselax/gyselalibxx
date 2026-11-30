@@ -676,39 +676,13 @@ public:
 
     KOKKOS_INLINE_FUNCTION int operator()(CoordXY const coord) const
     {
-        int patch_index_min = 0;
-        int patch_index_max = n_patches - 1;
+        Coord&lt;R&gt; const r(m_to_curvilinear_mapping(coord));
+        return find_patch_idx(r);
+    }
 
-        Coord&lt;R&gt; r_min = m_radii(patch_index_min);
-        Coord&lt;R&gt; r_max = m_radii(patch_index_max + 1);
-        Coord&lt;R&gt; r(m_to_curvilinear_mapping(coord));
-        KOKKOS_ASSERT(!Kokkos::isnan(double(r)));
-
-        if (r &gt; r_max) {
-            return outside_rmax_domain;
-        }
-        if (r &lt; r_min) {
-            return outside_rmin_domain;
-        }
-
-        while (patch_index_max &gt;= patch_index_min) {
-            int patch_index_mid = (patch_index_min + patch_index_max) / 2;
-            r_min = m_radii(patch_index_mid);
-            r_max = m_radii(patch_index_mid + 1);
-
-            if (r_min &lt;= r &amp;&amp; r &lt; r_max) {
-                return patch_index_mid;
-            } else if (r &lt; r_min) {
-                patch_index_max = patch_index_mid - 1;
-            } else if (r_max &lt;= r) {
-                patch_index_min = patch_index_mid + 1;
-            }
-        };
-
-        if (r != m_radii(n_patches)) {
-            Kokkos::abort("Dichotomy method failed to find the right patch.");
-        }
-        return n_patches - 1;
+    KOKKOS_INLINE_FUNCTION int operator()(Coord&lt;R, Theta&gt; const coord) const
+    {
+        return find_patch_idx(Coord&lt;R&gt;(coord));
     }
 
 
@@ -734,6 +708,51 @@ public:
     using get_mapping_on_logical_dim_t = LogicalToPhysicalMapping;
 
 private:
+    KOKKOS_INLINE_FUNCTION int find_patch_idx(Coord&lt;R&gt; r) const
+    {
+        KOKKOS_ASSERT(!Kokkos::isnan(double(r)));
+
+        int patch_index_min = 0;
+        int patch_index_max = n_patches - 1;
+
+        Coord&lt;R&gt; r_min = m_radii(patch_index_min);
+        Coord&lt;R&gt; r_max = m_radii(patch_index_max + 1);
+
+        double tol = 1e-12;
+
+        if (r &gt; r_max + tol) {
+            return outside_rmax_domain;
+        }
+        if (r &lt; r_min - tol) {
+            return outside_rmin_domain;
+        }
+
+        while (patch_index_max &gt;= patch_index_min) {
+            int patch_index_mid = (patch_index_min + patch_index_max) / 2;
+            r_min = m_radii(patch_index_mid);
+            r_max = m_radii(patch_index_mid + 1);
+
+            if (r_min &lt;= r &amp;&amp; r &lt; r_max) {
+                return patch_index_mid;
+            } else if (r &lt; r_min) {
+                patch_index_max = patch_index_mid - 1;
+            } else if (r_max &lt;= r) {
+                patch_index_min = patch_index_mid + 1;
+            }
+        };
+
+        // Re-attach a radius within round-off of a patch boundary onto the boundary.
+        if (Kokkos::abs(double(r) - double(m_radii(0))) &lt;= tol) {
+            return patch_index_min;
+        }
+        if (Kokkos::abs(double(r) - double(m_radii(n_patches))) &lt;= tol) {
+            return patch_index_max;
+        }
+
+        Kokkos::abort("Dichotomy method failed to find the right patch.");
+        return -1;
+    }
+
     void set_and_check_radii()
     {
         Kokkos::View&lt;Coord&lt;R&gt;*, Kokkos::HostSpace&gt; radii_host("radii_host", n_patches + 1);

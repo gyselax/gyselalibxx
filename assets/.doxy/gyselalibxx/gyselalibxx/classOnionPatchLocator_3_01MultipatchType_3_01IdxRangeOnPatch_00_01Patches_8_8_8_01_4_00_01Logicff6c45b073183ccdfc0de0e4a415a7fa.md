@@ -73,6 +73,7 @@
 |  KOKKOS\_FUNCTION LogicalToPhysicalMapping | [**get\_mapping\_on\_logical\_dim**](#function-get_mapping_on_logical_dim) () const<br>_Get the mapping from given logical continuous dimensions. The function can run on device and host._  |
 |  KOKKOS\_FUNCTION LogicalToPhysicalMapping | [**get\_mapping\_on\_patch**](#function-get_mapping_on_patch) () const<br>_Get the mapping on the given_ [_**Patch**_](structPatch.md) _. The function can run on device and host._ |
 |  KOKKOS\_INLINE\_FUNCTION int | [**operator()**](#function-operator) (CoordXY const coord) const<br>_Get the patch where the given physical coordinate is._  |
+|  KOKKOS\_INLINE\_FUNCTION int | [**operator()**](#function-operator_1) (Coord&lt; [**R**](structR.md), [**Theta**](structTheta.md) &gt; const coord) const<br>_Get the patch where the given logical coordinate is._  |
 |   | [**~OnionPatchLocator**](#function-onionpatchlocator) () = default<br> |
 
 
@@ -357,6 +358,43 @@ Each logical grid of the patches are defined on the same dimensions. Knowing tha
 **Returns:**
 
 [int] The patch index where the physical coordinate. If the coordinate is outside of the domain, it returns a negative value. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function operator() 
+
+_Get the patch where the given logical coordinate is._ 
+```C++
+inline KOKKOS_INLINE_FUNCTION int OnionPatchLocator< MultipatchType< IdxRangeOnPatch, Patches... >, LogicalToPhysicalMapping, PhysicalToLogicalMapping, ExecSpace >::operator() (
+    Coord< R , Theta > const coord
+) const
+```
+
+
+
+The patch is determined from the radial component of the coordinate itself, without round trip through the physical domain. A coordinate lying exactly on a patch boundary is therefore attributed deterministically: to the patch for which the boundary is the inner radius, and to the last patch for the outer boundary of the domain.
+
+
+
+
+**Parameters:**
+
+
+* `coord` [in] The given logical coordinate. 
+
+
+
+**Returns:**
+
+[int] The patch index where the logical coordinate is. If the coordinate is outside of the domain, it returns a negative value. 
 
 
 

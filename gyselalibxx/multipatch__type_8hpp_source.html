@@ -640,13 +640,14 @@ public:
     KOKKOS_FUNCTION MultipatchType(MultipatchType&lt;OPatchSeq, OTypeSeq&gt; const&amp; other)
         : m_tuple(other.template get&lt;Patches&gt;()...)
     {
+        using OType = MultipatchType&lt;OPatchSeq, OTypeSeq&gt;;
         static_assert(
                 ddc::type_seq_contains_v&lt;PatchOrdering, OPatchSeq&gt;,
                 "The type being copied does not contain all the required patches");
         static_assert(
                 std::is_same_v&lt;
                         InternalTypeOrdering,
-                        ddc::TypeSeq&lt;decltype(other.template get&lt;Patches&gt;())...&gt;&gt;,
+                        ddc::TypeSeq&lt;typename OType::template TypeOnPatch&lt;Patches&gt;...&gt;&gt;,
                 "MultipatchTypes are not equivalent");
     }
 
@@ -661,7 +662,7 @@ public:
     KOKKOS_DEFAULTED_FUNCTION MultipatchType&amp; operator=(MultipatchType&amp;&amp;) = default;
 
     template &lt;concepts::Patch Patch&gt;
-    KOKKOS_FUNCTION TypeOnPatch&lt;Patch&gt; get() const
+    KOKKOS_FUNCTION TypeOnPatch&lt;Patch&gt; const&amp; get() const
             requires(!has_data_access_methods_v&lt;TypeOnPatch&lt;Patch&gt;&gt;)
     {
         return std::get&lt;ddc::type_seq_rank_v&lt;Patch, PatchOrdering&gt;&gt;(m_tuple);

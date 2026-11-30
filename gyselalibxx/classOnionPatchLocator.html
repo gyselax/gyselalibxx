@@ -588,7 +588,7 @@
 <h2 id="detailed-description">Detailed Description</h2>
 <p>We define an "onion" geometry a set of patches mapping to the physical domain in a shape of concentrical rings. The first patch is supposed to be a disk containing the O-point. The other patches are ordered as concentrical rings drawing away from the O-point. The order of patches is made by MultipatchIdxRanges and it is important for the dichotomy method.</p>
 <p>We also suppose that we can define a global logical grid that we can split into the different logical grids of the patches.</p>
-<p>This operator locates on which patch a given physical coordinate is.</p>
+<p>This operator locates on which patch a given physical or logical coordinate is.</p>
 <p><strong>Warning:</strong></p>
 <p>The operator can works on GPU or CPU according to the given execution space ExecSpace. The ExecSpace by default is device. The constructor will still need to be called from CPU, but the operator() needs to be called from the given ExecSpace.</p>
 <p><strong>Template parameters:</strong></p>
