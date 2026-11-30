@@ -565,12 +565,13 @@ public:
     }
 
 
-private:
     // Apply functions on each patch ----------------------------------------------
 
-    /// @brief A tool providing the default coordinates at which the interpolations are
-    /// evaluated or differentiated: the coordinates of the grid points of the mesh on
-    /// which the values are defined (ddc::coordinate(idx)).
+    /** @brief A tool providing the default coordinates at which the interpolations are
+     * evaluated or differentiated: the coordinates of the grid points of the mesh on
+     * which the values are defined (ddc::coordinate(idx)).
+     * Must be public for functions on GPU.
+     */
     struct GridCoordProvider
     {
         template <class... GridTypes>
@@ -580,9 +581,11 @@ private:
         }
     };
 
-public:
     /** @brief Compute the values or the derivatives of a given patch at the coordinates
      * provided by get_coord.
+     *
+     * Must be public for Kokkos lambda on GPU.
+     *
      * @tparam StoringPatch Patch type where the values are defined and where the
      *      coordinates are stored or computed. They are not especially physically
      *      located on this patch.
@@ -639,6 +642,9 @@ public:
 
     /** @brief Compute the derivatives of a given patch at the coordinates provided
      * by get_coord.
+     *
+     * Must be public for Kokkos lambda on GPU.
+     *
      * @tparam StoringPatch Patch type where the values are defined and where the
      *      coordinates are stored or computed. They are not especially physically
      *      located on this patch.
