@@ -196,7 +196,7 @@ void check_all_splines(
 
 
 
-TEST_F(MultipatchSplineBuilder2DTest, CheckForPeriodicAndGrevilleBC)
+TEST_F(MultipatchSplineBuilder2DTest, DerivFieldTypeTest)
 {
     IdxRange<GridX<1>, GridY<1>> const& idx_range_xy1 = this->idx_range_xy1;
     IdxRange<GridX<2>, GridY<2>> const& idx_range_xy2 = this->idx_range_xy2;
@@ -333,7 +333,6 @@ TEST_F(MultipatchSplineBuilder2DTest, CheckForPeriodicAndGrevilleBC)
     MultipatchSplineBuilder2D<
             LocalSplineBuilder,
             Connectivity,
-            DConstFieldOnPatch,
             DerivsToCompute,
             DerivApproxType::APPROXIMATION>
             builders(
@@ -392,6 +391,32 @@ TEST_F(MultipatchSplineBuilder2DTest, CheckForPeriodicAndGrevilleBC)
     // Check
     std::vector<double> random_values_x = {0, 1. / 3, 0.5, M_PI / 4, 1};
     std::vector<double> random_values_y = {0, 1. / 3, 0.5, M_PI / 4, 1};
+    check_all_splines(
+            random_values_x,
+            random_values_y,
+            splines,
+            spline_g,
+            evaluators,
+            this->evaluator_g,
+            this->coord_transforms,
+            1e-6);
+
+
+
+    // Test if the interface derivative calculator sequence is empty =============================
+    MultipatchSplineBuilder2D<LocalSplineBuilder, Connectivity> builders_only(
+            builder1,
+            builder2,
+            builder3,
+            builder4,
+            builder5,
+            builder6,
+            builder7,
+            builder8,
+            builder9);
+
+    builders_only(splines, functions_and_derivs);
+
     check_all_splines(
             random_values_x,
             random_values_y,

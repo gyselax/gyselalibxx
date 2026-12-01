@@ -293,8 +293,6 @@ public:
     template <class MultipatchIdxRangeBatched>
     using batched_derivs_idx_range_type = MultipatchIdxRangeBatchedDeriv<MultipatchIdxRangeBatched>;
 
-    using multipatch_spline_type = MultipatchCoeffs<MultipatchDerivField>;
-
 private:
     template <class Patch>
     BuilderOnPatch<Patch> const& get_builder() const
