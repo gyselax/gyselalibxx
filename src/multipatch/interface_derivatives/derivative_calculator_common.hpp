@@ -257,11 +257,11 @@ public:
 
     /// @brief Type containing a DerivField per patch defined on CPU.
     using MultipatchDerivField_host
-            = DMultipatchDerivField<MultipatchIdxRangeDeriv, Kokkos::HostSpace>;
+            = MultipatchDDerivField<MultipatchIdxRangeDeriv, Kokkos::HostSpace>;
 
     /// @brief Type containing a DerivConstField per patch defined on CPU.
     using MultipatchDerivConstField_host
-            = DMultipatchDerivConstField<MultipatchIdxRangeDeriv, Kokkos::HostSpace>;
+            = MultipatchDDerivConstField<MultipatchIdxRangeDeriv, Kokkos::HostSpace>;
 
 protected:
     /// @brief MultipatchType on IdxRangeOnPatch to collect the index ranges on the patches.

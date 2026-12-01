@@ -455,13 +455,13 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2DHermite)
 
 
     // --- collection of values of the function on each patch
-    DMultipatchConstField<MultipatchIdxRangeDeriv1>
+    MultipatchDConstField<MultipatchIdxRangeDeriv1>
             derivs_xmin(get_const_field(derivs_xmin1), get_const_field(derivs_xmin2));
-    DMultipatchConstField<MultipatchIdxRangeDeriv1>
+    MultipatchDConstField<MultipatchIdxRangeDeriv1>
             derivs_xmax(get_const_field(derivs_xmax1), get_const_field(derivs_xmax2));
-    DMultipatchConstField<MultipatchIdxRangeDeriv2>
+    MultipatchDConstField<MultipatchIdxRangeDeriv2>
             derivs_ymin(get_const_field(derivs_ymin1), get_const_field(derivs_ymin2));
-    DMultipatchConstField<MultipatchIdxRangeDeriv2>
+    MultipatchDConstField<MultipatchIdxRangeDeriv2>
             derivs_ymax(get_const_field(derivs_ymax1), get_const_field(derivs_ymax2));
 
     IdxRange<ddc::Deriv<X<1>>, ddc::Deriv<Y<1>>>
@@ -517,16 +517,16 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2DHermite)
                     * (Kokkos::cos(2. * xmax2 * ymax2)
                        - 2. * xmax2 * ymax2 * Kokkos::sin(2. * xmax2 * ymax2)));
 
-    DMultipatchConstField<MultipatchIdxRangeDeriv12> cross_derivs_min1_min2(
+    MultipatchDConstField<MultipatchIdxRangeDeriv12> cross_derivs_min1_min2(
             get_const_field(cross_derivs_min1_min2_alloc1),
             get_const_field(cross_derivs_min1_min2_alloc2));
-    DMultipatchConstField<MultipatchIdxRangeDeriv12> cross_derivs_max1_min2(
+    MultipatchDConstField<MultipatchIdxRangeDeriv12> cross_derivs_max1_min2(
             get_const_field(cross_derivs_max1_min2_alloc1),
             get_const_field(cross_derivs_max1_min2_alloc2));
-    DMultipatchConstField<MultipatchIdxRangeDeriv12> cross_derivs_min1_max2(
+    MultipatchDConstField<MultipatchIdxRangeDeriv12> cross_derivs_min1_max2(
             get_const_field(cross_derivs_min1_max2_alloc1),
             get_const_field(cross_derivs_min1_max2_alloc2));
-    DMultipatchConstField<MultipatchIdxRangeDeriv12> cross_derivs_max1_max2(
+    MultipatchDConstField<MultipatchIdxRangeDeriv12> cross_derivs_max1_max2(
             get_const_field(cross_derivs_max1_max2_alloc1),
             get_const_field(cross_derivs_max1_max2_alloc2));
 
@@ -733,7 +733,7 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2DHermiteWithDerivField)
                        - 2. * xmax2 * ymax2 * Kokkos::sin(2. * xmax2 * ymax2)));
 
     // --- collection of function and its derivatives on each patch
-    DMultipatchDerivField<MultipatchIdxRangeDeriv>
+    MultipatchDDerivField<MultipatchIdxRangeDeriv>
             functions_and_derivs(function_and_derivs_1, function_and_derivs_2);
 
     // Spline representations
@@ -901,7 +901,7 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2DNonSplineBuilderWithDer
             function_and_derivs_1.get_values_field(),
             function_and_derivs_2.get_values_field());
 
-    DMultipatchDerivField<MultipatchIdxRangeDeriv>
+    MultipatchDDerivField<MultipatchIdxRangeDeriv>
             functions_and_derivs(function_and_derivs_1, function_and_derivs_2);
 
     // Interpolation coefficients

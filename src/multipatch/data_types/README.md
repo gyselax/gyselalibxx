@@ -67,8 +67,8 @@ boundaries of each patch:
 ```cpp
 using MultipatchIdxRangeDeriv = MultipatchType<IdxRangeDerivOnPatch, Patch1, Patch2>;
 
-DMultipatchDerivFieldMem<MultipatchIdxRangeDeriv, 1> functions_and_derivs_alloc(idx_ranges);
-DMultipatchDerivField<MultipatchIdxRangeDeriv> functions_and_derivs(functions_and_derivs_alloc);
+MultipatchDDerivFieldMem<MultipatchIdxRangeDeriv, 1> functions_and_derivs_alloc(idx_ranges);
+MultipatchDDerivField<MultipatchIdxRangeDeriv> functions_and_derivs(functions_and_derivs_alloc);
 ```
 
 Other objects (e.g. vector fields whose components differ from one patch to another) are stored

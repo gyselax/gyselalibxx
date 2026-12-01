@@ -629,9 +629,9 @@ TYPED_TEST(InterfacesDerivativeCalculatorHermiteFixture, CheckForHermiteBc)
 
     // Instantiate DerivField ====================================================================
     using MultipatchIdxRangeDeriv = MultipatchType<IdxRangeDerivOnPatch, Patch1, Patch2, Patch3>;
-    DMultipatchDerivFieldMem<MultipatchIdxRangeDeriv, 1, Kokkos::HostSpace>
+    MultipatchDDerivFieldMem<MultipatchIdxRangeDeriv, 1, Kokkos::HostSpace>
             functions_and_derivs_alloc(idx_ranges);
-    DMultipatchDerivField<MultipatchIdxRangeDeriv, Kokkos::HostSpace> functions_and_derivs(
+    MultipatchDDerivField<MultipatchIdxRangeDeriv, Kokkos::HostSpace> functions_and_derivs(
             functions_and_derivs_alloc);
 
     // Instantiate the global function.

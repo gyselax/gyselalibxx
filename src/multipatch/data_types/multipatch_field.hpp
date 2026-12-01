@@ -588,7 +588,7 @@ template <
         class MultipatchIdxRange,
         class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space,
         class LayoutStridedPolicy = Kokkos::layout_right>
-using DMultipatchDerivField
+using MultipatchDDerivField
         = MultipatchDerivField<double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy>;
 
 /**
@@ -625,7 +625,7 @@ template <
         class MultipatchIdxRange,
         class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space,
         class LayoutStridedPolicy = Kokkos::layout_right>
-using DMultipatchDerivConstField
+using MultipatchDDerivConstField
         = MultipatchDerivConstField<double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy>;
 
 template <class... VectorFieldType, class PatchTypeSeq>

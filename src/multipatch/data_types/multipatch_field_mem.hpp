@@ -428,5 +428,5 @@ template <
         class MultipatchIdxRange,
         int NDerivs,
         class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space>
-using DMultipatchDerivFieldMem
+using MultipatchDDerivFieldMem
         = MultipatchDerivFieldMem<double, MultipatchIdxRange, NDerivs, MemorySpace>;

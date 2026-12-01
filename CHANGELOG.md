@@ -67,11 +67,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `MultipatchVectorFieldMem`
   - `MultipatchDVectorFieldMem`
   - `MultipatchDerivField`
-  - `DMultipatchDerivField`
+  - `MultipatchDDerivField`
   - `MultipatchDerivConstField`
-  - `DMultipatchDerivConstField`
+  - `MultipatchDDerivConstField`
   - `MultipatchDerivFieldMem`
-  - `DMultipatchDerivFieldMem`
+  - `MultipatchDDerivFieldMem`
 - Add `IdxRangeDerivOnPatch` alias describing the index range on which a `DerivField` is defined on a patch.
 - Add `IdxRangeDeriv1Grid2OnPatch`, `IdxRangeGrid1Deriv2OnPatch` and `IdxRangeDeriv12OnPatch` aliases describing the index ranges of the derivatives on a patch.
 

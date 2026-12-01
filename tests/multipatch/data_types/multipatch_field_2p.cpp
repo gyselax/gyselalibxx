@@ -236,8 +236,8 @@ TEST_F(MultiPatchField2Patches, DerivField)
 {
     MultipatchIdxRange idx_ranges(index_range_xy1, index_range_xy2);
 
-    DMultipatchDerivFieldMem<MultipatchIdxRangeDeriv, 1> functions_and_derivs_alloc(idx_ranges);
-    DMultipatchDerivField<MultipatchIdxRangeDeriv> functions_and_derivs(functions_and_derivs_alloc);
+    MultipatchDDerivFieldMem<MultipatchIdxRangeDeriv, 1> functions_and_derivs_alloc(idx_ranges);
+    MultipatchDDerivField<MultipatchIdxRangeDeriv> functions_and_derivs(functions_and_derivs_alloc);
 
     // f1(x,y) = x^2 + y^2; f2(x,y) = x^2 - y^2;
     initialise_non_const_fields(

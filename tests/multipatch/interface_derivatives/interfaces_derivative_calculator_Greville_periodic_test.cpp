@@ -586,9 +586,9 @@ TYPED_TEST(InterfacesDerivativeCalculatorGrevillePeriodicTest, CheckForPeriodicA
             Patch7,
             Patch8,
             Patch9>;
-    DMultipatchDerivFieldMem<MultipatchIdxRangeDeriv, 1, Kokkos::HostSpace>
+    MultipatchDDerivFieldMem<MultipatchIdxRangeDeriv, 1, Kokkos::HostSpace>
             functions_and_derivs_alloc(idx_ranges);
-    DMultipatchDerivField<MultipatchIdxRangeDeriv, Kokkos::HostSpace> functions_and_derivs(
+    MultipatchDDerivField<MultipatchIdxRangeDeriv, Kokkos::HostSpace> functions_and_derivs(
             functions_and_derivs_alloc);
 
     // Instantiate the field of global function values. No derivatives needed.
