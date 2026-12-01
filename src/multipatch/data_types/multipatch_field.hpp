@@ -459,7 +459,7 @@ template <
         class VectorIndexSetType,
         class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space,
         class LayoutStridedPolicy = Kokkos::layout_right>
-using DMultipatchVectorField = MultipatchVectorField<
+using MultipatchDVectorField = MultipatchVectorField<
         double,
         MultipatchIdxRange,
         VectorIndexSetType,
@@ -503,7 +503,7 @@ template <
         class VectorIndexSetType,
         class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space,
         class LayoutStridedPolicy = Kokkos::layout_right>
-using DMultipatchVectorConstField = MultipatchVectorConstField<
+using MultipatchDVectorConstField = MultipatchVectorConstField<
         double,
         MultipatchIdxRange,
         VectorIndexSetType,

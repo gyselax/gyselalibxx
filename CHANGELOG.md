@@ -61,11 +61,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `MultipatchFieldMem`
   - `MultipatchDFieldMem`
   - `MultipatchVectorField`
-  - `DMultipatchVectorField`
+  - `MultipatchDVectorField`
   - `MultipatchVectorConstField`
-  - `DMultipatchVectorConstField`
+  - `MultipatchDVectorConstField`
   - `MultipatchVectorFieldMem`
-  - `DMultipatchVectorFieldMem`
+  - `MultipatchDVectorFieldMem`
 
 ### Fixed
 

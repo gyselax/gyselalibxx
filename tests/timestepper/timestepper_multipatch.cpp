@@ -29,11 +29,11 @@ using CMultipatchFieldRTheta = MultipatchField<Coord<R, Theta>, MultipatchIdxRan
 using CMultipatchConstFieldRTheta = MultipatchConstField<Coord<R, Theta>, MultipatchIdxRangeRTheta>;
 using VectorIndexSetRTheta = VectorIndexSet<R, Theta>;
 using CMultipatchVectorFieldMemRTheta
-        = DMultipatchVectorFieldMem<MultipatchIdxRangeRTheta, VectorIndexSetRTheta>;
+        = MultipatchDVectorFieldMem<MultipatchIdxRangeRTheta, VectorIndexSetRTheta>;
 using CMultipatchVectorFieldRTheta
-        = DMultipatchVectorField<MultipatchIdxRangeRTheta, VectorIndexSetRTheta>;
+        = MultipatchDVectorField<MultipatchIdxRangeRTheta, VectorIndexSetRTheta>;
 using CMultipatchVectorConstFieldRTheta
-        = DMultipatchVectorConstField<MultipatchIdxRangeRTheta, VectorIndexSetRTheta>;
+        = MultipatchDVectorConstField<MultipatchIdxRangeRTheta, VectorIndexSetRTheta>;
 
 using CoordRTheta = Coord<R, Theta>;
 using IdxR1 = Idx<GridR<1>>;

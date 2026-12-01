@@ -53,9 +53,9 @@ or a `MultipatchVectorFieldMem`. These are templated in the same way as `VectorF
 `VectorFieldMem`:
 
 ```cpp
-DMultipatchVectorFieldMem<MultipatchIdxRange, VectorIndexSet<R, Theta>> vec_fields_alloc(idx_ranges);
-DMultipatchVectorField<MultipatchIdxRange, VectorIndexSet<R, Theta>> vec_fields(vec_fields_alloc);
-DMultipatchField<MultipatchIdxRange> vec_fields_r = ddcHelper::get<R>(vec_fields);
+MultipatchDVectorFieldMem<MultipatchIdxRange, VectorIndexSet<R, Theta>> vec_fields_alloc(idx_ranges);
+MultipatchDVectorField<MultipatchIdxRange, VectorIndexSet<R, Theta>> vec_fields(vec_fields_alloc);
+MultipatchDField<MultipatchIdxRange> vec_fields_r = ddcHelper::get<R>(vec_fields);
 ```
 
 Other objects (e.g. `DerivField`, or vector fields whose components differ from one patch to

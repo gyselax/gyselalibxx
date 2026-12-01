@@ -349,5 +349,5 @@ template <
         class MultipatchIdxRange,
         class VectorIndexSetType,
         class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space>
-using DMultipatchVectorFieldMem
+using MultipatchDVectorFieldMem
         = MultipatchVectorFieldMem<double, MultipatchIdxRange, VectorIndexSetType, MemorySpace>;
