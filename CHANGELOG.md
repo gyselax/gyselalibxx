@@ -54,6 +54,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add tolerance to `OnionPatchLocator` near domain boundary.
 - Add an `OnionPatchLocator::operator()` overload taking a logical `Coord<R, Theta>` which locates the patch without round trip through the physical domain.
 - Add `for_each_patch` to call a host function templated on the patch once for each patch.
+- Add `RuntimePatchIdx` to describe an index on a patch which is only known at run time.
+- Add `visit_patch` to call a function templated on the patch with the patch-specific index.
 
 ### Fixed
 
