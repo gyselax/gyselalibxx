@@ -8,12 +8,16 @@
 #include "2patches_2d_non_periodic_uniform.hpp"
 #include "ddc_aliases.hpp"
 #include "for_each_patch.hpp"
+#include "multipatch_field.hpp"
+#include "multipatch_field_mem.hpp"
 #include "multipatch_type.hpp"
 #include "types.hpp"
 
 using namespace non_periodic_uniform_2d_2patches;
 
 using MultipatchIdxRange = MultipatchType<IdxRangeOnPatch, Patch1, Patch2>;
+using MultipatchDField = MultipatchField<DFieldOnPatch, Patch1, Patch2>;
+using MultipatchDFieldMem = MultipatchFieldMem<DFieldMemOnPatch, Patch1, Patch2>;
 
 /// Check that for_each_patch visits each patch once, in the order of the TypeSeq.
 TEST(ForEachPatch, PatchOrder)
@@ -75,14 +79,10 @@ TEST(RuntimePatchIdx, MatchesIterationOrder)
 
     std::size_t linear_idx = 0;
     for_each_patch(PatchOrdering(), [&]<class Patch>() {
-        ddc::host_for_each(
-                idx_ranges.template get<Patch>(),
-                [&](typename Patch::Idx12 const idx) {
-                    RuntimePatchIdx<MultipatchIdxRange> const runtime_patch_idx(
-                            idx_ranges,
-                            linear_idx);
-                    EXPECT_TRUE(runtime_patch_idx.template on_patch<Patch>());
-                    EXPECT_EQ(runtime_patch_idx.template get<Patch>(), idx);
+        ddc::host_for_each(idx_ranges.template get<Patch>(), [&](typename Patch::Idx12 const idx) {
+            RuntimePatchIdx<MultipatchIdxRange> const runtime_patch_idx(idx_ranges, linear_idx);
+            EXPECT_TRUE(runtime_patch_idx.template on_patch<Patch>());
+            EXPECT_EQ(runtime_patch_idx.template get<Patch>(), idx);
 
             EXPECT_EQ(visited(linear_idx, 0), std::size_t(1));
             EXPECT_EQ(visited(linear_idx, 1), Patch::id);
@@ -92,4 +92,107 @@ TEST(RuntimePatchIdx, MatchesIterationOrder)
         });
     });
     EXPECT_EQ(linear_idx, idx_range_1.size() + idx_range_2.size());
+}
+
+/// The value expected at an index on a given patch.
+template <class Patch>
+KOKKOS_FUNCTION double expected_value(typename Patch::Idx12 idx)
+{
+    double const x = ddc::coordinate(typename Patch::Idx1(idx));
+    double const y = ddc::coordinate(typename Patch::Idx2(idx));
+    return x + 2.0 * y + 10.0 * Patch::id;
+}
+
+/// Fill a field with a value which is never expected, so that missed points are detected.
+void reset_field(MultipatchDField field)
+{
+    for_each_patch(PatchOrdering(), [&]<class Patch>() {
+        ddc::parallel_fill(Kokkos::DefaultExecutionSpace(), field.template get<Patch>(), -1.0);
+    });
+}
+
+/*
+ * The KOKKOS_LAMBDAs are defined in free functions (not in the TEST body) as the enclosing
+ * function of an extended lambda must be public.
+ */
+
+/// Fill a field on the given index ranges.
+void fill_field(MultipatchIdxRange const& idx_ranges, MultipatchDField field)
+{
+    parallel_for_each_patch(
+            Kokkos::DefaultExecutionSpace(),
+            idx_ranges,
+            KOKKOS_LAMBDA(RuntimePatchIdx<MultipatchIdxRange> const i) {
+                visit_patch(i, [&]<class Patch>(typename Patch::Idx12 const idx) {
+                    DFieldOnPatch<Patch> field_on_patch = field.template get<Patch>();
+                    field_on_patch(idx) = expected_value<Patch>(idx);
+                });
+            });
+}
+
+/**
+ * Check the values of the field on host on every patch. Points inside filled_idx_ranges must
+ * have the expected value. Points outside it must not have been modified by reset_field.
+ */
+void check_field(MultipatchDField field, MultipatchIdxRange const& filled_idx_ranges)
+{
+    for_each_patch(PatchOrdering(), [&]<class Patch>() {
+        auto field_host = ddc::create_mirror_view_and_copy(field.template get<Patch>());
+        typename Patch::IdxRange12 const filled_idx_range = filled_idx_ranges.template get<Patch>();
+        ddc::host_for_each(get_idx_range(field_host), [&](typename Patch::Idx12 const idx) {
+            if (filled_idx_range.contains(idx)) {
+                EXPECT_NEAR(field_host(idx), expected_value<Patch>(idx), 1e-14);
+            } else {
+                EXPECT_EQ(field_host(idx), -1.0);
+            }
+        });
+    });
+}
+
+MultipatchIdxRange setup_patch_grids()
+{
+    Patch1::IdxStep1 x1_size(5);
+    Patch1::IdxStep2 y1_size(7);
+    Patch2::IdxStep1 x2_size(9);
+    Patch2::IdxStep2 y2_size(11);
+
+    ddc::init_discrete_space<Patch1::Grid1>(
+            Patch1::Grid1::init(Patch1::Coord1(0.0), Patch1::Coord1(1.0), x1_size));
+    ddc::init_discrete_space<Patch1::Grid2>(
+            Patch1::Grid2::init(Patch1::Coord2(0.0), Patch1::Coord2(1.0), y1_size));
+    ddc::init_discrete_space<Patch2::Grid1>(
+            Patch2::Grid1::init(Patch2::Coord1(1.0), Patch2::Coord1(2.0), x2_size));
+    ddc::init_discrete_space<Patch2::Grid2>(
+            Patch2::Grid2::init(Patch2::Coord2(0.0), Patch2::Coord2(1.0), y2_size));
+    return MultipatchIdxRange(
+            Patch1::IdxRange12(
+                    Patch1::IdxRange1(Patch1::Idx1(0), x1_size),
+                    Patch1::IdxRange2(Patch1::Idx2(0), y1_size)),
+            Patch2::IdxRange12(
+                    Patch2::IdxRange1(Patch2::Idx1(0), x2_size),
+                    Patch2::IdxRange2(Patch2::Idx2(0), y2_size)));
+}
+
+TEST(ParallelForEachPatchTest, FullIdxRanges)
+{
+    MultipatchIdxRange idx_ranges = setup_patch_grids();
+    MultipatchDFieldMem field_alloc(idx_ranges);
+    MultipatchDField field(field_alloc);
+    reset_field(field);
+    fill_field(idx_ranges, field);
+    check_field(field, idx_ranges);
+}
+
+TEST(ParallelForEachPatchTest, SubIdxRanges)
+{
+    MultipatchIdxRange idx_ranges = setup_patch_grids();
+    MultipatchDFieldMem field_alloc(idx_ranges);
+    MultipatchDField field(field_alloc);
+    reset_field(field);
+    // Loop over index ranges which do not start at the first index of the field.
+    MultipatchIdxRange const sub_idx_ranges(
+            idx_ranges.get<Patch1>().remove(Patch1::IdxStep12(1, 2), Patch1::IdxStep12(1, 1)),
+            idx_ranges.get<Patch2>().remove(Patch2::IdxStep12(3, 1), Patch2::IdxStep12(2, 4)));
+    fill_field(sub_idx_ranges, field);
+    check_field(field, sub_idx_ranges);
 }
