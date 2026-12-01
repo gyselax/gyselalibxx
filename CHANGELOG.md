@@ -53,6 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `InterpolationEvaluator2DCollection::operator()` and `InterpolationEvaluator2DCollection::deriv()` overloads which evaluate the interpolations on meshes at the default coordinates, i.e. the coordinates of the grid points on which the values are defined.
 - Add tolerance to `OnionPatchLocator` near domain boundary.
 - Add an `OnionPatchLocator::operator()` overload taking a logical `Coord<R, Theta>` which locates the patch without round trip through the physical domain.
+- Add `for_each_patch` to call a host function templated on the patch once for each patch.
 
 ### Fixed
 
