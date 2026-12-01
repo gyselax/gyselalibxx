@@ -84,6 +84,7 @@ struct ToDerivativeCalculatorSeq;
 template <DerivApproxType DerivApprox, class Connectivity, class... DirectionDerivs>
 struct ToDerivativeCalculatorSeq<DerivApprox, Connectivity, ddc::TypeSeq<DirectionDerivs...>>
 {
+    /// @brief Derivative calculator type associated to the given DirectionDeriv.
     template <class DirectionDeriv>
     using DerivativeCalculator = std::conditional_t<
             (DerivApprox == DerivApproxType::APPROXIMATION),
@@ -94,6 +95,7 @@ struct ToDerivativeCalculatorSeq<DerivApprox, Connectivity, ddc::TypeSeq<Directi
                     DirectionDeriv::closure_bound_min,
                     DirectionDeriv::closure_bound_max>>;
 
+    /// @brief TypeSeq of derivative calculator (no duplication).
     using type = type_seq_unique_t<ddc::TypeSeq<DerivativeCalculator<DirectionDerivs>...>>;
 };
 
