@@ -319,7 +319,7 @@ TEST_F(MultipatchSplineBuilder2DTest, CheckForPeriodicAndGrevilleBC)
                 evaluator8,
                 evaluator9);
 
-    using DerivsToCompute = DerivList<
+    using DerivsToCompute = ddc::TypeSeq<
             DerivPerp<GridX<1>>,
             DerivPerp<GridX<4>>,
             DerivPerp<GridX<7>>,

@@ -61,19 +61,8 @@ struct CrossDeriv
     static constexpr ddc::SplineBuilderClosure closure_bound_max = SBC_bound_max;
 };
 
-/**
- * @brief Sorted list of DerivPerp and/or CrossDeriv.
- */
-template <class... DirectionDerivs>
-struct DerivList
-{
-    using type = ddc::TypeSeq<DirectionDerivs...>;
-};
-
 
 namespace multipatch_spline_builder_details {
-
-
 template <
         DerivApproxType DerivApprox,
         class Connectivity,
@@ -102,6 +91,8 @@ using derivative_calculator_seq_t =
 
 } // namespace multipatch_spline_builder_details
 
+
+
 /**
  * @brief A class to set all the needed interface derivatives and 
  * to call all the builders of all the patches once.
@@ -120,13 +111,13 @@ template <
         class Connectivity,
         template <typename P>
         typename ValuesOnPatch,
-        class DerivListType,
+        ddc::concepts::type_seq DerivListType,
         DerivApproxType DerivApprox,
         class DerivativeCalculatorSeq
         = multipatch_spline_builder_details::derivative_calculator_seq_t<
                 DerivApprox,
                 Connectivity,
-                typename DerivListType::type>,
+                DerivList>,
         ddc::concepts::type_seq PatchesSeq = typename Connectivity::all_patches>
 class MultipatchSplineBuilder2D;
 
