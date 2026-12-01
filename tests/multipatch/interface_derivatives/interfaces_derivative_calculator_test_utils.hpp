@@ -7,6 +7,7 @@
 #include <gtest/gtest.h>
 
 #include "coord_transformation_tools.hpp"
+#include "for_each_patch.hpp"
 #include "multipatch_field.hpp"
 #include "spline_builder_deriv_field_2d.hpp"
 #include "types.hpp"
@@ -67,10 +68,11 @@ void initialise_all_functions(
 {
     static_assert(sizeof...(Patches) == sizeof...(CoordTransformType));
     using PatchSeq = ddc::TypeSeq<Patches...>;
-    (initialise_2D_function<Xg, Yg, typename Patches::Grid1, typename Patches::Grid2>(
-             (functions_and_derivs.template get<Patches>()).get_values_field(),
-             std::get<ddc::type_seq_rank_v<Patches, PatchSeq>>(coord_transforms)),
-     ...);
+    for_each_patch(PatchSeq(), [&]<class Patch>() {
+        initialise_2D_function<Xg, Yg, typename Patch::Grid1, typename Patch::Grid2>(
+                functions_and_derivs.template get<Patch>().get_values_field(),
+                std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms));
+    });
 }
 
 template <class Patch, class GridDeriv, class CoordTransformType, class SplineXYgEvaluator>
@@ -241,12 +243,13 @@ void initialise_all_cross_derivatives(
         std::tuple<CoordTransformType...> coord_transforms)
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
-    (initialise_cross_derivatives<Patches>(
-             functions_and_derivs.template get<Patches>(),
-             evaluator_g,
-             const_function_g_coef,
-             std::get<ddc::type_seq_rank_v<Patches, PatchSeq>>(coord_transforms)),
-     ...);
+    for_each_patch(PatchSeq(), [&]<class Patch>() {
+        initialise_cross_derivatives<Patch>(
+                functions_and_derivs.template get<Patch>(),
+                evaluator_g,
+                const_function_g_coef,
+                std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms));
+    });
 }
 
 // -----------------------------------------------------------------------------------------------
@@ -351,13 +354,14 @@ void check_all_x_derivatives(
         double TOL = 5e-14)
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
-    (check_derivatives<typename Patches::Dim1, true, true, Patches>(
-             functions_and_derivs.template get<Patches>(),
-             evaluator_g,
-             function_g_coef,
-             std::get<ddc::type_seq_rank_v<Patches, PatchSeq>>(coord_transforms),
-             TOL),
-     ...);
+    for_each_patch(PatchSeq(), [&]<class Patch>() {
+        check_derivatives<typename Patch::Dim1, true, true, Patch>(
+                functions_and_derivs.template get<Patch>(),
+                evaluator_g,
+                function_g_coef,
+                std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms),
+                TOL);
+    });
 }
 
 /** 
@@ -380,17 +384,18 @@ void check_all_y_derivatives(
         double const TOL = 5e-14)
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
-    (check_derivatives<
-             typename Patches::Dim2,
-             !ddc::in_tags_v<Patches, PatchSeqMin>,
-             !ddc::in_tags_v<Patches, PatchSeqMax>,
-             Patches>(
-             functions_and_derivs.template get<Patches>(),
-             evaluator_g,
-             function_g_coef,
-             std::get<ddc::type_seq_rank_v<Patches, PatchSeq>>(coord_transforms),
-             TOL),
-     ...);
+    for_each_patch(PatchSeq(), [&]<class Patch>() {
+        check_derivatives<
+                typename Patch::Dim2,
+                !ddc::in_tags_v<Patch, PatchSeqMin>,
+                !ddc::in_tags_v<Patch, PatchSeqMax>,
+                Patch>(
+                functions_and_derivs.template get<Patch>(),
+                evaluator_g,
+                function_g_coef,
+                std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms),
+                TOL);
+    });
 }
 
 
@@ -459,13 +464,14 @@ void check_all_xy_derivatives(
         double const TOL = 5e-13)
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
-    (check_xy_derivatives<Patches, PatchSeqMin, PatchSeqMax>(
-             functions_and_derivs.template get<Patches>(),
-             evaluator_g,
-             function_g_coef,
-             std::get<ddc::type_seq_rank_v<Patches, PatchSeq>>(coord_transforms),
-             TOL),
-     ...);
+    for_each_patch(PatchSeq(), [&]<class Patch>() {
+        check_xy_derivatives<Patch, PatchSeqMin, PatchSeqMax>(
+                functions_and_derivs.template get<Patch>(),
+                evaluator_g,
+                function_g_coef,
+                std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms),
+                TOL);
+    });
 }
 
 
@@ -617,11 +623,12 @@ void check_all_spline_representation_agreement(
         double const TOL = 5e-14)
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
-    (check_spline_representation_agreement<Patches, PatchSeqMin, PatchSeqMax>(
-             functions_and_derivs.template get<Patches>(),
-             evaluator_g,
-             get_const_field(function_g_coef),
-             std::get<ddc::type_seq_rank_v<Patches, PatchSeq>>(coord_transforms),
-             TOL),
-     ...);
+    for_each_patch(PatchSeq(), [&]<class Patch>() {
+        check_spline_representation_agreement<Patch, PatchSeqMin, PatchSeqMax>(
+                functions_and_derivs.template get<Patch>(),
+                evaluator_g,
+                get_const_field(function_g_coef),
+                std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms),
+                TOL);
+    });
 };

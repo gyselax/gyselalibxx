@@ -40,6 +40,7 @@ PUBLIC
     gyselalibxx::multipatch_geometries
     gyselalibxx::multipatch_spline
     gyselalibxx::multipatch_interface_derivatives
+    gyselalibxx::multipatch_utils
     gyselalibxx::utils
 )
 target_include_directories(interface_derivative_matrix_test
