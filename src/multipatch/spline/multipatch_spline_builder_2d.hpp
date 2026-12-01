@@ -38,7 +38,9 @@ struct DerivPerp
     template <class Calculator>
     using idx_deriv = typename Calculator::idx_deriv_perp;
 
+    /// @brief Closure condition for the bound min on the first patch of the mesh line along Grid1D.
     static constexpr ddc::SplineBuilderClosure closure_bound_min = SBC_bound_min;
+    /// @brief Closure condition for the bound max on the last patch of the mesh line along Grid1D.
     static constexpr ddc::SplineBuilderClosure closure_bound_max = SBC_bound_max;
 };
 
@@ -58,7 +60,9 @@ struct CrossDeriv
     template <class Calculator>
     using idx_deriv = typename Calculator::idx_cross_deriv;
 
+    /// @brief Closure condition for the bound min on the first patch of the mesh line along Grid1D.
     static constexpr ddc::SplineBuilderClosure closure_bound_min = SBC_bound_min;
+    /// @brief Closure condition for the bound max on the last patch of the mesh line along Grid1D.
     static constexpr ddc::SplineBuilderClosure closure_bound_max = SBC_bound_max;
 };
 
@@ -70,6 +74,13 @@ template <
         ddc::concepts::type_seq DirectionDerivSeq>
 struct ToDerivativeCalculatorSeq;
 
+/**
+ * @brief Struct to convert a sequence of DirectionDerivs into the associated sequence of derivative
+ * interface calculator according to the chosen approximation. 
+ * @tparam DerivApproxType DerivApproxType::APPROXIMATION or DerivApproxType::EXACT.
+ * @tparam Connectivity Connectivity type needed for the derivative calculators.
+ * @tparam DirectionDerivs DerivPerp or CrossDeriv.
+ */
 template <DerivApproxType DerivApprox, class Connectivity, class... DirectionDerivs>
 struct ToDerivativeCalculatorSeq<DerivApprox, Connectivity, ddc::TypeSeq<DirectionDerivs...>>
 {
@@ -86,6 +97,13 @@ struct ToDerivativeCalculatorSeq<DerivApprox, Connectivity, ddc::TypeSeq<Directi
     using type = type_seq_unique_t<ddc::TypeSeq<DerivativeCalculator<DirectionDerivs>...>>;
 };
 
+/**
+ * @brief Convert a sequence of DirectionDerivs into the associated sequence of derivative
+ * interface calculator according to the chosen approximation. 
+ * @tparam DerivApproxType DerivApproxType::APPROXIMATION or DerivApproxType::EXACT.
+ * @tparam Connectivity Connectivity type needed for the derivative calculators.
+ * @tparam DirectionDerivs DerivPerp or CrossDeriv.
+ */
 template <DerivApproxType DerivApprox, class Connectivity, class DirectionDerivSeq>
 using derivative_calculator_seq_t =
         typename ToDerivativeCalculatorSeq<DerivApprox, Connectivity, DirectionDerivSeq>::type;
@@ -377,7 +395,7 @@ private:
             std::enable_if_t<
                     !std::is_same_v<MultipatchValueField, MultipatchDerivField>,
                     bool> = true>
-    void set_all_interface_derivatives(
+    static void set_all_interface_derivatives(
             std::integer_sequence<std::size_t, IOp...>,
             MultipatchValueField functions_and_derivs)
     {
