@@ -48,7 +48,6 @@ struct MultipatchSplineBuilder2DTest
 
 constexpr ddc::SplineBuilderClosure SBC_H = ddc::SplineBuilderClosure::HERMITE;
 constexpr ddc::SplineBuilderClosure SBC_G = ddc::SplineBuilderClosure::GREVILLE;
-constexpr ddc::SplineBuilderClosure SBC_P = ddc::SplineBuilderClosure::PERIODIC;
 
 template <
         ddc::SplineBuilderClosure SBC_Tor1Min,
