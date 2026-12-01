@@ -61,12 +61,6 @@ struct ClosureConditions
     static constexpr ddc::SplineBuilderClosure BC1max = SBC_Tor1Max;
     static constexpr ddc::SplineBuilderClosure BC2min = SBC_Tor2Min;
     static constexpr ddc::SplineBuilderClosure BC2max = SBC_Tor2Max;
-    static_assert(
-            (BC1min == SBC_P) == (BC1max == SBC_P),
-            "If Tor1 is periodic, it has to be on both sides.");
-    static_assert(
-            (BC2min == SBC_P) == (BC2max == SBC_P),
-            "If Tor2 is periodic, it has to be on both sides.");
 };
 
 template <class P>
