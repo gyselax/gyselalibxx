@@ -362,9 +362,9 @@ TEST_F(MultipatchSplineBuilder2DTest, DerivFieldTypeTest)
     // --- Define an equivalent global spline.
     // Build global spline representation ---
     host_t<DFieldMem<IdxRange<BSplinesXg, BSplinesYg>>> spline_g_alloc(
-            this->builder_g.batched_spline_domain(idx_range_xy_g));
+            this->interpolator_g.get_builder().batched_spline_domain(idx_range_xy_g));
     host_t<DField<IdxRange<BSplinesXg, BSplinesYg>>> spline_g = get_field(spline_g_alloc);
-    this->builder_g(spline_g, get_const_field(function_g));
+    this->interpolator_g.get_builder()(spline_g, get_const_field(function_g));
 
     // Check
     std::vector<double> random_values_x = {0, 1. / 3, 0.5, M_PI / 4, 1};
@@ -375,11 +375,10 @@ TEST_F(MultipatchSplineBuilder2DTest, DerivFieldTypeTest)
             splines,
             spline_g,
             evaluators,
-            this->evaluator_g,
+            this->interpolator_g.get_evaluator(),
             this->coord_transforms,
             1e-6);
-
-
+            
 
     // Test if the interface derivative calculator sequence is empty =============================
     MultipatchSplineBuilder2D<LocalSplineBuilder, Connectivity> builders_only(
@@ -401,7 +400,7 @@ TEST_F(MultipatchSplineBuilder2DTest, DerivFieldTypeTest)
             splines,
             spline_g,
             evaluators,
-            this->evaluator_g,
+            this->interpolator_g.get_evaluator(),
             this->coord_transforms,
             1e-6);
 }

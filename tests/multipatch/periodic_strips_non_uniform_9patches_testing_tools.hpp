@@ -15,6 +15,7 @@
 #include "ddc_helper.hpp"
 #include "derivative_field.hpp"
 #include "derivative_field_mem.hpp"
+#include "i_interpolation.hpp"
 #include "interface.hpp"
 #include "interface_derivative_coefficients.hpp"
 #include "interfaces_derivative_calculator.hpp"
@@ -24,6 +25,7 @@
 #include "multipatch_field_mem.hpp"
 #include "non_uniform_interpolation_points.hpp"
 #include "orthogonal_coord_transforms.hpp"
+#include "spline_interpolation.hpp"
 #include "types.hpp"
 #include "view.hpp"
 
@@ -141,31 +143,21 @@ using MPDerivField = MultipatchFieldOf<
         Patch9>;
 
 // Operators on the equivalent global spline.
-using GlobalSplineBuilder = ddc::SplineBuilder2D<
+using GlobalSplineInterpolator = SplineInterpolator<
         HostExecSpace,
-        typename HostExecSpace::memory_space,
-        BSplinesXg,
-        BSplinesYg,
-        GridXg,
-        GridYg,
-        ddc::SplineBuilderClosure::PERIODIC,
-        ddc::SplineBuilderClosure::PERIODIC,
-        ddc::SplineBuilderClosure::GREVILLE,
-        ddc::SplineBuilderClosure::GREVILLE,
-        ddc::SplineSolver::LAPACK>;
+        IdxRange<BSplinesXg, BSplinesYg>,
+        IdxRange<GridXg, GridYg>,
+        ExtrapolationRule::Periodic,
+        ExtrapolationRule::Constant_Constant,
+        SplineBoundaryClosures<
+                ddc::SplineBuilderClosure::PERIODIC,
+                ddc::SplineBuilderClosure::PERIODIC>,
+        SplineBoundaryClosures<
+                ddc::SplineBuilderClosure::GREVILLE,
+                ddc::SplineBuilderClosure::GREVILLE>>;
 
-using GlobalSplineEvaluator = ddc::SplineEvaluator2D<
-        HostExecSpace,
-        typename HostExecSpace::memory_space,
-        BSplinesXg,
-        BSplinesYg,
-        GridXg,
-        GridYg,
-        ddc::PeriodicExtrapolationRule<Xg>,
-        ddc::PeriodicExtrapolationRule<Xg>,
-        ddc::ConstantExtrapolationRule<Yg>,
-        ddc::ConstantExtrapolationRule<Yg>>;
-
+using GlobalSplineBuilder = typename GlobalSplineInterpolator::BuilderType;
+using GlobalSplineEvaluator = typename GlobalSplineInterpolator::EvaluatorType;
 
 template <bool is_approximation, class Connectivity, class Grid1D, ddc::SplineBuilderClosure SBC>
 using InterfacesDerivativeCalculatorType = std::conditional_t<
@@ -305,12 +297,8 @@ protected:
             CoordTransformGroup<8>,
             CoordTransformGroup<9>> const coord_transforms;
 
-    // Global spline operators
-    GlobalSplineBuilder const builder_g;
-    ddc::ConstantExtrapolationRule<Yg> const bc_ymin_g;
-    ddc::ConstantExtrapolationRule<Yg> const bc_ymax_g;
-    ddc::PeriodicExtrapolationRule<Xg> const bc_x_g;
-    GlobalSplineEvaluator const evaluator_g;
+    // Global spline interpolators
+    GlobalSplineInterpolator const interpolator_g;
 
 public:
     Multipatch9PatchesPeriodicStripsNonUniformTest()
@@ -366,12 +354,8 @@ public:
                   CoordTransformGroup<7>(),
                   CoordTransformGroup<8>(),
                   CoordTransformGroup<9>())
-        // Global spline operators
-        , builder_g(idx_range_xy_g)
-        , bc_ymin_g(yg_min)
-        , bc_ymax_g(yg_max)
-        , bc_x_g()
-        , evaluator_g(bc_x_g, bc_x_g, bc_ymin_g, bc_ymax_g)
+        // Global spline interpolators
+        , interpolator_g(idx_range_xy_g)
     {
     }
 

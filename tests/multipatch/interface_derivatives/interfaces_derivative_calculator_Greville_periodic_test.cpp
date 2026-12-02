@@ -228,10 +228,10 @@ TYPED_TEST(InterfacesDerivativeCalculatorGrevillePeriodicTest, CheckForPeriodicA
     // --- Define an equivalent global spline.
     // Build global spline representation ---
     host_t<DFieldMem<IdxRange<BSplinesXg, BSplinesYg>>> function_g_coef_alloc(
-            TestFixture::builder_g.batched_spline_domain(TestFixture::idx_range_xy_g));
+            TestFixture::interpolator_g.get_builder().batched_spline_domain(TestFixture::idx_range_xy_g));
     host_t<DField<IdxRange<BSplinesXg, BSplinesYg>>> function_g_coef
             = get_field(function_g_coef_alloc);
-    TestFixture::builder_g(function_g_coef, get_const_field(function_g));
+    TestFixture::interpolator_g.get_builder()(function_g_coef, get_const_field(function_g));
 
     // Check each derivatives ---
     using PatchSeqLowerBound = ddc::TypeSeq<Patch7, Patch8, Patch9>;
@@ -243,19 +243,19 @@ TYPED_TEST(InterfacesDerivativeCalculatorGrevillePeriodicTest, CheckForPeriodicA
 
     check_all_x_derivatives(
             functions_and_derivs,
-            TestFixture::evaluator_g,
+            TestFixture::interpolator_g.get_evaluator(),
             get_const_field(function_g_coef),
             TestFixture::coord_transforms,
             TOL_deriv);
     check_all_y_derivatives<PatchSeqLowerBound, PatchSeqUpperBound>(
             functions_and_derivs,
-            TestFixture::evaluator_g,
+            TestFixture::interpolator_g.get_evaluator(),
             get_const_field(function_g_coef),
             TestFixture::coord_transforms,
             TOL_deriv);
     check_all_xy_derivatives<PatchSeqLowerBound, PatchSeqUpperBound>(
             functions_and_derivs,
-            TestFixture::evaluator_g,
+            TestFixture::interpolator_g.get_evaluator(),
             get_const_field(function_g_coef),
             TestFixture::coord_transforms,
             TOL_cross_deriv);
@@ -263,7 +263,7 @@ TYPED_TEST(InterfacesDerivativeCalculatorGrevillePeriodicTest, CheckForPeriodicA
     // Check the whole spline representations ---
     check_all_spline_representation_agreement<PatchSeqLowerBound, PatchSeqUpperBound>(
             functions_and_derivs,
-            TestFixture::evaluator_g,
+            TestFixture::interpolator_g.get_evaluator(),
             get_const_field(function_g_coef),
             TestFixture::coord_transforms,
             TOL_spline);
