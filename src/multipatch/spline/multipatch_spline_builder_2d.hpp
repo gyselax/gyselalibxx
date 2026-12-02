@@ -18,7 +18,6 @@
 #include "types.hpp"
 
 
-
 enum class DerivApproxType { APPROXIMATION, EXACT };
 
 
@@ -117,6 +116,9 @@ using derivative_calculator_seq_t =
 /**
  * @brief A class to set all the needed interface derivatives and 
  * to call all the builders of all the patches once.
+ * 
+ * @warning The interface derivative calculators were developped for b-spline interpolation, 
+ * any test was conducted on other interpolation type. 
  *
  * @tparam Connectivity A MultipatchConnectivity object describing the interfaces between patches.
  * @tparam DerivList A TypeSeq that stores the sorted DerivPerp and/or CrossDeriv.
@@ -130,7 +132,7 @@ template <
         class Connectivity,
         ddc::concepts::type_seq DerivList = ddc::TypeSeq<>,
         DerivApproxType DerivApprox = DerivApproxType::APPROXIMATION,
-        class DerivativeCalculatorSeq = multipatch_spline_builder_details::
+        ddc::concepts::type_seq DerivativeCalculatorSeq = multipatch_spline_builder_details::
                 derivative_calculator_seq_t<DerivApprox, Connectivity, DerivList>,
         ddc::concepts::type_seq PatchesSeq = typename Connectivity::all_patches>
 class MultipatchSplineBuilder2D;
@@ -268,6 +270,32 @@ private:
                     Patches,
                     typename MultipatchIdxRangeBatched::template TypeOnPatch<Patches>>...>>;
 
+public:
+    /// @brief The ND index range for the interpolation mesh.
+    using interpolation_idx_range_type =
+            typename SplineBuilderCollection::interpolation_idx_range_type;
+
+    /// @brief The index range for the interpolation coefficients.
+    using coeff_idx_range_type = typename SplineBuilderCollection::coeff_idx_range_type;
+
+    /// @brief The number of interpolation dimensions.
+    static constexpr std::size_t rank()
+    {
+        return SplineBuilderCollection::rank;
+    }
+
+    /// @brief Multi-patch batched domain with the interpolation grids replaced by the basis grids.
+    template <class MultipatchIdxRangeBatched>
+    using batched_basis_idx_range_type =
+            typename SplineBuilderCollection::batched_basis_idx_range_type<
+                    MultipatchIdxRangeBatched>;
+
+    /// @brief Multi-patch batched domain with the interpolation grids replaced by deriv types.
+    template <class MultipatchIdxRangeBatched>
+    using batched_derivs_idx_range_type =
+            typename SplineBuilderCollection::batched_derivs_idx_range_type<
+                    MultipatchIdxRangeBatched>;
+
 private:
     /// @brief Sorted list of DerivPerp and/or CrossDeriv.
     using direction_deriv_list = ddc::TypeSeq<DirectionDerivs...>;
@@ -297,7 +325,6 @@ private:
     using index_type =
             typename ddc::type_seq_element_t<IOp, direction_deriv_seq>::template idx_deriv<
                     derivative_calculator_type<IOp>>;
-
 
 private:
     SplineBuilderCollection const m_builders_collection;
@@ -333,7 +360,6 @@ public:
         : m_builders_collection(builders...)
         , m_deriv_calculator_collection(deriv_calculators...) {};
 
-
     /**
      * @brief Get the spline coefficients of the given function. 
      * The interface derivatives in the given DerivFields are computed using the derivative calculators
@@ -350,7 +376,6 @@ public:
         set_all_interface_derivatives(std::make_index_sequence<size> {}, functions_and_derivs);
         m_builders_collection(splines, get_const_field(functions_and_derivs));
     }
-
 
     /**
      * @brief Get a MultipatchType collecting the index ranges typed on the B-splines dimensions
@@ -378,6 +403,7 @@ public:
     }
 
 private:
+    /// Loop over all the algorithm steps to set the derivatives.
     template <
             std::size_t... IOp,
             class MultipatchValueField,
@@ -391,6 +417,7 @@ private:
         (set_interface_derivatives<IOp>(functions_and_derivs), ...);
     }
 
+    /// Case where there are not derivatives in the fields. 
     template <
             std::size_t... IOp,
             class MultipatchValueField,
