@@ -197,38 +197,6 @@ std::tuple<double, double, double, double> get_cross_derivatives(
 }
 
 
-/// @brief Initialise the cross-derivatives of a given DerivField from the global spline.
-template <
-        class Patch,
-        class CoordTransformType,
-        class SplineXYgEvaluator,
-        class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
-        class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2,
-        class Xg = typename BSplinesXg::continuous_dimension_type,
-        class Yg = typename BSplinesYg::continuous_dimension_type>
-void initialise_cross_derivatives(
-        DerivFieldOnPatch_host<Patch> function_and_derivs,
-        SplineXYgEvaluator const& evaluator_g,
-        host_t<DConstField<IdxRange<BSplinesXg, BSplinesYg>>> const& const_function_g_coef,
-        CoordTransformType const& coord_transform_handler)
-{
-    using GridX = typename Patch::Grid1;
-    using GridY = typename Patch::Grid2;
-    Idx<ddc::Deriv<typename Patch::Dim1>, ddc::Deriv<typename Patch::Dim2>> idx_dx_dy(1, 1);
-    IdxRange<GridX, GridY> idx_range(get_idx_range(function_and_derivs));
-    Idx<GridX> idx_xmin(idx_range.front());
-    Idx<GridX> idx_xmax(idx_range.back());
-    Idx<GridY> idx_ymin(idx_range.front());
-    Idx<GridY> idx_ymax(idx_range.back());
-    std::
-            tie(function_and_derivs(idx_dx_dy, idx_xmin, idx_ymin),
-                function_and_derivs(idx_dx_dy, idx_xmax, idx_ymin),
-                function_and_derivs(idx_dx_dy, idx_xmin, idx_ymax),
-                function_and_derivs(idx_dx_dy, idx_xmax, idx_ymax))
-            = get_cross_derivatives<
-                    Patch>(idx_range, evaluator_g, const_function_g_coef, coord_transform_handler);
-}
-
 /// @brief Initialise all the cross-derivatives of the given DerivFields from the global spline.
 template <
         class SplineXYgEvaluator,
@@ -244,11 +212,26 @@ void initialise_all_cross_derivatives(
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
     for_each_patch(PatchSeq(), [&]<class Patch>() {
-        initialise_cross_derivatives<Patch>(
-                functions_and_derivs.template get<Patch>(),
-                evaluator_g,
-                const_function_g_coef,
-                std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms));
+        using GridX = typename Patch::Grid1;
+        using GridY = typename Patch::Grid2;
+        Idx<ddc::Deriv<typename Patch::Dim1>, ddc::Deriv<typename Patch::Dim2>> idx_dx_dy(1, 1);
+        DerivFieldOnPatch_host<Patch> function_and_derivs
+                = functions_and_derivs.template get<Patch>();
+        IdxRange<GridX, GridY> idx_range(get_idx_range(function_and_derivs));
+        Idx<GridX> idx_xmin(idx_range.front());
+        Idx<GridX> idx_xmax(idx_range.back());
+        Idx<GridY> idx_ymin(idx_range.front());
+        Idx<GridY> idx_ymax(idx_range.back());
+        std::
+                tie(function_and_derivs(idx_dx_dy, idx_xmin, idx_ymin),
+                    function_and_derivs(idx_dx_dy, idx_xmax, idx_ymin),
+                    function_and_derivs(idx_dx_dy, idx_xmin, idx_ymax),
+                    function_and_derivs(idx_dx_dy, idx_xmax, idx_ymax))
+                = get_cross_derivatives<Patch>(
+                        idx_range,
+                        evaluator_g,
+                        const_function_g_coef,
+                        std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms));
     });
 }
 
@@ -418,30 +401,6 @@ void check_xy_derivatives(
         CoordTransformType const& coord_transform,
         double const TOL = 5e-13)
 {
-    using GridX = typename Patch::Grid1;
-    using GridY = typename Patch::Grid2;
-    Idx<ddc::Deriv<typename Patch::Dim1>, ddc::Deriv<typename Patch::Dim2>> idx_dx_dy(1, 1);
-    IdxRange<GridX, GridY> idx_range(get_idx_range(function_and_derivs));
-    Idx<GridX> idx_xmin(idx_range.front());
-    Idx<GridX> idx_xmax(idx_range.back());
-    Idx<GridY> idx_ymin(idx_range.front());
-    Idx<GridY> idx_ymax(idx_range.back());
-    auto [global_deriv_min_min, global_deriv_max_min, global_deriv_min_max, global_deriv_max_max]
-            = get_cross_derivatives<
-                    Patch>(idx_range, evaluator_g, function_g_coef, coord_transform);
-
-    // For Patches in PatchSeqMin, we defined ddc::SplineBuilderClosure::GREVILLE the local lower Y-boundary,
-    // we don't need the cross-derivatives for y = ymin. Their value is not checked.
-    if constexpr (!ddc::in_tags_v<Patch, PatchSeqMin>) {
-        EXPECT_NEAR(function_and_derivs(idx_dx_dy, idx_xmin, idx_ymin), global_deriv_min_min, TOL);
-        EXPECT_NEAR(function_and_derivs(idx_dx_dy, idx_xmax, idx_ymin), global_deriv_max_min, TOL);
-    }
-    // For Patches in PatchSeqMax, we defined ddc::SplineBuilderClosure::GREVILLE the local upper Y-boundary,
-    // we don't need the cross-derivatives for y = ymax. Their value is not checked.
-    if constexpr (!ddc::in_tags_v<Patch, PatchSeqMax>) {
-        EXPECT_NEAR(function_and_derivs(idx_dx_dy, idx_xmin, idx_ymax), global_deriv_min_max, TOL);
-        EXPECT_NEAR(function_and_derivs(idx_dx_dy, idx_xmax, idx_ymax), global_deriv_max_max, TOL);
-    }
 }
 
 /** 
@@ -465,12 +424,50 @@ void check_all_xy_derivatives(
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
     for_each_patch(PatchSeq(), [&]<class Patch>() {
-        check_xy_derivatives<Patch, PatchSeqMin, PatchSeqMax>(
-                functions_and_derivs.template get<Patch>(),
-                evaluator_g,
-                function_g_coef,
-                std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms),
-                TOL);
+        DerivFieldOnPatch_host<Patch> function_and_derivs
+                = functions_and_derivs.template get<Patch>();
+        using GridX = typename Patch::Grid1;
+        using GridY = typename Patch::Grid2;
+        Idx<ddc::Deriv<typename Patch::Dim1>, ddc::Deriv<typename Patch::Dim2>> idx_dx_dy(1, 1);
+        IdxRange<GridX, GridY> idx_range(get_idx_range(function_and_derivs));
+        Idx<GridX> idx_xmin(idx_range.front());
+        Idx<GridX> idx_xmax(idx_range.back());
+        Idx<GridY> idx_ymin(idx_range.front());
+        Idx<GridY> idx_ymax(idx_range.back());
+        auto [global_deriv_min_min,
+              global_deriv_max_min,
+              global_deriv_min_max,
+              global_deriv_max_max]
+                = get_cross_derivatives<Patch>(
+                        idx_range,
+                        evaluator_g,
+                        function_g_coef,
+                        std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms));
+
+        // For Patches in PatchSeqMin, we defined ddc::SplineBuilderClosure::GREVILLE the local lower Y-boundary,
+        // we don't need the cross-derivatives for y = ymin. Their value is not checked.
+        if constexpr (!ddc::in_tags_v<Patch, PatchSeqMin>) {
+            EXPECT_NEAR(
+                    function_and_derivs(idx_dx_dy, idx_xmin, idx_ymin),
+                    global_deriv_min_min,
+                    TOL);
+            EXPECT_NEAR(
+                    function_and_derivs(idx_dx_dy, idx_xmax, idx_ymin),
+                    global_deriv_max_min,
+                    TOL);
+        }
+        // For Patches in PatchSeqMax, we defined ddc::SplineBuilderClosure::GREVILLE the local upper Y-boundary,
+        // we don't need the cross-derivatives for y = ymax. Their value is not checked.
+        if constexpr (!ddc::in_tags_v<Patch, PatchSeqMax>) {
+            EXPECT_NEAR(
+                    function_and_derivs(idx_dx_dy, idx_xmin, idx_ymax),
+                    global_deriv_min_max,
+                    TOL);
+            EXPECT_NEAR(
+                    function_and_derivs(idx_dx_dy, idx_xmax, idx_ymax),
+                    global_deriv_max_max,
+                    TOL);
+        }
     });
 }
 
