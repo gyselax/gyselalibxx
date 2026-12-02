@@ -4,6 +4,7 @@ set(test_name_gtest "multipatch_spline_tests")
 add_executable("${test_name_gtest}"
         constant_extrapolation_rules_onion.cpp
         null_extrapolation_rules.cpp
+        spline_builder_2d_collection_onion.cpp
         spline_testing_tools.cpp
         ../../main.cpp
 )
@@ -13,7 +14,9 @@ PUBLIC
         GTest::gtest
         GTest::gmock
 
+        gyselalibxx::multipatch_connectivity
         gyselalibxx::multipatch_geometries
+        gyselalibxx::multipatch_interpolation
         gyselalibxx::multipatch_spline
         gyselalibxx::utils
 )
