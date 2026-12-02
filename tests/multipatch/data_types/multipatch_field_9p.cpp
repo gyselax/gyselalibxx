@@ -23,13 +23,16 @@ using namespace periodic_strips_uniform_2d_9patches;
 
 
 namespace {
-using DFieldMem3 = DFieldMem<Patch3::IdxRange12>;
-using DFieldMem5 = DFieldMem<Patch5::IdxRange12>;
-using DFieldMem7 = DFieldMem<Patch7::IdxRange12>;
+using DFieldMem_P3 = DFieldMem<Patch3::IdxRange12>;
+using DFieldMem_P5 = DFieldMem<Patch5::IdxRange12>;
+using DFieldMem_P7 = DFieldMem<Patch7::IdxRange12>;
 
-using Field3 = DFieldOnPatch<Patch3>;
-using Field5 = DFieldOnPatch<Patch5>;
-using Field7 = DFieldOnPatch<Patch7>;
+using DField_P3 = DField<Patch3::IdxRange12>;
+using DField_P5 = DField<Patch5::IdxRange12>;
+using DField_P7 = DField<Patch7::IdxRange12>;
+
+using MultipatchIdxRange_P357 = MultipatchType<IdxRangeOnPatch, Patch3, Patch5, Patch7>;
+using MultipatchIdxRange_P37 = MultipatchType<IdxRangeOnPatch, Patch3, Patch7>;
 
 } // namespace
 
@@ -78,34 +81,34 @@ TEST(MultipatchFieldMorePatches, ConstantOnEveryOne)
     Patch7::IdxRange12 const index_range_xy7(
             Patch7::IdxRange1(Patch7::Idx1(0), x7_size),
             Patch7::IdxRange2(Patch7::Idx2(0), y7_size));
-    DFieldMem3 field_mem3(index_range_xy3);
-    DFieldMem5 field_mem5(index_range_xy5);
-    DFieldMem7 field_mem7(index_range_xy7);
+    DFieldMem_P3 field_mem_p3(index_range_xy3);
+    DFieldMem_P5 field_mem_p5(index_range_xy5);
+    DFieldMem_P7 field_mem_p7(index_range_xy7);
 
-    Field3 const field3 = get_field(field_mem3);
-    Field5 const field5 = get_field(field_mem5);
-    Field7 const field7 = get_field(field_mem7);
+    DField_P3 const field_p3 = get_field(field_mem_p3);
+    DField_P5 const field_p5 = get_field(field_mem_p5);
+    DField_P7 const field_p7 = get_field(field_mem_p7);
 
     // Set the value of field on patch k to constant k.
-    ddc::parallel_fill(Kokkos::DefaultExecutionSpace(), field3, 3.0);
-    ddc::parallel_fill(Kokkos::DefaultExecutionSpace(), field5, 5.0);
-    ddc::parallel_fill(Kokkos::DefaultExecutionSpace(), field7, 7.0);
+    ddc::parallel_fill(Kokkos::DefaultExecutionSpace(), field_p3, 3.0);
+    ddc::parallel_fill(Kokkos::DefaultExecutionSpace(), field_p5, 5.0);
+    ddc::parallel_fill(Kokkos::DefaultExecutionSpace(), field_p7, 7.0);
 
-    MultipatchField<DFieldOnPatch, Patch3, Patch5, Patch7> global_field(field3, field5, field7);
+    MultipatchDField<MultipatchIdxRange_P357> global_field(field_p3, field_p5, field_p7);
 
     // Act
-    Field3 field3_from_multipatch = global_field.get<Patch3>();
-    Field5 field5_from_multipatch = global_field.get<Patch5>();
-    Field7 field7_from_multipatch = global_field.get<Patch7>();
+    DField_P3 field_p3_from_multipatch = global_field.get<Patch3>();
+    DField_P5 field_p5_from_multipatch = global_field.get<Patch5>();
+    DField_P7 field_p7_from_multipatch = global_field.get<Patch7>();
 
     // Assert
-    auto field3_from_multipatch_host = ddc::create_mirror_and_copy(field3_from_multipatch);
-    auto field5_from_multipatch_host = ddc::create_mirror_and_copy(field5_from_multipatch);
-    auto field7_from_multipatch_host = ddc::create_mirror_and_copy(field7_from_multipatch);
+    auto field_p3_from_multipatch_host = ddc::create_mirror_and_copy(field_p3_from_multipatch);
+    auto field_p5_from_multipatch_host = ddc::create_mirror_and_copy(field_p5_from_multipatch);
+    auto field_p7_from_multipatch_host = ddc::create_mirror_and_copy(field_p7_from_multipatch);
 
-    EXPECT_NEAR(field3_from_multipatch_host(Patch3::Idx12(4, 5)), 3.0, 1e-14);
-    EXPECT_NEAR(field5_from_multipatch_host(Patch5::Idx12(7, 2)), 5.0, 1e-14);
-    EXPECT_NEAR(field7_from_multipatch_host(Patch7::Idx12(2, 6)), 7.0, 1e-14);
+    EXPECT_NEAR(field_p3_from_multipatch_host(Patch3::Idx12(4, 5)), 3.0, 1e-14);
+    EXPECT_NEAR(field_p5_from_multipatch_host(Patch5::Idx12(7, 2)), 5.0, 1e-14);
+    EXPECT_NEAR(field_p7_from_multipatch_host(Patch7::Idx12(2, 6)), 7.0, 1e-14);
 }
 
 TEST(MultipatchFieldMorePatches, Subpatches)
@@ -167,33 +170,32 @@ TEST(MultipatchFieldMorePatches, SubpatchesField)
             Patch7::IdxRange1(Patch7::Idx1(0), x7_size),
             Patch7::IdxRange2(Patch7::Idx2(0), y7_size));
 
-    MultipatchType<IdxRangeOnPatch, Patch3, Patch5, Patch7>
-            idx_ranges(index_range_xy3, index_range_xy5, index_range_xy7);
-    MultipatchFieldMem<DFieldMemOnPatch, Patch3, Patch5, Patch7> fields_alloc(idx_ranges);
-    MultipatchField<DFieldOnPatch, Patch3, Patch5, Patch7> fields(fields_alloc);
+    MultipatchIdxRange_P357 idx_ranges(index_range_xy3, index_range_xy5, index_range_xy7);
+    MultipatchDFieldMem<MultipatchIdxRange_P357> fields_alloc(idx_ranges);
+    MultipatchDField<MultipatchIdxRange_P357> fields(fields_alloc);
 
-    MultipatchField<DFieldOnPatch, Patch3, Patch7> subset_fields(fields);
+    MultipatchDField<MultipatchIdxRange_P37> subset_fields(fields);
 
     // Set the value of field on patch k to constant k.
     ddc::parallel_fill(Kokkos::DefaultExecutionSpace(), fields.template get<Patch3>(), 3.0);
     ddc::parallel_fill(Kokkos::DefaultExecutionSpace(), fields.template get<Patch7>(), 7.0);
 
-    auto field3_from_multipatch_host = ddc::create_mirror_and_copy(fields.template get<Patch3>());
-    auto field7_from_multipatch_host = ddc::create_mirror_and_copy(fields.template get<Patch7>());
-    auto field3_from_subset_multipatch_host
+    auto field_p3_from_multipatch_host = ddc::create_mirror_and_copy(fields.template get<Patch3>());
+    auto field_p7_from_multipatch_host = ddc::create_mirror_and_copy(fields.template get<Patch7>());
+    auto field_p3_from_subset_multipatch_host
             = ddc::create_mirror_and_copy(subset_fields.template get<Patch3>());
-    auto field7_from_subset_multipatch_host
+    auto field_p7_from_subset_multipatch_host
             = ddc::create_mirror_and_copy(subset_fields.template get<Patch7>());
 
-    Patch3::Idx12 idx_3(4, 5);
-    Patch7::Idx12 idx_7(2, 6);
+    Patch3::Idx12 idx_p3(4, 5);
+    Patch7::Idx12 idx_p7(2, 6);
 
     EXPECT_NEAR(
-            field3_from_multipatch_host(idx_3),
-            field3_from_subset_multipatch_host(idx_3),
+            field_p3_from_multipatch_host(idx_p3),
+            field_p3_from_subset_multipatch_host(idx_p3),
             1e-14);
     EXPECT_NEAR(
-            field7_from_multipatch_host(idx_7),
-            field7_from_subset_multipatch_host(idx_7),
+            field_p7_from_multipatch_host(idx_p7),
+            field_p7_from_subset_multipatch_host(idx_p7),
             1e-14);
 }
