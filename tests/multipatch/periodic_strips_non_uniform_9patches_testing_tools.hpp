@@ -102,7 +102,7 @@ using MultipatchIdxRange = MultipatchType<
         Patch7,
         Patch8,
         Patch9>;
-        
+
 using MultipatchIdxRangeBS = MultipatchType<
         IdxRangeBSOnPatch,
         Patch1,
@@ -114,7 +114,7 @@ using MultipatchIdxRangeBS = MultipatchType<
         Patch7,
         Patch8,
         Patch9>;
-        
+
 
 using MPDerivFieldMem = MultipatchFieldMemOf<
         DerivFieldMemOnPatch_host,
