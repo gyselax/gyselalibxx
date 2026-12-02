@@ -53,15 +53,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `InterpolationEvaluator2DCollection::operator()` and `InterpolationEvaluator2DCollection::deriv()` overloads which evaluate the interpolations on meshes at the default coordinates, i.e. the coordinates of the grid points on which the values are defined.
 - Add tolerance to `OnionPatchLocator` near domain boundary.
 - Add an `OnionPatchLocator::operator()` overload taking a logical `Coord<R, Theta>` which locates the patch without round trip through the physical domain.
-- Add multipatch aliases templated like their non-multipatch equivalents:
-  - `MultipatchField`
   - `MultipatchDField`
   - `MultipatchConstField`
   - `MultipatchDConstField`
   - `MultipatchFieldMem`
   - `MultipatchDFieldMem`
-  - `MultipatchVectorField`
-  - `MultipatchDVectorField`
   - `MultipatchVectorConstField`
   - `MultipatchDVectorConstField`
   - `MultipatchVectorFieldMem`
@@ -74,6 +70,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `MultipatchDDerivFieldMem`
 - Add `IdxRangeDerivOnPatch` alias describing the index range on which a `DerivField` is defined on a patch.
 - Add `IdxRangeDeriv1Grid2OnPatch`, `IdxRangeGrid1Deriv2OnPatch` and `IdxRangeDeriv12OnPatch` aliases describing the index ranges of the derivatives on a patch.
+- Add `MultipatchSplineBuilder2D` that computes the interface derivatives and build the splines.
+- Add a `is_deriv_calculator_v<T>` to identify if the `T` computes the interface derivatives.
 
 ### Fixed
 
