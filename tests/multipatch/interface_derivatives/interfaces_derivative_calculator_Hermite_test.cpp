@@ -148,16 +148,17 @@ using SplineRThetagBuilderDerivField = SplineBuilderDerivField2D<
         ddc::SplineBuilderClosure::HERMITE,
         ddc::SplineBuilderClosure::HERMITE>;
 
-using SplineRThetagEvaluator = ddc::SplineEvaluatorND<
+using SplineRThetagEvaluator = ddc::SplineEvaluator2D<
         HostExecSpace,
         typename HostExecSpace::memory_space,
-        ddc::TypeSeq<BSplinesXg, BSplinesYg>,
-        ddc::TypeSeq<GridXg, GridYg>,
-        ddc::TypeSeq<
-                ddc::ConstantExtrapolationRule<Xg>,
-                ddc::ConstantExtrapolationRule<Xg>,
-                ddc::ConstantExtrapolationRule<Yg>,
-                ddc::ConstantExtrapolationRule<Yg>>>;
+        BSplinesXg,
+        BSplinesYg,
+        GridXg,
+        GridYg,
+        ddc::ConstantExtrapolationRule<Xg>,
+        ddc::ConstantExtrapolationRule<Xg>,
+        ddc::ConstantExtrapolationRule<Yg>,
+        ddc::ConstantExtrapolationRule<Yg>>;
 
 // INTERFACES ------------------------------------------------------------------------------------
 using NorthInterface1 = Interface<OutsideEdge, NorthEdge<1>, true>;
