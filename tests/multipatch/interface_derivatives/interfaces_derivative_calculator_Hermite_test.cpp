@@ -148,17 +148,16 @@ using SplineRThetagBuilderDerivField = SplineBuilderDerivField2D<
         ddc::SplineBuilderClosure::HERMITE,
         ddc::SplineBuilderClosure::HERMITE>;
 
-using SplineRThetagEvaluator = ddc::SplineEvaluator2D<
+using SplineRThetagEvaluator = ddc::SplineEvaluatorND<
         HostExecSpace,
         typename HostExecSpace::memory_space,
-        BSplinesXg,
-        BSplinesYg,
-        GridXg,
-        GridYg,
-        ddc::ConstantExtrapolationRule<Xg>,
-        ddc::ConstantExtrapolationRule<Xg>,
-        ddc::ConstantExtrapolationRule<Yg>,
-        ddc::ConstantExtrapolationRule<Yg>>;
+        ddc::TypeSeq<BSplinesXg, BSplinesYg>,
+        ddc::TypeSeq<GridXg, GridYg>,
+        ddc::TypeSeq<
+                ddc::ConstantExtrapolationRule<Xg>,
+                ddc::ConstantExtrapolationRule<Xg>,
+                ddc::ConstantExtrapolationRule<Yg>,
+                ddc::ConstantExtrapolationRule<Yg>>>;
 
 // INTERFACES ------------------------------------------------------------------------------------
 using NorthInterface1 = Interface<OutsideEdge, NorthEdge<1>, true>;
@@ -628,9 +627,10 @@ TYPED_TEST(InterfacesDerivativeCalculatorHermiteFixture, CheckForHermiteBc)
             deriv_calculator(idx_ranges, deriv_coeffs_2_3, deriv_coeffs_1_2);
 
     // Instantiate DerivField ====================================================================
-    MultipatchFieldMemOf<DerivFieldMemOnPatch_host, Patch1, Patch2, Patch3>
+    using MultipatchIdxRangeDeriv = MultipatchType<IdxRangeDerivOnPatch, Patch1, Patch2, Patch3>;
+    MultipatchDDerivFieldMem<MultipatchIdxRangeDeriv, 1, Kokkos::HostSpace>
             functions_and_derivs_alloc(idx_ranges);
-    MultipatchFieldOf<DerivFieldOnPatch_host, Patch1, Patch2, Patch3> functions_and_derivs(
+    MultipatchDDerivField<MultipatchIdxRangeDeriv, Kokkos::HostSpace> functions_and_derivs(
             functions_and_derivs_alloc);
 
     // Instantiate the global function.

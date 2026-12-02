@@ -117,9 +117,8 @@ using MultipatchIdxRangeBS = MultipatchType<
         Patch8,
         Patch9>;
 
-
-using MPDerivFieldMem = MultipatchFieldMemOf<
-        DerivFieldMemOnPatch_host,
+using MultipatchIdxRangeDeriv = MultipatchType<
+        IdxRangeDerivOnPatch,
         Patch1,
         Patch2,
         Patch3,
@@ -130,17 +129,8 @@ using MPDerivFieldMem = MultipatchFieldMemOf<
         Patch8,
         Patch9>;
 
-using MPDerivField = MultipatchFieldOf<
-        DerivFieldOnPatch_host,
-        Patch1,
-        Patch2,
-        Patch3,
-        Patch4,
-        Patch5,
-        Patch6,
-        Patch7,
-        Patch8,
-        Patch9>;
+using MPDerivFieldMem = MultipatchDDerivFieldMem<MultipatchIdxRangeDeriv, 1, Kokkos::HostSpace>;
+using MPDerivField = MultipatchDDerivField<MultipatchIdxRangeDeriv, Kokkos::HostSpace>;
 
 // Operators on the equivalent global spline.
 using GlobalSplineInterpolator = SplineInterpolator<
