@@ -141,7 +141,7 @@ template <class P, class CoordTransformType>
 void check_spline(
         std::vector<double>& random_values_x,
         std::vector<double>& random_values_y,
-        SplineCoeffOnPatch_2D<P> const& spline_l,
+        DField<typename P::IdxRangeBS> const& spline_l,
         host_t<DField<IdxRange<BSplinesXg, BSplinesYg>>> const& spline_g,
         LocalSplineEvaluator<P> const& evaluator_l,
         GlobalSplineEvaluator const& evaluator_g,
@@ -172,7 +172,7 @@ template <class... Patches, class CoordTransformTuple, class SplineEvaluatorPatc
 void check_all_splines(
         std::vector<double>& random_values_x,
         std::vector<double>& random_values_y,
-        MultipatchField<SplineCoeffOnPatch_2D, Patches...> const& splines_l,
+        MultipatchDField<MultipatchIdxRangeBS> const& splines_l,
         host_t<DField<IdxRange<BSplinesXg, BSplinesYg>>> const& spline_g,
         SplineEvaluatorPatchTuple const& evaluators_l,
         GlobalSplineEvaluator const& evaluator_g,
@@ -352,30 +352,9 @@ TEST_F(MultipatchSplineBuilder2DTest, DerivFieldTypeTest)
                     deriv_calculator_369);
 
 
-    MultipatchFieldMem<
-            SplineCoeffMemOnPatch_2D,
-            Patch1,
-            Patch2,
-            Patch3,
-            Patch4,
-            Patch5,
-            Patch6,
-            Patch7,
-            Patch8,
-            Patch9>
-            splines_alloc(builders.batched_basis_idx_ranges(this->idx_ranges));
-    MultipatchField<
-            SplineCoeffOnPatch_2D,
-            Patch1,
-            Patch2,
-            Patch3,
-            Patch4,
-            Patch5,
-            Patch6,
-            Patch7,
-            Patch8,
-            Patch9>
-            splines(splines_alloc);
+    MultipatchDFieldMem<MultipatchIdxRangeBS> splines_alloc(
+            builders.batched_basis_idx_ranges(this->idx_ranges));
+    MultipatchDField<MultipatchIdxRangeBS> splines(splines_alloc);
 
     builders(splines, functions_and_derivs);
 

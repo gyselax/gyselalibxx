@@ -250,7 +250,7 @@ private:
                     typename P::Grid2>,
             memory_space>;
 
-    using MultipatchDerivField = MultipatchField<DerivFieldOnPatch, Patches...>;
+    using MultipatchDerivField = MultipatchFieldOf<DerivFieldOnPatch, Patches...>;
 
     using MultipatchIdxRangeBS = typename SplineBuilderCollection::coeff_idx_range_type;
 
