@@ -625,10 +625,24 @@ or a <code>MultipatchVectorFieldMem</code>. These are templated in the same way 
 MultipatchDVectorField&lt;MultipatchIdxRange, VectorIndexSet&lt;R, Theta&gt;&gt; vec_fields(vec_fields_alloc);
 MultipatchDField&lt;MultipatchIdxRange&gt; vec_fields_r = ddcHelper::get&lt;R&gt;(vec_fields);
 </code></pre>
-<p>Other objects (e.g. <code>DerivField</code>, or vector fields whose components differ from one patch to
-another) are stored with <code>MultipatchFieldOf</code> and <code>MultipatchFieldMemOf</code>. These are templated on a
-type template which gives the type stored on each patch, e.g.
-<code>MultipatchFieldOf&lt;DerivFieldOnPatch, Patch1, Patch2&gt;</code>.</p>
+<p>Fields with derivatives are stored in a <code>MultipatchDerivField</code> or a <code>MultipatchDerivFieldMem</code>.
+These are templated in the same way as <code>DerivField</code> and <code>DerivFieldMem</code>. As for <code>DerivField</code>, the
+index ranges include the derivative dimensions (see <code>IdxRangeDerivOnPatch</code>). The memory can be
+allocated from the physical index ranges, in which case the derivatives are defined on the
+boundaries of each patch:</p>
+<pre><code class="language-cpp">using MultipatchIdxRangeDeriv = MultipatchType&lt;IdxRangeDerivOnPatch, Patch1, Patch2&gt;;
+
+MultipatchDDerivFieldMem&lt;MultipatchIdxRangeDeriv, 1&gt; functions_and_derivs_alloc(idx_ranges);
+MultipatchDDerivField&lt;MultipatchIdxRangeDeriv&gt; functions_and_derivs(functions_and_derivs_alloc);
+</code></pre>
+<p>Other objects (e.g. vector fields whose components differ from one patch to another) are stored
+with <code>MultipatchFieldOf</code> and <code>MultipatchFieldMemOf</code>. These are templated on a type template which
+gives the type stored on each patch, e.g. <code>MultipatchFieldOf&lt;DerivFieldOnPatch, Patch1, Patch2&gt;</code>.
+They are also needed where a type template is expected, e.g. the <code>ValuesOnPatch</code> template
+parameter of <code>MultipatchSplineEvaluator2D</code>.</p>
+<p>All these aliases describe the same <code>detail::MultipatchField</code> and <code>detail::MultipatchFieldMem</code>
+classes. A function which needs to know the patches can therefore deduce them from a
+<code>detail::MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;, TypeSeqInternalTypes&gt;</code> parameter.</p>
 <h3 id="types">Types</h3>
 <p>In <code>types.hpp</code> file different aliases are defined to use with <code>MultipatchType</code> and <code>MultipatchFieldOf</code>:</p>
 <ul>
@@ -637,14 +651,12 @@ type template which gives the type stored on each patch, e.g.
 <li>To store indices and index ranges:</li>
 <li>2D: <code>IdxRangeOnPatch</code> and <code>IdxRangeBSOnPatch</code> (B-splines);</li>
 <li>1D on first dimension: <code>IdxRange1OnPatch</code> and <code>Idx1OnPatch</code>;</li>
-<li>Index range slices: <code>IdxRange1SliceOnPatch</code> and <code>IdxRange2SliceOnPatch</code>.</li>
+<li>Index range slices: <code>IdxRange1SliceOnPatch</code> and <code>IdxRange2SliceOnPatch</code>;</li>
+<li>Index range of a field with derivatives, on (dx, x, dy, y): <code>IdxRangeDerivOnPatch</code>;</li>
+<li>Index ranges of derivatives: <code>IdxRangeDeriv1Grid2OnPatch</code> on (dx, y), <code>IdxRangeGrid1Deriv2OnPatch</code>
+    on (x, dy) and <code>IdxRangeDeriv12OnPatch</code> on (dx, dy).</li>
 <li>To store the spline grids: <code>BSplines1OnPatch</code> and <code>BSplines2OnPatch</code>.</li>
-<li>To store derivatives:</li>
-<li><span class="arithmatex">\(\partial_^{(i)} f(x, y_j)\)</span>: <code>ConstDeriv1_OnPatch_2D</code></li>
-<li><span class="arithmatex">\(\partial_^{(i)} f(x_j, y)\)</span>: <code>ConstDeriv2_OnPatch_2D</code></li>
-<li><span class="arithmatex">\(\partial_^{(i)} \partial_y^{(j)} f(x, y)\)</span>: <code>ConstDeriv12_OnPatch_2D</code></li>
-<li>To store fields with derivatives: <code>DerivFieldMemOnPatch</code>, <code>DerivFieldOnPatch</code> and
-  <code>DerivConstFieldOnPatch</code> (and their <code>_host</code> versions).</li>
+<li>To store fields with derivatives: <code>DerivFieldOnPatch</code>.</li>
 </ul></div>
               
             </div>

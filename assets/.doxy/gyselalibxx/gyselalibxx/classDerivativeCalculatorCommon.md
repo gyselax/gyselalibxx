@@ -35,9 +35,10 @@ Inherited by the following classes: [InterfacesDerivativeCalculator](classInterf
 
 | Type | Name |
 | ---: | :--- |
-| typedef MultipatchFieldOfFromSeq&lt; DerivConstFieldOnPatch\_host, relevant\_patches &gt; | [**MultipatchDerivConstField\_host**](#typedef-multipatchderivconstfield_host)  <br>_Type containing a DerivConstField per patch defined on CPU._  |
-| typedef MultipatchFieldOfFromSeq&lt; DerivFieldOnPatch\_host, relevant\_patches &gt; | [**MultipatchDerivField\_host**](#typedef-multipatchderivfield_host)  <br>_Type containing a_ [_**DerivField**_](classDerivField.md) _per patch defined on CPU._ |
+| typedef MultipatchDDerivConstField&lt; [**MultipatchIdxRangeDeriv**](classDerivativeCalculatorCommon.md#typedef-multipatchidxrangederiv), Kokkos::HostSpace &gt; | [**MultipatchDerivConstField\_host**](#typedef-multipatchderivconstfield_host)  <br>_Type containing a DerivConstField per patch defined on CPU._  |
+| typedef MultipatchDDerivField&lt; [**MultipatchIdxRangeDeriv**](classDerivativeCalculatorCommon.md#typedef-multipatchidxrangederiv), Kokkos::HostSpace &gt; | [**MultipatchDerivField\_host**](#typedef-multipatchderivfield_host)  <br>_Type containing a_ [_**DerivField**_](classDerivField.md) _per patch defined on CPU._ |
 | typedef MultipatchTypeFromSeq&lt; IdxRangeOnPatch, relevant\_patches &gt; | [**MultipatchIdxRange**](#typedef-multipatchidxrange)  <br>_Type of the set of index ranges used in the operator._  |
+| typedef MultipatchTypeFromSeq&lt; IdxRangeDerivOnPatch, relevant\_patches &gt; | [**MultipatchIdxRangeDeriv**](#typedef-multipatchidxrangederiv)  <br>_Type of the set of index ranges (including the derivative dimensions) of the DerivFields._  |
 | typedef ddc::Deriv&lt; std::conditional\_t&lt; std::is\_same\_v&lt; typename patch\_direction::Grid1, [**grid\_direction**](classDerivativeCalculatorCommon.md#typedef-grid_direction) &gt;, typename patch\_direction::Dim2, typename patch\_direction::Dim1 &gt; &gt; | [**deriv\_par\_dim**](#typedef-deriv_par_dim)  <br>_Derivative dimension of the direction patch parallel to the mesh line._  |
 | typedef ddc::Deriv&lt; typename Grid1D::continuous\_dimension\_type &gt; | [**deriv\_perp\_dim**](#typedef-deriv_perp_dim)  <br>_Derivative dimension of the direction patch perpendicular to the mesh line._  |
 | typedef Grid1D | [**grid\_direction**](#typedef-grid_direction)  <br>_Grid 1D given to the class indicating the direction of the mesh line along which the derivatives are computed._  |
@@ -173,7 +174,7 @@ Inherited by the following classes: [InterfacesDerivativeCalculator](classInterf
 
 _Type containing a DerivConstField per patch defined on CPU._ 
 ```C++
-using DerivativeCalculatorCommon< Connectivity, Grid1D >::MultipatchDerivConstField_host =  MultipatchFieldOfFromSeq<DerivConstFieldOnPatch_host, relevant_patches>;
+using DerivativeCalculatorCommon< Connectivity, Grid1D >::MultipatchDerivConstField_host =  MultipatchDDerivConstField<MultipatchIdxRangeDeriv, Kokkos::HostSpace>;
 ```
 
 
@@ -187,7 +188,7 @@ using DerivativeCalculatorCommon< Connectivity, Grid1D >::MultipatchDerivConstFi
 
 _Type containing a_ [_**DerivField**_](classDerivField.md) _per patch defined on CPU._
 ```C++
-using DerivativeCalculatorCommon< Connectivity, Grid1D >::MultipatchDerivField_host =  MultipatchFieldOfFromSeq<DerivFieldOnPatch_host, relevant_patches>;
+using DerivativeCalculatorCommon< Connectivity, Grid1D >::MultipatchDerivField_host =  MultipatchDDerivField<MultipatchIdxRangeDeriv, Kokkos::HostSpace>;
 ```
 
 
@@ -202,6 +203,20 @@ using DerivativeCalculatorCommon< Connectivity, Grid1D >::MultipatchDerivField_h
 _Type of the set of index ranges used in the operator._ 
 ```C++
 using DerivativeCalculatorCommon< Connectivity, Grid1D >::MultipatchIdxRange =  MultipatchTypeFromSeq<IdxRangeOnPatch, relevant_patches>;
+```
+
+
+
+
+<hr>
+
+
+
+### typedef MultipatchIdxRangeDeriv 
+
+_Type of the set of index ranges (including the derivative dimensions) of the DerivFields._ 
+```C++
+using DerivativeCalculatorCommon< Connectivity, Grid1D >::MultipatchIdxRangeDeriv =  MultipatchTypeFromSeq<IdxRangeDerivOnPatch, relevant_patches>;
 ```
 
 

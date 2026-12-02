@@ -734,14 +734,8 @@ private:
             ddc::Deriv&lt;typename Patch::Dim2&gt;&gt;;
 
     template &lt;class Patch&gt;
-    using DerivConstFieldOnPatch = DerivConstField&lt;
-            data_type,
-            IdxRange&lt;
-                    ddc::Deriv&lt;typename Patch::Dim1&gt;,
-                    typename Patch::Grid1,
-                    ddc::Deriv&lt;typename Patch::Dim2&gt;,
-                    typename Patch::Grid2&gt;,
-            memory_space&gt;;
+    using DerivConstFieldOnPatch
+            = DerivConstField&lt;data_type, IdxRangeDerivOnPatch&lt;Patch&gt;, memory_space&gt;;
 
     template &lt;class Patch&gt;
     using IdxRangeInterpolationOnPatch = typename Traits&lt;Patch&gt;::interpolation_idx_range_type;
@@ -770,7 +764,10 @@ private:
                     Patches,
                     typename MultipatchValues::template TypeOnPatch&lt;Patches&gt;&gt;...&gt;&gt;;
 
-    using MultipatchDerivField = MultipatchFieldOf&lt;DerivConstFieldOnPatch, Patches...&gt;;
+    using MultipatchDerivField = MultipatchDerivConstField&lt;
+            data_type,
+            MultipatchType&lt;IdxRangeDerivOnPatch, Patches...&gt;,
+            memory_space&gt;;
 
     template &lt;class MultipatchIdxRangeBatched&gt;
     using MultipatchIdxRangeBatchedBasis = detail::MultipatchType&lt;

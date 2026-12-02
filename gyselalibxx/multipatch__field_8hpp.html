@@ -585,6 +585,7 @@
 <p><a href="files.html"><strong>FileList</strong></a> <strong>&gt;</strong> <a href="dir_2cbcac1ff0802c0a6551cceb4db325f2.html"><strong>data_types</strong></a> <strong>&gt;</strong> <a href="multipatch__field_8hpp.html"><strong>multipatch_field.hpp</strong></a></p>
 <p><a href="multipatch__field_8hpp_source.html">Go to the source code of this file</a></p>
 <ul>
+<li><code>#include "derivative_field.hpp"</code></li>
 <li><code>#include "multipatch_type.hpp"</code></li>
 <li><code>#include "patch.hpp"</code></li>
 <li><code>#include "vector_field.hpp"</code></li>
@@ -622,6 +623,14 @@
 <td style="text-align: left;"><a href="#typedef-multipatchdconstfield"><strong>MultipatchDConstField</strong></a>  <br><em>A class to store a constant Field of doubles on each patch. See MultipatchField.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">typedef MultipatchDerivConstField&lt; double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;</td>
+<td style="text-align: left;"><a href="#typedef-multipatchdderivconstfield"><strong>MultipatchDDerivConstField</strong></a>  <br><em>A class to store a constant</em> <a href="classDerivField.html"><em><strong>DerivField</strong></em></a> <em>of doubles on each patch. See MultipatchDerivField.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef MultipatchDerivField&lt; double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;</td>
+<td style="text-align: left;"><a href="#typedef-multipatchdderivfield"><strong>MultipatchDDerivField</strong></a>  <br><em>A class to store a</em> <a href="classDerivField.html"><em><strong>DerivField</strong></em></a> <em>of doubles on each patch. See MultipatchDerivField.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">typedef MultipatchField&lt; double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;</td>
 <td style="text-align: left;"><a href="#typedef-multipatchdfield"><strong>MultipatchDField</strong></a>  <br><em>A class to store a Field of doubles on each patch. See MultipatchField.</em></td>
 </tr>
@@ -632,6 +641,14 @@
 <tr>
 <td style="text-align: right;">typedef MultipatchVectorField&lt; double, MultipatchIdxRange, VectorIndexSetType, MemorySpace, LayoutStridedPolicy &gt;</td>
 <td style="text-align: left;"><a href="#typedef-multipatchdvectorfield"><strong>MultipatchDVectorField</strong></a>  <br><em>A class to store a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>of doubles on each patch. See MultipatchVectorField.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef MultipatchDerivField&lt; ElementType const, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;</td>
+<td style="text-align: left;"><a href="#typedef-multipatchderivconstfield"><strong>MultipatchDerivConstField</strong></a>  <br><em>A class to store a constant</em> <a href="classDerivField.html"><em><strong>DerivField</strong></em></a> <em>on each patch. See MultipatchDerivField.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef typename detail::MultipatchDerivFieldFromIdxRange&lt; ElementType, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;::type</td>
+<td style="text-align: left;"><a href="#typedef-multipatchderivfield"><strong>MultipatchDerivField</strong></a>  <br><em>A class to store a</em> <a href="classDerivField.html"><em><strong>DerivField</strong></em></a> <em>on each patch.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">typedef typename detail::MultipatchFieldFromIdxRange&lt; ElementType, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;::type</td>
@@ -700,6 +717,30 @@
 </ul>
 <hr>
 
+<h3 id="typedef-multipatchdderivconstfield">typedef MultipatchDDerivConstField</h3>
+<p><em>A class to store a constant</em> <a href="classDerivField.html"><em><strong>DerivField</strong></em></a> <em>of doubles on each patch. See MultipatchDerivField.</em></p>
+<pre><code class="language-C++">using MultipatchDDerivConstField =  MultipatchDerivConstField&lt;double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy&gt;;
+</code></pre>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range (including the derivative dimensions) on which the <a href="classDerivField.html"><strong>DerivField</strong></a> is defined on each patch. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
+<li><code>LayoutStridedPolicy</code> The layout of the data in memory. </li>
+</ul>
+<hr>
+
+<h3 id="typedef-multipatchdderivfield">typedef MultipatchDDerivField</h3>
+<p><em>A class to store a</em> <a href="classDerivField.html"><em><strong>DerivField</strong></em></a> <em>of doubles on each patch. See MultipatchDerivField.</em></p>
+<pre><code class="language-C++">using MultipatchDDerivField =  MultipatchDerivField&lt;double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy&gt;;
+</code></pre>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range (including the derivative dimensions) on which the <a href="classDerivField.html"><strong>DerivField</strong></a> is defined on each patch. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
+<li><code>LayoutStridedPolicy</code> The layout of the data in memory. </li>
+</ul>
+<hr>
+
 <h3 id="typedef-multipatchdfield">typedef MultipatchDField</h3>
 <p><em>A class to store a Field of doubles on each patch. See MultipatchField.</em> </p>
 <pre><code class="language-C++">using MultipatchDField =  MultipatchField&lt;double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy&gt;;
@@ -748,6 +789,41 @@
 </ul>
 <hr>
 
+<h3 id="typedef-multipatchderivconstfield">typedef MultipatchDerivConstField</h3>
+<p><em>A class to store a constant</em> <a href="classDerivField.html"><em><strong>DerivField</strong></em></a> <em>on each patch. See MultipatchDerivField.</em></p>
+<pre><code class="language-C++">using MultipatchDerivConstField =  MultipatchDerivField&lt;
+        ElementType const,
+        MultipatchIdxRange,
+        MemorySpace,
+        LayoutStridedPolicy&gt;;
+</code></pre>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>ElementType</code> The type of the elements inside the fields. </li>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range (including the derivative dimensions) on which the <a href="classDerivField.html"><strong>DerivField</strong></a> is defined on each patch. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
+<li><code>LayoutStridedPolicy</code> The layout of the data in memory. </li>
+</ul>
+<hr>
+
+<h3 id="typedef-multipatchderivfield">typedef MultipatchDerivField</h3>
+<p><em>A class to store a</em> <a href="classDerivField.html"><em><strong>DerivField</strong></em></a> <em>on each patch.</em></p>
+<pre><code class="language-C++">using MultipatchDerivField =  typename detail::MultipatchDerivFieldFromIdxRange&lt;
+        ElementType,
+        MultipatchIdxRange,
+        MemorySpace,
+        LayoutStridedPolicy&gt;::type;
+</code></pre>
+<p>This alias is templated in the same way as <a href="classDerivField.html"><strong>DerivField</strong></a>, with the index range replaced by a MultipatchType of index ranges. As for <a href="classDerivField.html"><strong>DerivField</strong></a>, these index ranges include the derivative dimensions (e.g. <code>MultipatchType&lt;IdxRangeDerivOnPatch, Patches...&gt;</code>). The resulting type is the same as <code>MultipatchFieldOf&lt;T, Patches...&gt;</code> where <code>T&lt; Patch &gt; = DerivField &lt;ElementType, IdxRangeDerivOnPatch&lt; Patch &gt;, MemorySpace, LayoutStridedPolicy&gt;</code>.</p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>ElementType</code> The type of the elements inside the fields. </li>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range (including the derivative dimensions) on which the <a href="classDerivField.html"><strong>DerivField</strong></a> is defined on each patch. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
+<li><code>LayoutStridedPolicy</code> The layout of the data in memory. </li>
+</ul>
+<hr>
+
 <h3 id="typedef-multipatchfield">typedef MultipatchField</h3>
 <p><em>A class to store a Field on each patch.</em> </p>
 <pre><code class="language-C++">using MultipatchField =  typename detail::MultipatchFieldFromIdxRange&lt;
@@ -757,7 +833,7 @@
         LayoutStridedPolicy&gt;::type;
 </code></pre>
 <p>This alias is templated in the same way as Field, with the index range replaced by a MultipatchType of index ranges (e.g. <code>MultipatchType&lt;IdxRangeOnPatch, Patches...&gt;</code>). The resulting type is the same as <code>MultipatchFieldOf&lt;T, Patches...&gt;</code> where <code>T&lt; Patch &gt; = Field&lt;ElementType, IdxRangeOnPatch&lt; Patch &gt;, MemorySpace, LayoutStridedPolicy&gt;</code>.</p>
-<p>VectorFields should be stored using MultipatchVectorField. Other fields which are not plain Fields (e.g. <a href="classDerivField.html"><strong>DerivField</strong></a>) should be stored using MultipatchFieldOf.</p>
+<p>VectorFields should be stored using MultipatchVectorField and DerivFields should be stored using MultipatchDerivField.</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>ElementType</code> The type of the elements inside the fields. </li>

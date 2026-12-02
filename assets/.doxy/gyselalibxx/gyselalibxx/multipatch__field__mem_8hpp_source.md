@@ -11,6 +11,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 
+#include "derivative_field_mem.hpp"
 #include "multipatch_field.hpp"
 #include "multipatch_type.hpp"
 #include "vector_field_mem.hpp"
@@ -213,6 +214,44 @@ template <
         class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space>
 using MultipatchDVectorFieldMem
         = MultipatchVectorFieldMem<double, MultipatchIdxRange, VectorIndexSetType, MemorySpace>;
+
+namespace detail {
+
+template <class ElementType, class MultipatchIdxRange, int NDerivs, class MemorySpace>
+struct MultipatchDerivFieldMemFromIdxRange;
+
+template <class ElementType, class... Patches, class... IdxRanges, int NDerivs, class MemorySpace>
+struct MultipatchDerivFieldMemFromIdxRange<
+        ElementType,
+        MultipatchType<ddc::TypeSeq<Patches...>, ddc::TypeSeq<IdxRanges...>>,
+        NDerivs,
+        MemorySpace>
+{
+    static_assert(
+            (ddc::is_discrete_domain_v<IdxRanges> && ...),
+            "The MultipatchType must contain an index range on each patch.");
+    using type = MultipatchFieldMem<
+            ddc::TypeSeq<Patches...>,
+            ddc::TypeSeq<DerivFieldMem<ElementType, IdxRanges, NDerivs, MemorySpace>...>>;
+};
+
+} // namespace detail
+
+template <
+        class ElementType,
+        class MultipatchIdxRange,
+        int NDerivs,
+        class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space>
+using MultipatchDerivFieldMem = typename detail::
+        MultipatchDerivFieldMemFromIdxRange<ElementType, MultipatchIdxRange, NDerivs, MemorySpace>::
+                type;
+
+template <
+        class MultipatchIdxRange,
+        int NDerivs,
+        class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space>
+using MultipatchDDerivFieldMem
+        = MultipatchDerivFieldMem<double, MultipatchIdxRange, NDerivs, MemorySpace>;
 ```
 
 

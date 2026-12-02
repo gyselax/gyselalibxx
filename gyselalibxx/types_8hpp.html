@@ -612,18 +612,6 @@
 <td style="text-align: left;"><a href="#typedef-bsplines2onpatch"><strong>BSplines2OnPatch</strong></a>  <br><em>The BSplines dimension on the second of the</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s logical dimensions.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">typedef DConstField&lt; IdxRange&lt; ddc::Deriv&lt; typename Patch::Dim1 &gt;, ddc::Deriv&lt; typename Patch::Dim2 &gt; &gt; &gt;</td>
-<td style="text-align: left;"><a href="#typedef-constderiv12_onpatch_2d"><strong>ConstDeriv12_OnPatch_2D</strong></a>  <br><em>A constant field of the derivatives</em> <span class="arithmatex">\(\partial_1^(n)\partial_2^(m) f(x)\)</span> <em>defined on the index ranges of valid n and m.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">typedef DConstField&lt; IdxRange&lt; ddc::Deriv&lt; typename Patch::Dim1 &gt;, typename Patch::Grid2 &gt; &gt;</td>
-<td style="text-align: left;"><a href="#typedef-constderiv1_onpatch_2d"><strong>ConstDeriv1_OnPatch_2D</strong></a>  <br><em>A constant field of the n-th derivatives in the direction of</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s first logical grid defined on the index range of n and the</em><a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s second logical grid.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">typedef DConstField&lt; IdxRange&lt; typename Patch::Grid1, ddc::Deriv&lt; typename Patch::Dim2 &gt; &gt; &gt;</td>
-<td style="text-align: left;"><a href="#typedef-constderiv2_onpatch_2d"><strong>ConstDeriv2_OnPatch_2D</strong></a>  <br><em>A constant field of the n-th derivatives in the direction of</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s second logical grid defined on the index range of n and the</em><a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s first logical grid.</em></td>
-</tr>
-<tr>
 <td style="text-align: right;">typedef DField&lt; typename Patch::IdxRange12 &gt;</td>
 <td style="text-align: left;"><a href="#typedef-dfieldonpatch"><strong>DFieldOnPatch</strong></a>  <br><em>A Field of doubles defined on the</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s 2D logical domain.</em></td>
 </tr>
@@ -632,28 +620,8 @@
 <td style="text-align: left;"><a href="#typedef-dfieldonpatch_host"><strong>DFieldOnPatch_host</strong></a>  <br><em>A Field of doubles defined on host on the</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s 2D logical domain.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">typedef DerivConstField&lt; double, IdxRange&lt; ddc::Deriv&lt; typename Patch::Dim1 &gt;, typename Patch::Grid1, ddc::Deriv&lt; typename Patch::Dim2 &gt;, typename Patch::Grid2 &gt; &gt;</td>
-<td style="text-align: left;"><a href="#typedef-derivconstfieldonpatch"><strong>DerivConstFieldOnPatch</strong></a>  <br><em>A field with derivatives containing the function values on the 2D grid, and first derivatives on the boundaries of the 2D grid and the cross-derivatives on the corner of the 2D grid for the 2D grid defined on the given</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>. The data are stored on an index range on (dx, x, dy, y) for a grid on (x,y).</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">typedef host_t&lt; DerivConstFieldOnPatch&lt; <a href="structPatch.html"><strong>Patch</strong></a> &gt; &gt;</td>
-<td style="text-align: left;"><a href="#typedef-derivconstfieldonpatch_host"><strong>DerivConstFieldOnPatch_host</strong></a>  <br><em>A field with derivatives containing the function values on the 2D grid, and first derivatives on the boundaries of the 2D grid and the cross-derivatives on the corner of the 2D grid for the 2D grid defined on the given</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>. The data are stored on an index range on (dx, x, dy, y) for a grid on (x,y). Defined on host.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">typedef <a href="classDerivFieldMem.html"><strong>DerivFieldMem</strong></a>&lt; double, IdxRange&lt; ddc::Deriv&lt; typename Patch::Dim1 &gt;, typename Patch::Grid1, ddc::Deriv&lt; typename Patch::Dim2 &gt;, typename Patch::Grid2 &gt;, 1 &gt;</td>
-<td style="text-align: left;"><a href="#typedef-derivfieldmemonpatch"><strong>DerivFieldMemOnPatch</strong></a>  <br><em>A field memory with derivatives containing the function values on the 2D grid, the first derivatives on the boundaries of the 2D grid and the cross-derivatives on the corner of the 2D grid for the 2D grid defined on the given</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>. The data are stored on an index range on (dx, x, dy, y) for a grid on (x,y).</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">typedef host_t&lt; DerivFieldMemOnPatch&lt; <a href="structPatch.html"><strong>Patch</strong></a> &gt; &gt;</td>
-<td style="text-align: left;"><a href="#typedef-derivfieldmemonpatch_host"><strong>DerivFieldMemOnPatch_host</strong></a>  <br><em>A field memory with derivatives containing the function values on the 2D grid, and first derivatives on the boundaries of the 2D grid and the cross-derivatives on the corner of the 2D grid for the 2D grid defined on the given</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>. The data are stored on an index range on (dx, x, dy, y) for a grid on (x,y). Defined on host.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">typedef <a href="classDerivField.html"><strong>DerivField</strong></a>&lt; double, IdxRange&lt; ddc::Deriv&lt; typename Patch::Dim1 &gt;, typename Patch::Grid1, ddc::Deriv&lt; typename Patch::Dim2 &gt;, typename Patch::Grid2 &gt; &gt;</td>
+<td style="text-align: right;">typedef <a href="classDerivField.html"><strong>DerivField</strong></a>&lt; double, IdxRangeDerivOnPatch&lt; <a href="structPatch.html"><strong>Patch</strong></a> &gt; &gt;</td>
 <td style="text-align: left;"><a href="#typedef-derivfieldonpatch"><strong>DerivFieldOnPatch</strong></a>  <br><em>A field with derivatives containing the function values on the 2D grid, and first derivatives on the boundaries of the 2D grid and the cross-derivatives on the corner of the 2D grid for the 2D grid defined on the given</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>. The data are stored on an index range on (dx, x, dy, y) for a grid on (x,y).</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">typedef host_t&lt; DerivFieldOnPatch&lt; <a href="structPatch.html"><strong>Patch</strong></a> &gt; &gt;</td>
-<td style="text-align: left;"><a href="#typedef-derivfieldonpatch_host"><strong>DerivFieldOnPatch_host</strong></a>  <br><em>A field with derivatives containing the function values on the 2D grid, and first derivatives on the boundaries of the 2D grid and the cross-derivatives on the corner of the 2D grid for the 2D grid defined on the given</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>. The data are stored on an index range on (dx, x, dy, y) for a grid on (x,y). Defined on host.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">typedef typename Patch::Grid1</td>
@@ -684,6 +652,22 @@
 <td style="text-align: left;"><a href="#typedef-idxrangebsonpatch"><strong>IdxRangeBSOnPatch</strong></a>  <br><em>An index range over the B-splines on the</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s 2D logical domain.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">typedef IdxRange&lt; ddc::Deriv&lt; typename Patch::Dim1 &gt;, ddc::Deriv&lt; typename Patch::Dim2 &gt; &gt;</td>
+<td style="text-align: left;"><a href="#typedef-idxrangederiv12onpatch"><strong>IdxRangeDeriv12OnPatch</strong></a>  <br><em>An index range over the derivatives along both of the</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s logical dimensions (e.g. for the cross-derivatives).</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef IdxRange&lt; ddc::Deriv&lt; typename Patch::Dim1 &gt;, typename Patch::Grid2 &gt;</td>
+<td style="text-align: left;"><a href="#typedef-idxrangederiv1grid2onpatch"><strong>IdxRangeDeriv1Grid2OnPatch</strong></a>  <br><em>An index range over the derivatives along the</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s first logical dimension and the grid on the</em><a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s second logical dimension.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef IdxRange&lt; ddc::Deriv&lt; typename Patch::Dim1 &gt;, typename Patch::Grid1, ddc::Deriv&lt; typename Patch::Dim2 &gt;, typename Patch::Grid2 &gt;</td>
+<td style="text-align: left;"><a href="#typedef-idxrangederivonpatch"><strong>IdxRangeDerivOnPatch</strong></a>  <br><em>The index range on (dx, x, dy, y) on which a</em> <a href="classDerivField.html"><em><strong>DerivField</strong></em></a> <em>is defined for the grids on the</em><a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s 2D logical domain.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef IdxRange&lt; typename Patch::Grid1, ddc::Deriv&lt; typename Patch::Dim2 &gt; &gt;</td>
+<td style="text-align: left;"><a href="#typedef-idxrangegrid1deriv2onpatch"><strong>IdxRangeGrid1Deriv2OnPatch</strong></a>  <br><em>An index range over the grid on the</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s first logical dimension and the derivatives along the</em><a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s second logical dimension.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">typedef typename Patch::IdxRange12</td>
 <td style="text-align: left;"><a href="#typedef-idxrangeonpatch"><strong>IdxRangeOnPatch</strong></a>  <br><em>An index range over the grids on the</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s 2D logical domain.</em></td>
 </tr>
@@ -702,24 +686,6 @@
 </code></pre>
 <hr>
 
-<h3 id="typedef-constderiv12_onpatch_2d">typedef ConstDeriv12_OnPatch_2D</h3>
-<p><em>A constant field of the derivatives</em> <span class="arithmatex">\(\partial_1^(n)\partial_2^(m) f(x)\)</span> <em>defined on the index ranges of valid n and m.</em></p>
-<pre><code class="language-C++">using ConstDeriv12_OnPatch_2D =  DConstField&lt;IdxRange&lt;ddc::Deriv&lt;typename Patch::Dim1&gt;, ddc::Deriv&lt;typename Patch::Dim2&gt;&gt;&gt;;
-</code></pre>
-<hr>
-
-<h3 id="typedef-constderiv1_onpatch_2d">typedef ConstDeriv1_OnPatch_2D</h3>
-<p><em>A constant field of the n-th derivatives in the direction of</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s first logical grid defined on the index range of n and the</em><a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s second logical grid.</em></p>
-<pre><code class="language-C++">using ConstDeriv1_OnPatch_2D =  DConstField&lt;IdxRange&lt;ddc::Deriv&lt;typename Patch::Dim1&gt;, typename Patch::Grid2&gt;&gt;;
-</code></pre>
-<hr>
-
-<h3 id="typedef-constderiv2_onpatch_2d">typedef ConstDeriv2_OnPatch_2D</h3>
-<p><em>A constant field of the n-th derivatives in the direction of</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s second logical grid defined on the index range of n and the</em><a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s first logical grid.</em></p>
-<pre><code class="language-C++">using ConstDeriv2_OnPatch_2D =  DConstField&lt;IdxRange&lt;typename Patch::Grid1, ddc::Deriv&lt;typename Patch::Dim2&gt;&gt;&gt;;
-</code></pre>
-<hr>
-
 <h3 id="typedef-dfieldonpatch">typedef DFieldOnPatch</h3>
 <p><em>A Field of doubles defined on the</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s 2D logical domain.</em></p>
 <pre><code class="language-C++">using DFieldOnPatch =  DField&lt;typename Patch::IdxRange12&gt;;
@@ -732,58 +698,9 @@
 </code></pre>
 <hr>
 
-<h3 id="typedef-derivconstfieldonpatch">typedef DerivConstFieldOnPatch</h3>
-<p><em>A field with derivatives containing the function values on the 2D grid, and first derivatives on the boundaries of the 2D grid and the cross-derivatives on the corner of the 2D grid for the 2D grid defined on the given</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>. The data are stored on an index range on (dx, x, dy, y) for a grid on (x,y).</em></p>
-<pre><code class="language-C++">using DerivConstFieldOnPatch =  DerivConstField&lt;
-        double,
-        IdxRange&lt;
-                ddc::Deriv&lt;typename Patch::Dim1&gt;,
-                typename Patch::Grid1,
-                ddc::Deriv&lt;typename Patch::Dim2&gt;,
-                typename Patch::Grid2&gt;&gt;;
-</code></pre>
-<hr>
-
-<h3 id="typedef-derivconstfieldonpatch_host">typedef DerivConstFieldOnPatch_host</h3>
-<p><em>A field with derivatives containing the function values on the 2D grid, and first derivatives on the boundaries of the 2D grid and the cross-derivatives on the corner of the 2D grid for the 2D grid defined on the given</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>. The data are stored on an index range on (dx, x, dy, y) for a grid on (x,y). Defined on host.</em></p>
-<pre><code class="language-C++">using DerivConstFieldOnPatch_host =  host_t&lt;DerivConstFieldOnPatch&lt;Patch&gt;&gt;;
-</code></pre>
-<hr>
-
-<h3 id="typedef-derivfieldmemonpatch">typedef DerivFieldMemOnPatch</h3>
-<p><em>A field memory with derivatives containing the function values on the 2D grid, the first derivatives on the boundaries of the 2D grid and the cross-derivatives on the corner of the 2D grid for the 2D grid defined on the given</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>. The data are stored on an index range on (dx, x, dy, y) for a grid on (x,y).</em></p>
-<pre><code class="language-C++">using DerivFieldMemOnPatch =  DerivFieldMem&lt;
-        double,
-        IdxRange&lt;
-                ddc::Deriv&lt;typename Patch::Dim1&gt;,
-                typename Patch::Grid1,
-                ddc::Deriv&lt;typename Patch::Dim2&gt;,
-                typename Patch::Grid2&gt;,
-        1&gt;;
-</code></pre>
-<hr>
-
-<h3 id="typedef-derivfieldmemonpatch_host">typedef DerivFieldMemOnPatch_host</h3>
-<p><em>A field memory with derivatives containing the function values on the 2D grid, and first derivatives on the boundaries of the 2D grid and the cross-derivatives on the corner of the 2D grid for the 2D grid defined on the given</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>. The data are stored on an index range on (dx, x, dy, y) for a grid on (x,y). Defined on host.</em></p>
-<pre><code class="language-C++">using DerivFieldMemOnPatch_host =  host_t&lt;DerivFieldMemOnPatch&lt;Patch&gt;&gt;;
-</code></pre>
-<hr>
-
 <h3 id="typedef-derivfieldonpatch">typedef DerivFieldOnPatch</h3>
 <p><em>A field with derivatives containing the function values on the 2D grid, and first derivatives on the boundaries of the 2D grid and the cross-derivatives on the corner of the 2D grid for the 2D grid defined on the given</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>. The data are stored on an index range on (dx, x, dy, y) for a grid on (x,y).</em></p>
-<pre><code class="language-C++">using DerivFieldOnPatch =  DerivField&lt;
-        double,
-        IdxRange&lt;
-                ddc::Deriv&lt;typename Patch::Dim1&gt;,
-                typename Patch::Grid1,
-                ddc::Deriv&lt;typename Patch::Dim2&gt;,
-                typename Patch::Grid2&gt;&gt;;
-</code></pre>
-<hr>
-
-<h3 id="typedef-derivfieldonpatch_host">typedef DerivFieldOnPatch_host</h3>
-<p><em>A field with derivatives containing the function values on the 2D grid, and first derivatives on the boundaries of the 2D grid and the cross-derivatives on the corner of the 2D grid for the 2D grid defined on the given</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>. The data are stored on an index range on (dx, x, dy, y) for a grid on (x,y). Defined on host.</em></p>
-<pre><code class="language-C++">using DerivFieldOnPatch_host =  host_t&lt;DerivFieldOnPatch&lt;Patch&gt;&gt;;
+<pre><code class="language-C++">using DerivFieldOnPatch =  DerivField&lt;double, IdxRangeDerivOnPatch&lt;Patch&gt;&gt;;
 </code></pre>
 <hr>
 
@@ -826,6 +743,34 @@
 <h3 id="typedef-idxrangebsonpatch">typedef IdxRangeBSOnPatch</h3>
 <p><em>An index range over the B-splines on the</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s 2D logical domain.</em></p>
 <pre><code class="language-C++">using IdxRangeBSOnPatch =  typename Patch::IdxRangeBS12;
+</code></pre>
+<hr>
+
+<h3 id="typedef-idxrangederiv12onpatch">typedef IdxRangeDeriv12OnPatch</h3>
+<p><em>An index range over the derivatives along both of the</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s logical dimensions (e.g. for the cross-derivatives).</em></p>
+<pre><code class="language-C++">using IdxRangeDeriv12OnPatch =  IdxRange&lt;ddc::Deriv&lt;typename Patch::Dim1&gt;, ddc::Deriv&lt;typename Patch::Dim2&gt;&gt;;
+</code></pre>
+<hr>
+
+<h3 id="typedef-idxrangederiv1grid2onpatch">typedef IdxRangeDeriv1Grid2OnPatch</h3>
+<p><em>An index range over the derivatives along the</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s first logical dimension and the grid on the</em><a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s second logical dimension.</em></p>
+<pre><code class="language-C++">using IdxRangeDeriv1Grid2OnPatch =  IdxRange&lt;ddc::Deriv&lt;typename Patch::Dim1&gt;, typename Patch::Grid2&gt;;
+</code></pre>
+<hr>
+
+<h3 id="typedef-idxrangederivonpatch">typedef IdxRangeDerivOnPatch</h3>
+<p><em>The index range on (dx, x, dy, y) on which a</em> <a href="classDerivField.html"><em><strong>DerivField</strong></em></a> <em>is defined for the grids on the</em><a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s 2D logical domain.</em></p>
+<pre><code class="language-C++">using IdxRangeDerivOnPatch =  IdxRange&lt;
+        ddc::Deriv&lt;typename Patch::Dim1&gt;,
+        typename Patch::Grid1,
+        ddc::Deriv&lt;typename Patch::Dim2&gt;,
+        typename Patch::Grid2&gt;;
+</code></pre>
+<hr>
+
+<h3 id="typedef-idxrangegrid1deriv2onpatch">typedef IdxRangeGrid1Deriv2OnPatch</h3>
+<p><em>An index range over the grid on the</em> <a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s first logical dimension and the derivatives along the</em><a href="structPatch.html"><em><strong>Patch</strong></em></a> <em>'s second logical dimension.</em></p>
+<pre><code class="language-C++">using IdxRangeGrid1Deriv2OnPatch =  IdxRange&lt;typename Patch::Grid1, ddc::Deriv&lt;typename Patch::Dim2&gt;&gt;;
 </code></pre>
 <hr>
 

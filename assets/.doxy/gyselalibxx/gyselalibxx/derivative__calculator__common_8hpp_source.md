@@ -217,11 +217,13 @@ public:
 
     using MultipatchIdxRange = MultipatchTypeFromSeq<IdxRangeOnPatch, relevant_patches>;
 
+    using MultipatchIdxRangeDeriv = MultipatchTypeFromSeq<IdxRangeDerivOnPatch, relevant_patches>;
+
     using MultipatchDerivField_host
-            = MultipatchFieldOfFromSeq<DerivFieldOnPatch_host, relevant_patches>;
+            = MultipatchDDerivField<MultipatchIdxRangeDeriv, Kokkos::HostSpace>;
 
     using MultipatchDerivConstField_host
-            = MultipatchFieldOfFromSeq<DerivConstFieldOnPatch_host, relevant_patches>;
+            = MultipatchDDerivConstField<MultipatchIdxRangeDeriv, Kokkos::HostSpace>;
 
 protected:
     MultipatchIdxRange m_idx_ranges;

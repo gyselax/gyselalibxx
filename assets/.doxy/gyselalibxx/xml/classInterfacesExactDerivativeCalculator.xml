@@ -268,9 +268,9 @@
         </inbodydescription>
         <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_exact_derivative_calculator.hpp" line="84" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_exact_derivative_calculator.hpp" bodystart="84" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classInterfacesExactDerivativeCalculator_1adf9b48b871c7129626b50ff74821bd0e" prot="private" static="no">
-        <type>MultipatchFieldOfFromSeq&lt; DerivConstFieldOnPatch_host, relevant_patches &gt;</type>
-        <definition>using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchDerivConstField_host =  MultipatchFieldOfFromSeq&lt;DerivConstFieldOnPatch_host, relevant_patches&gt;</definition>
+      <memberdef kind="typedef" id="classInterfacesExactDerivativeCalculator_1aea1de41cd01f508c3846bd4c3a31eb28" prot="private" static="no">
+        <type>MultipatchDDerivConstField&lt; <ref refid="classDerivativeCalculatorCommon_1aee168c434a2204016cb16358029e4a24" kindref="member">MultipatchIdxRangeDeriv</ref>, Kokkos::HostSpace &gt;</type>
+        <definition>using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchDerivConstField_host =  MultipatchDDerivConstField&lt;MultipatchIdxRangeDeriv, Kokkos::HostSpace&gt;</definition>
         <argsstring></argsstring>
         <name>MultipatchDerivConstField_host</name>
         <qualifiedname>InterfacesExactDerivativeCalculator::MultipatchDerivConstField_host</qualifiedname>
@@ -281,11 +281,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_exact_derivative_calculator.hpp" line="116" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" bodystart="252" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_exact_derivative_calculator.hpp" line="116" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" bodystart="255" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classInterfacesExactDerivativeCalculator_1a9f3cfeda2ba50afbeb7b360d0c0c861a" prot="private" static="no">
-        <type>MultipatchFieldOfFromSeq&lt; DerivFieldOnPatch_host, relevant_patches &gt;</type>
-        <definition>using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchDerivField_host =  MultipatchFieldOfFromSeq&lt;DerivFieldOnPatch_host, relevant_patches&gt;</definition>
+      <memberdef kind="typedef" id="classInterfacesExactDerivativeCalculator_1ae2d752e85b51a0184cbba3f059a7215a" prot="private" static="no">
+        <type>MultipatchDDerivField&lt; <ref refid="classDerivativeCalculatorCommon_1aee168c434a2204016cb16358029e4a24" kindref="member">MultipatchIdxRangeDeriv</ref>, Kokkos::HostSpace &gt;</type>
+        <definition>using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchDerivField_host =  MultipatchDDerivField&lt;MultipatchIdxRangeDeriv, Kokkos::HostSpace&gt;</definition>
         <argsstring></argsstring>
         <name>MultipatchDerivField_host</name>
         <qualifiedname>InterfacesExactDerivativeCalculator::MultipatchDerivField_host</qualifiedname>
@@ -296,7 +296,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_exact_derivative_calculator.hpp" line="117" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" bodystart="249" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_exact_derivative_calculator.hpp" line="117" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" bodystart="252" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classInterfacesExactDerivativeCalculator_1a6882c2b60be64970f4a6808d6e8984ba" prot="private" static="no">
         <type>MultipatchTypeFromSeq&lt; IdxRangeOnPatch, relevant_patches &gt;</type>
@@ -577,7 +577,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_exact_derivative_calculator.hpp" line="115" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" bodystart="256" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_exact_derivative_calculator.hpp" line="115" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" bodystart="259" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -1104,7 +1104,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_exact_derivative_calculator.hpp" line="92" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" bodystart="448" bodyend="451"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_exact_derivative_calculator.hpp" line="92" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" bodystart="451" bodyend="454"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1224,9 +1224,10 @@
       <member refid="classInterfacesExactDerivativeCalculator_1ade4666994d63bc9fd0bccb8f1876f605" prot="private" virt="non-virtual"><scope>InterfacesExactDerivativeCalculator</scope><name>m_matrix</name></member>
       <member refid="classInterfacesExactDerivativeCalculator_1a56a803360305335fc67e45d766a73013" prot="private" virt="non-virtual"><scope>InterfacesExactDerivativeCalculator</scope><name>m_vector</name></member>
       <member refid="classInterfacesExactDerivativeCalculator_1a5c54d309a38dbf185cdf93296d2e66c0" prot="private" virt="non-virtual"><scope>InterfacesExactDerivativeCalculator</scope><name>m_vector_par_signs</name></member>
-      <member refid="classInterfacesExactDerivativeCalculator_1adf9b48b871c7129626b50ff74821bd0e" prot="private" virt="non-virtual"><scope>InterfacesExactDerivativeCalculator</scope><name>MultipatchDerivConstField_host</name></member>
-      <member refid="classInterfacesExactDerivativeCalculator_1a9f3cfeda2ba50afbeb7b360d0c0c861a" prot="private" virt="non-virtual"><scope>InterfacesExactDerivativeCalculator</scope><name>MultipatchDerivField_host</name></member>
+      <member refid="classInterfacesExactDerivativeCalculator_1aea1de41cd01f508c3846bd4c3a31eb28" prot="private" virt="non-virtual"><scope>InterfacesExactDerivativeCalculator</scope><name>MultipatchDerivConstField_host</name></member>
+      <member refid="classInterfacesExactDerivativeCalculator_1ae2d752e85b51a0184cbba3f059a7215a" prot="private" virt="non-virtual"><scope>InterfacesExactDerivativeCalculator</scope><name>MultipatchDerivField_host</name></member>
       <member refid="classInterfacesExactDerivativeCalculator_1a6882c2b60be64970f4a6808d6e8984ba" prot="private" virt="non-virtual"><scope>InterfacesExactDerivativeCalculator</scope><name>MultipatchIdxRange</name></member>
+      <member refid="classDerivativeCalculatorCommon_1aee168c434a2204016cb16358029e4a24" prot="public" virt="non-virtual"><scope>InterfacesExactDerivativeCalculator</scope><name>MultipatchIdxRangeDeriv</name></member>
       <member refid="classInterfacesExactDerivativeCalculator_1a097e108ffe22b69b6548d597405eb40e" prot="private" virt="non-virtual"><scope>InterfacesExactDerivativeCalculator</scope><name>n_inner_interfaces</name></member>
       <member refid="classInterfacesExactDerivativeCalculator_1a03505ce16681eede65205dde4e4b06fb" prot="public" virt="non-virtual"><scope>InterfacesExactDerivativeCalculator</scope><name>operator()</name></member>
       <member refid="classInterfacesExactDerivativeCalculator_1a4343af2c8700ac02e0b9ab1bb1d6c57d" prot="public" virt="non-virtual"><scope>InterfacesExactDerivativeCalculator</scope><name>operator()</name></member>

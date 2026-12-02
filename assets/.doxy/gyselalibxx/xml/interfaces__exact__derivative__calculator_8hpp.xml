@@ -50,7 +50,11 @@
         <link refid="derivative__field_8hpp_source"/>
         <childnode refid="5" relation="include">
         </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
         <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="46" relation="include">
         </childnode>
@@ -318,6 +322,8 @@
       <node id="48">
         <label>multipatch_field.hpp</label>
         <link refid="multipatch__field_8hpp_source"/>
+        <childnode refid="45" relation="include">
+        </childnode>
         <childnode refid="49" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
@@ -647,8 +653,8 @@
 <codeline lineno="113"><highlight class="normal"></highlight></codeline>
 <codeline lineno="114"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classDerivativeCalculatorCommon_1a5efb85d8982a2745c6b9d0eab09936ec" kindref="member">base_type::m_idx_ranges</ref>;</highlight></codeline>
-<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">typename<sp/><ref refid="classDerivativeCalculatorCommon_1adf9b48b871c7129626b50ff74821bd0e" kindref="member">base_type::MultipatchDerivConstField_host</ref>;</highlight></codeline>
-<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">typename<sp/><ref refid="classDerivativeCalculatorCommon_1a9f3cfeda2ba50afbeb7b360d0c0c861a" kindref="member">base_type::MultipatchDerivField_host</ref>;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">typename<sp/><ref refid="classDerivativeCalculatorCommon_1aea1de41cd01f508c3846bd4c3a31eb28" kindref="member">base_type::MultipatchDerivConstField_host</ref>;</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">typename<sp/><ref refid="classDerivativeCalculatorCommon_1ae2d752e85b51a0184cbba3f059a7215a" kindref="member">base_type::MultipatchDerivField_host</ref>;</highlight></codeline>
 <codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">typename<sp/><ref refid="classDerivativeCalculatorCommon_1a6882c2b60be64970f4a6808d6e8984ba" kindref="member">base_type::MultipatchIdxRange</ref>;</highlight></codeline>
 <codeline lineno="119"><highlight class="normal"></highlight></codeline>
 <codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Matrix<sp/>(I-M)<sp/>of<sp/>the<sp/>documentation.</highlight><highlight class="normal"></highlight></codeline>
@@ -874,10 +880,10 @@
 <codeline lineno="399"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>(UpperBound<sp/>==<sp/>ddc::SplineBuilderClosure::HERMITE<sp/>&amp;&amp;<sp/>I<sp/>==<sp/>n_inner_interfaces<sp/>-<sp/>1);</highlight></codeline>
 <codeline lineno="400"><highlight class="normal"></highlight></codeline>
 <codeline lineno="401"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(is_lower_bound_deriv_dependent<sp/>||<sp/>is_upper_bound_deriv_dependent)<sp/>{</highlight></codeline>
-<codeline lineno="402"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>DerivConstFieldOnPatch_host&lt;patch1&lt;I&gt;&gt;<sp/>function_and_derivs_1</highlight></codeline>
-<codeline lineno="403"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>functions_and_derivs.template<sp/>get&lt;patch1&lt;I&gt;&gt;();</highlight></codeline>
-<codeline lineno="404"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>DerivConstFieldOnPatch_host&lt;patch2&lt;I&gt;&gt;<sp/>function_and_derivs_2</highlight></codeline>
-<codeline lineno="405"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>functions_and_derivs.template<sp/>get&lt;patch2&lt;I&gt;&gt;();</highlight></codeline>
+<codeline lineno="402"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>DerivConstField&lt;double,<sp/>IdxRangeDerivOnPatch&lt;patch1&lt;I&gt;&gt;,<sp/>Kokkos::HostSpace&gt;</highlight></codeline>
+<codeline lineno="403"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>function_and_derivs_1<sp/>=<sp/>functions_and_derivs.template<sp/>get&lt;patch1&lt;I&gt;&gt;();</highlight></codeline>
+<codeline lineno="404"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>DerivConstField&lt;double,<sp/>IdxRangeDerivOnPatch&lt;patch2&lt;I&gt;&gt;,<sp/>Kokkos::HostSpace&gt;</highlight></codeline>
+<codeline lineno="405"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>function_and_derivs_2<sp/>=<sp/>functions_and_derivs.template<sp/>get&lt;patch2&lt;I&gt;&gt;();</highlight></codeline>
 <codeline lineno="406"><highlight class="normal"></highlight></codeline>
 <codeline lineno="407"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Get<sp/>the<sp/>indices<sp/>at<sp/>the<sp/>other<sp/>bound<sp/>of<sp/>the<sp/>interface.</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="408"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Idx&lt;grid_perp1&lt;I&gt;&gt;<sp/>idx_perp_1<sp/>=<sp/>this-&gt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/><ref refid="classDerivativeCalculatorCommon_1a83c2710896b0d5d7e22ad383a1ac8d12" kindref="member">get_idx_interface&lt;false, I, patch1&lt;I&gt;</ref>&gt;();</highlight></codeline>

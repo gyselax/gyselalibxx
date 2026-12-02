@@ -793,11 +793,13 @@ public:
 
     using MultipatchIdxRange = MultipatchTypeFromSeq&lt;IdxRangeOnPatch, relevant_patches&gt;;
 
+    using MultipatchIdxRangeDeriv = MultipatchTypeFromSeq&lt;IdxRangeDerivOnPatch, relevant_patches&gt;;
+
     using MultipatchDerivField_host
-            = MultipatchFieldOfFromSeq&lt;DerivFieldOnPatch_host, relevant_patches&gt;;
+            = MultipatchDDerivField&lt;MultipatchIdxRangeDeriv, Kokkos::HostSpace&gt;;
 
     using MultipatchDerivConstField_host
-            = MultipatchFieldOfFromSeq&lt;DerivConstFieldOnPatch_host, relevant_patches&gt;;
+            = MultipatchDDerivConstField&lt;MultipatchIdxRangeDeriv, Kokkos::HostSpace&gt;;
 
 protected:
     MultipatchIdxRange m_idx_ranges;

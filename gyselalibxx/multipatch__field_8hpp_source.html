@@ -587,6 +587,7 @@
 <pre><code class="language-C++">// SPDX-License-Identifier: MIT
 
 #pragma once
+#include "derivative_field.hpp"
 #include "multipatch_type.hpp"
 #include "patch.hpp"
 #include "vector_field.hpp"
@@ -876,6 +877,69 @@ using MultipatchDVectorConstField = MultipatchVectorConstField&lt;
         VectorIndexSetType,
         MemorySpace,
         LayoutStridedPolicy&gt;;
+
+namespace detail {
+
+template &lt;class ElementType, class MultipatchIdxRange, class MemorySpace, class LayoutStridedPolicy&gt;
+struct MultipatchDerivFieldFromIdxRange;
+
+template &lt;
+        class ElementType,
+        class... Patches,
+        class... IdxRanges,
+        class MemorySpace,
+        class LayoutStridedPolicy&gt;
+struct MultipatchDerivFieldFromIdxRange&lt;
+        ElementType,
+        MultipatchType&lt;ddc::TypeSeq&lt;Patches...&gt;, ddc::TypeSeq&lt;IdxRanges...&gt;&gt;,
+        MemorySpace,
+        LayoutStridedPolicy&gt;
+{
+    static_assert(
+            (ddc::is_discrete_domain_v&lt;IdxRanges&gt; &amp;&amp; ...),
+            "The MultipatchType must contain an index range on each patch.");
+    using type = MultipatchField&lt;
+            ddc::TypeSeq&lt;Patches...&gt;,
+            ddc::TypeSeq&lt;DerivField&lt;ElementType, IdxRanges, MemorySpace, LayoutStridedPolicy&gt;...&gt;&gt;;
+};
+
+} // namespace detail
+
+template &lt;
+        class ElementType,
+        class MultipatchIdxRange,
+        class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space,
+        class LayoutStridedPolicy = Kokkos::layout_right&gt;
+using MultipatchDerivField = typename detail::MultipatchDerivFieldFromIdxRange&lt;
+        ElementType,
+        MultipatchIdxRange,
+        MemorySpace,
+        LayoutStridedPolicy&gt;::type;
+
+template &lt;
+        class MultipatchIdxRange,
+        class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space,
+        class LayoutStridedPolicy = Kokkos::layout_right&gt;
+using MultipatchDDerivField
+        = MultipatchDerivField&lt;double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy&gt;;
+
+template &lt;
+        class ElementType,
+        class MultipatchIdxRange,
+        class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space,
+        class LayoutStridedPolicy = Kokkos::layout_right&gt;
+using MultipatchDerivConstField = MultipatchDerivField&lt;
+        ElementType const,
+        MultipatchIdxRange,
+        MemorySpace,
+        LayoutStridedPolicy&gt;;
+
+template &lt;
+        class MultipatchIdxRange,
+        class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space,
+        class LayoutStridedPolicy = Kokkos::layout_right&gt;
+using MultipatchDDerivConstField
+        = MultipatchDerivConstField&lt;double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy&gt;;
 
 template &lt;class... VectorFieldType, class PatchTypeSeq&gt;
 inline constexpr bool enable_vector_field&lt;detail::MultipatchField&lt;

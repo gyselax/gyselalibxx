@@ -900,10 +900,10 @@ private:
                 = (UpperBound == ddc::SplineBuilderClosure::HERMITE &amp;&amp; I == n_inner_interfaces - 1);
 
         if constexpr (is_lower_bound_deriv_dependent || is_upper_bound_deriv_dependent) {
-            DerivConstFieldOnPatch_host&lt;patch1&lt;I&gt;&gt; function_and_derivs_1
-                    = functions_and_derivs.template get&lt;patch1&lt;I&gt;&gt;();
-            DerivConstFieldOnPatch_host&lt;patch2&lt;I&gt;&gt; function_and_derivs_2
-                    = functions_and_derivs.template get&lt;patch2&lt;I&gt;&gt;();
+            DerivConstField&lt;double, IdxRangeDerivOnPatch&lt;patch1&lt;I&gt;&gt;, Kokkos::HostSpace&gt;
+                    function_and_derivs_1 = functions_and_derivs.template get&lt;patch1&lt;I&gt;&gt;();
+            DerivConstField&lt;double, IdxRangeDerivOnPatch&lt;patch2&lt;I&gt;&gt;, Kokkos::HostSpace&gt;
+                    function_and_derivs_2 = functions_and_derivs.template get&lt;patch2&lt;I&gt;&gt;();
 
             // Get the indices at the other bound of the interface.
             Idx&lt;grid_perp1&lt;I&gt;&gt; idx_perp_1 = this-&gt;template get_idx_interface&lt;false, I, patch1&lt;I&gt;&gt;();

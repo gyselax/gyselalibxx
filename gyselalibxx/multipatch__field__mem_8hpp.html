@@ -585,6 +585,7 @@
 <p><a href="files.html"><strong>FileList</strong></a> <strong>&gt;</strong> <a href="dir_2cbcac1ff0802c0a6551cceb4db325f2.html"><strong>data_types</strong></a> <strong>&gt;</strong> <a href="multipatch__field__mem_8hpp.html"><strong>multipatch_field_mem.hpp</strong></a></p>
 <p><a href="multipatch__field__mem_8hpp_source.html">Go to the source code of this file</a></p>
 <ul>
+<li><code>#include "derivative_field_mem.hpp"</code></li>
 <li><code>#include "multipatch_field.hpp"</code></li>
 <li><code>#include "multipatch_type.hpp"</code></li>
 <li><code>#include "vector_field_mem.hpp"</code></li>
@@ -599,12 +600,20 @@
 </thead>
 <tbody>
 <tr>
+<td style="text-align: right;">typedef MultipatchDerivFieldMem&lt; double, MultipatchIdxRange, NDerivs, MemorySpace &gt;</td>
+<td style="text-align: left;"><a href="#typedef-multipatchdderivfieldmem"><strong>MultipatchDDerivFieldMem</strong></a>  <br><em>A class to store a</em> <a href="classDerivFieldMem.html"><em><strong>DerivFieldMem</strong></em></a> <em>of doubles on each patch. See MultipatchDerivFieldMem.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">typedef MultipatchFieldMem&lt; double, MultipatchIdxRange, MemorySpace &gt;</td>
 <td style="text-align: left;"><a href="#typedef-multipatchdfieldmem"><strong>MultipatchDFieldMem</strong></a>  <br><em>A class to store a FieldMem of doubles on each patch. See MultipatchFieldMem.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">typedef MultipatchVectorFieldMem&lt; double, MultipatchIdxRange, VectorIndexSetType, MemorySpace &gt;</td>
 <td style="text-align: left;"><a href="#typedef-multipatchdvectorfieldmem"><strong>MultipatchDVectorFieldMem</strong></a>  <br><em>A class to store a</em> <a href="classVectorFieldMem.html"><em><strong>VectorFieldMem</strong></em></a> <em>of doubles on each patch. See MultipatchVectorFieldMem.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef typename detail:: MultipatchDerivFieldMemFromIdxRange&lt; ElementType, MultipatchIdxRange, NDerivs, MemorySpace &gt;:: type</td>
+<td style="text-align: left;"><a href="#typedef-multipatchderivfieldmem"><strong>MultipatchDerivFieldMem</strong></a>  <br><em>A class to store a</em> <a href="classDerivFieldMem.html"><em><strong>DerivFieldMem</strong></em></a> <em>on each patch.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">typedef typename detail:: MultipatchFieldMemFromIdxRange&lt; ElementType, MultipatchIdxRange, MemorySpace &gt;::type</td>
@@ -640,6 +649,18 @@
 </tbody>
 </table>
 <h2 id="public-types-documentation">Public Types Documentation</h2>
+<h3 id="typedef-multipatchdderivfieldmem">typedef MultipatchDDerivFieldMem</h3>
+<p><em>A class to store a</em> <a href="classDerivFieldMem.html"><em><strong>DerivFieldMem</strong></em></a> <em>of doubles on each patch. See MultipatchDerivFieldMem.</em></p>
+<pre><code class="language-C++">using MultipatchDDerivFieldMem =  MultipatchDerivFieldMem&lt;double, MultipatchIdxRange, NDerivs, MemorySpace&gt;;
+</code></pre>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range (including the derivative dimensions) on which the <a href="classDerivFieldMem.html"><strong>DerivFieldMem</strong></a> is defined on each patch. </li>
+<li><code>NDerivs</code> The number of derivatives which are stored in each derivative dimension. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
+</ul>
+<hr>
+
 <h3 id="typedef-multipatchdfieldmem">typedef MultipatchDFieldMem</h3>
 <p><em>A class to store a FieldMem of doubles on each patch. See MultipatchFieldMem.</em> </p>
 <pre><code class="language-C++">using MultipatchDFieldMem =  MultipatchFieldMem&lt;double, MultipatchIdxRange, MemorySpace&gt;;
@@ -663,13 +684,30 @@
 </ul>
 <hr>
 
+<h3 id="typedef-multipatchderivfieldmem">typedef MultipatchDerivFieldMem</h3>
+<p><em>A class to store a</em> <a href="classDerivFieldMem.html"><em><strong>DerivFieldMem</strong></em></a> <em>on each patch.</em></p>
+<pre><code class="language-C++">using MultipatchDerivFieldMem =  typename detail::
+        MultipatchDerivFieldMemFromIdxRange&lt;ElementType, MultipatchIdxRange, NDerivs, MemorySpace&gt;::
+                type;
+</code></pre>
+<p>This alias is templated in the same way as <a href="classDerivFieldMem.html"><strong>DerivFieldMem</strong></a>, with the index range replaced by a MultipatchType of index ranges. As for <a href="classDerivFieldMem.html"><strong>DerivFieldMem</strong></a>, these index ranges include the derivative dimensions (e.g. <code>MultipatchType&lt;IdxRangeDerivOnPatch, Patches...&gt;</code>). The resulting type is the same as <code>MultipatchFieldMemOf&lt;T, Patches...&gt;</code> where <code>T&lt; Patch &gt; = DerivFieldMem &lt;ElementType, IdxRangeDerivOnPatch&lt; Patch &gt;, NDerivs, MemorySpace&gt;</code>.</p>
+<p>The memory can be allocated from a MultipatchType of the physical index ranges (e.g. <code>MultipatchType&lt;IdxRangeOnPatch, Patches...&gt;</code>). The derivatives are then defined on the boundaries of the physical index ranges.</p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>ElementType</code> The type of the elements inside the fields. </li>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range (including the derivative dimensions) on which the <a href="classDerivFieldMem.html"><strong>DerivFieldMem</strong></a> is defined on each patch. </li>
+<li><code>NDerivs</code> The number of derivatives which are stored in each derivative dimension. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
+</ul>
+<hr>
+
 <h3 id="typedef-multipatchfieldmem">typedef MultipatchFieldMem</h3>
 <p><em>A class to store a FieldMem on each patch.</em> </p>
 <pre><code class="language-C++">using MultipatchFieldMem =  typename detail::
         MultipatchFieldMemFromIdxRange&lt;ElementType, MultipatchIdxRange, MemorySpace&gt;::type;
 </code></pre>
 <p>This alias is templated in the same way as FieldMem, with the index range replaced by a MultipatchType of index ranges (e.g. <code>MultipatchType&lt;IdxRangeOnPatch, Patches...&gt;</code>). The resulting type is the same as <code>MultipatchFieldMemOf&lt;T, Patches...&gt;</code> where <code>T&lt; Patch &gt; = FieldMem&lt;ElementType, IdxRangeOnPatch&lt; Patch &gt;, MemorySpace&gt;</code>.</p>
-<p>VectorFieldMems should be stored using MultipatchVectorFieldMem. Other memory blocks which are not plain FieldMems (e.g. <a href="classDerivFieldMem.html"><strong>DerivFieldMem</strong></a>) should be stored using MultipatchFieldMemOf.</p>
+<p>VectorFieldMems should be stored using MultipatchVectorFieldMem and DerivFieldMems should be stored using MultipatchDerivFieldMem.</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>ElementType</code> The type of the elements inside the fields. </li>

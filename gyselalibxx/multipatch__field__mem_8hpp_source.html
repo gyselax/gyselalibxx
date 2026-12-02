@@ -587,6 +587,7 @@
 <pre><code class="language-C++">// SPDX-License-Identifier: MIT
 #pragma once
 
+#include "derivative_field_mem.hpp"
 #include "multipatch_field.hpp"
 #include "multipatch_type.hpp"
 #include "vector_field_mem.hpp"
@@ -789,6 +790,44 @@ template &lt;
         class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space&gt;
 using MultipatchDVectorFieldMem
         = MultipatchVectorFieldMem&lt;double, MultipatchIdxRange, VectorIndexSetType, MemorySpace&gt;;
+
+namespace detail {
+
+template &lt;class ElementType, class MultipatchIdxRange, int NDerivs, class MemorySpace&gt;
+struct MultipatchDerivFieldMemFromIdxRange;
+
+template &lt;class ElementType, class... Patches, class... IdxRanges, int NDerivs, class MemorySpace&gt;
+struct MultipatchDerivFieldMemFromIdxRange&lt;
+        ElementType,
+        MultipatchType&lt;ddc::TypeSeq&lt;Patches...&gt;, ddc::TypeSeq&lt;IdxRanges...&gt;&gt;,
+        NDerivs,
+        MemorySpace&gt;
+{
+    static_assert(
+            (ddc::is_discrete_domain_v&lt;IdxRanges&gt; &amp;&amp; ...),
+            "The MultipatchType must contain an index range on each patch.");
+    using type = MultipatchFieldMem&lt;
+            ddc::TypeSeq&lt;Patches...&gt;,
+            ddc::TypeSeq&lt;DerivFieldMem&lt;ElementType, IdxRanges, NDerivs, MemorySpace&gt;...&gt;&gt;;
+};
+
+} // namespace detail
+
+template &lt;
+        class ElementType,
+        class MultipatchIdxRange,
+        int NDerivs,
+        class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space&gt;
+using MultipatchDerivFieldMem = typename detail::
+        MultipatchDerivFieldMemFromIdxRange&lt;ElementType, MultipatchIdxRange, NDerivs, MemorySpace&gt;::
+                type;
+
+template &lt;
+        class MultipatchIdxRange,
+        int NDerivs,
+        class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space&gt;
+using MultipatchDDerivFieldMem
+        = MultipatchDerivFieldMem&lt;double, MultipatchIdxRange, NDerivs, MemorySpace&gt;;
 </code></pre></div>
               
             </div>

@@ -599,16 +599,20 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">typedef MultipatchFieldOfFromSeq&lt; DerivConstFieldOnPatch_host, relevant_patches &gt;</td>
+<td style="text-align: right;">typedef MultipatchDDerivConstField&lt; <a href="classDerivativeCalculatorCommon.html#typedef-multipatchidxrangederiv"><strong>MultipatchIdxRangeDeriv</strong></a>, Kokkos::HostSpace &gt;</td>
 <td style="text-align: left;"><a href="#typedef-multipatchderivconstfield_host"><strong>MultipatchDerivConstField_host</strong></a>  <br><em>Type containing a DerivConstField per patch defined on CPU.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">typedef MultipatchFieldOfFromSeq&lt; DerivFieldOnPatch_host, relevant_patches &gt;</td>
+<td style="text-align: right;">typedef MultipatchDDerivField&lt; <a href="classDerivativeCalculatorCommon.html#typedef-multipatchidxrangederiv"><strong>MultipatchIdxRangeDeriv</strong></a>, Kokkos::HostSpace &gt;</td>
 <td style="text-align: left;"><a href="#typedef-multipatchderivfield_host"><strong>MultipatchDerivField_host</strong></a>  <br><em>Type containing a</em> <a href="classDerivField.html"><em><strong>DerivField</strong></em></a> <em>per patch defined on CPU.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">typedef MultipatchTypeFromSeq&lt; IdxRangeOnPatch, relevant_patches &gt;</td>
 <td style="text-align: left;"><a href="#typedef-multipatchidxrange"><strong>MultipatchIdxRange</strong></a>  <br><em>Type of the set of index ranges used in the operator.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef MultipatchTypeFromSeq&lt; IdxRangeDerivOnPatch, relevant_patches &gt;</td>
+<td style="text-align: left;"><a href="#typedef-multipatchidxrangederiv"><strong>MultipatchIdxRangeDeriv</strong></a>  <br><em>Type of the set of index ranges (including the derivative dimensions) of the DerivFields.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">typedef ddc::Deriv&lt; std::conditional_t&lt; std::is_same_v&lt; typename patch_direction::Grid1, <a href="classDerivativeCalculatorCommon.html#typedef-grid_direction"><strong>grid_direction</strong></a> &gt;, typename patch_direction::Dim2, typename patch_direction::Dim1 &gt; &gt;</td>
@@ -843,19 +847,25 @@
 <h2 id="public-types-documentation">Public Types Documentation</h2>
 <h3 id="typedef-multipatchderivconstfield_host">typedef MultipatchDerivConstField_host</h3>
 <p><em>Type containing a DerivConstField per patch defined on CPU.</em> </p>
-<pre><code class="language-C++">using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchDerivConstField_host =  MultipatchFieldOfFromSeq&lt;DerivConstFieldOnPatch_host, relevant_patches&gt;;
+<pre><code class="language-C++">using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchDerivConstField_host =  MultipatchDDerivConstField&lt;MultipatchIdxRangeDeriv, Kokkos::HostSpace&gt;;
 </code></pre>
 <hr>
 
 <h3 id="typedef-multipatchderivfield_host">typedef MultipatchDerivField_host</h3>
 <p><em>Type containing a</em> <a href="classDerivField.html"><em><strong>DerivField</strong></em></a> <em>per patch defined on CPU.</em></p>
-<pre><code class="language-C++">using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchDerivField_host =  MultipatchFieldOfFromSeq&lt;DerivFieldOnPatch_host, relevant_patches&gt;;
+<pre><code class="language-C++">using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchDerivField_host =  MultipatchDDerivField&lt;MultipatchIdxRangeDeriv, Kokkos::HostSpace&gt;;
 </code></pre>
 <hr>
 
 <h3 id="typedef-multipatchidxrange">typedef MultipatchIdxRange</h3>
 <p><em>Type of the set of index ranges used in the operator.</em> </p>
 <pre><code class="language-C++">using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchIdxRange =  MultipatchTypeFromSeq&lt;IdxRangeOnPatch, relevant_patches&gt;;
+</code></pre>
+<hr>
+
+<h3 id="typedef-multipatchidxrangederiv">typedef MultipatchIdxRangeDeriv</h3>
+<p><em>Type of the set of index ranges (including the derivative dimensions) of the DerivFields.</em> </p>
+<pre><code class="language-C++">using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchIdxRangeDeriv =  MultipatchTypeFromSeq&lt;IdxRangeDerivOnPatch, relevant_patches&gt;;
 </code></pre>
 <hr>
 

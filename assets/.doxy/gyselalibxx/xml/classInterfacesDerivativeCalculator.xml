@@ -195,9 +195,9 @@
         </inbodydescription>
         <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_derivative_calculator.hpp" line="67" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_derivative_calculator.hpp" bodystart="67" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classInterfacesDerivativeCalculator_1a9f3cfeda2ba50afbeb7b360d0c0c861a" prot="private" static="no">
-        <type>MultipatchFieldOfFromSeq&lt; DerivFieldOnPatch_host, relevant_patches &gt;</type>
-        <definition>using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchDerivField_host =  MultipatchFieldOfFromSeq&lt;DerivFieldOnPatch_host, relevant_patches&gt;</definition>
+      <memberdef kind="typedef" id="classInterfacesDerivativeCalculator_1ae2d752e85b51a0184cbba3f059a7215a" prot="private" static="no">
+        <type>MultipatchDDerivField&lt; <ref refid="classDerivativeCalculatorCommon_1aee168c434a2204016cb16358029e4a24" kindref="member">MultipatchIdxRangeDeriv</ref>, Kokkos::HostSpace &gt;</type>
+        <definition>using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchDerivField_host =  MultipatchDDerivField&lt;MultipatchIdxRangeDeriv, Kokkos::HostSpace&gt;</definition>
         <argsstring></argsstring>
         <name>MultipatchDerivField_host</name>
         <qualifiedname>InterfacesDerivativeCalculator::MultipatchDerivField_host</qualifiedname>
@@ -208,7 +208,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_derivative_calculator.hpp" line="91" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" bodystart="249" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_derivative_calculator.hpp" line="91" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" bodystart="252" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classInterfacesDerivativeCalculator_1a6882c2b60be64970f4a6808d6e8984ba" prot="private" static="no">
         <type>MultipatchTypeFromSeq&lt; IdxRangeOnPatch, relevant_patches &gt;</type>
@@ -649,7 +649,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_derivative_calculator.hpp" line="90" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" bodystart="256" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_derivative_calculator.hpp" line="90" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" bodystart="259" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -658,11 +658,11 @@
     <detaileddescription>
 <para>This operator is implemented for conforming equivalent global meshes.</para>
 <para>When we call operator(), the operator loops over the interface to compute the vector C_trunc to determine all the interface derivatives and update the <ref refid="classDerivField" kindref="compound">DerivField</ref> given in input.</para>
-<para>The vector C_trunc is given by the coefficients (see README), <formula id="380">$ \{\sum_{k = - N_{reduc}}^{N_{reduc}} \omega_{k, N_{reduc}, N_{reduc}}^{i_I} f_{i_I+k} \}_I $</formula></para>
+<para>The vector C_trunc is given by the coefficients (see README), <formula id="379">$ \{\sum_{k = - N_{reduc}}^{N_{reduc}} \omega_{k, N_{reduc}, N_{reduc}}^{i_I} f_{i_I+k} \}_I $</formula></para>
 <para>with<itemizedlist>
-<listitem><para><formula id="381">$ N_{reduc} $</formula> the number of chosen cells for the approximation,</para>
-</listitem><listitem><para><formula id="382">$ i_I $</formula> the index of the grid at the Ith interface,</para>
-</listitem><listitem><para><formula id="383">$ f_{i_I+k} $</formula> the function values if we compute the first derivatives, or the first derivatives if we compute the cross-derivatives.</para>
+<listitem><para><formula id="380">$ N_{reduc} $</formula> the number of chosen cells for the approximation,</para>
+</listitem><listitem><para><formula id="381">$ i_I $</formula> the index of the grid at the Ith interface,</para>
+</listitem><listitem><para><formula id="382">$ f_{i_I+k} $</formula> the function values if we compute the first derivatives, or the first derivatives if we compute the cross-derivatives.</para>
 </listitem></itemizedlist>
 </para>
 <para><parameterlist kind="templateparam"><parameteritem>
@@ -749,9 +749,10 @@
       <member refid="classInterfacesDerivativeCalculator_1a75c1e80b407310ef7112b220087c2dc4" prot="public" virt="non-virtual"><scope>InterfacesDerivativeCalculator</scope><name>InterfacesDerivativeCalculator</name></member>
       <member refid="classDerivativeCalculatorCommon_1a641d548ceaff75ae4468ec59777ddd7f" prot="protected" virt="non-virtual"><scope>InterfacesDerivativeCalculator</scope><name>is_periodic</name></member>
       <member refid="classInterfacesDerivativeCalculator_1a5efb85d8982a2745c6b9d0eab09936ec" prot="private" virt="non-virtual"><scope>InterfacesDerivativeCalculator</scope><name>m_idx_ranges</name></member>
-      <member refid="classDerivativeCalculatorCommon_1adf9b48b871c7129626b50ff74821bd0e" prot="public" virt="non-virtual"><scope>InterfacesDerivativeCalculator</scope><name>MultipatchDerivConstField_host</name></member>
-      <member refid="classInterfacesDerivativeCalculator_1a9f3cfeda2ba50afbeb7b360d0c0c861a" prot="private" virt="non-virtual"><scope>InterfacesDerivativeCalculator</scope><name>MultipatchDerivField_host</name></member>
+      <member refid="classDerivativeCalculatorCommon_1aea1de41cd01f508c3846bd4c3a31eb28" prot="public" virt="non-virtual"><scope>InterfacesDerivativeCalculator</scope><name>MultipatchDerivConstField_host</name></member>
+      <member refid="classInterfacesDerivativeCalculator_1ae2d752e85b51a0184cbba3f059a7215a" prot="private" virt="non-virtual"><scope>InterfacesDerivativeCalculator</scope><name>MultipatchDerivField_host</name></member>
       <member refid="classInterfacesDerivativeCalculator_1a6882c2b60be64970f4a6808d6e8984ba" prot="private" virt="non-virtual"><scope>InterfacesDerivativeCalculator</scope><name>MultipatchIdxRange</name></member>
+      <member refid="classDerivativeCalculatorCommon_1aee168c434a2204016cb16358029e4a24" prot="public" virt="non-virtual"><scope>InterfacesDerivativeCalculator</scope><name>MultipatchIdxRangeDeriv</name></member>
       <member refid="classDerivativeCalculatorCommon_1a097e108ffe22b69b6548d597405eb40e" prot="protected" virt="non-virtual"><scope>InterfacesDerivativeCalculator</scope><name>n_inner_interfaces</name></member>
       <member refid="classInterfacesDerivativeCalculator_1a5f81bae1565052c1927ff1091b3d14bc" prot="public" virt="non-virtual"><scope>InterfacesDerivativeCalculator</scope><name>operator()</name></member>
       <member refid="classInterfacesDerivativeCalculator_1a846a776a078f8872f47e241c5d429a65" prot="public" virt="non-virtual"><scope>InterfacesDerivativeCalculator</scope><name>operator()</name></member>

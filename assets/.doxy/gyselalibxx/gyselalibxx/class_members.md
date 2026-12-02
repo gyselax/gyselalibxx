@@ -962,6 +962,7 @@
 * **MultipatchDerivConstField\_host** ([**DerivativeCalculatorCommon**](classDerivativeCalculatorCommon.md), [**InterfacesExactDerivativeCalculator**](classInterfacesExactDerivativeCalculator.md))
 * **MultipatchDerivField\_host** ([**DerivativeCalculatorCommon**](classDerivativeCalculatorCommon.md), [**InterfacesDerivativeCalculator**](classInterfacesDerivativeCalculator.md), [**InterfacesExactDerivativeCalculator**](classInterfacesExactDerivativeCalculator.md))
 * **MultipatchIdxRange** ([**DerivativeCalculatorCommon**](classDerivativeCalculatorCommon.md), [**InterfacesDerivativeCalculator**](classInterfacesDerivativeCalculator.md), [**InterfacesExactDerivativeCalculator**](classInterfacesExactDerivativeCalculator.md))
+* **MultipatchIdxRangeDeriv** ([**DerivativeCalculatorCommon**](classDerivativeCalculatorCommon.md))
 * **m\_deriv\_coeffs** ([**DerivativeCalculatorCommon**](classDerivativeCalculatorCommon.md))
 * **m\_idx\_ranges** ([**DerivativeCalculatorCommon**](classDerivativeCalculatorCommon.md), [**InterfacesDerivativeCalculator**](classInterfacesDerivativeCalculator.md), [**InterfacesExactDerivativeCalculator**](classInterfacesExactDerivativeCalculator.md))
 * **m\_Q** ([**DiocotronDensitySolution**](classDiocotronDensitySolution.md))
