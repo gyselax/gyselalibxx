@@ -378,7 +378,7 @@ TEST_F(MultipatchSplineBuilder2DTest, DerivFieldTypeTest)
             this->interpolator_g.get_evaluator(),
             this->coord_transforms,
             1e-6);
-            
+
 
     // Test if the interface derivative calculator sequence is empty =============================
     MultipatchSplineBuilder2D<LocalSplineBuilder, Connectivity> builders_only(

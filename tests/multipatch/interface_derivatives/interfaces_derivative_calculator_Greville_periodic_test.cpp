@@ -228,7 +228,8 @@ TYPED_TEST(InterfacesDerivativeCalculatorGrevillePeriodicTest, CheckForPeriodicA
     // --- Define an equivalent global spline.
     // Build global spline representation ---
     host_t<DFieldMem<IdxRange<BSplinesXg, BSplinesYg>>> function_g_coef_alloc(
-            TestFixture::interpolator_g.get_builder().batched_spline_domain(TestFixture::idx_range_xy_g));
+            TestFixture::interpolator_g.get_builder().batched_spline_domain(
+                    TestFixture::idx_range_xy_g));
     host_t<DField<IdxRange<BSplinesXg, BSplinesYg>>> function_g_coef
             = get_field(function_g_coef_alloc);
     TestFixture::interpolator_g.get_builder()(function_g_coef, get_const_field(function_g));
