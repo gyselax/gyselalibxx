@@ -544,15 +544,16 @@ void check_all_spline_representation_agreement(
                 SplineBuilderClosureY::max::value>
                 apply_builder(interpolator.get_builder());
 
-        SplineCoeffMemOnPatch_2D_host<Patch> function_coef_alloc(
+        host_t<DFieldMem<typename Patch::IdxRangeBS12>> function_coef_alloc(
                 batched_basis_idx_range(interpolator.get_builder(), idx_range_xy));
-        SplineCoeffOnPatch_2D_host<Patch> function_coef = get_field(function_coef_alloc);
+        host_t<DField<typename Patch::IdxRangeBS12>> function_coef = get_field(function_coef_alloc);
 
         apply_builder(function_coef, function_and_derivs);
 
         // Define evaluation points at the centre of the cells -----------------------------------
-        host_t<CoordFieldMemOnPatch<Patch>> eval_points_alloc(idx_range_xy);
-        host_t<CoordFieldOnPatch<Patch>> eval_points(eval_points_alloc);
+        host_t<FieldMem<Coord<DimX, DimY>, typename Patch::IdxRange12>> eval_points_alloc(
+                idx_range_xy);
+        host_t<Field<Coord<DimX, DimY>, typename Patch::IdxRange12>> eval_points(eval_points_alloc);
 
         // The evaluation points are placed in the middle of the cells, except for the last one.
         ddc::host_for_each(idx_range_xy, [&](typename Patch::Idx12 const idx) {

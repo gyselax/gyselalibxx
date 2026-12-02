@@ -16,8 +16,8 @@
 using namespace non_periodic_uniform_2d_2patches;
 
 using MultipatchIdxRange = MultipatchType<IdxRangeOnPatch, Patch1, Patch2>;
-using MultipatchDField = MultipatchField<DFieldOnPatch, Patch1, Patch2>;
-using MultipatchDFieldMem = MultipatchFieldMem<DFieldMemOnPatch, Patch1, Patch2>;
+using MultipatchDFieldMemType = MultipatchDFieldMem<MultipatchIdxRange>;
+using MultipatchDFieldType = MultipatchDField<MultipatchIdxRange>;
 
 /// Check that for_each_patch visits each patch once, in the order of the TypeSeq.
 TEST(ForEachPatch, PatchOrder)
@@ -104,7 +104,7 @@ KOKKOS_FUNCTION double expected_value(typename Patch::Idx12 idx)
 }
 
 /// Fill a field with a value which is never expected, so that missed points are detected.
-void reset_field(MultipatchDField field)
+void reset_field(MultipatchDFieldType field)
 {
     for_each_patch(PatchOrdering(), [&]<class Patch>() {
         ddc::parallel_fill(Kokkos::DefaultExecutionSpace(), field.template get<Patch>(), -1.0);
@@ -117,7 +117,7 @@ void reset_field(MultipatchDField field)
  */
 
 /// Fill a field on the given index ranges.
-void fill_field(MultipatchIdxRange const& idx_ranges, MultipatchDField field)
+void fill_field(MultipatchIdxRange const& idx_ranges, MultipatchDFieldType field)
 {
     parallel_for_each_patch(
             Kokkos::DefaultExecutionSpace(),
@@ -134,7 +134,7 @@ void fill_field(MultipatchIdxRange const& idx_ranges, MultipatchDField field)
  * Check the values of the field on host on every patch. Points inside filled_idx_ranges must
  * have the expected value. Points outside it must not have been modified by reset_field.
  */
-void check_field(MultipatchDField field, MultipatchIdxRange const& filled_idx_ranges)
+void check_field(MultipatchDFieldType field, MultipatchIdxRange const& filled_idx_ranges)
 {
     for_each_patch(PatchOrdering(), [&]<class Patch>() {
         auto field_host = ddc::create_mirror_view_and_copy(field.template get<Patch>());
@@ -176,8 +176,8 @@ MultipatchIdxRange setup_patch_grids()
 TEST(ParallelForEachPatchTest, FullIdxRanges)
 {
     MultipatchIdxRange idx_ranges = setup_patch_grids();
-    MultipatchDFieldMem field_alloc(idx_ranges);
-    MultipatchDField field(field_alloc);
+    MultipatchDFieldMemType field_alloc(idx_ranges);
+    MultipatchDFieldType field(field_alloc);
     reset_field(field);
     fill_field(idx_ranges, field);
     check_field(field, idx_ranges);
@@ -186,13 +186,15 @@ TEST(ParallelForEachPatchTest, FullIdxRanges)
 TEST(ParallelForEachPatchTest, SubIdxRanges)
 {
     MultipatchIdxRange idx_ranges = setup_patch_grids();
-    MultipatchDFieldMem field_alloc(idx_ranges);
-    MultipatchDField field(field_alloc);
+    MultipatchDFieldMemType field_alloc(idx_ranges);
+    MultipatchDFieldType field(field_alloc);
     reset_field(field);
     // Loop over index ranges which do not start at the first index of the field.
     MultipatchIdxRange const sub_idx_ranges(
-            idx_ranges.get<Patch1>().remove(Patch1::IdxStep12(1, 2), Patch1::IdxStep12(1, 1)),
-            idx_ranges.get<Patch2>().remove(Patch2::IdxStep12(3, 1), Patch2::IdxStep12(2, 4)));
+            idx_ranges.template get<Patch1>()
+                    .remove(Patch1::IdxStep12(1, 2), Patch1::IdxStep12(1, 1)),
+            idx_ranges.template get<Patch2>()
+                    .remove(Patch2::IdxStep12(3, 1), Patch2::IdxStep12(2, 4)));
     fill_field(sub_idx_ranges, field);
     check_field(field, sub_idx_ranges);
 }
