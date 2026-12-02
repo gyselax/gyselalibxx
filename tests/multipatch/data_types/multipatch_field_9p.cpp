@@ -72,18 +72,18 @@ TEST(MultipatchFieldMorePatches, ConstantOnEveryOne)
     ddc::init_discrete_space<Patch7::Grid1>(Patch7::Grid1::init(x7_min, x7_max, x7_size));
     ddc::init_discrete_space<Patch7::Grid2>(Patch7::Grid2::init(y7_min, y7_max, y7_size));
 
-    Patch3::IdxRange12 const index_range_xy_p3(
+    Patch3::IdxRange12 const index_range_xy3(
             Patch3::IdxRange1(Patch3::Idx1(0), x3_size),
             Patch3::IdxRange2(Patch3::Idx2(0), y3_size));
-    Patch5::IdxRange12 const index_range_xy_p5(
+    Patch5::IdxRange12 const index_range_xy5(
             Patch5::IdxRange1(Patch5::Idx1(0), x5_size),
             Patch5::IdxRange2(Patch5::Idx2(0), y5_size));
-    Patch7::IdxRange12 const index_range_xy_p7(
+    Patch7::IdxRange12 const index_range_xy7(
             Patch7::IdxRange1(Patch7::Idx1(0), x7_size),
             Patch7::IdxRange2(Patch7::Idx2(0), y7_size));
-    DFieldMem_P3 field_mem_p3(index_range_xy_p3);
-    DFieldMem_P5 field_mem_p5(index_range_xy_p5);
-    DFieldMem_P7 field_mem_p7(index_range_xy_p7);
+    DFieldMem_P3 field_mem_p3(index_range_xy3);
+    DFieldMem_P5 field_mem_p5(index_range_xy5);
+    DFieldMem_P7 field_mem_p7(index_range_xy7);
 
     DField_P3 const field_p3 = get_field(field_mem_p3);
     DField_P5 const field_p5 = get_field(field_mem_p5);
@@ -160,17 +160,17 @@ TEST(MultipatchFieldMorePatches, SubpatchesField)
     ddc::init_discrete_space<Patch7::Grid1>(Patch7::Grid1::init(x7_min, x7_max, x7_size));
     ddc::init_discrete_space<Patch7::Grid2>(Patch7::Grid2::init(y7_min, y7_max, y7_size));
 
-    Patch3::IdxRange12 const index_range_xy_p3(
+    Patch3::IdxRange12 const index_range_xy3(
             Patch3::IdxRange1(Patch3::Idx1(0), x3_size),
             Patch3::IdxRange2(Patch3::Idx2(0), y3_size));
-    Patch5::IdxRange12 const index_range_xy_p5(
+    Patch5::IdxRange12 const index_range_xy5(
             Patch5::IdxRange1(Patch5::Idx1(0), x5_size),
             Patch5::IdxRange2(Patch5::Idx2(0), y5_size));
-    Patch7::IdxRange12 const index_range_xy_p7(
+    Patch7::IdxRange12 const index_range_xy7(
             Patch7::IdxRange1(Patch7::Idx1(0), x7_size),
             Patch7::IdxRange2(Patch7::Idx2(0), y7_size));
 
-    MultipatchIdxRange_P357 idx_ranges(index_range_xy_p3, index_range_xy_p5, index_range_xy_p7);
+    MultipatchIdxRange_P357 idx_ranges(index_range_xy3, index_range_xy5, index_range_xy7);
     MultipatchDFieldMem<MultipatchIdxRange_P357> fields_alloc(idx_ranges);
     MultipatchDField<MultipatchIdxRange_P357> fields(fields_alloc);
 
