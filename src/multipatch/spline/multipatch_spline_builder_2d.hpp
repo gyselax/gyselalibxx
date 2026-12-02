@@ -417,7 +417,7 @@ private:
         (set_interface_derivatives<IOp>(functions_and_derivs), ...);
     }
 
-    /// Case where there are not derivatives in the fields. 
+    /// Case where there are not derivatives in the fields.
     template <
             std::size_t... IOp,
             class MultipatchValueField,
