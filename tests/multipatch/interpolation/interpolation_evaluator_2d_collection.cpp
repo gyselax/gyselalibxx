@@ -49,22 +49,15 @@ struct GridBatch : ddc::DiscreteDimension
 template <class Patch>
 using IdxRangeBatchedOnPatch = IdxRange<GridBatch, typename Patch::Grid1, typename Patch::Grid2>;
 
-/// @brief The type of a batched field memory block of evaluated values on a patch.
-template <class Patch>
-using BatchedDFieldMemOnPatch = DFieldMem<IdxRangeBatchedOnPatch<Patch>>;
-
-/// @brief The type of a batched field of evaluated values on a patch.
-template <class Patch>
-using BatchedDFieldOnPatch = DField<IdxRangeBatchedOnPatch<Patch>>;
+using MultipatchIdxRangeBatched = MultipatchType<IdxRangeBatchedOnPatch, Patch1, Patch2>;
 
 /// @brief The type of the index range of batched spline coefficients on a patch.
 template <class Patch>
 using IdxRangeBatchedSplineCoeffOnPatch
         = IdxRange<GridBatch, typename Patch::BSplines1, typename Patch::BSplines2>;
 
-/// @brief The type of a batched field memory block of spline coefficients on a patch.
-template <class Patch>
-using BatchedSplineCoeffMemOnPatch = DFieldMem<IdxRangeBatchedSplineCoeffOnPatch<Patch>>;
+using MultipatchIdxRangeBatchedBS
+        = MultipatchType<IdxRangeBatchedSplineCoeffOnPatch, Patch1, Patch2>;
 
 /// @brief The type of a batched field of spline coefficients on a patch.
 template <class Patch>
@@ -85,11 +78,7 @@ using IdxRangeBatchedDerivOnPatch = IdxRange<
         ddc::Deriv<typename Patch::Dim2>,
         typename Patch::Grid2>;
 
-/// @brief The type of a batched field memory block with derivatives on a patch. The values are
-/// defined on the batched 2D mesh, the first derivatives on the edges of the mesh and the
-/// cross-derivatives on the corners.
-template <class Patch>
-using BatchedDerivFieldMemOnPatch = DerivFieldMem<double, IdxRangeBatchedDerivOnPatch<Patch>, 1>;
+using MultipatchIdxRangeBatchedDeriv = MultipatchType<IdxRangeBatchedDerivOnPatch, Patch1, Patch2>;
 
 /// @brief The type of a batched field with derivatives on a patch.
 template <class Patch>
@@ -254,9 +243,9 @@ void test_operator_assignment(
         SplineRThetaEvaluator<2, DeviceExecSpace> const& single_evaluator_2,
         Kokkos::View<Coord<R, Theta>*, Kokkos::DefaultExecutionSpace::memory_space> const&
                 eval_coords,
-        MultipatchField<ConstSplineCoeffOnPatch_2D, Patch1, Patch2> const& splines,
-        ConstSplineCoeffOnPatch_2D<Patch1> const& spline_patch_1,
-        ConstSplineCoeffOnPatch_2D<Patch2> const& spline_patch_2)
+        MultipatchDConstField<MultipatchIdxRangeBS> const& splines,
+        DConstField<Patch1::IdxRangeBS12> const& spline_patch_1,
+        DConstField<Patch2::IdxRangeBS12> const& spline_patch_2)
 {
     double max_error = 0;
     Kokkos::parallel_reduce(
@@ -319,16 +308,17 @@ KOKKOS_FUNCTION double call_correct_operator(
     }
 }
 
-template <template <typename P> class SplineTypeOnPatch, class IdxDeriv, class ExecSpace>
+template <class IdxDeriv, class ExecSpace>
 void test_deriv_at_order(
         IdxDeriv const& deriv_order,
         MultipatchSplineRThetaEvaluator<ExecSpace> const& evaluators,
         SplineRThetaEvaluator<1, ExecSpace> const& single_evaluator_1,
         SplineRThetaEvaluator<2, ExecSpace> const& single_evaluator_2,
         Kokkos::View<Coord<R, Theta>*, typename ExecSpace::memory_space> const& eval_coords,
-        MultipatchField<SplineTypeOnPatch, Patch1, Patch2> const& splines,
-        SplineTypeOnPatch<Patch1> spline_patch_1,
-        SplineTypeOnPatch<Patch2> spline_patch_2,
+        MultipatchDConstField<MultipatchIdxRangeBS, typename ExecSpace::memory_space> const&
+                splines,
+        DConstField<Patch1::IdxRangeBS12, typename ExecSpace::memory_space> spline_patch_1,
+        DConstField<Patch2::IdxRangeBS12, typename ExecSpace::memory_space> spline_patch_2,
         double const TOL)
 {
     double max_error = 0;
@@ -356,20 +346,21 @@ void test_deriv_at_order(
     EXPECT_LE(max_error, TOL);
 };
 
-template <template <typename P> class SplineTypeOnPatch, class ExecSpace>
+template <class ExecSpace>
 void test_deriv(
         MultipatchSplineRThetaEvaluator<ExecSpace> const& evaluators,
         SplineRThetaEvaluator<1, ExecSpace> const& single_evaluator_1,
         SplineRThetaEvaluator<2, ExecSpace> const& single_evaluator_2,
         Kokkos::View<Coord<R, Theta>*, typename ExecSpace::memory_space> const& eval_coords,
-        MultipatchField<SplineTypeOnPatch, Patch1, Patch2> const& splines,
-        SplineTypeOnPatch<Patch1> const& spline_patch_1,
-        SplineTypeOnPatch<Patch2> const& spline_patch_2)
+        MultipatchDConstField<MultipatchIdxRangeBS, typename ExecSpace::memory_space> const&
+                splines,
+        DConstField<Patch1::IdxRangeBS12, typename ExecSpace::memory_space> const& spline_patch_1,
+        DConstField<Patch2::IdxRangeBS12, typename ExecSpace::memory_space> const& spline_patch_2)
 {
     // Test deriv on dimension R.
     for (int i_dr(0); i_dr <= 3; i_dr++) {
         Idx<ddc::Deriv<R>> deriv_order(i_dr);
-        test_deriv_at_order<SplineTypeOnPatch>(
+        test_deriv_at_order(
                 deriv_order,
                 evaluators,
                 single_evaluator_1,
@@ -383,7 +374,7 @@ void test_deriv(
     // Test deriv on dimension Theta.
     for (int i_dtheta(0); i_dtheta <= 3; i_dtheta++) {
         Idx<ddc::Deriv<Theta>> deriv_order(i_dtheta);
-        test_deriv_at_order<SplineTypeOnPatch>(
+        test_deriv_at_order(
                 deriv_order,
                 evaluators,
                 single_evaluator_1,
@@ -398,7 +389,7 @@ void test_deriv(
     for (int i_dr(0); i_dr <= 3; i_dr++) {
         for (int i_dtheta(0); i_dtheta <= 3; i_dtheta++) {
             Idx<ddc::Deriv<R>, ddc::Deriv<Theta>> deriv_order(i_dr, i_dtheta);
-            test_deriv_at_order<SplineTypeOnPatch>(
+            test_deriv_at_order(
                     deriv_order,
                     evaluators,
                     single_evaluator_1,
@@ -412,13 +403,14 @@ void test_deriv(
     }
 };
 
-template <class PatchP>
+template <class IdxRangeType>
 void check_near(
-        DConstFieldOnPatch_host<PatchP> expected_host,
-        DConstFieldOnPatch_host<PatchP> eval_host,
+        DConstField<IdxRangeType, Kokkos::HostSpace> expected_host,
+        DConstField<IdxRangeType, Kokkos::HostSpace> eval_host,
         double const TOL)
 {
-    ddc::host_for_each(get_idx_range(expected_host), [&](typename PatchP::Idx12 const idx) {
+    using IdxType = typename IdxRangeType::discrete_element_type;
+    ddc::host_for_each(get_idx_range(expected_host), [&](IdxType const idx) {
         EXPECT_NEAR(expected_host(idx), eval_host(idx), TOL);
     });
 };
@@ -447,14 +439,16 @@ void check_deriv_match(
         typename PatchP::IdxRange12 idx_range_deriv(idx_range_1d, idx_range_eval_edge);
 
         // Evaluation points on the edge.
-        CoordFieldMemOnPatch<PatchP> eval_points_deriv_alloc(idx_range_deriv);
-        CoordFieldOnPatch<PatchP> eval_points_deriv(eval_points_deriv_alloc);
+        FieldMem<typename PatchP::Coord12, typename PatchP::IdxRange12> eval_points_deriv_alloc(
+                idx_range_deriv);
+        Field<typename PatchP::Coord12, typename PatchP::IdxRange12> eval_points_deriv(
+                eval_points_deriv_alloc);
 
         set_eval_points_2D<typename PatchP::Grid1, typename PatchP::Grid2>(eval_points_deriv);
 
         // Expected functions.
-        DFieldMemOnPatch<PatchP> expected_deriv_alloc(idx_range_deriv);
-        DFieldOnPatch<PatchP> expected_deriv(expected_deriv_alloc);
+        DFieldMem<typename PatchP::IdxRange12> expected_deriv_alloc(idx_range_deriv);
+        DField<typename PatchP::IdxRange12> expected_deriv(expected_deriv_alloc);
 
         if (deriv_order == Idx<ddc::Deriv<typename GridDeriv::continuous_dimension_type>>(0)) {
             evaluator(expected_deriv, get_const_field(eval_points_deriv), spline);
@@ -465,8 +459,8 @@ void check_deriv_match(
 
         // Compare the evaluated derivatives with the expected derivatives.
         // --- define DField for ddc::create_mirror_and_copy().
-        DFieldMemOnPatch<PatchP> eval_deriv_alloc(idx_range_deriv);
-        DFieldOnPatch<PatchP> eval_deriv(eval_deriv_alloc);
+        DFieldMem<typename PatchP::IdxRange12> eval_deriv_alloc(idx_range_deriv);
+        DField<typename PatchP::IdxRange12> eval_deriv(eval_deriv_alloc);
 
         ddc::parallel_for_each(
                 Kokkos::DefaultExecutionSpace(),
@@ -480,7 +474,7 @@ void check_deriv_match(
         auto const eval_deriv_host = ddc::create_mirror_and_copy(eval_deriv);
 
         // --- check errors.
-        check_near<PatchP>(get_field(expected_deriv_host), get_field(eval_deriv_host), 1e-11);
+        check_near(get_field(expected_deriv_host), get_field(eval_deriv_host), 1e-11);
     }
 };
 
@@ -506,15 +500,17 @@ void check_cross_deriv_match(
             typename PatchP::IdxRange12 idx_range_deriv(idx_range_1, idx_range_2);
 
             // Evaluation points on the edge.
-            CoordFieldMemOnPatch<PatchP> eval_points_cross_deriv_alloc(idx_range_deriv);
-            CoordFieldOnPatch<PatchP> eval_points_cross_deriv(eval_points_cross_deriv_alloc);
+            FieldMem<typename PatchP::Coord12, typename PatchP::IdxRange12>
+                    eval_points_cross_deriv_alloc(idx_range_deriv);
+            Field<typename PatchP::Coord12, typename PatchP::IdxRange12> eval_points_cross_deriv(
+                    eval_points_cross_deriv_alloc);
 
             set_eval_points_2D<typename PatchP::Grid1, typename PatchP::Grid2>(
                     eval_points_cross_deriv);
 
             // Expected functions.
-            DFieldMemOnPatch<PatchP> expected_cross_deriv_alloc(idx_range_deriv);
-            DFieldOnPatch<PatchP> expected_cross_deriv(expected_cross_deriv_alloc);
+            DFieldMem<typename PatchP::IdxRange12> expected_cross_deriv_alloc(idx_range_deriv);
+            DField<typename PatchP::IdxRange12> expected_cross_deriv(expected_cross_deriv_alloc);
 
             evaluator
                     .deriv(deriv_order,
@@ -524,8 +520,8 @@ void check_cross_deriv_match(
 
             // Compare the evaluated derivatives with the expected derivatives.
             // --- define DField for ddc::create_mirror_and_copy().
-            DFieldMemOnPatch<PatchP> eval_cross_deriv_alloc(idx_range_deriv);
-            DFieldOnPatch<PatchP> eval_cross_deriv(eval_cross_deriv_alloc);
+            DFieldMem<typename PatchP::IdxRange12> eval_cross_deriv_alloc(idx_range_deriv);
+            DField<typename PatchP::IdxRange12> eval_cross_deriv(eval_cross_deriv_alloc);
 
             ddc::parallel_for_each(
                     Kokkos::DefaultExecutionSpace(),
@@ -540,7 +536,7 @@ void check_cross_deriv_match(
             auto const eval_cross_deriv_host = ddc::create_mirror_and_copy(eval_cross_deriv);
 
             // --- check errors.
-            check_near<PatchP>(
+            check_near(
                     get_field(expected_cross_deriv_host),
                     get_field(eval_cross_deriv_host),
                     1e-10);
@@ -594,7 +590,7 @@ void set_batched_function_values(
 template <class Patch>
 void fill_batched_spline_coeffs(
         BatchedSplineCoeffOnPatch<Patch> batched_coeffs,
-        ConstSplineCoeffOnPatch_2D<Patch> coeffs)
+        DConstField<typename Patch::IdxRangeBS12> coeffs)
 {
     using IdxBatchedCoeffs = Idx<GridBatch, typename Patch::BSplines1, typename Patch::BSplines2>;
     using IdxCoeffs = Idx<typename Patch::BSplines1, typename Patch::BSplines2>;
@@ -651,11 +647,7 @@ template <class Patch>
 using IdxRangeLagrangeCoeff =
         typename InterpolationEvaluatorTraits<LagrangeEvaluatorRTheta<Patch>>::coeff_idx_range_type;
 
-template <class Patch>
-using LagrangeCoeffMemOnPatch = DFieldMem<IdxRangeLagrangeCoeff<Patch>>;
-
-template <class Patch>
-using LagrangeConstCoeffOnPatch = DConstField<IdxRangeLagrangeCoeff<Patch>>;
+using MultipatchIdxRangeL = MultipatchType<IdxRangeLagrangeCoeff, Patch1, Patch2>;
 
 /// @brief The type of the index range of batched Lagrange coefficients on a patch. The
 /// coefficient grids (the knots of the Lagrange bases) depend on the uniformity of the
@@ -665,17 +657,7 @@ using IdxRangeBatchedLagCoeffOnPatch =
         typename InterpolationEvaluatorTraits<LagrangeEvaluatorRTheta<Patch>>::
                 template batched_coeff_idx_range_type<IdxRangeBatchedOnPatch<Patch>>;
 
-/// @brief The type of a batched field memory block of Lagrange coefficients on a patch.
-template <class Patch>
-using BatchedLagrangeCoeffMemOnPatch = DFieldMem<IdxRangeBatchedLagCoeffOnPatch<Patch>>;
-
-/// @brief The type of a batched field of Lagrange coefficients on a patch.
-template <class Patch>
-using BatchedLagrangeCoeffOnPatch = DField<IdxRangeBatchedLagCoeffOnPatch<Patch>>;
-
-/// @brief The type of a batched field of constant Lagrange coefficients on a patch.
-template <class Patch>
-using BatchedLagrangeConstCoeffOnPatch = DConstField<IdxRangeBatchedLagCoeffOnPatch<Patch>>;
+using MultipatchIdxRangeBatchedL = MultipatchType<IdxRangeBatchedLagCoeffOnPatch, Patch1, Patch2>;
 
 using MultipatchLagrangeInterpolation = MultipatchLagrangeInterpolator2D<
         PatchLocator<DeviceExecSpace>,
@@ -718,7 +700,7 @@ typename Patch::IdxRange12 init_lagrange_patch(
  * on the given patch.
  */
 template <class Patch>
-LagrangeCoeffMemOnPatch<Patch> build_lagrange_coeffs(
+DFieldMem<IdxRangeLagrangeCoeff<Patch>> build_lagrange_coeffs(
         typename Patch::IdxRange12 const& idx_range,
         int const power)
 {
@@ -740,7 +722,8 @@ LagrangeCoeffMemOnPatch<Patch> build_lagrange_coeffs(
                   typename InterpolationBuilderTraits<LagrangeBuilderRTheta<Patch>>::
                           template batched_basis_idx_range_type<typename Patch::IdxRange12>,
                   IdxRangeLagrangeCoeff<Patch>>);
-    LagrangeCoeffMemOnPatch<Patch> coeffs_alloc(batched_basis_idx_range(builder, idx_range));
+    DFieldMem<IdxRangeLagrangeCoeff<Patch>> coeffs_alloc(
+            batched_basis_idx_range(builder, idx_range));
     builder(get_field(coeffs_alloc), get_const_field(values_alloc));
     return coeffs_alloc;
 }
@@ -791,7 +774,7 @@ void check_batched_on_coord_field(
         Evaluator1 const& evaluator_1,
         Evaluator2 const& evaluator_2,
         IdxRange<GridBatch> const& batch_idx_range,
-        MultipatchField<CoordConstFieldOnPatch, Patch1, Patch2> const& eval_points,
+        MultipatchConstField<Coord<R, Theta>, MultipatchIdxRange> const& eval_points,
         MultipatchBatchedCoeffs const& batched_coeffs,
         double const TOL)
 {
@@ -802,9 +785,8 @@ void check_batched_on_coord_field(
     MultipatchType<IdxRangeBatchedOnPatch, Patch1, Patch2> batched_idx_range_evals(
             IdxRangeBatchedOnPatch<Patch1>(batch_idx_range, idx_range_eval_1),
             IdxRangeBatchedOnPatch<Patch2>(batch_idx_range, idx_range_eval_2));
-    MultipatchFieldMem<BatchedDFieldMemOnPatch, Patch1, Patch2> eval_values_alloc(
-            batched_idx_range_evals);
-    MultipatchField<BatchedDFieldOnPatch, Patch1, Patch2> const eval_values(eval_values_alloc);
+    MultipatchDFieldMem<MultipatchIdxRangeBatched> eval_values_alloc(batched_idx_range_evals);
+    MultipatchDField<MultipatchIdxRangeBatched> const eval_values = get_field(eval_values_alloc);
 
     if constexpr (sizeof...(DerivDims) == 0) {
         evaluators(eval_values, eval_points, batched_coeffs);
@@ -816,8 +798,8 @@ void check_batched_on_coord_field(
     // coefficients with the evaluator of each patch.
     MultipatchType<IdxRangeOnPatch, Patch1, Patch2>
             idx_range_evals(idx_range_eval_1, idx_range_eval_2);
-    MultipatchFieldMem<DFieldMemOnPatch, Patch1, Patch2> expected_alloc(idx_range_evals);
-    MultipatchField<DFieldOnPatch, Patch1, Patch2> const expected(expected_alloc);
+    MultipatchDFieldMem<MultipatchIdxRange> expected_alloc(idx_range_evals);
+    MultipatchDField<MultipatchIdxRange> const expected = get_field(expected_alloc);
 
     for (Idx<GridBatch> const batch : batch_idx_range) {
         if constexpr (sizeof...(DerivDims) == 0) {
@@ -901,14 +883,16 @@ void check_batched_deriv_match(
             typename PatchP::IdxRange12 idx_range_deriv(idx_range_1d, idx_range_eval_edge);
 
             // Evaluation points on the edge.
-            CoordFieldMemOnPatch<PatchP> eval_points_deriv_alloc(idx_range_deriv);
-            CoordFieldOnPatch<PatchP> eval_points_deriv(eval_points_deriv_alloc);
+            FieldMem<typename PatchP::Coord12, typename PatchP::IdxRange12> eval_points_deriv_alloc(
+                    idx_range_deriv);
+            Field<typename PatchP::Coord12, typename PatchP::IdxRange12> eval_points_deriv(
+                    eval_points_deriv_alloc);
 
             set_eval_points_2D<typename PatchP::Grid1, typename PatchP::Grid2>(eval_points_deriv);
 
             // Expected derivatives, evaluated from the batch slice of the coefficients.
-            DFieldMemOnPatch<PatchP> expected_deriv_alloc(idx_range_deriv);
-            DFieldOnPatch<PatchP> expected_deriv(expected_deriv_alloc);
+            DFieldMem<typename PatchP::IdxRange12> expected_deriv_alloc(idx_range_deriv);
+            DField<typename PatchP::IdxRange12> expected_deriv(expected_deriv_alloc);
 
             if (deriv_order == Idx<ddc::Deriv<typename GridDeriv::continuous_dimension_type>>(0)) {
                 evaluator(
@@ -925,8 +909,8 @@ void check_batched_deriv_match(
 
             // Compare the evaluated derivatives with the expected derivatives.
             // --- define DField for ddc::create_mirror_and_copy().
-            DFieldMemOnPatch<PatchP> eval_deriv_alloc(idx_range_deriv);
-            DFieldOnPatch<PatchP> eval_deriv(eval_deriv_alloc);
+            DFieldMem<typename PatchP::IdxRange12> eval_deriv_alloc(idx_range_deriv);
+            DField<typename PatchP::IdxRange12> eval_deriv(eval_deriv_alloc);
 
             ddc::parallel_for_each(
                     Kokkos::DefaultExecutionSpace(),
@@ -940,7 +924,7 @@ void check_batched_deriv_match(
             auto const eval_deriv_host = ddc::create_mirror_and_copy(eval_deriv);
 
             // --- check errors.
-            check_near<PatchP>(get_field(expected_deriv_host), get_field(eval_deriv_host), 1e-11);
+            check_near(get_field(expected_deriv_host), get_field(eval_deriv_host), 1e-11);
         }
     }
 };
@@ -986,16 +970,19 @@ void check_batched_cross_deriv_match(
                 typename PatchP::IdxRange12 idx_range_deriv(idx_range_1, idx_range_2);
 
                 // Evaluation points on the corner.
-                CoordFieldMemOnPatch<PatchP> eval_points_cross_deriv_alloc(idx_range_deriv);
-                CoordFieldOnPatch<PatchP> eval_points_cross_deriv(eval_points_cross_deriv_alloc);
+                FieldMem<typename PatchP::Coord12, typename PatchP::IdxRange12>
+                        eval_points_cross_deriv_alloc(idx_range_deriv);
+                Field<typename PatchP::Coord12, typename PatchP::IdxRange12>
+                        eval_points_cross_deriv(eval_points_cross_deriv_alloc);
 
                 set_eval_points_2D<typename PatchP::Grid1, typename PatchP::Grid2>(
                         eval_points_cross_deriv);
 
                 // Expected cross-derivatives, evaluated from the batch slice of the
                 // coefficients.
-                DFieldMemOnPatch<PatchP> expected_cross_deriv_alloc(idx_range_deriv);
-                DFieldOnPatch<PatchP> expected_cross_deriv(expected_cross_deriv_alloc);
+                DFieldMem<typename PatchP::IdxRange12> expected_cross_deriv_alloc(idx_range_deriv);
+                DField<typename PatchP::IdxRange12> expected_cross_deriv(
+                        expected_cross_deriv_alloc);
 
                 evaluator
                         .deriv(deriv_order,
@@ -1005,8 +992,8 @@ void check_batched_cross_deriv_match(
 
                 // Compare the evaluated cross-derivatives with the expected cross-derivatives.
                 // --- define DField for ddc::create_mirror_and_copy().
-                DFieldMemOnPatch<PatchP> eval_cross_deriv_alloc(idx_range_deriv);
-                DFieldOnPatch<PatchP> eval_cross_deriv(eval_cross_deriv_alloc);
+                DFieldMem<typename PatchP::IdxRange12> eval_cross_deriv_alloc(idx_range_deriv);
+                DField<typename PatchP::IdxRange12> eval_cross_deriv(eval_cross_deriv_alloc);
 
                 ddc::parallel_for_each(
                         Kokkos::DefaultExecutionSpace(),
@@ -1022,7 +1009,7 @@ void check_batched_cross_deriv_match(
                 auto const eval_cross_deriv_host = ddc::create_mirror_and_copy(eval_cross_deriv);
 
                 // --- check errors.
-                check_near<PatchP>(
+                check_near(
                         get_field(expected_cross_deriv_host),
                         get_field(eval_cross_deriv_host),
                         1e-10);
@@ -1045,7 +1032,7 @@ void check_batched_cross_deriv_match(
  */
 template <class Patch>
 void set_eval_points_inside_and_outside(
-        CoordFieldOnPatch<Patch> eval_points,
+        Field<typename Patch::Coord12, typename Patch::IdxRange12> eval_points,
         double const r_inside,
         double const r_outside)
 {
@@ -1079,8 +1066,8 @@ void set_eval_points_inside_and_outside(
  */
 template <class Patch>
 void fill_expected_extrapolation_values(
-        CoordFieldOnPatch<Patch> eval_points,
-        DFieldOnPatch<Patch> expected_values,
+        Field<typename Patch::Coord12, typename Patch::IdxRange12> eval_points,
+        DField<typename Patch::IdxRange12> expected_values,
         Idx<GridBatch> const batch,
         SplineRThetaEvaluator<1, DeviceExecSpace> const& evaluator_1,
         BatchedConstSplineCoeffOnPatch<Patch1> const& batched_coeffs_1,
@@ -1117,9 +1104,9 @@ protected:
 
     // Lagrange coefficients of f(r, theta) = r sin(theta) on Patch1
     // and f(r, theta) = r^2 sin(theta) on Patch2.
-    LagrangeCoeffMemOnPatch<Patch1> const function_1_coef_alloc;
-    LagrangeCoeffMemOnPatch<Patch2> const function_2_coef_alloc;
-    MultipatchField<LagrangeConstCoeffOnPatch, Patch1, Patch2> const coeffs;
+    DFieldMem<IdxRangeLagrangeCoeff<Patch1>> const function_1_coef_alloc;
+    DFieldMem<IdxRangeLagrangeCoeff<Patch2>> const function_2_coef_alloc;
+    MultipatchDConstField<MultipatchIdxRangeL> const coeffs;
 
     MultipatchIdxRange const all_idx_ranges;
     LogicalToPhysicalMapping const to_physical_mapping;
@@ -1168,18 +1155,18 @@ void check_lagrange_on_coord_field(
         LagrangeEvaluatorCollection const& evaluators,
         LagrangeEvaluatorRTheta<Patch1> const& evaluator_1,
         LagrangeEvaluatorRTheta<Patch2> const& evaluator_2,
-        MultipatchField<CoordConstFieldOnPatch, Patch1, Patch2> const& eval_points,
-        MultipatchField<LagrangeConstCoeffOnPatch, Patch1, Patch2> const& coeffs)
+        MultipatchConstField<Coord<R, Theta>, MultipatchIdxRange> const& eval_points,
+        MultipatchDConstField<MultipatchIdxRangeL> const& coeffs)
 {
     Patch1::IdxRange12 const idx_range_eval_1 = get_idx_range(eval_points.get<Patch1>());
     Patch2::IdxRange12 const idx_range_eval_2 = get_idx_range(eval_points.get<Patch2>());
 
-    MultipatchType<IdxRangeOnPatch, Patch1, Patch2> idx_range(idx_range_eval_1, idx_range_eval_2);
+    MultipatchIdxRange idx_range(idx_range_eval_1, idx_range_eval_2);
 
-    MultipatchFieldMem<DFieldMemOnPatch, Patch1, Patch2> eval_alloc(idx_range);
-    MultipatchFieldMem<DFieldMemOnPatch, Patch1, Patch2> expected_alloc(idx_range);
+    MultipatchDFieldMem<MultipatchIdxRange> eval_alloc(idx_range);
+    MultipatchDFieldMem<MultipatchIdxRange> expected_alloc(idx_range);
 
-    MultipatchField<DFieldOnPatch, Patch1, Patch2> const eval_values = get_field(eval_alloc);
+    MultipatchDField<MultipatchIdxRange> const eval_values = get_field(eval_alloc);
 
     if constexpr (sizeof...(DerivDims) == 0) {
         evaluators(eval_values, eval_points, coeffs);
@@ -1223,10 +1210,10 @@ void check_lagrange_on_single_coords(
         LagrangeEvaluatorRTheta<Patch2> const& evaluator_2,
         Kokkos::View<Coord<R, Theta>*, Kokkos::DefaultExecutionSpace::memory_space> const&
                 eval_coords,
-        MultipatchField<LagrangeConstCoeffOnPatch, Patch1, Patch2> const& coeffs)
+        MultipatchDConstField<MultipatchIdxRangeL> const& coeffs)
 {
-    LagrangeConstCoeffOnPatch<Patch1> const coeffs_1 = coeffs.get<Patch1>();
-    LagrangeConstCoeffOnPatch<Patch2> const coeffs_2 = coeffs.get<Patch2>();
+    DConstField<IdxRangeLagrangeCoeff<Patch1>> const coeffs_1 = coeffs.get<Patch1>();
+    DConstField<IdxRangeLagrangeCoeff<Patch2>> const coeffs_2 = coeffs.get<Patch2>();
     // The interface between the patches is at r = 1 and the outer boundary at r = 2.
     double max_error = 0;
     Kokkos::parallel_reduce(
@@ -1268,7 +1255,7 @@ TEST_F(InterpolationEvaluator2DCollectionTest, HostEvaluateOnSingleCoord)
 
     auto const function_1_coef_host = ddc::create_mirror_and_copy(function_1_coef);
     auto const function_2_coef_host = ddc::create_mirror_and_copy(function_2_coef);
-    MultipatchField<ConstSplineCoeffOnPatch_2D_host, Patch1, Patch2> const
+    MultipatchDConstField<MultipatchIdxRangeBS, Kokkos::HostSpace> const
             splines_host(get_field(function_1_coef_host), get_field(function_2_coef_host));
 
     host_t<DConstField<IdxRange<BSplinesR<1>, BSplinesTheta<1>>>> const const_function_1_coef_host(
@@ -1374,7 +1361,7 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateOnCoordField)
     set_eval_points_2D<Patch2::Grid1, Patch2::Grid2>(eval_points_2);
 
     // --- collection
-    MultipatchField<CoordConstFieldOnPatch, Patch1, Patch2> const
+    MultipatchConstField<Coord<R, Theta>, MultipatchIdxRange> const
             eval_points(get_const_field(eval_points_1), get_const_field(eval_points_2));
 
 
@@ -1388,21 +1375,19 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateOnCoordField)
     DField<Patch2::IdxRange12> eval_function_2 = get_field(eval_function_2_alloc);
 
     // --- collection
-    MultipatchField<DFieldOnPatch, Patch1, Patch2> const
-            eval_functions(eval_function_1, eval_function_2);
+    MultipatchDField<MultipatchIdxRange> const eval_functions(eval_function_1, eval_function_2);
 
 
     // The builder collection owned by the interpolation must give the spline coefficients
     // built in the fixture by hand-built builders (f = r sin(theta) and f = r^2 sin(theta)).
-    MultipatchFieldMem<DFieldMemOnPatch, Patch1, Patch2> values_alloc(all_idx_ranges);
+    MultipatchDFieldMem<MultipatchIdxRange> values_alloc(all_idx_ranges);
     initialise_function<Patch1>(values_alloc.get<Patch1>(), 1);
     initialise_function<Patch2>(values_alloc.get<Patch2>(), 2);
-    MultipatchField<DConstFieldOnPatch, Patch1, Patch2> const values
-            = get_const_field(values_alloc);
+    MultipatchDConstField<MultipatchIdxRange> const values = get_const_field(values_alloc);
 
-    MultipatchFieldMem<SplineCoeffMemOnPatch_2D, Patch1, Patch2> coeffs_alloc(
+    MultipatchDFieldMem<MultipatchIdxRangeBS> coeffs_alloc(
             interpolation.get_builder().batched_basis_idx_ranges(all_idx_ranges));
-    MultipatchField<SplineCoeffOnPatch_2D, Patch1, Patch2> const coeffs = get_field(coeffs_alloc);
+    MultipatchDField<MultipatchIdxRangeBS> const coeffs = get_field(coeffs_alloc);
     interpolation.get_builder()(coeffs, values);
 
     EXPECT_LE(
@@ -1457,6 +1442,144 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateOnCoordField)
 }
 
 
+namespace {
+
+/**
+ * @brief An exact function used to test the operators evaluating at the default
+ * coordinates.
+ *
+ * The function is exactly representable in the spline spaces of both patches:
+ * it is a cubic polynomial in r (a spline on any knot sequence) times a periodic
+ * C^2 piecewise-cubic function of theta whose only breakpoints, 0 and pi, are
+ * knots of the theta grids of both patches. The interpolations built on each
+ * patch are therefore equal to the function (and to its derivatives) to machine
+ * precision everywhere, so that both patches give the same values on their
+ * interface.
+ *
+ * @param r The radial coordinate.
+ * @param theta The poloidal coordinate in [0, 2pi).
+ * @returns The value of the function at (r, theta).
+ */
+KOKKOS_FUNCTION double exact_function(double const r, double const theta)
+{
+    // Cubic polynomial in r.
+    double const g = r * r * r - 2. * r + 0.5;
+    // Periodic C^2 piecewise cubic in theta: smoothstep on [0, pi] mirrored on
+    // [pi, 2pi].
+    double const t = theta <= M_PI ? theta : 2. * M_PI - theta;
+    double const x = t / M_PI;
+    double const h = 3. * x * x - 2. * x * x * x;
+    return g * h;
+}
+
+/**
+ * @brief The cross-derivative @f$ d^2f/(dr\,dtheta) @f$ of exact_function().
+ *
+ * @param r The radial coordinate.
+ * @param theta The poloidal coordinate in [0, 2pi).
+ * @returns The value of the cross-derivative at (r, theta).
+ */
+KOKKOS_FUNCTION double exact_function_cross_deriv(double const r, double const theta)
+{
+    // Derivative of the cubic polynomial in r.
+    double const g_r = 3. * r * r - 2.;
+    // Derivative of the periodic piecewise cubic in theta.
+    double const t = theta <= M_PI ? theta : 2. * M_PI - theta;
+    double const h_t = 6. * t / (M_PI * M_PI) - 6. * t * t / (M_PI * M_PI * M_PI);
+    double const h_theta = theta <= M_PI ? h_t : -h_t;
+    return g_r * h_theta;
+}
+
+/**
+ * @brief Build the spline coefficients interpolating exact_function() on the
+ * grid of the given patch.
+ *
+ * As exact_function() belongs to the spline space of the patch, the resulting
+ * spline is equal to the function to machine precision.
+ *
+ * @tparam PatchIdx The index of the patch.
+ * @param[in] idx_range_rtheta The index range of the grid of the patch.
+ * @param[out] function_coef The field of spline coefficients to compute.
+ */
+template <int PatchIdx>
+void build_exact_spline(
+        IdxRange<GridR<PatchIdx>, GridTheta<PatchIdx>> const& idx_range_rtheta,
+        DField<IdxRange<BSplinesR<PatchIdx>, BSplinesTheta<PatchIdx>>> function_coef)
+{
+    SplineRThetaBuilder_host<PatchIdx, DeviceExecSpace> const builder(idx_range_rtheta);
+
+    DFieldMem<IdxRange<GridR<PatchIdx>, GridTheta<PatchIdx>>> function_alloc(idx_range_rtheta);
+    DField<IdxRange<GridR<PatchIdx>, GridTheta<PatchIdx>>> function = get_field(function_alloc);
+
+    ddc::parallel_for_each(
+            Kokkos::DefaultExecutionSpace(),
+            idx_range_rtheta,
+            KOKKOS_LAMBDA(Idx<GridR<PatchIdx>, GridTheta<PatchIdx>> const idx) {
+                double const r = ddc::coordinate(Idx<GridR<PatchIdx>>(idx));
+                double const theta = ddc::coordinate(Idx<GridTheta<PatchIdx>>(idx));
+                function(idx) = exact_function(r, theta);
+            });
+
+    builder(function_coef, get_const_field(function));
+}
+
+} // namespace
+
+
+/* -----------------------------------------------------------------------------------------------
+    Test operator() at the default coordinates (the grid points of the meshes).
+    --------------------------------------------------------------------------------------------*/
+TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateOnDefaultCoords)
+{
+    // Splines of a function exactly representable in the spline spaces of both
+    // patches: both patches' interpolations are exact, in particular on the
+    // patch interface where they therefore agree to machine precision.
+    DFieldMem<Patch1::IdxRangeBS12> exact_function_1_coef_alloc(spline_idx_range_rtheta1);
+    DField<Patch1::IdxRangeBS12> exact_function_1_coef = get_field(exact_function_1_coef_alloc);
+
+    DFieldMem<Patch2::IdxRangeBS12> exact_function_2_coef_alloc(spline_idx_range_rtheta2);
+    DField<Patch2::IdxRangeBS12> exact_function_2_coef = get_field(exact_function_2_coef_alloc);
+
+    build_exact_spline<1>(idx_range_rtheta1, exact_function_1_coef);
+    build_exact_spline<2>(idx_range_rtheta2, exact_function_2_coef);
+
+    MultipatchDConstField<MultipatchIdxRangeBS> const exact_splines(
+            get_const_field(exact_function_1_coef),
+            get_const_field(exact_function_2_coef));
+
+
+    // Evaluated functions
+    // --- collection
+    MultipatchIdxRange idx_range(idx_range_rtheta1, idx_range_rtheta2);
+    MultipatchDFieldMem<MultipatchIdxRange> eval_functions_alloc(idx_range);
+    MultipatchDField<MultipatchIdxRange> const eval_functions = get_field(eval_functions_alloc);
+
+
+    // Evaluate the functions at the default coordinates (the grid points).
+    evaluators(eval_functions, exact_splines);
+
+
+    // Compare the evaluated functions with the exact function at the grid coordinates.
+    // --- put the functions on host
+    auto const eval_function_1_host = ddc::create_mirror_and_copy(eval_functions.get<Patch1>());
+    auto const eval_function_2_host = ddc::create_mirror_and_copy(eval_functions.get<Patch2>());
+
+    // --- check errors
+    // The grid points lie on their own patch, except on the interface
+    // r = r1_max = r2_min where both patches give the same exact value.
+    ddc::host_for_each(idx_range_rtheta1, [&](typename Patch1::Idx12 const idx) {
+        double const r = ddc::coordinate(Patch1::Idx1(idx));
+        double const theta = ddc::coordinate(Patch1::Idx2(idx));
+        EXPECT_NEAR(eval_function_1_host(idx), exact_function(r, theta), 1e-12);
+    });
+    ddc::host_for_each(idx_range_rtheta2, [&](typename Patch2::Idx12 const idx) {
+        double const r = ddc::coordinate(Patch2::Idx1(idx));
+        double const theta = ddc::coordinate(Patch2::Idx2(idx));
+        EXPECT_NEAR(eval_function_2_host(idx), exact_function(r, theta), 1e-12);
+    });
+}
+
+
 /* -----------------------------------------------------------------------------------------------
     Test deriv() for a single coordinate on host.
     --------------------------------------------------------------------------------------------*/
@@ -1475,12 +1598,12 @@ TEST_F(InterpolationEvaluator2DCollectionTest, HostDerivativesOnSingleCoord)
 
     auto const function_1_coef_host = ddc::create_mirror_and_copy(function_1_coef);
     auto const function_2_coef_host = ddc::create_mirror_and_copy(function_2_coef);
-    MultipatchField<ConstSplineCoeffOnPatch_2D_host, Patch1, Patch2> const
+    MultipatchDConstField<MultipatchIdxRangeBS, Kokkos::HostSpace> const
             splines_host(get_field(function_1_coef_host), get_field(function_2_coef_host));
 
-    ConstSplineCoeffOnPatch_2D_host<Patch1> const spline_1_host(
+    DConstField<Patch1::IdxRangeBS12, Kokkos::HostSpace> const spline_1_host(
             get_const_field(function_1_coef_host));
-    ConstSplineCoeffOnPatch_2D_host<Patch2> const spline_2_host(
+    DConstField<Patch2::IdxRangeBS12, Kokkos::HostSpace> const spline_2_host(
             get_const_field(function_2_coef_host));
 
     Kokkos::View<Coord<R, Theta>*, Kokkos::HostSpace> coords_host("coords_host", 4);
@@ -1491,7 +1614,7 @@ TEST_F(InterpolationEvaluator2DCollectionTest, HostDerivativesOnSingleCoord)
     coords_host(3) = eval_coord_P2_on_patch_2;
 
     // Check deriv() on host.
-    test_deriv<ConstSplineCoeffOnPatch_2D_host>(
+    test_deriv(
             evaluators_host,
             evaluator_1_host,
             evaluator_2_host,
@@ -1528,7 +1651,7 @@ TEST_F(InterpolationEvaluator2DCollectionTest, DeviceDerivativesOnSingleCoord)
     Kokkos::deep_copy(coords, coords_host);
 
     // Check deriv() on device.
-    test_deriv<ConstSplineCoeffOnPatch_2D>(
+    test_deriv(
             evaluators,
             evaluator_1,
             evaluator_2,
@@ -1616,7 +1739,7 @@ TEST_F(InterpolationEvaluator2DCollectionTest, DerivativesOnCoordField)
             = get_const_field(eval_points_2);
 
     // --- collection
-    MultipatchField<CoordConstFieldOnPatch, Patch1, Patch2> const
+    MultipatchConstField<Coord<R, Theta>, MultipatchIdxRange> const
             eval_points(const_eval_points_1, const_eval_points_2);
 
 
@@ -1643,11 +1766,11 @@ TEST_F(InterpolationEvaluator2DCollectionTest, DerivativesOnCoordField)
     DField<Patch2::IdxRange12> eval_derivs_12_patch_2 = get_field(eval_derivs_12_patch_2_alloc);
 
     // ----- collections
-    MultipatchField<DFieldOnPatch, Patch1, Patch2> const
+    MultipatchDField<MultipatchIdxRange> const
             eval_derivs_1(eval_derivs_1_patch_1, eval_derivs_1_patch_2);
-    MultipatchField<DFieldOnPatch, Patch1, Patch2> const
+    MultipatchDField<MultipatchIdxRange> const
             eval_derivs_2(eval_derivs_2_patch_1, eval_derivs_2_patch_2);
-    MultipatchField<DFieldOnPatch, Patch1, Patch2> const
+    MultipatchDField<MultipatchIdxRange> const
             eval_derivs_12(eval_derivs_12_patch_1, eval_derivs_12_patch_2);
 
 
@@ -1755,13 +1878,72 @@ TEST_F(InterpolationEvaluator2DCollectionTest, DerivativesOnCoordField)
 
 
 /* -----------------------------------------------------------------------------------------------
+    Test deriv() at the default coordinates (the grid points of the meshes).
+    --------------------------------------------------------------------------------------------*/
+TEST_F(InterpolationEvaluator2DCollectionTest, DerivativesOnDefaultCoords)
+{
+    // Splines of a function exactly representable in the spline spaces of both
+    // patches: both patches' interpolations are exact, in particular on the
+    // patch interface where they therefore agree to machine precision.
+    DFieldMem<Patch1::IdxRangeBS12> exact_function_1_coef_alloc(spline_idx_range_rtheta1);
+    DField<Patch1::IdxRangeBS12> exact_function_1_coef = get_field(exact_function_1_coef_alloc);
+
+    DFieldMem<Patch2::IdxRangeBS12> exact_function_2_coef_alloc(spline_idx_range_rtheta2);
+    DField<Patch2::IdxRangeBS12> exact_function_2_coef = get_field(exact_function_2_coef_alloc);
+
+    build_exact_spline<1>(idx_range_rtheta1, exact_function_1_coef);
+    build_exact_spline<2>(idx_range_rtheta2, exact_function_2_coef);
+
+    MultipatchDConstField<MultipatchIdxRangeBS> const exact_splines(
+            get_const_field(exact_function_1_coef),
+            get_const_field(exact_function_2_coef));
+
+
+    // Evaluated derivatives
+    // ----- collections
+    MultipatchDFieldMem<MultipatchIdxRange> eval_derivs_12_alloc(all_idx_ranges);
+    MultipatchDField<MultipatchIdxRange> const eval_derivs_12 = get_field(eval_derivs_12_alloc);
+
+
+    // Derivative order (cross-derivative).
+    Idx<ddc::Deriv<R>, ddc::Deriv<Theta>> d_r_d_theta(1, 1);
+
+    // Evaluate the derivatives at the default coordinates (the grid points).
+    evaluators.deriv(d_r_d_theta, eval_derivs_12, exact_splines);
+
+
+    // Compare the evaluated derivatives with the exact cross-derivative at the
+    // grid coordinates.
+    // --- put the functions on host
+    auto const eval_derivs_12_patch_1_host
+            = ddc::create_mirror_and_copy(eval_derivs_12.get<Patch1>());
+    auto const eval_derivs_12_patch_2_host
+            = ddc::create_mirror_and_copy(eval_derivs_12.get<Patch2>());
+
+    // --- check errors
+    // The grid points lie on their own patch, except on the interface
+    // r = r1_max = r2_min where both patches give the same exact derivative.
+    ddc::host_for_each(idx_range_rtheta1, [&](typename Patch1::Idx12 const idx) {
+        double const r = ddc::coordinate(Patch1::Idx1(idx));
+        double const theta = ddc::coordinate(Patch1::Idx2(idx));
+        EXPECT_NEAR(eval_derivs_12_patch_1_host(idx), exact_function_cross_deriv(r, theta), 1e-10);
+    });
+    ddc::host_for_each(idx_range_rtheta2, [&](typename Patch2::Idx12 const idx) {
+        double const r = ddc::coordinate(Patch2::Idx1(idx));
+        double const theta = ddc::coordinate(Patch2::Idx2(idx));
+        EXPECT_NEAR(eval_derivs_12_patch_2_host(idx), exact_function_cross_deriv(r, theta), 1e-10);
+    });
+}
+
+
+/* -----------------------------------------------------------------------------------------------
     Test integrate() on host.
     --------------------------------------------------------------------------------------------*/
 TEST_F(InterpolationEvaluator2DCollectionTest, HostIntegrateOnCoordField)
 {
     auto function_1_coef_host = ddc::create_mirror_and_copy(function_1_coef);
     auto function_2_coef_host = ddc::create_mirror_and_copy(function_2_coef);
-    MultipatchField<ConstSplineCoeffOnPatch_2D_host, Patch1, Patch2> const splines_host(
+    MultipatchDConstField<MultipatchIdxRangeBS, Kokkos::HostSpace> const splines_host(
             get_const_field(function_1_coef_host),
             get_const_field(function_2_coef_host));
 
@@ -1806,17 +1988,17 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateDerivFieldOnCoordField)
     set_eval_points_2D<Patch2::Grid1, Patch2::Grid2>(eval_points_2);
 
     // --- collection
-    MultipatchField<CoordConstFieldOnPatch, Patch1, Patch2> const
+    MultipatchConstField<Coord<R, Theta>, MultipatchIdxRange> const
             eval_points(get_const_field(eval_points_1), get_const_field(eval_points_2));
 
 
     // Evaluated functions
-    MultipatchType<IdxRangeOnPatch, Patch1, Patch2>
+    MultipatchIdxRange
             idx_range_evals(idx_range_eval_periodic_rtheta1, idx_range_eval_periodic_rtheta2);
 
-    MultipatchFieldMem<DerivFieldMemOnPatch, Patch1, Patch2> eval_functions_and_derivs_alloc(
+    MultipatchDDerivFieldMem<MultipatchIdxRangeDeriv, 1> eval_functions_and_derivs_alloc(
             idx_range_evals);
-    MultipatchField<DerivFieldOnPatch, Patch1, Patch2> eval_functions_and_derivs(
+    MultipatchDDerivField<MultipatchIdxRangeDeriv> eval_functions_and_derivs(
             eval_functions_and_derivs_alloc);
 
     // Evaluate the functions at the evaluation points.
@@ -1893,17 +2075,16 @@ TEST_F(InterpolationEvaluator2DCollectionTest, DerivativesDerivFieldOnCoordField
     set_eval_points_2D<Patch2::Grid1, Patch2::Grid2>(eval_points_2);
 
     // --- collection
-    MultipatchField<CoordConstFieldOnPatch, Patch1, Patch2> const
+    MultipatchConstField<Coord<R, Theta>, MultipatchIdxRange> const
             eval_points(get_const_field(eval_points_1), get_const_field(eval_points_2));
 
 
     // Evaluated functions
-    MultipatchType<IdxRangeOnPatch, Patch1, Patch2>
-            idx_range_evals(idx_range_eval_rtheta1, idx_range_eval_rtheta2);
+    MultipatchIdxRange idx_range_evals(idx_range_eval_rtheta1, idx_range_eval_rtheta2);
 
-    MultipatchFieldMem<DerivFieldMemOnPatch, Patch1, Patch2> eval_functions_and_derivs_alloc(
+    MultipatchDDerivFieldMem<MultipatchIdxRangeDeriv, 1> eval_functions_and_derivs_alloc(
             idx_range_evals);
-    MultipatchField<DerivFieldOnPatch, Patch1, Patch2> eval_functions_and_derivs(
+    MultipatchDDerivField<MultipatchIdxRangeDeriv> eval_functions_and_derivs(
             eval_functions_and_derivs_alloc);
 
     // Derivative orders.
@@ -1982,8 +2163,7 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateBatchedOnCoordField)
     MultipatchType<IdxRangeBatchedOnPatch, Patch1, Patch2> batched_idx_range_rtheta(
             IdxRangeBatchedOnPatch<Patch1>(batch_idx_range, idx_range_rtheta1),
             IdxRangeBatchedOnPatch<Patch2>(batch_idx_range, idx_range_rtheta2));
-    MultipatchFieldMem<BatchedDFieldMemOnPatch, Patch1, Patch2> batched_values_alloc(
-            batched_idx_range_rtheta);
+    MultipatchDFieldMem<MultipatchIdxRangeBatched> batched_values_alloc(batched_idx_range_rtheta);
     set_batched_function_values(batched_values_alloc.get<Patch1>(), 1);
     set_batched_function_values(batched_values_alloc.get<Patch2>(), 2);
 
@@ -1998,23 +2178,23 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateBatchedOnCoordField)
     // --- collection
     MultipatchType<IdxRangeBatchedSplineCoeffOnPatch, Patch1, Patch2> batched_spline_idx_ranges(
             interpolator.get_builder().batched_basis_idx_ranges(batched_idx_range_rtheta));
-    MultipatchFieldMem<BatchedSplineCoeffMemOnPatch, Patch1, Patch2> batched_splines_alloc(
+    MultipatchDFieldMem<MultipatchIdxRangeBatchedBS> batched_splines_alloc(
             batched_spline_idx_ranges);
     interpolator
             .get_builder()(get_field(batched_splines_alloc), get_const_field(batched_values_alloc));
-    MultipatchField<BatchedConstSplineCoeffOnPatch, Patch1, Patch2> const batched_splines(
+    MultipatchDConstField<MultipatchIdxRangeBatchedBS> const batched_splines(
             get_const_field(batched_splines_alloc));
 
     // Evaluation points, shared by all the batch points.
     MultipatchType<IdxRangeOnPatch, Patch1, Patch2>
             idx_range_evals(idx_range_eval_rtheta1, idx_range_eval_rtheta2);
-    MultipatchFieldMem<CoordFieldMemOnPatch, Patch1, Patch2> eval_points_alloc(idx_range_evals);
+    MultipatchFieldMem<Coord<R, Theta>, MultipatchIdxRange> eval_points_alloc(idx_range_evals);
 
     set_eval_points_2D<Patch1::Grid1, Patch1::Grid2>(eval_points_alloc.get<Patch1>());
     set_eval_points_2D<Patch2::Grid1, Patch2::Grid2>(eval_points_alloc.get<Patch2>());
 
     // --- collection
-    MultipatchField<CoordFieldOnPatch, Patch1, Patch2> const eval_points(eval_points_alloc);
+    MultipatchField<Coord<R, Theta>, MultipatchIdxRange> const eval_points(eval_points_alloc);
 
     // Values
     check_batched_on_coord_field(
@@ -2073,7 +2253,7 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateBatchedExtrapolation)
     MultipatchType<IdxRangeBatchedSplineCoeffOnPatch, Patch1, Patch2> batched_spline_idx_ranges(
             IdxRangeBatchedSplineCoeffOnPatch<Patch1>(batch_idx_range, spline_idx_range_rtheta1),
             IdxRangeBatchedSplineCoeffOnPatch<Patch2>(batch_idx_range, spline_idx_range_rtheta2));
-    MultipatchFieldMem<BatchedSplineCoeffMemOnPatch, Patch1, Patch2> batched_coeffs_alloc(
+    MultipatchDFieldMem<MultipatchIdxRangeBatchedBS> batched_coeffs_alloc(
             batched_spline_idx_ranges);
     fill_batched_spline_coeffs<
             Patch1>(batched_coeffs_alloc.get<Patch1>(), get_const_field(function_1_coef));
@@ -2081,7 +2261,7 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateBatchedExtrapolation)
             Patch2>(batched_coeffs_alloc.get<Patch2>(), get_const_field(function_2_coef));
 
     // --- collection
-    MultipatchField<BatchedConstSplineCoeffOnPatch, Patch1, Patch2> const batched_splines(
+    MultipatchDConstField<MultipatchIdxRangeBatchedBS> const batched_splines(
             get_const_field(batched_coeffs_alloc));
 
     // Definition of InterpolationEvaluator2DCollection
@@ -2106,7 +2286,7 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateBatchedExtrapolation)
 
     MultipatchType<IdxRangeOnPatch, Patch1, Patch2>
             idx_range_coords(idx_range_coords_1, idx_range_coords_2);
-    MultipatchFieldMem<CoordFieldMemOnPatch, Patch1, Patch2> eval_points_alloc(idx_range_coords);
+    MultipatchFieldMem<Coord<R, Theta>, MultipatchIdxRange> eval_points_alloc(idx_range_coords);
     Field<Patch1::Coord12, Patch1::IdxRange12> eval_points_1 = eval_points_alloc.get<Patch1>();
     Field<Patch2::Coord12, Patch2::IdxRange12> eval_points_2 = eval_points_alloc.get<Patch2>();
 
@@ -2114,17 +2294,15 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateBatchedExtrapolation)
     set_eval_points_inside_and_outside<Patch2>(eval_points_2, 0.5, 2.3);
 
     // --- collection
-    MultipatchField<CoordConstFieldOnPatch, Patch1, Patch2> const eval_points(
+    MultipatchConstField<Coord<R, Theta>, MultipatchIdxRange> const eval_points(
             get_const_field(eval_points_alloc));
 
     // Batched evaluated values on the same meshes.
     MultipatchType<IdxRangeBatchedOnPatch, Patch1, Patch2> batched_idx_range_evals(
             IdxRangeBatchedOnPatch<Patch1>(batch_idx_range, idx_range_coords_1),
             IdxRangeBatchedOnPatch<Patch2>(batch_idx_range, idx_range_coords_2));
-    MultipatchFieldMem<BatchedDFieldMemOnPatch, Patch1, Patch2> eval_functions_alloc(
-            batched_idx_range_evals);
-    MultipatchField<BatchedDFieldOnPatch, Patch1, Patch2> const eval_functions(
-            eval_functions_alloc);
+    MultipatchDFieldMem<MultipatchIdxRangeBatched> eval_functions_alloc(batched_idx_range_evals);
+    MultipatchDField<MultipatchIdxRangeBatched> const eval_functions(eval_functions_alloc);
 
     // Evaluate the functions at the evaluation points. The point outside of the domain
     // activates the extrapolation rule on the batch slice of the coefficients.
@@ -2142,7 +2320,7 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateBatchedExtrapolation)
     // Expected values on the meshes of the patches.
     MultipatchType<IdxRangeOnPatch, Patch1, Patch2>
             idx_range_expecteds(idx_range_coords_1, idx_range_coords_2);
-    MultipatchFieldMem<DFieldMemOnPatch, Patch1, Patch2> expected_alloc(idx_range_expecteds);
+    MultipatchDFieldMem<MultipatchIdxRange> expected_alloc(idx_range_expecteds);
     DField<Patch1::IdxRange12> expected_1 = expected_alloc.get<Patch1>();
     DField<Patch2::IdxRange12> expected_2 = expected_alloc.get<Patch2>();
 
@@ -2204,7 +2382,7 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateBatchedDerivFieldOnCoordF
     MultipatchType<IdxRangeBatchedSplineCoeffOnPatch, Patch1, Patch2> batched_spline_idx_ranges(
             IdxRangeBatchedSplineCoeffOnPatch<Patch1>(batch_idx_range, spline_idx_range_rtheta1),
             IdxRangeBatchedSplineCoeffOnPatch<Patch2>(batch_idx_range, spline_idx_range_rtheta2));
-    MultipatchFieldMem<BatchedSplineCoeffMemOnPatch, Patch1, Patch2> batched_coeffs_alloc(
+    MultipatchDFieldMem<MultipatchIdxRangeBatchedBS> batched_coeffs_alloc(
             batched_spline_idx_ranges);
     fill_batched_spline_coeffs<
             Patch1>(batched_coeffs_alloc.get<Patch1>(), get_const_field(function_1_coef));
@@ -2212,13 +2390,13 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateBatchedDerivFieldOnCoordF
             Patch2>(batched_coeffs_alloc.get<Patch2>(), get_const_field(function_2_coef));
 
     // --- collection
-    MultipatchField<BatchedConstSplineCoeffOnPatch, Patch1, Patch2> const batched_splines(
+    MultipatchDConstField<MultipatchIdxRangeBatchedBS> const batched_splines(
             get_const_field(batched_coeffs_alloc));
 
     // Coordinates on the meshes of the patches (shared by all the batch points).
     MultipatchType<IdxRangeOnPatch, Patch1, Patch2>
             idx_range_evals(idx_range_eval_rtheta1, idx_range_eval_rtheta2);
-    MultipatchFieldMem<CoordFieldMemOnPatch, Patch1, Patch2> eval_points_alloc(idx_range_evals);
+    MultipatchFieldMem<Coord<R, Theta>, MultipatchIdxRange> eval_points_alloc(idx_range_evals);
     Field<Patch1::Coord12, Patch1::IdxRange12> eval_points_1 = eval_points_alloc.get<Patch1>();
     Field<Patch2::Coord12, Patch2::IdxRange12> eval_points_2 = eval_points_alloc.get<Patch2>();
 
@@ -2226,16 +2404,16 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateBatchedDerivFieldOnCoordF
     set_eval_points_2D<Patch2::Grid1, Patch2::Grid2>(eval_points_2);
 
     // --- collection
-    MultipatchField<CoordConstFieldOnPatch, Patch1, Patch2> const eval_points(
+    MultipatchConstField<Coord<R, Theta>, MultipatchIdxRange> const eval_points(
             get_const_field(eval_points_alloc));
 
     // Batched values and derivatives on the meshes of the patches.
     MultipatchType<IdxRangeBatchedOnPatch, Patch1, Patch2> idx_range_batched_evals(
             IdxRangeBatchedOnPatch<Patch1>(batch_idx_range, idx_range_eval_rtheta1),
             IdxRangeBatchedOnPatch<Patch2>(batch_idx_range, idx_range_eval_rtheta2));
-    MultipatchFieldMem<BatchedDerivFieldMemOnPatch, Patch1, Patch2> eval_functions_and_derivs_alloc(
+    MultipatchDDerivFieldMem<MultipatchIdxRangeBatchedDeriv, 1> eval_functions_and_derivs_alloc(
             idx_range_batched_evals);
-    MultipatchField<BatchedDerivFieldOnPatch, Patch1, Patch2> eval_functions_and_derivs(
+    MultipatchDDerivField<MultipatchIdxRangeBatchedDeriv> eval_functions_and_derivs(
             eval_functions_and_derivs_alloc);
 
     // Definition of InterpolationEvaluator2DCollection
@@ -2267,18 +2445,17 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateBatchedDerivFieldOnCoordF
             = batched_splines.get<Patch2>();
 
     // The values component of the batched DerivField, copied into plain batched fields.
-    MultipatchFieldMem<BatchedDFieldMemOnPatch, Patch1, Patch2> eval_values_alloc(
-            idx_range_batched_evals);
+    MultipatchDFieldMem<MultipatchIdxRangeBatched> eval_values_alloc(idx_range_batched_evals);
     ddc::parallel_deepcopy(
             eval_values_alloc.get<Patch1>(),
             eval_functions_and_derivs.template get<Patch1>().get_values_field());
     ddc::parallel_deepcopy(
             eval_values_alloc.get<Patch2>(),
             eval_functions_and_derivs.template get<Patch2>().get_values_field());
-    MultipatchField<BatchedDFieldOnPatch, Patch1, Patch2> const eval_values(eval_values_alloc);
+    MultipatchDField<MultipatchIdxRangeBatched> const eval_values(eval_values_alloc);
 
     // Expected values on the meshes of the patches.
-    MultipatchFieldMem<DFieldMemOnPatch, Patch1, Patch2> expected_alloc(idx_range_evals);
+    MultipatchDFieldMem<MultipatchIdxRange> expected_alloc(idx_range_evals);
     DField<Patch1::IdxRange12> expected_1 = expected_alloc.get<Patch1>();
     DField<Patch2::IdxRange12> expected_2 = expected_alloc.get<Patch2>();
 
@@ -2394,11 +2571,11 @@ TEST_F(InterpolationEvaluator2DCollectionLagrangeTest, EvaluateOnCoordField)
 
     MultipatchType<IdxRangeOnPatch, Patch1, Patch2> idx_range(idx_range_eval_1, idx_range_eval_2);
 
-    MultipatchFieldMem<CoordFieldMemOnPatch, Patch1, Patch2> eval_points_alloc(idx_range);
+    MultipatchFieldMem<Coord<R, Theta>, MultipatchIdxRange> eval_points_alloc(idx_range);
     set_eval_points_2D<Patch1::Grid1, Patch1::Grid2>(eval_points_alloc.get<Patch1>());
     set_eval_points_2D<Patch2::Grid1, Patch2::Grid2>(eval_points_alloc.get<Patch2>());
 
-    MultipatchField<CoordConstFieldOnPatch, Patch1, Patch2> const eval_points
+    MultipatchConstField<Coord<R, Theta>, MultipatchIdxRange> const eval_points
             = get_const_field(eval_points_alloc);
 
     // Values
@@ -2450,8 +2627,7 @@ TEST_F(InterpolationEvaluator2DCollectionLagrangeTest, EvaluateBatchedOnCoordFie
     MultipatchType<IdxRangeBatchedOnPatch, Patch1, Patch2> batched_idx_range_rtheta(
             IdxRangeBatchedOnPatch<Patch1>(batch_idx_range, idx_range_rtheta1),
             IdxRangeBatchedOnPatch<Patch2>(batch_idx_range, idx_range_rtheta2));
-    MultipatchFieldMem<BatchedDFieldMemOnPatch, Patch1, Patch2> batched_values_alloc(
-            batched_idx_range_rtheta);
+    MultipatchDFieldMem<MultipatchIdxRangeBatched> batched_values_alloc(batched_idx_range_rtheta);
     set_batched_function_values(batched_values_alloc.get<Patch1>(), 1);
     set_batched_function_values(batched_values_alloc.get<Patch2>(), 2);
 
@@ -2463,10 +2639,9 @@ TEST_F(InterpolationEvaluator2DCollectionLagrangeTest, EvaluateBatchedOnCoordFie
     // --- collection
     MultipatchType<IdxRangeBatchedLagCoeffOnPatch, Patch1, Patch2> batched_coeffs_idx_ranges(
             builder_collection.batched_basis_idx_ranges(batched_idx_range_rtheta));
-    MultipatchFieldMem<BatchedLagrangeCoeffMemOnPatch, Patch1, Patch2> batched_coeffs_alloc(
-            batched_coeffs_idx_ranges);
+    MultipatchDFieldMem<MultipatchIdxRangeBatchedL> batched_coeffs_alloc(batched_coeffs_idx_ranges);
     builder_collection(get_field(batched_coeffs_alloc), get_const_field(batched_values_alloc));
-    MultipatchField<BatchedLagrangeConstCoeffOnPatch, Patch1, Patch2> const batched_coeffs(
+    MultipatchDConstField<MultipatchIdxRangeBatchedL> const batched_coeffs(
             get_const_field(batched_coeffs_alloc));
 
     // Definition of InterpolationEvaluator2DCollection
@@ -2486,11 +2661,11 @@ TEST_F(InterpolationEvaluator2DCollectionLagrangeTest, EvaluateBatchedOnCoordFie
 
     MultipatchType<IdxRangeOnPatch, Patch1, Patch2>
             idx_range_evals(idx_range_eval_1, idx_range_eval_2);
-    MultipatchFieldMem<CoordFieldMemOnPatch, Patch1, Patch2> eval_points_alloc(idx_range_evals);
+    MultipatchFieldMem<Coord<R, Theta>, MultipatchIdxRange> eval_points_alloc(idx_range_evals);
     set_eval_points_2D<Patch1::Grid1, Patch1::Grid2>(eval_points_alloc.get<Patch1>());
     set_eval_points_2D<Patch2::Grid1, Patch2::Grid2>(eval_points_alloc.get<Patch2>());
 
-    MultipatchField<CoordFieldOnPatch, Patch1, Patch2> const eval_points(eval_points_alloc);
+    MultipatchField<Coord<R, Theta>, MultipatchIdxRange> const eval_points(eval_points_alloc);
 
     // Values
     check_batched_on_coord_field(
