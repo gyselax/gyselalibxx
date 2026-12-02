@@ -8,8 +8,10 @@
 
 #include "coord_transformation_tools.hpp"
 #include "for_each_patch.hpp"
+#include "i_interpolation_builder.hpp"
 #include "multipatch_field.hpp"
 #include "spline_builder_deriv_field_2d.hpp"
+#include "spline_interpolation.hpp"
 #include "types.hpp"
 
 /*
@@ -471,135 +473,6 @@ void check_all_xy_derivatives(
     });
 }
 
-
-/** 
- * @brief Check agreement between the local splines defined with the computed derivatives 
- * and the global spline for a given patch.  
- */
-template <
-        class Patch,
-        class PatchSeqMin,
-        class PatchSeqMax,
-        class CoordTransformType,
-        class SplineXYgEvaluator,
-        class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
-        class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2>
-void check_spline_representation_agreement(
-        DerivFieldOnPatch_host<Patch> function_and_derivs,
-        SplineXYgEvaluator const& evaluator_g,
-        host_t<DConstField<IdxRange<BSplinesXg, BSplinesYg>>> const& function_g_coef,
-        CoordTransformType const& coord_transform,
-        double const TOL = 1e-14)
-{
-    using HostExecSpace = Kokkos::DefaultHostExecutionSpace;
-
-    using DimX = typename Patch::Dim1;
-    using DimY = typename Patch::Dim2;
-    using GridX = typename Patch::Grid1;
-    using GridY = typename Patch::Grid2;
-
-    using Xg = typename BSplinesXg::continuous_dimension_type;
-    using Yg = typename BSplinesYg::continuous_dimension_type;
-
-    const ddc::SplineBuilderClosure SplineBuilderClosureXmin = ddc::SplineBuilderClosure::HERMITE;
-    const ddc::SplineBuilderClosure SplineBuilderClosureXmax = ddc::SplineBuilderClosure::HERMITE;
-
-    // For Patches in PatchSeqMin, the local lower Y-boundary is with the outside.
-    const ddc::SplineBuilderClosure SplineBuilderClosureYmin
-            = ddc::in_tags_v<Patch, PatchSeqMin> ? ddc::SplineBuilderClosure::GREVILLE
-                                                 : ddc::SplineBuilderClosure::HERMITE;
-    // For Patches in PatchSeqMax, the local upper Y-boundary is with the outside.
-    const ddc::SplineBuilderClosure SplineBuilderClosureYmax
-            = ddc::in_tags_v<Patch, PatchSeqMax> ? ddc::SplineBuilderClosure::GREVILLE
-                                                 : ddc::SplineBuilderClosure::HERMITE;
-
-    IdxRange<GridX, GridY> idx_range_xy = get_idx_range(function_and_derivs);
-
-    // Build the local spline representation -------------------------------------------------
-    ddc::SplineBuilder2D<
-            HostExecSpace,
-            typename HostExecSpace::memory_space,
-            typename Patch::BSplines1,
-            typename Patch::BSplines2,
-            typename Patch::Grid1,
-            typename Patch::Grid2,
-            SplineBuilderClosureXmin,
-            SplineBuilderClosureXmax,
-            SplineBuilderClosureYmin,
-            SplineBuilderClosureYmax,
-            ddc::SplineSolver::LAPACK>
-            builder(idx_range_xy);
-
-    SplineBuilderDerivField2D<
-            HostExecSpace,
-            typename Patch::BSplines1,
-            typename Patch::BSplines2,
-            typename Patch::Grid1,
-            typename Patch::Grid2,
-            SplineBuilderClosureXmin,
-            SplineBuilderClosureXmax,
-            SplineBuilderClosureYmin,
-            SplineBuilderClosureYmax>
-            apply_builder(builder);
-
-    SplineCoeffMemOnPatch_2D_host<Patch> function_coef_alloc(
-            builder.batched_spline_domain(idx_range_xy));
-    SplineCoeffOnPatch_2D_host<Patch> function_coef = get_field(function_coef_alloc);
-
-    apply_builder(function_coef, function_and_derivs);
-
-    // Define local spline evaluator ---------------------------------------------------------
-    Coord<DimX> const x_min(ddc::discrete_space<typename Patch::BSplines1>().rmin());
-    Coord<DimX> const x_max(ddc::discrete_space<typename Patch::BSplines1>().rmax());
-    Coord<DimY> const y_min(ddc::discrete_space<typename Patch::BSplines2>().rmin());
-    Coord<DimY> const y_max(ddc::discrete_space<typename Patch::BSplines2>().rmax());
-    ddc::ConstantExtrapolationRule<DimX> bc_xmin(x_min);
-    ddc::ConstantExtrapolationRule<DimX> bc_xmax(x_max);
-    ddc::ConstantExtrapolationRule<DimY> bc_ymin(y_min);
-    ddc::ConstantExtrapolationRule<DimY> bc_ymax(y_max);
-    ddc::SplineEvaluator2D<
-            HostExecSpace,
-            typename HostExecSpace::memory_space,
-            typename Patch::BSplines1,
-            typename Patch::BSplines2,
-            typename Patch::Grid1,
-            typename Patch::Grid2,
-            ddc::ConstantExtrapolationRule<DimX>,
-            ddc::ConstantExtrapolationRule<DimX>,
-            ddc::ConstantExtrapolationRule<DimY>,
-            ddc::ConstantExtrapolationRule<DimY>>
-            evaluator(bc_xmin, bc_xmax, bc_ymin, bc_ymax);
-
-    // Define evaluation points at the centre of the cells -----------------------------------
-    host_t<CoordFieldMemOnPatch<Patch>> eval_points_alloc(idx_range_xy);
-    host_t<CoordFieldOnPatch<Patch>> eval_points(eval_points_alloc);
-
-    // The evaluation points are placed in the middle of the cells, except for the last one.
-    ddc::host_for_each(idx_range_xy, [&](typename Patch::Idx12 const idx) {
-        Coord<DimX, DimY> const mesh_point(ddc::coordinate(idx));
-        typename Patch::Idx1 idx_1(idx);
-        typename Patch::Idx2 idx_2(idx);
-        Coord<DimX> dx = (idx_1 != typename Patch::IdxRange1(idx_range_xy).back())
-                                 ? distance_at_right(idx_1)
-                                 : Coord<DimX>(0);
-        Coord<DimY> dy = (idx_2 != typename Patch::IdxRange2(idx_range_xy).back())
-                                 ? distance_at_right(idx_2)
-                                 : Coord<DimY>(0);
-        eval_points(idx) = mesh_point + Coord<DimX, DimY>(dx, dy);
-    });
-
-    inverse_mapping_t<typename CoordTransformType::XYTransform> coord_transform_l_to_g_2d
-            = coord_transform.coord_transform.get_inverse_mapping();
-
-    // Evaluate and compare the local and global spline representations ----------------------
-    ddc::host_for_each(idx_range_xy, [&](typename Patch::Idx12 const idx) {
-        Coord<Xg, Yg> eval_point_g(coord_transform_l_to_g_2d(eval_points(idx)));
-        double local_spline = evaluator(eval_points(idx), get_const_field(function_coef));
-        double global_spline = evaluator_g(eval_point_g, get_const_field(function_g_coef));
-        EXPECT_NEAR(local_spline, global_spline, TOL);
-    });
-}
-
 /** 
  * @brief Check agreement between the local splines defined with the computed derivatives 
  * and the global spline. 
@@ -620,12 +493,96 @@ void check_all_spline_representation_agreement(
         double const TOL = 5e-14)
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
+    using HostExecSpace = Kokkos::DefaultHostExecutionSpace;
     for_each_patch(PatchSeq(), [&]<class Patch>() {
-        check_spline_representation_agreement<Patch, PatchSeqMin, PatchSeqMax>(
-                functions_and_derivs.template get<Patch>(),
-                evaluator_g,
-                get_const_field(function_g_coef),
-                std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms),
-                TOL);
+        using DimX = typename Patch::Dim1;
+        using DimY = typename Patch::Dim2;
+        using GridX = typename Patch::Grid1;
+        using GridY = typename Patch::Grid2;
+
+        using Xg = typename BSplinesXg::continuous_dimension_type;
+        using Yg = typename BSplinesYg::continuous_dimension_type;
+
+        DerivFieldOnPatch_host<Patch> function_and_derivs
+                = functions_and_derivs.template get<Patch>();
+
+        using SplineBuilderClosureX = SplineBoundaryClosure::Hermite_Hermite;
+
+        // For Patches in PatchSeqMin, the local lower Y-boundary is with the outside.
+        constexpr ddc::SplineBuilderClosure SplineBuilderClosureYmin
+                = ddc::in_tags_v<Patch, PatchSeqMin> ? ddc::SplineBuilderClosure::GREVILLE
+                                                     : ddc::SplineBuilderClosure::HERMITE;
+        // For Patches in PatchSeqMax, the local upper Y-boundary is with the outside.
+        constexpr ddc::SplineBuilderClosure SplineBuilderClosureYmax
+                = ddc::in_tags_v<Patch, PatchSeqMax> ? ddc::SplineBuilderClosure::GREVILLE
+                                                     : ddc::SplineBuilderClosure::HERMITE;
+        using SplineBuilderClosureY
+                = SplineBoundaryClosures<SplineBuilderClosureYmin, SplineBuilderClosureYmax>;
+
+        IdxRange<GridX, GridY> idx_range_xy = get_idx_range(function_and_derivs);
+
+        // Build the local spline representation -------------------------------------------------
+        SplineInterpolator<
+                HostExecSpace,
+                typename Patch::IdxRangeBS12,
+                typename Patch::IdxRange12,
+                ExtrapolationRule::Constant_Constant,
+                ExtrapolationRule::Constant_Constant,
+                SplineBuilderClosureX,
+                SplineBuilderClosureY>
+                interpolator(idx_range_xy);
+
+        SplineBuilderDerivField2D<
+                HostExecSpace,
+                typename Patch::BSplines1,
+                typename Patch::BSplines2,
+                typename Patch::Grid1,
+                typename Patch::Grid2,
+                SplineBuilderClosureX::min::value,
+                SplineBuilderClosureX::max::value,
+                SplineBuilderClosureY::min::value,
+                SplineBuilderClosureY::max::value>
+                apply_builder(interpolator.get_builder());
+
+        SplineCoeffMemOnPatch_2D_host<Patch> function_coef_alloc(
+                batched_basis_idx_range(interpolator.get_builder(), idx_range_xy));
+        SplineCoeffOnPatch_2D_host<Patch> function_coef = get_field(function_coef_alloc);
+
+        apply_builder(function_coef, function_and_derivs);
+
+        // Define evaluation points at the centre of the cells -----------------------------------
+        host_t<CoordFieldMemOnPatch<Patch>> eval_points_alloc(idx_range_xy);
+        host_t<CoordFieldOnPatch<Patch>> eval_points(eval_points_alloc);
+
+        // The evaluation points are placed in the middle of the cells, except for the last one.
+        ddc::host_for_each(idx_range_xy, [&](typename Patch::Idx12 const idx) {
+            Coord<DimX, DimY> const mesh_point(ddc::coordinate(idx));
+            typename Patch::Idx1 idx_1(idx);
+            typename Patch::Idx2 idx_2(idx);
+            Coord<DimX> dx = (idx_1 != typename Patch::IdxRange1(idx_range_xy).back())
+                                     ? distance_at_right(idx_1)
+                                     : Coord<DimX>(0);
+            Coord<DimY> dy = (idx_2 != typename Patch::IdxRange2(idx_range_xy).back())
+                                     ? distance_at_right(idx_2)
+                                     : Coord<DimY>(0);
+            eval_points(idx) = mesh_point + Coord<DimX, DimY>(dx, dy);
+        });
+
+        constexpr std::size_t PatchIdx = ddc::type_seq_rank_v<Patch, PatchSeq>;
+        using Mapping =
+                typename ddc::type_seq_element_t<PatchIdx, ddc::TypeSeq<CoordTransformType...>>;
+
+        inverse_mapping_t<typename Mapping::XYTransform> coord_transform_l_to_g_2d
+                = std::get<PatchIdx>(coord_transforms).coord_transform.get_inverse_mapping();
+
+        // Evaluate and compare the local and global spline representations ----------------------
+        ddc::host_for_each(idx_range_xy, [&](typename Patch::Idx12 const idx) {
+            Coord<Xg, Yg> eval_point_g(coord_transform_l_to_g_2d(eval_points(idx)));
+            double local_spline
+                    = interpolator
+                              .get_evaluator()(eval_points(idx), get_const_field(function_coef));
+            double global_spline = evaluator_g(eval_point_g, get_const_field(function_g_coef));
+            EXPECT_NEAR(local_spline, global_spline, TOL);
+        });
     });
 };
