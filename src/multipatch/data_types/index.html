@@ -618,15 +618,22 @@ MultipatchDField&lt;MultipatchIdxRange&gt; fields(fields_alloc);
 MultipatchDConstField&lt;MultipatchIdxRange&gt; const_fields(fields.get_const_field());
 MultipatchConstField&lt;Coord&lt;R, Theta&gt;, MultipatchIdxRange&gt; coords(coords_1, coords_2);
 </code></pre>
-<p>Objects which are not plain fields (e.g. <code>DerivField</code>, <code>VectorField</code>) are stored with
-<code>MultipatchFieldOf</code> and <code>MultipatchFieldMemOf</code>. These are templated on a type template which
-gives the type stored on each patch, e.g. <code>MultipatchFieldOf&lt;DerivFieldOnPatch, Patch1, Patch2&gt;</code>.</p>
+<p>Vector fields whose components are the same on every patch are stored in a <code>MultipatchVectorField</code>
+or a <code>MultipatchVectorFieldMem</code>. These are templated in the same way as <code>VectorField</code> and
+<code>VectorFieldMem</code>:</p>
+<pre><code class="language-cpp">MultipatchDVectorFieldMem&lt;MultipatchIdxRange, VectorIndexSet&lt;R, Theta&gt;&gt; vec_fields_alloc(idx_ranges);
+MultipatchDVectorField&lt;MultipatchIdxRange, VectorIndexSet&lt;R, Theta&gt;&gt; vec_fields(vec_fields_alloc);
+MultipatchDField&lt;MultipatchIdxRange&gt; vec_fields_r = ddcHelper::get&lt;R&gt;(vec_fields);
+</code></pre>
+<p>Other objects (e.g. <code>DerivField</code>, or vector fields whose components differ from one patch to
+another) are stored with <code>MultipatchFieldOf</code> and <code>MultipatchFieldMemOf</code>. These are templated on a
+type template which gives the type stored on each patch, e.g.
+<code>MultipatchFieldOf&lt;DerivFieldOnPatch, Patch1, Patch2&gt;</code>.</p>
 <h3 id="types">Types</h3>
 <p>In <code>types.hpp</code> file different aliases are defined to use with <code>MultipatchType</code> and <code>MultipatchFieldOf</code>:</p>
 <ul>
 <li>To store 1D grids: <code>Grid1OnPatch</code> and <code>Grid2OnPatch</code>.</li>
 <li>To store fields: <code>DFieldOnPatch</code> (and <code>DFieldOnPatch_host</code>).</li>
-<li>To store vector fields: <code>DVectorFieldMemOnPatch</code>, <code>DVectorFieldOnPatch</code> and <code>DVectorConstFieldOnPatch</code>.</li>
 <li>To store indices and index ranges:</li>
 <li>2D: <code>IdxRangeOnPatch</code> and <code>IdxRangeBSOnPatch</code> (B-splines);</li>
 <li>1D on first dimension: <code>IdxRange1OnPatch</code> and <code>Idx1OnPatch</code>;</li>

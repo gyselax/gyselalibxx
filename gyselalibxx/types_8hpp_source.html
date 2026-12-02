@@ -599,9 +599,9 @@
 
 /*
     List of aliases useful to store data in MultipatchType or MultipatchFieldOf.
-    Fields of doubles or coordinates on each patch should rather be stored using the aliases
-    MultipatchField, MultipatchDField, MultipatchFieldMem, etc. with a MultipatchType of the
-    index range aliases below.
+    Fields and vector fields on each patch should rather be stored using the aliases
+    MultipatchField, MultipatchFieldMem, MultipatchVectorField, MultipatchVectorFieldMem, etc.
+    with a MultipatchType of the index range aliases below.
 */
 
 
@@ -624,28 +624,6 @@ using DFieldOnPatch = DField&lt;typename Patch::IdxRange12&gt;;
 // --- ON HOST ---
 template &lt;class Patch&gt;
 using DFieldOnPatch_host = host_t&lt;DFieldOnPatch&lt;Patch&gt;&gt;;
-
-
-// VECTOR FIELDS ---------------------------------------------------------------------------------
-
-// --- ON DEVICE ---
-template &lt;class Patch&gt;
-using DVectorFieldMemOnPatch = VectorFieldMem&lt;
-        double,
-        typename Patch::IdxRange12,
-        VectorIndexSet&lt;typename Patch::Dim1, typename Patch::Dim2&gt;&gt;;
-
-template &lt;class Patch&gt;
-using DVectorFieldOnPatch = VectorField&lt;
-        double,
-        typename Patch::IdxRange12,
-        VectorIndexSet&lt;typename Patch::Dim1, typename Patch::Dim2&gt;&gt;;
-
-template &lt;class Patch&gt;
-using DVectorConstFieldOnPatch = VectorConstField&lt;
-        double,
-        typename Patch::IdxRange12,
-        VectorIndexSet&lt;typename Patch::Dim1, typename Patch::Dim2&gt;&gt;;
 
 
 // IDX, IDXRANGE ---------------------------------------------------------------------------------

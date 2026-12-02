@@ -5062,6 +5062,10 @@
     <member refid="multipatch__field_8hpp_1af7ff463d899f8d7c26bf5679929e1e21" kind="typedef"><name>MultipatchDField</name></member>
     <member refid="multipatch__field_8hpp_1a160c69ce524baba63f3ba5d1bbd70a21" kind="typedef"><name>MultipatchConstField</name></member>
     <member refid="multipatch__field_8hpp_1a0438a046659bb95357f56e0817b701ab" kind="typedef"><name>MultipatchDConstField</name></member>
+    <member refid="multipatch__field_8hpp_1a80888dfe5af956b2b8708897cdff9c38" kind="typedef"><name>MultipatchVectorField</name></member>
+    <member refid="multipatch__field_8hpp_1a7920be581c3672d22cb53c938fa5b3f4" kind="typedef"><name>MultipatchDVectorField</name></member>
+    <member refid="multipatch__field_8hpp_1a394990c23391235b79cb8d234c906893" kind="typedef"><name>MultipatchVectorConstField</name></member>
+    <member refid="multipatch__field_8hpp_1a78e3b879332ce93b3abc6049b1be3333" kind="typedef"><name>MultipatchDVectorConstField</name></member>
     <member refid="multipatch__field_8hpp_1a077b099d6f85e6518ca7c27eb4b7aeca" kind="variable"><name>enable_multipatch_field</name></member>
     <member refid="multipatch__field_8hpp_1a554c41d0cdd6196870eef050bf92992a" kind="variable"><name>is_multipatch_field_v</name></member>
   </compound>
@@ -5069,6 +5073,8 @@
     <member refid="multipatch__field__mem_8hpp_1a045fe527395982490721d8560a0a1b6a" kind="typedef"><name>MultipatchFieldMemOf</name></member>
     <member refid="multipatch__field__mem_8hpp_1a6320128d5d704d3e796f4be89858fbef" kind="typedef"><name>MultipatchFieldMem</name></member>
     <member refid="multipatch__field__mem_8hpp_1a4ab17885057fd1b0967c6d347c444951" kind="typedef"><name>MultipatchDFieldMem</name></member>
+    <member refid="multipatch__field__mem_8hpp_1a82b1aa27328bc1005ca0517d0b57a1a3" kind="typedef"><name>MultipatchVectorFieldMem</name></member>
+    <member refid="multipatch__field__mem_8hpp_1a54ece9c167fb74a7ceee7f6b92ef2290" kind="typedef"><name>MultipatchDVectorFieldMem</name></member>
     <member refid="multipatch__field__mem_8hpp_1ad352ad1819417d87cfbc9f0f0c8d3a16" kind="variable"><name>enable_multipatch_field_mem</name></member>
     <member refid="multipatch__field__mem_8hpp_1ab0d2fc20ded29a0b113e6cc2676211a6" kind="variable"><name>is_multipatch_field_mem_v</name></member>
   </compound>
@@ -5083,9 +5089,6 @@
     <member refid="types_8hpp_1a19ce49387d672a6cc6e303ab41a66881" kind="typedef"><name>Grid2OnPatch</name></member>
     <member refid="types_8hpp_1abd7056a75bab9a48308c5e52c8bb2fe6" kind="typedef"><name>DFieldOnPatch</name></member>
     <member refid="types_8hpp_1af2c01e1d1510bf18977af4567ecf1d7a" kind="typedef"><name>DFieldOnPatch_host</name></member>
-    <member refid="types_8hpp_1adf0f42f9dee87abbec7813a45f1464fa" kind="typedef"><name>DVectorFieldMemOnPatch</name></member>
-    <member refid="types_8hpp_1ad60d5763bfa737a1d0cea5bc6b368d01" kind="typedef"><name>DVectorFieldOnPatch</name></member>
-    <member refid="types_8hpp_1a2bb4b07a489d8bf849e80aadaa0707d6" kind="typedef"><name>DVectorConstFieldOnPatch</name></member>
     <member refid="types_8hpp_1adca1f60ae1d21724cf7681c0c06e7d88" kind="typedef"><name>IdxRangeOnPatch</name></member>
     <member refid="types_8hpp_1a381d4abfe729339bbda045bd9b5888e5" kind="typedef"><name>IdxRange1OnPatch</name></member>
     <member refid="types_8hpp_1a9471b1c9dff70e98fa0cf893e44713c7" kind="typedef"><name>Idx1OnPatch</name></member>

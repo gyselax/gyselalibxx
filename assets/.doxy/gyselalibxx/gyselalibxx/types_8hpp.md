@@ -46,9 +46,6 @@
 | typedef DConstField&lt; IdxRange&lt; typename Patch::Grid1, ddc::Deriv&lt; typename Patch::Dim2 &gt; &gt; &gt; | [**ConstDeriv2\_OnPatch\_2D**](#typedef-constderiv2_onpatch_2d)  <br>_A constant field of the n-th derivatives in the direction of_ [_**Patch**_](structPatch.md) _'s second logical grid defined on the index range of n and the_[_**Patch**_](structPatch.md) _'s first logical grid._ |
 | typedef DField&lt; typename Patch::IdxRange12 &gt; | [**DFieldOnPatch**](#typedef-dfieldonpatch)  <br>_A Field of doubles defined on the_ [_**Patch**_](structPatch.md) _'s 2D logical domain._ |
 | typedef host\_t&lt; DFieldOnPatch&lt; [**Patch**](structPatch.md) &gt; &gt; | [**DFieldOnPatch\_host**](#typedef-dfieldonpatch_host)  <br>_A Field of doubles defined on host on the_ [_**Patch**_](structPatch.md) _'s 2D logical domain._ |
-| typedef VectorConstField&lt; double, typename Patch::IdxRange12, VectorIndexSet&lt; typename Patch::Dim1, typename Patch::Dim2 &gt; &gt; | [**DVectorConstFieldOnPatch**](#typedef-dvectorconstfieldonpatch)  <br>_A ConstVectorField of doubles defined on the_ [_**Patch**_](structPatch.md) _'s 2D logical domain._ |
-| typedef [**VectorFieldMem**](classVectorFieldMem.md)&lt; double, typename Patch::IdxRange12, VectorIndexSet&lt; typename Patch::Dim1, typename Patch::Dim2 &gt; &gt; | [**DVectorFieldMemOnPatch**](#typedef-dvectorfieldmemonpatch)  <br>_A_ [_**VectorFieldMem**_](classVectorFieldMem.md) _of doubles defined on the_[_**Patch**_](structPatch.md) _'s 2D logical domain._ |
-| typedef [**VectorField**](classVectorField.md)&lt; double, typename Patch::IdxRange12, VectorIndexSet&lt; typename Patch::Dim1, typename Patch::Dim2 &gt; &gt; | [**DVectorFieldOnPatch**](#typedef-dvectorfieldonpatch)  <br>_A_ [_**VectorField**_](classVectorField.md) _of doubles defined on the_[_**Patch**_](structPatch.md) _'s 2D logical domain._ |
 | typedef DerivConstField&lt; double, IdxRange&lt; ddc::Deriv&lt; typename Patch::Dim1 &gt;, typename Patch::Grid1, ddc::Deriv&lt; typename Patch::Dim2 &gt;, typename Patch::Grid2 &gt; &gt; | [**DerivConstFieldOnPatch**](#typedef-derivconstfieldonpatch)  <br>_A field with derivatives containing the function values on the 2D grid, and first derivatives on the boundaries of the 2D grid and the cross-derivatives on the corner of the 2D grid for the 2D grid defined on the given_ [_**Patch**_](structPatch.md) _. The data are stored on an index range on (dx, x, dy, y) for a grid on (x,y)._ |
 | typedef host\_t&lt; DerivConstFieldOnPatch&lt; [**Patch**](structPatch.md) &gt; &gt; | [**DerivConstFieldOnPatch\_host**](#typedef-derivconstfieldonpatch_host)  <br>_A field with derivatives containing the function values on the 2D grid, and first derivatives on the boundaries of the 2D grid and the cross-derivatives on the corner of the 2D grid for the 2D grid defined on the given_ [_**Patch**_](structPatch.md) _. The data are stored on an index range on (dx, x, dy, y) for a grid on (x,y). Defined on host._ |
 | typedef [**DerivFieldMem**](classDerivFieldMem.md)&lt; double, IdxRange&lt; ddc::Deriv&lt; typename Patch::Dim1 &gt;, typename Patch::Grid1, ddc::Deriv&lt; typename Patch::Dim2 &gt;, typename Patch::Grid2 &gt;, 1 &gt; | [**DerivFieldMemOnPatch**](#typedef-derivfieldmemonpatch)  <br>_A field memory with derivatives containing the function values on the 2D grid, the first derivatives on the boundaries of the 2D grid and the cross-derivatives on the corner of the 2D grid for the 2D grid defined on the given_ [_**Patch**_](structPatch.md) _. The data are stored on an index range on (dx, x, dy, y) for a grid on (x,y)._ |
@@ -205,57 +202,6 @@ using DFieldOnPatch =  DField<typename Patch::IdxRange12>;
 _A Field of doubles defined on host on the_ [_**Patch**_](structPatch.md) _'s 2D logical domain._
 ```C++
 using DFieldOnPatch_host =  host_t<DFieldOnPatch<Patch>>;
-```
-
-
-
-
-<hr>
-
-
-
-### typedef DVectorConstFieldOnPatch 
-
-_A ConstVectorField of doubles defined on the_ [_**Patch**_](structPatch.md) _'s 2D logical domain._
-```C++
-using DVectorConstFieldOnPatch =  VectorConstField<
-        double,
-        typename Patch::IdxRange12,
-        VectorIndexSet<typename Patch::Dim1, typename Patch::Dim2>>;
-```
-
-
-
-
-<hr>
-
-
-
-### typedef DVectorFieldMemOnPatch 
-
-_A_ [_**VectorFieldMem**_](classVectorFieldMem.md) _of doubles defined on the_[_**Patch**_](structPatch.md) _'s 2D logical domain._
-```C++
-using DVectorFieldMemOnPatch =  VectorFieldMem<
-        double,
-        typename Patch::IdxRange12,
-        VectorIndexSet<typename Patch::Dim1, typename Patch::Dim2>>;
-```
-
-
-
-
-<hr>
-
-
-
-### typedef DVectorFieldOnPatch 
-
-_A_ [_**VectorField**_](classVectorField.md) _of doubles defined on the_[_**Patch**_](structPatch.md) _'s 2D logical domain._
-```C++
-using DVectorFieldOnPatch =  VectorField<
-        double,
-        typename Patch::IdxRange12,
-        VectorIndexSet<typename Patch::Dim1, typename Patch::Dim2>>;
 ```
 
 

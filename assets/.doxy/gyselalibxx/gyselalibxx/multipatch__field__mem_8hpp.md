@@ -12,6 +12,7 @@
 
 * `#include "multipatch_field.hpp"`
 * `#include "multipatch_type.hpp"`
+* `#include "vector_field_mem.hpp"`
 
 
 
@@ -34,8 +35,10 @@
 | Type | Name |
 | ---: | :--- |
 | typedef MultipatchFieldMem&lt; double, MultipatchIdxRange, MemorySpace &gt; | [**MultipatchDFieldMem**](#typedef-multipatchdfieldmem)  <br>_A class to store a FieldMem of doubles on each patch. See MultipatchFieldMem._  |
+| typedef MultipatchVectorFieldMem&lt; double, MultipatchIdxRange, VectorIndexSetType, MemorySpace &gt; | [**MultipatchDVectorFieldMem**](#typedef-multipatchdvectorfieldmem)  <br>_A class to store a_ [_**VectorFieldMem**_](classVectorFieldMem.md) _of doubles on each patch. See MultipatchVectorFieldMem._ |
 | typedef typename detail:: MultipatchFieldMemFromIdxRange&lt; ElementType, MultipatchIdxRange, MemorySpace &gt;::type | [**MultipatchFieldMem**](#typedef-multipatchfieldmem)  <br>_A class to store a FieldMem on each patch._  |
 | typedef detail::MultipatchFieldMem&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; T&lt; Patches &gt;... &gt; &gt; | [**MultipatchFieldMemOf**](#typedef-multipatchfieldmemof)  <br>_A class to store field memory block objects on patches._  |
+| typedef typename detail::MultipatchVectorFieldMemFromIdxRange&lt; ElementType, MultipatchIdxRange, VectorIndexSetType, MemorySpace &gt;::type | [**MultipatchVectorFieldMem**](#typedef-multipatchvectorfieldmem)  <br>_A class to store a_ [_**VectorFieldMem**_](classVectorFieldMem.md) _on each patch._ |
 
 
 
@@ -121,6 +124,33 @@ using MultipatchDFieldMem =  MultipatchFieldMem<double, MultipatchIdxRange, Memo
 
 
 
+### typedef MultipatchDVectorFieldMem 
+
+_A class to store a_ [_**VectorFieldMem**_](classVectorFieldMem.md) _of doubles on each patch. See MultipatchVectorFieldMem._
+```C++
+using MultipatchDVectorFieldMem =  MultipatchVectorFieldMem<double, MultipatchIdxRange, VectorIndexSetType, MemorySpace>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `MultipatchIdxRange` A MultipatchType containing the index range on each patch. 
+* `VectorIndexSetType` A VectorIndexSet describing the components of the vector field. 
+* `MemorySpace` The memory space (CPU/GPU) where the data is saved. 
+
+
+
+
+        
+
+<hr>
+
+
+
 ### typedef MultipatchFieldMem 
 
 _A class to store a FieldMem on each patch._ 
@@ -134,7 +164,7 @@ using MultipatchFieldMem =  typename detail::
 This alias is templated in the same way as FieldMem, with the index range replaced by a MultipatchType of index ranges (e.g. `MultipatchType<IdxRangeOnPatch, Patches...>`). The resulting type is the same as `MultipatchFieldMemOf<T, Patches...>` where `T< Patch > = FieldMem<ElementType, IdxRangeOnPatch< Patch >, MemorySpace>`.
 
 
-Memory blocks which are not plain FieldMems (e.g. [**DerivFieldMem**](classDerivFieldMem.md), [**VectorFieldMem**](classVectorFieldMem.md)) should be stored using MultipatchFieldMemOf.
+VectorFieldMems should be stored using MultipatchVectorFieldMem. Other memory blocks which are not plain FieldMems (e.g. [**DerivFieldMem**](classDerivFieldMem.md)) should be stored using MultipatchFieldMemOf.
 
 
 
@@ -174,6 +204,44 @@ See detail::MultipatchFieldMem for more details. This alias creates the type T&l
 
 * `T` The type of the FieldMem/DerivMem/VectorFieldMem that are stored on the given patches. 
 * `Patches` The patches of the objects in the same order of the patches that the given objects are defined on. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef MultipatchVectorFieldMem 
+
+_A class to store a_ [_**VectorFieldMem**_](classVectorFieldMem.md) _on each patch._
+```C++
+using MultipatchVectorFieldMem =  typename detail::MultipatchVectorFieldMemFromIdxRange<
+        ElementType,
+        MultipatchIdxRange,
+        VectorIndexSetType,
+        MemorySpace>::type;
+```
+
+
+
+This alias is templated in the same way as [**VectorFieldMem**](classVectorFieldMem.md), with the index range replaced by a MultipatchType of index ranges (e.g. `MultipatchType<IdxRangeOnPatch, Patches...>`). The resulting type is the same as `MultipatchFieldMemOf<T, Patches...>` where `T< Patch > = VectorFieldMem <ElementType, IdxRangeOnPatch< Patch >, VectorIndexSetType, MemorySpace>`.
+
+
+The same components (VectorIndexSetType) are used on every patch. Vector fields whose components differ from one patch to another should be stored using MultipatchFieldMemOf.
+
+
+
+
+**Template parameters:**
+
+
+* `ElementType` The type of the elements inside the fields. 
+* `MultipatchIdxRange` A MultipatchType containing the index range on each patch. 
+* `VectorIndexSetType` A VectorIndexSet describing the components of the vector field. 
+* `MemorySpace` The memory space (CPU/GPU) where the data is saved. 
 
 
 

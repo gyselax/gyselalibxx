@@ -175,6 +175,8 @@
         </childnode>
         <childnode refid="27" relation="include">
         </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
       </node>
       <node id="26">
         <label>multipatch_type.hpp</label>

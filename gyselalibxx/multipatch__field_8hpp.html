@@ -587,6 +587,7 @@
 <ul>
 <li><code>#include "multipatch_type.hpp"</code></li>
 <li><code>#include "patch.hpp"</code></li>
+<li><code>#include "vector_field.hpp"</code></li>
 </ul>
 <h2 id="namespaces">Namespaces</h2>
 <table>
@@ -625,6 +626,14 @@
 <td style="text-align: left;"><a href="#typedef-multipatchdfield"><strong>MultipatchDField</strong></a>  <br><em>A class to store a Field of doubles on each patch. See MultipatchField.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">typedef MultipatchVectorConstField&lt; double, MultipatchIdxRange, VectorIndexSetType, MemorySpace, LayoutStridedPolicy &gt;</td>
+<td style="text-align: left;"><a href="#typedef-multipatchdvectorconstfield"><strong>MultipatchDVectorConstField</strong></a>  <br><em>A class to store a constant</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>of doubles on each patch. See MultipatchVectorField.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef MultipatchVectorField&lt; double, MultipatchIdxRange, VectorIndexSetType, MemorySpace, LayoutStridedPolicy &gt;</td>
+<td style="text-align: left;"><a href="#typedef-multipatchdvectorfield"><strong>MultipatchDVectorField</strong></a>  <br><em>A class to store a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>of doubles on each patch. See MultipatchVectorField.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">typedef typename detail::MultipatchFieldFromIdxRange&lt; ElementType, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;::type</td>
 <td style="text-align: left;"><a href="#typedef-multipatchfield"><strong>MultipatchField</strong></a>  <br><em>A class to store a Field on each patch.</em></td>
 </tr>
@@ -635,6 +644,14 @@
 <tr>
 <td style="text-align: right;">typedef detail::MultipatchField&lt; PatchSeq, type_seq_transform_t&lt; T, PatchSeq &gt; &gt;</td>
 <td style="text-align: left;"><a href="#typedef-multipatchfieldoffromseq"><strong>MultipatchFieldOfFromSeq</strong></a>  <br><em>A class to store field objects on patches.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef MultipatchVectorField&lt; ElementType const, MultipatchIdxRange, VectorIndexSetType, MemorySpace, LayoutStridedPolicy &gt;</td>
+<td style="text-align: left;"><a href="#typedef-multipatchvectorconstfield"><strong>MultipatchVectorConstField</strong></a>  <br><em>A class to store a constant</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>on each patch. See MultipatchVectorField.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef typename detail::MultipatchVectorFieldFromIdxRange&lt; ElementType, MultipatchIdxRange, VectorIndexSetType, MemorySpace, LayoutStridedPolicy &gt;::type</td>
+<td style="text-align: left;"><a href="#typedef-multipatchvectorfield"><strong>MultipatchVectorField</strong></a>  <br><em>A class to store a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>on each patch.</em></td>
 </tr>
 </tbody>
 </table>
@@ -695,6 +712,42 @@
 </ul>
 <hr>
 
+<h3 id="typedef-multipatchdvectorconstfield">typedef MultipatchDVectorConstField</h3>
+<p><em>A class to store a constant</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>of doubles on each patch. See MultipatchVectorField.</em></p>
+<pre><code class="language-C++">using MultipatchDVectorConstField =  MultipatchVectorConstField&lt;
+        double,
+        MultipatchIdxRange,
+        VectorIndexSetType,
+        MemorySpace,
+        LayoutStridedPolicy&gt;;
+</code></pre>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range on each patch. </li>
+<li><code>VectorIndexSetType</code> A VectorIndexSet describing the components of the vector field. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
+<li><code>LayoutStridedPolicy</code> The layout of the data in memory. </li>
+</ul>
+<hr>
+
+<h3 id="typedef-multipatchdvectorfield">typedef MultipatchDVectorField</h3>
+<p><em>A class to store a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>of doubles on each patch. See MultipatchVectorField.</em></p>
+<pre><code class="language-C++">using MultipatchDVectorField =  MultipatchVectorField&lt;
+        double,
+        MultipatchIdxRange,
+        VectorIndexSetType,
+        MemorySpace,
+        LayoutStridedPolicy&gt;;
+</code></pre>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range on each patch. </li>
+<li><code>VectorIndexSetType</code> A VectorIndexSet describing the components of the vector field. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
+<li><code>LayoutStridedPolicy</code> The layout of the data in memory. </li>
+</ul>
+<hr>
+
 <h3 id="typedef-multipatchfield">typedef MultipatchField</h3>
 <p><em>A class to store a Field on each patch.</em> </p>
 <pre><code class="language-C++">using MultipatchField =  typename detail::MultipatchFieldFromIdxRange&lt;
@@ -704,7 +757,7 @@
         LayoutStridedPolicy&gt;::type;
 </code></pre>
 <p>This alias is templated in the same way as Field, with the index range replaced by a MultipatchType of index ranges (e.g. <code>MultipatchType&lt;IdxRangeOnPatch, Patches...&gt;</code>). The resulting type is the same as <code>MultipatchFieldOf&lt;T, Patches...&gt;</code> where <code>T&lt; Patch &gt; = Field&lt;ElementType, IdxRangeOnPatch&lt; Patch &gt;, MemorySpace, LayoutStridedPolicy&gt;</code>.</p>
-<p>Fields which are not plain Fields (e.g. <a href="classDerivField.html"><strong>DerivField</strong></a>, <a href="classVectorField.html"><strong>VectorField</strong></a>) should be stored using MultipatchFieldOf.</p>
+<p>VectorFields should be stored using MultipatchVectorField. Other fields which are not plain Fields (e.g. <a href="classDerivField.html"><strong>DerivField</strong></a>) should be stored using MultipatchFieldOf.</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>ElementType</code> The type of the elements inside the fields. </li>
@@ -735,6 +788,46 @@
 <ul>
 <li><code>T</code> The type of the fields/derivative fields/vector fields that are stored on the given patches. </li>
 <li><code>PatchSeq</code> A ddc::TypeSeq of the patches of the objects. </li>
+</ul>
+<hr>
+
+<h3 id="typedef-multipatchvectorconstfield">typedef MultipatchVectorConstField</h3>
+<p><em>A class to store a constant</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>on each patch. See MultipatchVectorField.</em></p>
+<pre><code class="language-C++">using MultipatchVectorConstField =  MultipatchVectorField&lt;
+        ElementType const,
+        MultipatchIdxRange,
+        VectorIndexSetType,
+        MemorySpace,
+        LayoutStridedPolicy&gt;;
+</code></pre>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>ElementType</code> The type of the elements inside the fields. </li>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range on each patch. </li>
+<li><code>VectorIndexSetType</code> A VectorIndexSet describing the components of the vector field. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
+<li><code>LayoutStridedPolicy</code> The layout of the data in memory. </li>
+</ul>
+<hr>
+
+<h3 id="typedef-multipatchvectorfield">typedef MultipatchVectorField</h3>
+<p><em>A class to store a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>on each patch.</em></p>
+<pre><code class="language-C++">using MultipatchVectorField =  typename detail::MultipatchVectorFieldFromIdxRange&lt;
+        ElementType,
+        MultipatchIdxRange,
+        VectorIndexSetType,
+        MemorySpace,
+        LayoutStridedPolicy&gt;::type;
+</code></pre>
+<p>This alias is templated in the same way as <a href="classVectorField.html"><strong>VectorField</strong></a>, with the index range replaced by a MultipatchType of index ranges (e.g. <code>MultipatchType&lt;IdxRangeOnPatch, Patches...&gt;</code>). The resulting type is the same as <code>MultipatchFieldOf&lt;T, Patches...&gt;</code> where <code>T&lt; Patch &gt; = VectorField &lt;ElementType, IdxRangeOnPatch&lt; Patch &gt;, VectorIndexSetType, MemorySpace, LayoutStridedPolicy&gt;</code>.</p>
+<p>The same components (VectorIndexSetType) are used on every patch. Vector fields whose components differ from one patch to another should be stored using MultipatchFieldOf.</p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>ElementType</code> The type of the elements inside the fields. </li>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range on each patch. </li>
+<li><code>VectorIndexSetType</code> A VectorIndexSet describing the components of the vector field. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
+<li><code>LayoutStridedPolicy</code> The layout of the data in memory. </li>
 </ul>
 <hr>
 <h2 id="public-attributes-documentation">Public Attributes Documentation</h2>

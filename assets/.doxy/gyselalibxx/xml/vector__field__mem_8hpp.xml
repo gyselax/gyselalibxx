@@ -16,6 +16,7 @@
     <includedby refid="geometry__xy_8hpp" local="yes">/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/geometryXY/geometry/geometry_xy.hpp</includedby>
     <includedby refid="predcorr__RK2_8hpp" local="yes">/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/geometryXY/time_integration/predcorr_RK2.hpp</includedby>
     <includedby refid="geometry__xyvxvy_8hpp" local="yes">/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/geometryXYVxVy/geometry/geometry_xyvxvy.hpp</includedby>
+    <includedby refid="multipatch__field__mem_8hpp" local="yes">/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field_mem.hpp</includedby>
     <includedby refid="types_8hpp" local="yes">/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/types.hpp</includedby>
     <includedby refid="itimestepper_8hpp" local="yes">/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/timestepper/itimestepper.hpp</includedby>
     <incdepgraph>
@@ -344,6 +345,8 @@
         </childnode>
         <childnode refid="88" relation="include">
         </childnode>
+        <childnode refid="98" relation="include">
+        </childnode>
         <childnode refid="104" relation="include">
         </childnode>
         <childnode refid="63" relation="include">
@@ -352,7 +355,7 @@
         </childnode>
         <childnode refid="108" relation="include">
         </childnode>
-        <childnode refid="96" relation="include">
+        <childnode refid="90" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -374,9 +377,11 @@
         </childnode>
         <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="88" relation="include">
+        <childnode refid="89" relation="include">
         </childnode>
-        <childnode refid="96" relation="include">
+        <childnode refid="98" relation="include">
+        </childnode>
+        <childnode refid="90" relation="include">
         </childnode>
       </node>
       <node id="16">
@@ -819,30 +824,30 @@
         <childnode refid="65" relation="include">
         </childnode>
       </node>
-      <node id="93">
+      <node id="102">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity.hpp</label>
         <link refid="connectivity_8hpp_source"/>
       </node>
-      <node id="89">
+      <node id="99">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/onion_patch_locator.hpp</label>
         <link refid="onion__patch__locator_8hpp_source"/>
-        <childnode refid="90" relation="include">
+        <childnode refid="100" relation="include">
         </childnode>
-        <childnode refid="91" relation="include">
+        <childnode refid="97" relation="include">
         </childnode>
       </node>
-      <node id="90">
+      <node id="100">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/utils_patch_locators.hpp</label>
         <link refid="utils__patch__locators_8hpp_source"/>
         <childnode refid="82" relation="include">
         </childnode>
-        <childnode refid="91" relation="include">
+        <childnode refid="97" relation="include">
         </childnode>
       </node>
-      <node id="94">
+      <node id="88">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp</label>
         <link refid="multipatch__field_8hpp_source"/>
-        <childnode refid="95" relation="include">
+        <childnode refid="89" relation="include">
         </childnode>
         <childnode refid="69" relation="include">
         </childnode>
@@ -850,35 +855,35 @@
         </childnode>
         <childnode refid="71" relation="include">
         </childnode>
-        <childnode refid="101" relation="include">
+        <childnode refid="95" relation="include">
         </childnode>
-        <childnode refid="102" relation="include">
+        <childnode refid="96" relation="include">
         </childnode>
         <childnode refid="82" relation="include">
         </childnode>
-        <childnode refid="91" relation="include">
+        <childnode refid="97" relation="include">
         </childnode>
         <childnode refid="52" relation="include">
         </childnode>
-        <childnode refid="96" relation="include">
+        <childnode refid="90" relation="include">
         </childnode>
       </node>
-      <node id="95">
+      <node id="89">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field_mem.hpp</label>
         <link refid="multipatch__field__mem_8hpp_source"/>
-        <childnode refid="96" relation="include">
+        <childnode refid="90" relation="include">
         </childnode>
       </node>
-      <node id="92">
+      <node id="101">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_type.hpp</label>
         <link refid="multipatch__type_8hpp_source"/>
-        <childnode refid="93" relation="include">
+        <childnode refid="102" relation="include">
+        </childnode>
+        <childnode refid="99" relation="include">
+        </childnode>
+        <childnode refid="88" relation="include">
         </childnode>
         <childnode refid="89" relation="include">
-        </childnode>
-        <childnode refid="94" relation="include">
-        </childnode>
-        <childnode refid="95" relation="include">
         </childnode>
         <childnode refid="69" relation="include">
         </childnode>
@@ -886,25 +891,25 @@
         </childnode>
         <childnode refid="71" relation="include">
         </childnode>
-        <childnode refid="101" relation="include">
+        <childnode refid="95" relation="include">
         </childnode>
-        <childnode refid="102" relation="include">
+        <childnode refid="96" relation="include">
         </childnode>
         <childnode refid="82" relation="include">
         </childnode>
         <childnode refid="83" relation="include">
         </childnode>
-        <childnode refid="91" relation="include">
+        <childnode refid="97" relation="include">
         </childnode>
         <childnode refid="103" relation="include">
         </childnode>
       </node>
-      <node id="88">
+      <node id="98">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/types.hpp</label>
         <link refid="types_8hpp_source"/>
-        <childnode refid="89" relation="include">
+        <childnode refid="99" relation="include">
         </childnode>
-        <childnode refid="92" relation="include">
+        <childnode refid="101" relation="include">
         </childnode>
         <childnode refid="69" relation="include">
         </childnode>
@@ -914,7 +919,7 @@
         </childnode>
         <childnode refid="71" relation="include">
         </childnode>
-        <childnode refid="101" relation="include">
+        <childnode refid="95" relation="include">
         </childnode>
         <childnode refid="82" relation="include">
         </childnode>
@@ -947,13 +952,13 @@
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interfaces_exact_derivative_calculator.hpp</label>
         <link refid="interfaces__exact__derivative__calculator_8hpp_source"/>
       </node>
-      <node id="101">
+      <node id="95">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp</label>
         <link refid="interpolation__builder__2d__collection_8hpp_source"/>
         <childnode refid="83" relation="include">
         </childnode>
       </node>
-      <node id="102">
+      <node id="96">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_collection.hpp</label>
         <link refid="interpolation__builder__collection_8hpp_source"/>
       </node>
@@ -979,7 +984,7 @@
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/multipatch_spline_interpolation.hpp</label>
         <link refid="multipatch__spline__interpolation_8hpp_source"/>
       </node>
-      <node id="91">
+      <node id="97">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/constant_extrapolation_rules_onion.hpp</label>
         <link refid="constant__extrapolation__rules__onion_8hpp_source"/>
       </node>
@@ -1083,7 +1088,7 @@
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/timestepper/crank_nicolson.hpp</label>
         <link refid="crank__nicolson_8hpp_source"/>
       </node>
-      <node id="97">
+      <node id="91">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/timestepper/euler.hpp</label>
         <link refid="euler_8hpp_source"/>
         <childnode refid="74" relation="include">
@@ -1093,7 +1098,7 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="96">
+      <node id="90">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/timestepper/itimestepper.hpp</label>
         <link refid="itimestepper_8hpp_source"/>
         <childnode refid="74" relation="include">
@@ -1102,16 +1107,16 @@
         </childnode>
         <childnode refid="53" relation="include">
         </childnode>
-        <childnode refid="97" relation="include">
+        <childnode refid="91" relation="include">
         </childnode>
-        <childnode refid="98" relation="include">
+        <childnode refid="92" relation="include">
         </childnode>
-        <childnode refid="99" relation="include">
+        <childnode refid="93" relation="include">
         </childnode>
-        <childnode refid="100" relation="include">
+        <childnode refid="94" relation="include">
         </childnode>
       </node>
-      <node id="98">
+      <node id="92">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/timestepper/rk2.hpp</label>
         <link refid="rk2_8hpp_source"/>
         <childnode refid="3" relation="include">
@@ -1119,11 +1124,11 @@
         <childnode refid="27" relation="include">
         </childnode>
       </node>
-      <node id="99">
+      <node id="93">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/timestepper/rk3.hpp</label>
         <link refid="rk3_8hpp_source"/>
       </node>
-      <node id="100">
+      <node id="94">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/timestepper/rk4.hpp</label>
         <link refid="rk4_8hpp_source"/>
       </node>

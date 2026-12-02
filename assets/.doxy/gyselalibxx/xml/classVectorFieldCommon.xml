@@ -9,14 +9,12 @@
     <derivedcompoundref refid="classVectorField" prot="public" virt="non-virtual">VectorField&lt; double, IdxRangeRTheta, VectorIndexSet&lt; Dim1, Dim2 &gt; &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorField" prot="public" virt="non-virtual">VectorField&lt; double, IdxRangeBSRTheta, VectorIndexSet&lt; Dim1, Dim2 &gt; &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorField" prot="public" virt="non-virtual">VectorField&lt; ElementType, IdxRangeXY, VectorIndexSet&lt; X, Y &gt; &gt;</derivedcompoundref>
-    <derivedcompoundref refid="classVectorField" prot="public" virt="non-virtual">VectorField&lt; double, typename Patch::IdxRange12, VectorIndexSet&lt; typename Patch::Dim1, typename Patch::Dim2 &gt; &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorFieldMem" prot="public" virt="non-virtual">VectorFieldMem&lt; double, IdxRangeType, VectorIndexSetType, MemSpace &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorFieldMem" prot="public" virt="non-virtual">VectorFieldMem&lt; ElementType, SupportType, VectorIndexSetType, NewMemorySpace &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorFieldMem" prot="public" virt="non-virtual">VectorFieldMem&lt; double, IdxRangeRTheta, VectorIndexSet&lt; Dim1, Dim2 &gt; &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorFieldMem" prot="public" virt="non-virtual">VectorFieldMem&lt; double, IdxRangeBSRTheta, VectorIndexSet&lt; Dim1, Dim2 &gt; &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorFieldMem" prot="public" virt="non-virtual">VectorFieldMem&lt; double, IdxRangeXY, VectorIndexSet&lt; X, Y &gt;, Kokkos::DefaultExecutionSpace::memory_space &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorFieldMem" prot="public" virt="non-virtual">VectorFieldMem&lt; ElementType, IdxRangeXY, VectorIndexSet&lt; X, Y &gt; &gt;</derivedcompoundref>
-    <derivedcompoundref refid="classVectorFieldMem" prot="public" virt="non-virtual">VectorFieldMem&lt; double, typename Patch::IdxRange12, VectorIndexSet&lt; typename Patch::Dim1, typename Patch::Dim2 &gt; &gt;</derivedcompoundref>
     <templateparamlist>
       <param>
         <type>class FieldType</type>
@@ -72,54 +70,42 @@
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="9">
-        <label>VectorField&lt; double, typename Patch::IdxRange12, VectorIndexSet&lt; typename Patch::Dim1, typename Patch::Dim2 &gt; &gt;</label>
-        <link refid="classVectorField"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
       <node id="1">
         <label>VectorFieldCommon&lt; FieldType, NDTypeSeq &gt;</label>
         <link refid="classVectorFieldCommon"/>
       </node>
-      <node id="15">
+      <node id="14">
         <label>VectorFieldMem&lt; ElementType, IdxRangeXY, VectorIndexSet&lt; X, Y &gt; &gt;</label>
         <link refid="classVectorFieldMem"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="11">
+      <node id="10">
         <label>VectorFieldMem&lt; ElementType, SupportType, VectorIndexSetType, NewMemorySpace &gt;</label>
         <link refid="classVectorFieldMem"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="13">
+      <node id="12">
         <label>VectorFieldMem&lt; double, IdxRangeBSRTheta, VectorIndexSet&lt; Dim1, Dim2 &gt; &gt;</label>
         <link refid="classVectorFieldMem"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="12">
+      <node id="11">
         <label>VectorFieldMem&lt; double, IdxRangeRTheta, VectorIndexSet&lt; Dim1, Dim2 &gt; &gt;</label>
         <link refid="classVectorFieldMem"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="10">
+      <node id="9">
         <label>VectorFieldMem&lt; double, IdxRangeType, VectorIndexSetType, MemSpace &gt;</label>
         <link refid="classVectorFieldMem"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="14">
+      <node id="13">
         <label>VectorFieldMem&lt; double, IdxRangeXY, VectorIndexSet&lt; X, Y &gt;, Kokkos::DefaultExecutionSpace::memory_space &gt;</label>
-        <link refid="classVectorFieldMem"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
-      <node id="16">
-        <label>VectorFieldMem&lt; double, typename Patch::IdxRange12, VectorIndexSet&lt; typename Patch::Dim1, typename Patch::Dim2 &gt; &gt;</label>
         <link refid="classVectorFieldMem"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>

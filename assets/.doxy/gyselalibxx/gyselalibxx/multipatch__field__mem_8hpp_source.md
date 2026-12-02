@@ -13,6 +13,7 @@
 
 #include "multipatch_field.hpp"
 #include "multipatch_type.hpp"
+#include "vector_field_mem.hpp"
 
 template <class T>
 inline constexpr bool enable_multipatch_field_mem = false;
@@ -166,6 +167,52 @@ using MultipatchFieldMem = typename detail::
 
 template <class MultipatchIdxRange, class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space>
 using MultipatchDFieldMem = MultipatchFieldMem<double, MultipatchIdxRange, MemorySpace>;
+
+namespace detail {
+
+template <class ElementType, class MultipatchIdxRange, class VectorIndexSetType, class MemorySpace>
+struct MultipatchVectorFieldMemFromIdxRange;
+
+template <
+        class ElementType,
+        class... Patches,
+        class... IdxRanges,
+        class VectorIndexSetType,
+        class MemorySpace>
+struct MultipatchVectorFieldMemFromIdxRange<
+        ElementType,
+        MultipatchType<ddc::TypeSeq<Patches...>, ddc::TypeSeq<IdxRanges...>>,
+        VectorIndexSetType,
+        MemorySpace>
+{
+    static_assert(
+            (ddc::is_discrete_domain_v<IdxRanges> && ...),
+            "The MultipatchType must contain an index range on each patch.");
+    using type = MultipatchFieldMem<
+            ddc::TypeSeq<Patches...>,
+            ddc::TypeSeq<
+                    VectorFieldMem<ElementType, IdxRanges, VectorIndexSetType, MemorySpace>...>>;
+};
+
+} // namespace detail
+
+template <
+        class ElementType,
+        class MultipatchIdxRange,
+        class VectorIndexSetType,
+        class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space>
+using MultipatchVectorFieldMem = typename detail::MultipatchVectorFieldMemFromIdxRange<
+        ElementType,
+        MultipatchIdxRange,
+        VectorIndexSetType,
+        MemorySpace>::type;
+
+template <
+        class MultipatchIdxRange,
+        class VectorIndexSetType,
+        class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space>
+using MultipatchDVectorFieldMem
+        = MultipatchVectorFieldMem<double, MultipatchIdxRange, VectorIndexSetType, MemorySpace>;
 ```
 
 

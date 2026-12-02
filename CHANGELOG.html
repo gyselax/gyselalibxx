@@ -784,6 +784,12 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><code>MultipatchDConstField</code></li>
 <li><code>MultipatchFieldMem</code></li>
 <li><code>MultipatchDFieldMem</code></li>
+<li><code>MultipatchVectorField</code></li>
+<li><code>MultipatchDVectorField</code></li>
+<li><code>MultipatchVectorConstField</code></li>
+<li><code>MultipatchDVectorConstField</code></li>
+<li><code>MultipatchVectorFieldMem</code></li>
+<li><code>MultipatchDVectorFieldMem</code></li>
 </ul>
 <h3 id="fixed">Fixed</h3>
 <ul>
@@ -846,7 +852,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Remove <code>MatrixBatchEll::norm</code>.</li>
 <li>Remove <code>detail::combine_t</code> (prefer <code>ddc::combine_t</code>).</li>
 <li>Remove <code>SingleInterfaceDerivativesCalculatorCollection</code>.</li>
-<li>Remove the per-patch field aliases from <code>types.hpp</code>. Use <code>MultipatchField</code>/<code>MultipatchFieldMem</code> (and their <code>D</code>/<code>Const</code> variants) with a <code>MultipatchType</code> of index ranges instead.:</li>
+<li>Remove the per-patch field and vector field aliases from <code>types.hpp</code>:</li>
 <li><code>DFieldMemOnPatch</code></li>
 <li><code>DFieldMem1OnPatch</code></li>
 <li><code>DFieldMem2OnPatch</code></li>
@@ -869,6 +875,9 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><code>SplineCoeffMemOnPatch_2D_host</code></li>
 <li><code>SplineCoeffOnPatch_2D_host</code></li>
 <li><code>ConstSplineCoeffOnPatch_2D_host</code></li>
+<li><code>DVectorFieldMemOnPatch</code></li>
+<li><code>DVectorFieldOnPatch</code></li>
+<li><code>DVectorConstFieldOnPatch</code></li>
 </ul>
 <h3 id="dependency-requirements">Dependency requirements</h3>
 <ul>

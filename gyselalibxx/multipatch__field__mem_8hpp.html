@@ -587,6 +587,7 @@
 <ul>
 <li><code>#include "multipatch_field.hpp"</code></li>
 <li><code>#include "multipatch_type.hpp"</code></li>
+<li><code>#include "vector_field_mem.hpp"</code></li>
 </ul>
 <h2 id="public-types">Public Types</h2>
 <table>
@@ -602,12 +603,20 @@
 <td style="text-align: left;"><a href="#typedef-multipatchdfieldmem"><strong>MultipatchDFieldMem</strong></a>  <br><em>A class to store a FieldMem of doubles on each patch. See MultipatchFieldMem.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">typedef MultipatchVectorFieldMem&lt; double, MultipatchIdxRange, VectorIndexSetType, MemorySpace &gt;</td>
+<td style="text-align: left;"><a href="#typedef-multipatchdvectorfieldmem"><strong>MultipatchDVectorFieldMem</strong></a>  <br><em>A class to store a</em> <a href="classVectorFieldMem.html"><em><strong>VectorFieldMem</strong></em></a> <em>of doubles on each patch. See MultipatchVectorFieldMem.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">typedef typename detail:: MultipatchFieldMemFromIdxRange&lt; ElementType, MultipatchIdxRange, MemorySpace &gt;::type</td>
 <td style="text-align: left;"><a href="#typedef-multipatchfieldmem"><strong>MultipatchFieldMem</strong></a>  <br><em>A class to store a FieldMem on each patch.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">typedef detail::MultipatchFieldMem&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; T&lt; Patches &gt;... &gt; &gt;</td>
 <td style="text-align: left;"><a href="#typedef-multipatchfieldmemof"><strong>MultipatchFieldMemOf</strong></a>  <br><em>A class to store field memory block objects on patches.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef typename detail::MultipatchVectorFieldMemFromIdxRange&lt; ElementType, MultipatchIdxRange, VectorIndexSetType, MemorySpace &gt;::type</td>
+<td style="text-align: left;"><a href="#typedef-multipatchvectorfieldmem"><strong>MultipatchVectorFieldMem</strong></a>  <br><em>A class to store a</em> <a href="classVectorFieldMem.html"><em><strong>VectorFieldMem</strong></em></a> <em>on each patch.</em></td>
 </tr>
 </tbody>
 </table>
@@ -642,13 +651,25 @@
 </ul>
 <hr>
 
+<h3 id="typedef-multipatchdvectorfieldmem">typedef MultipatchDVectorFieldMem</h3>
+<p><em>A class to store a</em> <a href="classVectorFieldMem.html"><em><strong>VectorFieldMem</strong></em></a> <em>of doubles on each patch. See MultipatchVectorFieldMem.</em></p>
+<pre><code class="language-C++">using MultipatchDVectorFieldMem =  MultipatchVectorFieldMem&lt;double, MultipatchIdxRange, VectorIndexSetType, MemorySpace&gt;;
+</code></pre>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range on each patch. </li>
+<li><code>VectorIndexSetType</code> A VectorIndexSet describing the components of the vector field. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
+</ul>
+<hr>
+
 <h3 id="typedef-multipatchfieldmem">typedef MultipatchFieldMem</h3>
 <p><em>A class to store a FieldMem on each patch.</em> </p>
 <pre><code class="language-C++">using MultipatchFieldMem =  typename detail::
         MultipatchFieldMemFromIdxRange&lt;ElementType, MultipatchIdxRange, MemorySpace&gt;::type;
 </code></pre>
 <p>This alias is templated in the same way as FieldMem, with the index range replaced by a MultipatchType of index ranges (e.g. <code>MultipatchType&lt;IdxRangeOnPatch, Patches...&gt;</code>). The resulting type is the same as <code>MultipatchFieldMemOf&lt;T, Patches...&gt;</code> where <code>T&lt; Patch &gt; = FieldMem&lt;ElementType, IdxRangeOnPatch&lt; Patch &gt;, MemorySpace&gt;</code>.</p>
-<p>Memory blocks which are not plain FieldMems (e.g. <a href="classDerivFieldMem.html"><strong>DerivFieldMem</strong></a>, <a href="classVectorFieldMem.html"><strong>VectorFieldMem</strong></a>) should be stored using MultipatchFieldMemOf.</p>
+<p>VectorFieldMems should be stored using MultipatchVectorFieldMem. Other memory blocks which are not plain FieldMems (e.g. <a href="classDerivFieldMem.html"><strong>DerivFieldMem</strong></a>) should be stored using MultipatchFieldMemOf.</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>ElementType</code> The type of the elements inside the fields. </li>
@@ -666,6 +687,25 @@
 <ul>
 <li><code>T</code> The type of the FieldMem/DerivMem/VectorFieldMem that are stored on the given patches. </li>
 <li><code>Patches</code> The patches of the objects in the same order of the patches that the given objects are defined on. </li>
+</ul>
+<hr>
+
+<h3 id="typedef-multipatchvectorfieldmem">typedef MultipatchVectorFieldMem</h3>
+<p><em>A class to store a</em> <a href="classVectorFieldMem.html"><em><strong>VectorFieldMem</strong></em></a> <em>on each patch.</em></p>
+<pre><code class="language-C++">using MultipatchVectorFieldMem =  typename detail::MultipatchVectorFieldMemFromIdxRange&lt;
+        ElementType,
+        MultipatchIdxRange,
+        VectorIndexSetType,
+        MemorySpace&gt;::type;
+</code></pre>
+<p>This alias is templated in the same way as <a href="classVectorFieldMem.html"><strong>VectorFieldMem</strong></a>, with the index range replaced by a MultipatchType of index ranges (e.g. <code>MultipatchType&lt;IdxRangeOnPatch, Patches...&gt;</code>). The resulting type is the same as <code>MultipatchFieldMemOf&lt;T, Patches...&gt;</code> where <code>T&lt; Patch &gt; = VectorFieldMem &lt;ElementType, IdxRangeOnPatch&lt; Patch &gt;, VectorIndexSetType, MemorySpace&gt;</code>.</p>
+<p>The same components (VectorIndexSetType) are used on every patch. Vector fields whose components differ from one patch to another should be stored using MultipatchFieldMemOf.</p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>ElementType</code> The type of the elements inside the fields. </li>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range on each patch. </li>
+<li><code>VectorIndexSetType</code> A VectorIndexSet describing the components of the vector field. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
 </ul>
 <hr>
 <h2 id="public-attributes-documentation">Public Attributes Documentation</h2>
