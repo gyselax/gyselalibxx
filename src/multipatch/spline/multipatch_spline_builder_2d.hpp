@@ -117,7 +117,7 @@ using derivative_calculator_seq_t =
  * @brief A class to set all the needed interface derivatives and 
  * to call all the builders of all the patches once.
  * 
- * @warning The interface derivative calculators were developped for b-spline interpolation, 
+ * @warning The interface derivative calculators were developed for b-spline interpolation, 
  * any test was conducted on other interpolation type. 
  *
  * @tparam Connectivity A MultipatchConnectivity object describing the interfaces between patches.
