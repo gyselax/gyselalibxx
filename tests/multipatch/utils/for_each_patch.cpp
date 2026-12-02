@@ -39,7 +39,8 @@ TEST(ForEachPatch, PatchOrder)
  * KOKKOS_LAMBDA to be callable from a host-device function.
  *
  * @return For each position: the number of calls to the visiting function, the id of the
- *          visited patch, and the uids of the visited index along the two dimensions.
+ *          visited patch, and the offsets of the visited index from the front of the index
+ *          range of that patch along the two dimensions.
  */
 Kokkos::View<std::size_t* [4], Kokkos::LayoutRight, Kokkos::HostSpace> visit_all_positions(
         MultipatchIdxRange const& idx_ranges) {
@@ -49,13 +50,15 @@ Kokkos::View<std::size_t* [4], Kokkos::LayoutRight, Kokkos::HostSpace> visit_all
             "visit_all_positions",
             Kokkos::RangePolicy<Kokkos::IndexType<std::size_t>>(0, n_points),
             KOKKOS_LAMBDA(std::size_t const linear_idx) {
-                RuntimePatchIdx<MultipatchIdxRange> const runtime_patch_idx(idx_ranges, linear_idx);
+                IdxRuntimePatch<MultipatchIdxRange> const runtime_patch_idx(idx_ranges, linear_idx);
                 std::size_t n_calls = 0;
                 visit_patch(runtime_patch_idx, [&]<class Patch>(typename Patch::Idx12 const idx) {
+                    typename Patch::IdxStep12 const offset
+                            = idx - idx_ranges.template get<Patch>().front();
                     ++n_calls;
                     visited(linear_idx, 1) = Patch::id;
-                    visited(linear_idx, 2) = typename Patch::Idx1(idx).uid();
-                    visited(linear_idx, 3) = typename Patch::Idx2(idx).uid();
+                    visited(linear_idx, 2) = typename Patch::IdxStep1(offset).value();
+                    visited(linear_idx, 3) = typename Patch::IdxStep2(offset).value();
                 });
                 visited(linear_idx, 0) = n_calls;
             });
@@ -67,7 +70,7 @@ Kokkos::View<std::size_t* [4], Kokkos::LayoutRight, Kokkos::HostSpace> visit_all
  * and the index found at that position when iterating over each patch in turn. Every position
  * is checked, including those at the boundaries between patches.
  */
-TEST(RuntimePatchIdx, MatchesIterationOrder)
+TEST(IdxRuntimePatch, MatchesIterationOrder)
 {
     // Index ranges which do not start at the first index, with different sizes on each patch.
     Patch1::IdxRange12 const idx_range_1(Patch1::Idx12(2, 1), Patch1::IdxStep12(3, 4));
@@ -79,15 +82,17 @@ TEST(RuntimePatchIdx, MatchesIterationOrder)
 
     std::size_t linear_idx = 0;
     for_each_patch(PatchOrdering(), [&]<class Patch>() {
-        ddc::host_for_each(idx_ranges.template get<Patch>(), [&](typename Patch::Idx12 const idx) {
-            RuntimePatchIdx<MultipatchIdxRange> const runtime_patch_idx(idx_ranges, linear_idx);
+        typename Patch::IdxRange12 const idx_range = idx_ranges.template get<Patch>();
+        ddc::host_for_each(idx_range, [&](typename Patch::Idx12 const idx) {
+            IdxRuntimePatch<MultipatchIdxRange> const runtime_patch_idx(idx_ranges, linear_idx);
             EXPECT_TRUE(runtime_patch_idx.template on_patch<Patch>());
             EXPECT_EQ(runtime_patch_idx.template get<Patch>(), idx);
 
             EXPECT_EQ(visited(linear_idx, 0), std::size_t(1));
             EXPECT_EQ(visited(linear_idx, 1), Patch::id);
-            EXPECT_EQ(visited(linear_idx, 2), typename Patch::Idx1(idx).uid());
-            EXPECT_EQ(visited(linear_idx, 3), typename Patch::Idx2(idx).uid());
+            typename Patch::IdxStep12 const
+                    visited_offset(visited(linear_idx, 2), visited(linear_idx, 3));
+            EXPECT_EQ(idx_range.front() + visited_offset, idx);
             ++linear_idx;
         });
     });
@@ -122,7 +127,7 @@ void fill_field(MultipatchIdxRange const& idx_ranges, MultipatchDFieldType field
     parallel_for_each_patch(
             Kokkos::DefaultExecutionSpace(),
             idx_ranges,
-            KOKKOS_LAMBDA(RuntimePatchIdx<MultipatchIdxRange> const i) {
+            KOKKOS_LAMBDA(IdxRuntimePatch<MultipatchIdxRange> const i) {
                 visit_patch(i, [&]<class Patch>(typename Patch::Idx12 const idx) {
                     DFieldOnPatch<Patch> field_on_patch = field.template get<Patch>();
                     field_on_patch(idx) = expected_value<Patch>(idx);

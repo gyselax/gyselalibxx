@@ -10,7 +10,7 @@
 #include "patch.hpp"
 
 template <class MultipatchIdxRange>
-class RuntimePatchIdx;
+class IdxRuntimePatch;
 
 /**
  * @brief An index on one of several patches, where the patch is only known at run time.
@@ -22,14 +22,14 @@ class RuntimePatchIdx;
  * Internally the index is stored as its position in the concatenation of the index ranges
  * of all the patches.
  *
- * E.g. `RuntimePatchIdx<MultipatchType<IdxRangeOnPatch, Patch1, Patch2>>` is the index type
+ * E.g. `IdxRuntimePatch<MultipatchType<IdxRangeOnPatch, Patch1, Patch2>>` is the index type
  * for loops over a `MultipatchType<IdxRangeOnPatch, Patch1, Patch2>`.
  *
  * @tparam MultipatchIdxRange The type of the MultipatchType containing the index range on
  *          each patch.
  */
 template <concepts::Patch... Patches, ddc::concepts::discrete_domain... IdxRanges>
-class RuntimePatchIdx<detail::MultipatchType<ddc::TypeSeq<Patches...>, ddc::TypeSeq<IdxRanges...>>>
+class IdxRuntimePatch<detail::MultipatchType<ddc::TypeSeq<Patches...>, ddc::TypeSeq<IdxRanges...>>>
 {
 public:
     /// The type of the MultipatchType containing the index range on each patch.
@@ -58,7 +58,7 @@ public:
      *          where the patches are ordered as in Patches and each index range is traversed
      *          in layout_right order.
      */
-    KOKKOS_FUNCTION RuntimePatchIdx(
+    KOKKOS_FUNCTION IdxRuntimePatch(
             multipatch_idx_range_type const& idx_ranges,
             std::size_t linear_idx)
         : m_idx_ranges(idx_ranges)
@@ -103,7 +103,7 @@ public:
 };
 
 /**
- * @brief Call a function with the patch and the patch-specific index of a RuntimePatchIdx.
+ * @brief Call a function with the patch and the patch-specific index of an IdxRuntimePatch.
  *
  * The function is called as `func.template operator()<Patch>(idx)` for the patch on which
  * the index is found. If it is defined inline on device, it may be a lambda templated on the patch:
@@ -116,7 +116,7 @@ public:
  */
 template <concepts::Patch... Patches, ddc::concepts::discrete_domain... IdxRanges, class Func>
 KOKKOS_FUNCTION void visit_patch(
-        RuntimePatchIdx<
+        IdxRuntimePatch<
                 detail::MultipatchType<ddc::TypeSeq<Patches...>, ddc::TypeSeq<IdxRanges...>>> const&
                 runtime_patch_idx,
         Func&& func)
@@ -136,13 +136,13 @@ namespace detail {
  * This is a named class (rather than a KOKKOS_LAMBDA) so that the library does not depend on
  * the restrictions on extended lambdas.
  *
- * @tparam RuntimePatchIdxType The type of the RuntimePatchIdx passed to the functor.
+ * @tparam IdxRuntimePatchType The type of the IdxRuntimePatch passed to the functor.
  * @tparam Functor The type of the user's functor.
  */
-template <class RuntimePatchIdxType, class Functor>
+template <class IdxRuntimePatchType, class Functor>
 class ParallelForEachPatchKernel
 {
-    using multipatch_idx_range_type = typename RuntimePatchIdxType::multipatch_idx_range_type;
+    using multipatch_idx_range_type = typename IdxRuntimePatchType::multipatch_idx_range_type;
     multipatch_idx_range_type m_idx_ranges;
     Functor m_functor;
 
@@ -164,7 +164,7 @@ public:
      */
     KOKKOS_FUNCTION void operator()(std::size_t linear_idx) const
     {
-        m_functor(RuntimePatchIdxType(m_idx_ranges, linear_idx));
+        m_functor(IdxRuntimePatchType(m_idx_ranges, linear_idx));
     }
 };
 
@@ -201,7 +201,7 @@ void for_each_patch(ddc::TypeSeq<Patches...>, Func&& func)
  * @brief Run a parallel loop over the index ranges of all patches.
  *
  * A single kernel is launched over the concatenation of the index ranges. The functor is
- * called with a RuntimePatchIdx. As this type does not depend on the patch, the functor can
+ * called with an IdxRuntimePatch. As this type does not depend on the patch, the functor can
  * be a (non-generic) KOKKOS_LAMBDA. Inside the lambda, visit_patch is used to
  * recover the patch and the patch-specific index. The function passed to visit_patch is created on
  * device so it can be a lambda templated on the patch:
@@ -209,7 +209,7 @@ void for_each_patch(ddc::TypeSeq<Patches...>, Func&& func)
  * parallel_for_each_patch(
  *         Kokkos::DefaultExecutionSpace(),
  *         get_idx_range(potential),
- *         KOKKOS_LAMBDA(RuntimePatchIdx<MultipatchType<IdxRangeOnPatch, Patch1, Patch2>> const i) {
+ *         KOKKOS_LAMBDA(IdxRuntimePatch<MultipatchType<IdxRangeOnPatch, Patch1, Patch2>> const i) {
  *             visit_patch(i, [&]<class Patch>(IdxOnPatch<Patch> const idx) {
  *                 ...
  *             });
@@ -221,7 +221,7 @@ void for_each_patch(ddc::TypeSeq<Patches...>, Func&& func)
  *
  * @param exec_space The execution space on which the loop is run.
  * @param idx_ranges A MultipatchType containing the index range to iterate over on each patch.
- * @param functor The functor to be called with a RuntimePatchIdx at each index of each patch.
+ * @param functor The functor to be called with an IdxRuntimePatch at each index of each patch.
  */
 template <
         class ExecSpace,
@@ -235,13 +235,13 @@ void parallel_for_each_patch(
         Functor const& functor)
 {
     static_assert(Kokkos::is_execution_space_v<ExecSpace>);
-    using RuntimePatchIdxType = RuntimePatchIdx<
+    using IdxRuntimePatchType = IdxRuntimePatch<
             detail::MultipatchType<ddc::TypeSeq<Patches...>, ddc::TypeSeq<IdxRanges...>>>;
     std::size_t const n_points = (idx_ranges.template get<Patches>().size() + ...);
     Kokkos::parallel_for(
             "parallel_for_each_patch",
             Kokkos::RangePolicy<ExecSpace, Kokkos::IndexType<std::size_t>>(exec_space, 0, n_points),
-            detail::ParallelForEachPatchKernel<RuntimePatchIdxType, Functor>(idx_ranges, functor));
+            detail::ParallelForEachPatchKernel<IdxRuntimePatchType, Functor>(idx_ranges, functor));
 }
 
 /**
@@ -251,7 +251,7 @@ void parallel_for_each_patch(
  * See the overload which takes an execution space for more details.
  *
  * @param idx_ranges A MultipatchType containing the index range to iterate over on each patch.
- * @param functor The functor to be called with a RuntimePatchIdx at each index of each patch.
+ * @param functor The functor to be called with an IdxRuntimePatch at each index of each patch.
  */
 template <concepts::Patch... Patches, ddc::concepts::discrete_domain... IdxRanges, class Functor>
 void parallel_for_each_patch(
