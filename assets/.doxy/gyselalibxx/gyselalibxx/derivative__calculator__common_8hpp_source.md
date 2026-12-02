@@ -218,10 +218,10 @@ public:
     using MultipatchIdxRange = MultipatchTypeFromSeq<IdxRangeOnPatch, relevant_patches>;
 
     using MultipatchDerivField_host
-            = MultipatchFieldFromSeq<DerivFieldOnPatch_host, relevant_patches>;
+            = MultipatchFieldOfFromSeq<DerivFieldOnPatch_host, relevant_patches>;
 
     using MultipatchDerivConstField_host
-            = MultipatchFieldFromSeq<DerivConstFieldOnPatch_host, relevant_patches>;
+            = MultipatchFieldOfFromSeq<DerivConstFieldOnPatch_host, relevant_patches>;
 
 protected:
     MultipatchIdxRange m_idx_ranges;

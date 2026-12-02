@@ -133,8 +133,39 @@ inline constexpr bool enable_data_access_methods<
         detail::MultipatchFieldMem<TypeSeqPatches, TypeSeqInternalTypes>> = true;
 
 template <template <typename P> typename T, class... Patches>
-using MultipatchFieldMem
+using MultipatchFieldMemOf
         = detail::MultipatchFieldMem<ddc::TypeSeq<Patches...>, ddc::TypeSeq<T<Patches>...>>;
+
+namespace detail {
+
+template <class ElementType, class MultipatchIdxRange, class MemorySpace>
+struct MultipatchFieldMemFromIdxRange;
+
+template <class ElementType, class... Patches, class... IdxRanges, class MemorySpace>
+struct MultipatchFieldMemFromIdxRange<
+        ElementType,
+        MultipatchType<ddc::TypeSeq<Patches...>, ddc::TypeSeq<IdxRanges...>>,
+        MemorySpace>
+{
+    static_assert(
+            (ddc::is_discrete_domain_v<IdxRanges> && ...),
+            "The MultipatchType must contain an index range on each patch.");
+    using type = MultipatchFieldMem<
+            ddc::TypeSeq<Patches...>,
+            ddc::TypeSeq<FieldMem<ElementType, IdxRanges, MemorySpace>...>>;
+};
+
+} // namespace detail
+
+template <
+        class ElementType,
+        class MultipatchIdxRange,
+        class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space>
+using MultipatchFieldMem = typename detail::
+        MultipatchFieldMemFromIdxRange<ElementType, MultipatchIdxRange, MemorySpace>::type;
+
+template <class MultipatchIdxRange, class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space>
+using MultipatchDFieldMem = MultipatchFieldMem<double, MultipatchIdxRange, MemorySpace>;
 ```
 
 

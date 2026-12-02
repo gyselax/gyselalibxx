@@ -794,10 +794,10 @@ public:
     using MultipatchIdxRange = MultipatchTypeFromSeq&lt;IdxRangeOnPatch, relevant_patches&gt;;
 
     using MultipatchDerivField_host
-            = MultipatchFieldFromSeq&lt;DerivFieldOnPatch_host, relevant_patches&gt;;
+            = MultipatchFieldOfFromSeq&lt;DerivFieldOnPatch_host, relevant_patches&gt;;
 
     using MultipatchDerivConstField_host
-            = MultipatchFieldFromSeq&lt;DerivConstFieldOnPatch_host, relevant_patches&gt;;
+            = MultipatchFieldOfFromSeq&lt;DerivConstFieldOnPatch_host, relevant_patches&gt;;
 
 protected:
     MultipatchIdxRange m_idx_ranges;

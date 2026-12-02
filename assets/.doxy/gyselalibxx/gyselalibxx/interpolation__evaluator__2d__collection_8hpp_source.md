@@ -163,11 +163,6 @@ private:
     using CoordConstFieldOnPatch
             = ConstField<coord_type, evaluation_idx_range_type<Patch>, memory_space>;
 
-    // MultipatchTypes
-    using MultipatchCoordField = MultipatchField<CoordConstFieldOnPatch, Patches...>;
-    using MultipatchCoeffs = MultipatchField<CoeffOnPatch, Patches...>;
-    using MultipatchEvaluators = detail::MultipatchType<PatchOrdering, ddc::TypeSeq<Evaluators...>>;
-
 
     // As we work with the same continuous dimensions --------------------------------------------
     // Continuous first dimension of the patches.
@@ -179,6 +174,15 @@ private:
     using DerivDim1 = ddc::Deriv<CDim1>;
     // Dimension for the derivatives along the second dimension.
     using DerivDim2 = ddc::Deriv<CDim2>;
+
+    // MultipatchTypes
+    using MultipatchIdxRangeEval = MultipatchType<evaluation_idx_range_type, Patches...>;
+    using MultipatchIdxRangeSpline = MultipatchType<coeff_idx_range_type, Patches...>;
+    using MultipatchCoordField
+            = MultipatchConstField<Coord<CDim1, CDim2>, MultipatchIdxRangeEval, memory_space>;
+    using MultipatchCoeffs
+            = MultipatchConstField<data_type, MultipatchIdxRangeSpline, memory_space>;
+    using MultipatchEvaluators = detail::MultipatchType<PatchOrdering, ddc::TypeSeq<Evaluators...>>;
 
 public:
     static constexpr std::size_t n_patches = ddc::type_seq_size_v<PatchOrdering>;

@@ -440,7 +440,7 @@
     </invincdepgraph>
     <innernamespace refid="namespaceddcHelper">ddcHelper</innernamespace>
     <sectiondef kind="typedef">
-      <memberdef kind="typedef" id="multipatch__field_8hpp_1a2a1e62a0bd48815ca3fe9eb0876df2b3" prot="public" static="no">
+      <memberdef kind="typedef" id="multipatch__field_8hpp_1ac400bbf0cecf73a1cfbe9b6b46dec4df" prot="public" static="no">
         <templateparamlist>
           <param>
             <type>template&lt; typename P &gt; typename</type>
@@ -454,9 +454,9 @@
           </param>
         </templateparamlist>
         <type>detail::MultipatchField&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; T&lt; Patches &gt;... &gt; &gt;</type>
-        <definition>using MultipatchField =  detail::MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;, ddc::TypeSeq&lt;T&lt;Patches&gt;...&gt;&gt;</definition>
+        <definition>using MultipatchFieldOf =  detail::MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;, ddc::TypeSeq&lt;T&lt;Patches&gt;...&gt;&gt;</definition>
         <argsstring></argsstring>
-        <name>MultipatchField</name>
+        <name>MultipatchFieldOf</name>
         <briefdescription>
 <para>A class to store field objects on patches. </para>
         </briefdescription>
@@ -485,7 +485,7 @@
         </inbodydescription>
         <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" line="238" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" bodystart="238" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="multipatch__field_8hpp_1a1253c506bec765813024cff6449ce1ca" prot="public" static="no">
+      <memberdef kind="typedef" id="multipatch__field_8hpp_1a739853c5886f0740363954fca37d4863" prot="public" static="no">
         <templateparamlist>
           <param>
             <type>template&lt; typename P &gt; typename</type>
@@ -499,14 +499,14 @@
           </param>
         </templateparamlist>
         <type>detail::MultipatchField&lt; PatchSeq, type_seq_transform_t&lt; T, PatchSeq &gt; &gt;</type>
-        <definition>using MultipatchFieldFromSeq =  detail::MultipatchField&lt;PatchSeq, type_seq_transform_t&lt;T, PatchSeq&gt;&gt;</definition>
+        <definition>using MultipatchFieldOfFromSeq =  detail::MultipatchField&lt;PatchSeq, type_seq_transform_t&lt;T, PatchSeq&gt;&gt;</definition>
         <argsstring></argsstring>
-        <name>MultipatchFieldFromSeq</name>
+        <name>MultipatchFieldOfFromSeq</name>
         <briefdescription>
 <para>A class to store field objects on patches. </para>
         </briefdescription>
         <detaileddescription>
-<para>This alias is equivalent to MultipatchField but takes the patches as a ddc::TypeSeq. I.e. <computeroutput>MultipatchFieldFromSeq&lt;T, ddc::TypeSeq&lt;Patches...&gt;&gt;</computeroutput> is the same type as <computeroutput>MultipatchField&lt;T, Patches...&gt;</computeroutput>.</para>
+<para>This alias is equivalent to MultipatchFieldOf but takes the patches as a ddc::TypeSeq. I.e. <computeroutput>MultipatchFieldOfFromSeq&lt;T, ddc::TypeSeq&lt;Patches...&gt;&gt;</computeroutput> is the same type as <computeroutput>MultipatchFieldOf&lt;T, Patches...&gt;</computeroutput>.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>T</parametername>
@@ -529,6 +529,246 @@
         <inbodydescription>
         </inbodydescription>
         <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" line="251" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" bodystart="251" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="multipatch__field_8hpp_1a3df85a852f540b92b9965110894f8fa2" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class ElementType</type>
+          </param>
+          <param>
+            <type>class MultipatchIdxRange</type>
+          </param>
+          <param>
+            <type>class MemorySpace</type>
+            <defval>Kokkos::DefaultExecutionSpace::memory_space</defval>
+          </param>
+          <param>
+            <type>class LayoutStridedPolicy</type>
+            <defval>Kokkos::layout_right</defval>
+          </param>
+        </templateparamlist>
+        <type>typename detail::MultipatchFieldFromIdxRange&lt; ElementType, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;::type</type>
+        <definition>using MultipatchField =  typename detail::MultipatchFieldFromIdxRange&lt;
+        ElementType,
+        MultipatchIdxRange,
+        MemorySpace,
+        LayoutStridedPolicy&gt;::type</definition>
+        <argsstring></argsstring>
+        <name>MultipatchField</name>
+        <briefdescription>
+<para>A class to store a Field on each patch. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>This alias is templated in the same way as Field, with the index range replaced by a MultipatchType of index ranges (e.g. <computeroutput>MultipatchType&lt;IdxRangeOnPatch, Patches...&gt;</computeroutput>). The resulting type is the same as <computeroutput>MultipatchFieldOf&lt;T, Patches...&gt;</computeroutput> where <computeroutput>T&lt;<ref refid="structPatch" kindref="compound">Patch</ref>&gt; = Field&lt;ElementType, IdxRangeOnPatch&lt;<ref refid="structPatch" kindref="compound">Patch</ref>&gt;, MemorySpace, LayoutStridedPolicy&gt;</computeroutput>.</para>
+<para>Fields which are not plain Fields (e.g. <ref refid="classDerivField" kindref="compound">DerivField</ref>, <ref refid="classVectorField" kindref="compound">VectorField</ref>) should be stored using MultipatchFieldOf.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>ElementType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the elements inside the fields. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>MultipatchIdxRange</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A MultipatchType containing the index range on each patch. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>MemorySpace</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The memory space (CPU/GPU) where the data is saved. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>LayoutStridedPolicy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The layout of the data in memory. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" line="311" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" bodystart="311" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="multipatch__field_8hpp_1af7ff463d899f8d7c26bf5679929e1e21" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class MultipatchIdxRange</type>
+          </param>
+          <param>
+            <type>class MemorySpace</type>
+            <defval>Kokkos::DefaultExecutionSpace::memory_space</defval>
+          </param>
+          <param>
+            <type>class LayoutStridedPolicy</type>
+            <defval>Kokkos::layout_right</defval>
+          </param>
+        </templateparamlist>
+        <type>MultipatchField&lt; double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;</type>
+        <definition>using MultipatchDField =  MultipatchField&lt;double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy&gt;</definition>
+        <argsstring></argsstring>
+        <name>MultipatchDField</name>
+        <briefdescription>
+<para>A class to store a Field of doubles on each patch. See MultipatchField. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>MultipatchIdxRange</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A MultipatchType containing the index range on each patch. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>MemorySpace</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The memory space (CPU/GPU) where the data is saved. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>LayoutStridedPolicy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The layout of the data in memory. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" line="329" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" bodystart="329" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="multipatch__field_8hpp_1a160c69ce524baba63f3ba5d1bbd70a21" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class ElementType</type>
+          </param>
+          <param>
+            <type>class MultipatchIdxRange</type>
+          </param>
+          <param>
+            <type>class MemorySpace</type>
+            <defval>Kokkos::DefaultExecutionSpace::memory_space</defval>
+          </param>
+          <param>
+            <type>class LayoutStridedPolicy</type>
+            <defval>Kokkos::layout_right</defval>
+          </param>
+        </templateparamlist>
+        <type>MultipatchField&lt; ElementType const, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;</type>
+        <definition>using MultipatchConstField =  MultipatchField&lt;ElementType const, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy&gt;</definition>
+        <argsstring></argsstring>
+        <name>MultipatchConstField</name>
+        <briefdescription>
+<para>A class to store a constant Field on each patch. See MultipatchField. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>ElementType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type of the elements inside the fields. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>MultipatchIdxRange</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A MultipatchType containing the index range on each patch. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>MemorySpace</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The memory space (CPU/GPU) where the data is saved. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>LayoutStridedPolicy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The layout of the data in memory. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" line="345" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" bodystart="345" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="multipatch__field_8hpp_1a0438a046659bb95357f56e0817b701ab" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class MultipatchIdxRange</type>
+          </param>
+          <param>
+            <type>class MemorySpace</type>
+            <defval>Kokkos::DefaultExecutionSpace::memory_space</defval>
+          </param>
+          <param>
+            <type>class LayoutStridedPolicy</type>
+            <defval>Kokkos::layout_right</defval>
+          </param>
+        </templateparamlist>
+        <type>MultipatchConstField&lt; double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;</type>
+        <definition>using MultipatchDConstField =  MultipatchConstField&lt;double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy&gt;</definition>
+        <argsstring></argsstring>
+        <name>MultipatchDConstField</name>
+        <briefdescription>
+<para>A class to store a constant Field of doubles on each patch. See MultipatchField. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>MultipatchIdxRange</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A MultipatchType containing the index range on each patch. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>MemorySpace</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The memory space (CPU/GPU) where the data is saved. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>LayoutStridedPolicy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The layout of the data in memory. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" line="359" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" bodystart="359" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="var">
@@ -712,33 +952,94 @@
 <codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>detail::MultipatchField&lt;TypeSeqPatches,<sp/>TypeSeqInternalTypes&gt;&gt;<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="225"><highlight class="normal"></highlight></codeline>
 <codeline lineno="237"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>P&gt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T,<sp/><ref refid="conceptconcepts_1_1Patch" kindref="compound">concepts::Patch</ref>...<sp/>Patches&gt;</highlight></codeline>
-<codeline lineno="238"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">MultipatchField</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">MultipatchFieldOf</highlight></codeline>
 <codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>detail::MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;,<sp/>ddc::TypeSeq&lt;T&lt;Patches&gt;...&gt;&gt;;</highlight></codeline>
 <codeline lineno="240"><highlight class="normal"></highlight></codeline>
 <codeline lineno="251"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>P&gt;<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T,<sp/>ddc::concepts::type_seq<sp/>PatchSeq&gt;</highlight></codeline>
-<codeline lineno="252"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">MultipatchFieldFromSeq<sp/>=<sp/>detail::MultipatchField&lt;PatchSeq,<sp/>type_seq_transform_t&lt;T,<sp/>PatchSeq&gt;&gt;;</highlight></codeline>
-<codeline lineno="253"><highlight class="normal"></highlight></codeline>
-<codeline lineno="254"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal">...<sp/>VectorFieldType,<sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">PatchTypeSeq&gt;</highlight></codeline>
-<codeline lineno="255"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>enable_vector_field&lt;detail::MultipatchField&lt;</highlight></codeline>
-<codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PatchTypeSeq,</highlight></codeline>
-<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::TypeSeq&lt;VectorFieldType...&gt;&gt;&gt;<sp/>=<sp/>(is_vector_field_v&lt;VectorFieldType&gt;<sp/>&amp;&amp;<sp/>...);</highlight></codeline>
-<codeline lineno="258"><highlight class="normal"></highlight></codeline>
-<codeline lineno="259"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">ddcHelper<sp/>{</highlight></codeline>
-<codeline lineno="260"><highlight class="normal"></highlight></codeline>
-<codeline lineno="266"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal">...<sp/>Patches,<sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">TypeSeqInternalTypes1,<sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">TypeSeqInternalTypes2&gt;</highlight></codeline>
-<codeline lineno="267"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>deepcopy(</highlight></codeline>
-<codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>detail::MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;,<sp/>TypeSeqInternalTypes1&gt;<sp/>dst,</highlight></codeline>
-<codeline lineno="269"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>detail::MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;,<sp/>TypeSeqInternalTypes2&gt;<sp/>src)</highlight></codeline>
-<codeline lineno="270"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">DstType<sp/>=<sp/>detail::MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;,<sp/>TypeSeqInternalTypes1&gt;;</highlight></codeline>
-<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(ddc::is_chunk_v&lt;typename<sp/>DstType::example_element&gt;)<sp/>{</highlight></codeline>
-<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(ddc::parallel_deepcopy(dst.template<sp/>get&lt;Patches&gt;(),<sp/>src.template<sp/>get&lt;Patches&gt;()),<sp/>...);</highlight></codeline>
-<codeline lineno="274"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(ddcHelper::deepcopy(dst.template<sp/>get&lt;Patches&gt;(),<sp/>src.template<sp/>get&lt;Patches&gt;()),<sp/>...);</highlight></codeline>
-<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="277"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="278"><highlight class="normal"></highlight></codeline>
-<codeline lineno="279"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>ddcHelper</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="252"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">MultipatchFieldOfFromSeq</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>detail::MultipatchField&lt;PatchSeq,<sp/>type_seq_transform_t&lt;T,<sp/>PatchSeq&gt;&gt;;</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"></highlight></codeline>
+<codeline lineno="255"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">detail<sp/>{</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"></highlight></codeline>
+<codeline lineno="265"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>ElementType,<sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>MultipatchIdxRange,<sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>MemorySpace,<sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>LayoutStr</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">edPolicy&gt;</highlight></codeline>
+<codeline lineno="266"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">MultipatchFieldFromIdxRange;</highlight></codeline>
+<codeline lineno="267"><highlight class="normal"></highlight></codeline>
+<codeline lineno="269"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">ElementType,</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal">...<sp/>Patches,</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal">...<sp/>IdxRanges,</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">MemorySpace,</highlight></codeline>
+<codeline lineno="274"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">LayoutStridedPolicy&gt;</highlight></codeline>
+<codeline lineno="275"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">MultipatchFieldFromIdxRange&lt;</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ElementType,</highlight></codeline>
+<codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>MultipatchType&lt;ddc::TypeSeq&lt;Patches...&gt;,<sp/>ddc::TypeSeq&lt;IdxRanges...&gt;&gt;,</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>MemorySpace,</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>LayoutStridedPolicy&gt;</highlight></codeline>
+<codeline lineno="280"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="281"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static_assert</highlight><highlight class="normal">(</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(ddc::is_discrete_domain_v&lt;IdxRanges&gt;<sp/>&amp;&amp;<sp/>...),</highlight></codeline>
+<codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;The<sp/>MultipatchType<sp/>must<sp/>contain<sp/>an<sp/>index<sp/>range<sp/>on<sp/>each<sp/>patch.&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">type<sp/>=<sp/>MultipatchField&lt;</highlight></codeline>
+<codeline lineno="286"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::TypeSeq&lt;Patches...&gt;,</highlight></codeline>
+<codeline lineno="287"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::TypeSeq&lt;Field&lt;ElementType,<sp/>IdxRanges,<sp/>MemorySpace,<sp/>LayoutStridedPolicy&gt;...&gt;&gt;;</highlight></codeline>
+<codeline lineno="288"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="289"><highlight class="normal"></highlight></codeline>
+<codeline lineno="290"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>detail</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="291"><highlight class="normal"></highlight></codeline>
+<codeline lineno="308"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">ElementType,</highlight></codeline>
+<codeline lineno="310"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">MultipatchIdxRange,</highlight></codeline>
+<codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">MemorySpace<sp/>=<sp/>Kokkos::DefaultExecutionSpace::memory_space,</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">LayoutStridedPolicy<sp/>=<sp/>Kokkos::layout_right&gt;</highlight></codeline>
+<codeline lineno="313"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">MultipatchField<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>detail::MultipatchFieldFromIdxRange&lt;</highlight></codeline>
+<codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ElementType,</highlight></codeline>
+<codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>MultipatchIdxRange,</highlight></codeline>
+<codeline lineno="316"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>MemorySpace,</highlight></codeline>
+<codeline lineno="317"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>LayoutStridedPolicy&gt;::type;</highlight></codeline>
+<codeline lineno="318"><highlight class="normal"></highlight></codeline>
+<codeline lineno="327"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight></codeline>
+<codeline lineno="328"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">MultipatchIdxRange,</highlight></codeline>
+<codeline lineno="329"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">MemorySpace<sp/>=<sp/>Kokkos::DefaultExecutionSpace::memory_space,</highlight></codeline>
+<codeline lineno="330"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">LayoutStridedPolicy<sp/>=<sp/>Kokkos::layout_right&gt;</highlight></codeline>
+<codeline lineno="331"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">MultipatchDField</highlight></codeline>
+<codeline lineno="332"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>MultipatchField&lt;double,<sp/>MultipatchIdxRange,<sp/>MemorySpace,<sp/>LayoutStridedPolicy&gt;;</highlight></codeline>
+<codeline lineno="333"><highlight class="normal"></highlight></codeline>
+<codeline lineno="343"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight></codeline>
+<codeline lineno="344"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">ElementType,</highlight></codeline>
+<codeline lineno="345"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">MultipatchIdxRange,</highlight></codeline>
+<codeline lineno="346"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">MemorySpace<sp/>=<sp/>Kokkos::DefaultExecutionSpace::memory_space,</highlight></codeline>
+<codeline lineno="347"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">LayoutStridedPolicy<sp/>=<sp/>Kokkos::layout_right&gt;</highlight></codeline>
+<codeline lineno="348"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">MultipatchConstField</highlight></codeline>
+<codeline lineno="349"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>MultipatchField&lt;ElementType<sp/>const,<sp/>MultipatchIdxRange,<sp/>MemorySpace,<sp/>LayoutStridedPolicy&gt;;</highlight></codeline>
+<codeline lineno="350"><highlight class="normal"></highlight></codeline>
+<codeline lineno="359"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight></codeline>
+<codeline lineno="360"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">MultipatchIdxRange,</highlight></codeline>
+<codeline lineno="361"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">MemorySpace<sp/>=<sp/>Kokkos::DefaultExecutionSpace::memory_space,</highlight></codeline>
+<codeline lineno="362"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">LayoutStridedPolicy<sp/>=<sp/>Kokkos::layout_right&gt;</highlight></codeline>
+<codeline lineno="363"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">MultipatchDConstField</highlight></codeline>
+<codeline lineno="364"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>MultipatchConstField&lt;double,<sp/>MultipatchIdxRange,<sp/>MemorySpace,<sp/>LayoutStridedPolicy&gt;;</highlight></codeline>
+<codeline lineno="365"><highlight class="normal"></highlight></codeline>
+<codeline lineno="366"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal">...<sp/>VectorFieldType,<sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">PatchTypeSeq&gt;</highlight></codeline>
+<codeline lineno="367"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>enable_vector_field&lt;detail::MultipatchField&lt;</highlight></codeline>
+<codeline lineno="368"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PatchTypeSeq,</highlight></codeline>
+<codeline lineno="369"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::TypeSeq&lt;VectorFieldType...&gt;&gt;&gt;<sp/>=<sp/>(is_vector_field_v&lt;VectorFieldType&gt;<sp/>&amp;&amp;<sp/>...);</highlight></codeline>
+<codeline lineno="370"><highlight class="normal"></highlight></codeline>
+<codeline lineno="371"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">ddcHelper<sp/>{</highlight></codeline>
+<codeline lineno="372"><highlight class="normal"></highlight></codeline>
+<codeline lineno="378"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal">...<sp/>Patches,<sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">TypeSeqInternalTypes1,<sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">TypeSeqInternalTypes2&gt;</highlight></codeline>
+<codeline lineno="379"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>deepcopy(</highlight></codeline>
+<codeline lineno="380"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>detail::MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;,<sp/>TypeSeqInternalTypes1&gt;<sp/>dst,</highlight></codeline>
+<codeline lineno="381"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>detail::MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;,<sp/>TypeSeqInternalTypes2&gt;<sp/>src)</highlight></codeline>
+<codeline lineno="382"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="383"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">DstType<sp/>=<sp/>detail::MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;,<sp/>TypeSeqInternalTypes1&gt;;</highlight></codeline>
+<codeline lineno="384"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>(ddc::is_chunk_v&lt;typename<sp/>DstType::example_element&gt;)<sp/>{</highlight></codeline>
+<codeline lineno="385"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(ddc::parallel_deepcopy(dst.template<sp/>get&lt;Patches&gt;(),<sp/>src.template<sp/>get&lt;Patches&gt;()),<sp/>...);</highlight></codeline>
+<codeline lineno="386"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="387"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(ddcHelper::deepcopy(dst.template<sp/>get&lt;Patches&gt;(),<sp/>src.template<sp/>get&lt;Patches&gt;()),<sp/>...);</highlight></codeline>
+<codeline lineno="388"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="389"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="390"><highlight class="normal"></highlight></codeline>
+<codeline lineno="391"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>ddcHelper</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
     <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp"/>
   </compounddef>

@@ -613,12 +613,28 @@
 </thead>
 <tbody>
 <tr>
+<td style="text-align: right;">typedef MultipatchField&lt; ElementType const, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;</td>
+<td style="text-align: left;"><a href="#typedef-multipatchconstfield"><strong>MultipatchConstField</strong></a>  <br><em>A class to store a constant Field on each patch. See MultipatchField.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef MultipatchConstField&lt; double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;</td>
+<td style="text-align: left;"><a href="#typedef-multipatchdconstfield"><strong>MultipatchDConstField</strong></a>  <br><em>A class to store a constant Field of doubles on each patch. See MultipatchField.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef MultipatchField&lt; double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;</td>
+<td style="text-align: left;"><a href="#typedef-multipatchdfield"><strong>MultipatchDField</strong></a>  <br><em>A class to store a Field of doubles on each patch. See MultipatchField.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef typename detail::MultipatchFieldFromIdxRange&lt; ElementType, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;::type</td>
+<td style="text-align: left;"><a href="#typedef-multipatchfield"><strong>MultipatchField</strong></a>  <br><em>A class to store a Field on each patch.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">typedef detail::MultipatchField&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; T&lt; Patches &gt;... &gt; &gt;</td>
-<td style="text-align: left;"><a href="#typedef-multipatchfield"><strong>MultipatchField</strong></a>  <br><em>A class to store field objects on patches.</em></td>
+<td style="text-align: left;"><a href="#typedef-multipatchfieldof"><strong>MultipatchFieldOf</strong></a>  <br><em>A class to store field objects on patches.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">typedef detail::MultipatchField&lt; PatchSeq, type_seq_transform_t&lt; T, PatchSeq &gt; &gt;</td>
-<td style="text-align: left;"><a href="#typedef-multipatchfieldfromseq"><strong>MultipatchFieldFromSeq</strong></a>  <br><em>A class to store field objects on patches.</em></td>
+<td style="text-align: left;"><a href="#typedef-multipatchfieldoffromseq"><strong>MultipatchFieldOfFromSeq</strong></a>  <br><em>A class to store field objects on patches.</em></td>
 </tr>
 </tbody>
 </table>
@@ -642,9 +658,65 @@
 </tbody>
 </table>
 <h2 id="public-types-documentation">Public Types Documentation</h2>
+<h3 id="typedef-multipatchconstfield">typedef MultipatchConstField</h3>
+<p><em>A class to store a constant Field on each patch. See MultipatchField.</em> </p>
+<pre><code class="language-C++">using MultipatchConstField =  MultipatchField&lt;ElementType const, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy&gt;;
+</code></pre>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>ElementType</code> The type of the elements inside the fields. </li>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range on each patch. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
+<li><code>LayoutStridedPolicy</code> The layout of the data in memory. </li>
+</ul>
+<hr>
+
+<h3 id="typedef-multipatchdconstfield">typedef MultipatchDConstField</h3>
+<p><em>A class to store a constant Field of doubles on each patch. See MultipatchField.</em> </p>
+<pre><code class="language-C++">using MultipatchDConstField =  MultipatchConstField&lt;double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy&gt;;
+</code></pre>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range on each patch. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
+<li><code>LayoutStridedPolicy</code> The layout of the data in memory. </li>
+</ul>
+<hr>
+
+<h3 id="typedef-multipatchdfield">typedef MultipatchDField</h3>
+<p><em>A class to store a Field of doubles on each patch. See MultipatchField.</em> </p>
+<pre><code class="language-C++">using MultipatchDField =  MultipatchField&lt;double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy&gt;;
+</code></pre>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range on each patch. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
+<li><code>LayoutStridedPolicy</code> The layout of the data in memory. </li>
+</ul>
+<hr>
+
 <h3 id="typedef-multipatchfield">typedef MultipatchField</h3>
+<p><em>A class to store a Field on each patch.</em> </p>
+<pre><code class="language-C++">using MultipatchField =  typename detail::MultipatchFieldFromIdxRange&lt;
+        ElementType,
+        MultipatchIdxRange,
+        MemorySpace,
+        LayoutStridedPolicy&gt;::type;
+</code></pre>
+<p>This alias is templated in the same way as Field, with the index range replaced by a MultipatchType of index ranges (e.g. <code>MultipatchType&lt;IdxRangeOnPatch, Patches...&gt;</code>). The resulting type is the same as <code>MultipatchFieldOf&lt;T, Patches...&gt;</code> where <code>T&lt; Patch &gt; = Field&lt;ElementType, IdxRangeOnPatch&lt; Patch &gt;, MemorySpace, LayoutStridedPolicy&gt;</code>.</p>
+<p>Fields which are not plain Fields (e.g. <a href="classDerivField.html"><strong>DerivField</strong></a>, <a href="classVectorField.html"><strong>VectorField</strong></a>) should be stored using MultipatchFieldOf.</p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>ElementType</code> The type of the elements inside the fields. </li>
+<li><code>MultipatchIdxRange</code> A MultipatchType containing the index range on each patch. </li>
+<li><code>MemorySpace</code> The memory space (CPU/GPU) where the data is saved. </li>
+<li><code>LayoutStridedPolicy</code> The layout of the data in memory. </li>
+</ul>
+<hr>
+
+<h3 id="typedef-multipatchfieldof">typedef MultipatchFieldOf</h3>
 <p><em>A class to store field objects on patches.</em> </p>
-<pre><code class="language-C++">using MultipatchField =  detail::MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;, ddc::TypeSeq&lt;T&lt;Patches&gt;...&gt;&gt;;
+<pre><code class="language-C++">using MultipatchFieldOf =  detail::MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;, ddc::TypeSeq&lt;T&lt;Patches&gt;...&gt;&gt;;
 </code></pre>
 <p>See detail::MultipatchField for more details. This alias creates the type T&lt;Patch&gt; for each of the patches. Two type templates which return the same type for each patch therefore lead to the same MultipatchField.</p>
 <p><strong>Template parameters:</strong></p>
@@ -654,11 +726,11 @@
 </ul>
 <hr>
 
-<h3 id="typedef-multipatchfieldfromseq">typedef MultipatchFieldFromSeq</h3>
+<h3 id="typedef-multipatchfieldoffromseq">typedef MultipatchFieldOfFromSeq</h3>
 <p><em>A class to store field objects on patches.</em> </p>
-<pre><code class="language-C++">using MultipatchFieldFromSeq =  detail::MultipatchField&lt;PatchSeq, type_seq_transform_t&lt;T, PatchSeq&gt;&gt;;
+<pre><code class="language-C++">using MultipatchFieldOfFromSeq =  detail::MultipatchField&lt;PatchSeq, type_seq_transform_t&lt;T, PatchSeq&gt;&gt;;
 </code></pre>
-<p>This alias is equivalent to MultipatchField but takes the patches as a ddc::TypeSeq. I.e. <code>MultipatchFieldFromSeq&lt;T, ddc::TypeSeq&lt;Patches...&gt;&gt;</code> is the same type as <code>MultipatchField&lt;T, Patches...&gt;</code>.</p>
+<p>This alias is equivalent to MultipatchFieldOf but takes the patches as a ddc::TypeSeq. I.e. <code>MultipatchFieldOfFromSeq&lt;T, ddc::TypeSeq&lt;Patches...&gt;&gt;</code> is the same type as <code>MultipatchFieldOf&lt;T, Patches...&gt;</code>.</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>T</code> The type of the fields/derivative fields/vector fields that are stored on the given patches. </li>

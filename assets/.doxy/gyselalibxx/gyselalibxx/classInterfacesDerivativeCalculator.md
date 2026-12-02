@@ -50,8 +50,8 @@ See [DerivativeCalculatorCommon](classDerivativeCalculatorCommon.md)
 
 | Type | Name |
 | ---: | :--- |
-| typedef MultipatchFieldFromSeq&lt; DerivConstFieldOnPatch\_host, relevant\_patches &gt; | [**MultipatchDerivConstField\_host**](classDerivativeCalculatorCommon.md#typedef-multipatchderivconstfield_host)  <br>_Type containing a DerivConstField per patch defined on CPU._  |
-| typedef MultipatchFieldFromSeq&lt; DerivFieldOnPatch\_host, relevant\_patches &gt; | [**MultipatchDerivField\_host**](classDerivativeCalculatorCommon.md#typedef-multipatchderivfield_host)  <br>_Type containing a_ [_**DerivField**_](classDerivField.md) _per patch defined on CPU._ |
+| typedef MultipatchFieldOfFromSeq&lt; DerivConstFieldOnPatch\_host, relevant\_patches &gt; | [**MultipatchDerivConstField\_host**](classDerivativeCalculatorCommon.md#typedef-multipatchderivconstfield_host)  <br>_Type containing a DerivConstField per patch defined on CPU._  |
+| typedef MultipatchFieldOfFromSeq&lt; DerivFieldOnPatch\_host, relevant\_patches &gt; | [**MultipatchDerivField\_host**](classDerivativeCalculatorCommon.md#typedef-multipatchderivfield_host)  <br>_Type containing a_ [_**DerivField**_](classDerivField.md) _per patch defined on CPU._ |
 | typedef MultipatchTypeFromSeq&lt; IdxRangeOnPatch, relevant\_patches &gt; | [**MultipatchIdxRange**](classDerivativeCalculatorCommon.md#typedef-multipatchidxrange)  <br>_Type of the set of index ranges used in the operator._  |
 | typedef ddc::Deriv&lt; std::conditional\_t&lt; std::is\_same\_v&lt; typename patch\_direction::Grid1, [**grid\_direction**](classDerivativeCalculatorCommon.md#typedef-grid_direction) &gt;, typename patch\_direction::Dim2, typename patch\_direction::Dim1 &gt; &gt; | [**deriv\_par\_dim**](classDerivativeCalculatorCommon.md#typedef-deriv_par_dim)  <br>_Derivative dimension of the direction patch parallel to the mesh line._  |
 | typedef ddc::Deriv&lt; typename Grid1D::continuous\_dimension\_type &gt; | [**deriv\_perp\_dim**](classDerivativeCalculatorCommon.md#typedef-deriv_perp_dim)  <br>_Derivative dimension of the direction patch perpendicular to the mesh line._  |

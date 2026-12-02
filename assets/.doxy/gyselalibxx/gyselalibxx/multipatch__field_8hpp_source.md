@@ -144,11 +144,72 @@ inline constexpr bool enable_multipatch_field<
         detail::MultipatchField<TypeSeqPatches, TypeSeqInternalTypes>> = true;
 
 template <template <typename P> typename T, concepts::Patch... Patches>
-using MultipatchField
+using MultipatchFieldOf
         = detail::MultipatchField<ddc::TypeSeq<Patches...>, ddc::TypeSeq<T<Patches>...>>;
 
 template <template <typename P> typename T, ddc::concepts::type_seq PatchSeq>
-using MultipatchFieldFromSeq = detail::MultipatchField<PatchSeq, type_seq_transform_t<T, PatchSeq>>;
+using MultipatchFieldOfFromSeq
+        = detail::MultipatchField<PatchSeq, type_seq_transform_t<T, PatchSeq>>;
+
+namespace detail {
+
+template <class ElementType, class MultipatchIdxRange, class MemorySpace, class LayoutStridedPolicy>
+struct MultipatchFieldFromIdxRange;
+
+template <
+        class ElementType,
+        class... Patches,
+        class... IdxRanges,
+        class MemorySpace,
+        class LayoutStridedPolicy>
+struct MultipatchFieldFromIdxRange<
+        ElementType,
+        MultipatchType<ddc::TypeSeq<Patches...>, ddc::TypeSeq<IdxRanges...>>,
+        MemorySpace,
+        LayoutStridedPolicy>
+{
+    static_assert(
+            (ddc::is_discrete_domain_v<IdxRanges> && ...),
+            "The MultipatchType must contain an index range on each patch.");
+    using type = MultipatchField<
+            ddc::TypeSeq<Patches...>,
+            ddc::TypeSeq<Field<ElementType, IdxRanges, MemorySpace, LayoutStridedPolicy>...>>;
+};
+
+} // namespace detail
+
+template <
+        class ElementType,
+        class MultipatchIdxRange,
+        class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space,
+        class LayoutStridedPolicy = Kokkos::layout_right>
+using MultipatchField = typename detail::MultipatchFieldFromIdxRange<
+        ElementType,
+        MultipatchIdxRange,
+        MemorySpace,
+        LayoutStridedPolicy>::type;
+
+template <
+        class MultipatchIdxRange,
+        class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space,
+        class LayoutStridedPolicy = Kokkos::layout_right>
+using MultipatchDField
+        = MultipatchField<double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy>;
+
+template <
+        class ElementType,
+        class MultipatchIdxRange,
+        class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space,
+        class LayoutStridedPolicy = Kokkos::layout_right>
+using MultipatchConstField
+        = MultipatchField<ElementType const, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy>;
+
+template <
+        class MultipatchIdxRange,
+        class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space,
+        class LayoutStridedPolicy = Kokkos::layout_right>
+using MultipatchDConstField
+        = MultipatchConstField<double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy>;
 
 template <class... VectorFieldType, class PatchTypeSeq>
 inline constexpr bool enable_vector_field<detail::MultipatchField<

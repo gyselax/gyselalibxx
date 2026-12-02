@@ -685,9 +685,9 @@
         </inbodydescription>
         <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" line="246" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" bodystart="246" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classDerivativeCalculatorCommon_1a3660e683a8f2311379462a02a1d7099c" prot="public" static="no">
-        <type>MultipatchFieldFromSeq&lt; DerivFieldOnPatch_host, relevant_patches &gt;</type>
-        <definition>using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchDerivField_host =  MultipatchFieldFromSeq&lt;DerivFieldOnPatch_host, relevant_patches&gt;</definition>
+      <memberdef kind="typedef" id="classDerivativeCalculatorCommon_1a9f3cfeda2ba50afbeb7b360d0c0c861a" prot="public" static="no">
+        <type>MultipatchFieldOfFromSeq&lt; DerivFieldOnPatch_host, relevant_patches &gt;</type>
+        <definition>using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchDerivField_host =  MultipatchFieldOfFromSeq&lt;DerivFieldOnPatch_host, relevant_patches&gt;</definition>
         <argsstring></argsstring>
         <name>MultipatchDerivField_host</name>
         <qualifiedname>DerivativeCalculatorCommon::MultipatchDerivField_host</qualifiedname>
@@ -700,9 +700,9 @@
         </inbodydescription>
         <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" line="249" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/derivative_calculator_common.hpp" bodystart="249" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classDerivativeCalculatorCommon_1a6cbdfdddd4dc0b3ab9d4a5b55252d271" prot="public" static="no">
-        <type>MultipatchFieldFromSeq&lt; DerivConstFieldOnPatch_host, relevant_patches &gt;</type>
-        <definition>using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchDerivConstField_host =  MultipatchFieldFromSeq&lt;DerivConstFieldOnPatch_host, relevant_patches&gt;</definition>
+      <memberdef kind="typedef" id="classDerivativeCalculatorCommon_1adf9b48b871c7129626b50ff74821bd0e" prot="public" static="no">
+        <type>MultipatchFieldOfFromSeq&lt; DerivConstFieldOnPatch_host, relevant_patches &gt;</type>
+        <definition>using DerivativeCalculatorCommon&lt; Connectivity, Grid1D &gt;::MultipatchDerivConstField_host =  MultipatchFieldOfFromSeq&lt;DerivConstFieldOnPatch_host, relevant_patches&gt;</definition>
         <argsstring></argsstring>
         <name>MultipatchDerivConstField_host</name>
         <qualifiedname>DerivativeCalculatorCommon::MultipatchDerivConstField_host</qualifiedname>
@@ -1026,7 +1026,7 @@
           <declname>idx_to_slice_2</declname>
         </param>
         <param>
-          <type><ref refid="classDerivativeCalculatorCommon_1a6cbdfdddd4dc0b3ab9d4a5b55252d271" kindref="member">MultipatchDerivConstField_host</ref></type>
+          <type><ref refid="classDerivativeCalculatorCommon_1adf9b48b871c7129626b50ff74821bd0e" kindref="member">MultipatchDerivConstField_host</ref></type>
           <declname>functions_and_derivs</declname>
         </param>
         <briefdescription>
@@ -1106,7 +1106,7 @@
           <declname>idx_to_slice_2</declname>
         </param>
         <param>
-          <type><ref refid="classDerivativeCalculatorCommon_1a6cbdfdddd4dc0b3ab9d4a5b55252d271" kindref="member">MultipatchDerivConstField_host</ref></type>
+          <type><ref refid="classDerivativeCalculatorCommon_1adf9b48b871c7129626b50ff74821bd0e" kindref="member">MultipatchDerivConstField_host</ref></type>
           <declname>functions_and_derivs</declname>
         </param>
         <briefdescription>
@@ -1368,8 +1368,8 @@
       <member refid="classDerivativeCalculatorCommon_1a641d548ceaff75ae4468ec59777ddd7f" prot="protected" virt="non-virtual"><scope>DerivativeCalculatorCommon</scope><name>is_periodic</name></member>
       <member refid="classDerivativeCalculatorCommon_1a48188dac333013e68565a0e2d8b527b4" prot="private" virt="non-virtual"><scope>DerivativeCalculatorCommon</scope><name>m_deriv_coeffs</name></member>
       <member refid="classDerivativeCalculatorCommon_1a5efb85d8982a2745c6b9d0eab09936ec" prot="protected" virt="non-virtual"><scope>DerivativeCalculatorCommon</scope><name>m_idx_ranges</name></member>
-      <member refid="classDerivativeCalculatorCommon_1a6cbdfdddd4dc0b3ab9d4a5b55252d271" prot="public" virt="non-virtual"><scope>DerivativeCalculatorCommon</scope><name>MultipatchDerivConstField_host</name></member>
-      <member refid="classDerivativeCalculatorCommon_1a3660e683a8f2311379462a02a1d7099c" prot="public" virt="non-virtual"><scope>DerivativeCalculatorCommon</scope><name>MultipatchDerivField_host</name></member>
+      <member refid="classDerivativeCalculatorCommon_1adf9b48b871c7129626b50ff74821bd0e" prot="public" virt="non-virtual"><scope>DerivativeCalculatorCommon</scope><name>MultipatchDerivConstField_host</name></member>
+      <member refid="classDerivativeCalculatorCommon_1a9f3cfeda2ba50afbeb7b360d0c0c861a" prot="public" virt="non-virtual"><scope>DerivativeCalculatorCommon</scope><name>MultipatchDerivField_host</name></member>
       <member refid="classDerivativeCalculatorCommon_1a6882c2b60be64970f4a6808d6e8984ba" prot="public" virt="non-virtual"><scope>DerivativeCalculatorCommon</scope><name>MultipatchIdxRange</name></member>
       <member refid="classDerivativeCalculatorCommon_1a097e108ffe22b69b6548d597405eb40e" prot="protected" virt="non-virtual"><scope>DerivativeCalculatorCommon</scope><name>n_inner_interfaces</name></member>
       <member refid="classDerivativeCalculatorCommon_1a130cdae24b0b98a757a13990cc310fd3" prot="private" virt="non-virtual"><scope>DerivativeCalculatorCommon</scope><name>number_of_interfaces</name></member>

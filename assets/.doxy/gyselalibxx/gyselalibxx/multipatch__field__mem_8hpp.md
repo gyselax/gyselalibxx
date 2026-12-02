@@ -33,7 +33,9 @@
 
 | Type | Name |
 | ---: | :--- |
-| typedef detail::MultipatchFieldMem&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; T&lt; Patches &gt;... &gt; &gt; | [**MultipatchFieldMem**](#typedef-multipatchfieldmem)  <br>_A class to store field memory block objects on patches._  |
+| typedef MultipatchFieldMem&lt; double, MultipatchIdxRange, MemorySpace &gt; | [**MultipatchDFieldMem**](#typedef-multipatchdfieldmem)  <br>_A class to store a FieldMem of doubles on each patch. See MultipatchFieldMem._  |
+| typedef typename detail:: MultipatchFieldMemFromIdxRange&lt; ElementType, MultipatchIdxRange, MemorySpace &gt;::type | [**MultipatchFieldMem**](#typedef-multipatchfieldmem)  <br>_A class to store a FieldMem on each patch._  |
+| typedef detail::MultipatchFieldMem&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; T&lt; Patches &gt;... &gt; &gt; | [**MultipatchFieldMemOf**](#typedef-multipatchfieldmemof)  <br>_A class to store field memory block objects on patches._  |
 
 
 
@@ -93,11 +95,71 @@
 
 
 
+### typedef MultipatchDFieldMem 
+
+_A class to store a FieldMem of doubles on each patch. See MultipatchFieldMem._ 
+```C++
+using MultipatchDFieldMem =  MultipatchFieldMem<double, MultipatchIdxRange, MemorySpace>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `MultipatchIdxRange` A MultipatchType containing the index range on each patch. 
+* `MemorySpace` The memory space (CPU/GPU) where the data is saved. 
+
+
+
+
+        
+
+<hr>
+
+
+
 ### typedef MultipatchFieldMem 
+
+_A class to store a FieldMem on each patch._ 
+```C++
+using MultipatchFieldMem =  typename detail::
+        MultipatchFieldMemFromIdxRange<ElementType, MultipatchIdxRange, MemorySpace>::type;
+```
+
+
+
+This alias is templated in the same way as FieldMem, with the index range replaced by a MultipatchType of index ranges (e.g. `MultipatchType<IdxRangeOnPatch, Patches...>`). The resulting type is the same as `MultipatchFieldMemOf<T, Patches...>` where `T< Patch > = FieldMem<ElementType, IdxRangeOnPatch< Patch >, MemorySpace>`.
+
+
+Memory blocks which are not plain FieldMems (e.g. [**DerivFieldMem**](classDerivFieldMem.md), [**VectorFieldMem**](classVectorFieldMem.md)) should be stored using MultipatchFieldMemOf.
+
+
+
+
+**Template parameters:**
+
+
+* `ElementType` The type of the elements inside the fields. 
+* `MultipatchIdxRange` A MultipatchType containing the index range on each patch. 
+* `MemorySpace` The memory space (CPU/GPU) where the data is saved. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef MultipatchFieldMemOf 
 
 _A class to store field memory block objects on patches._ 
 ```C++
-using MultipatchFieldMem =  detail::MultipatchFieldMem<ddc::TypeSeq<Patches...>, ddc::TypeSeq<T<Patches>...>>;
+using MultipatchFieldMemOf =  detail::MultipatchFieldMem<ddc::TypeSeq<Patches...>, ddc::TypeSeq<T<Patches>...>>;
 ```
 
 

@@ -650,34 +650,6 @@ private:
     template &lt;class Patch&gt;
     using Traits = InterpolationBuilderTraits&lt;BuilderOnPatch&lt;Patch&gt;&gt;;
 
-    template &lt;class Patch, class ValuesType&gt;
-    using CoeffsOnPatch
-            = Field&lt;data_type,
-                    typename Traits&lt;Patch&gt;::template batched_basis_idx_range_type&lt;
-                            typename ValuesType::discrete_domain_type&gt;,
-                    memory_space&gt;;
-
-    template &lt;class Patch, class ValuesType&gt;
-    using DerivsOnPatch = ConstField&lt;
-            data_type,
-            typename Traits&lt;Patch&gt;::template batched_derivs_idx_range_type&lt;
-                    typename ValuesType::discrete_domain_type&gt;,
-            memory_space&gt;;
-
-    template &lt;class MultipatchValues&gt;
-    using MultipatchCoeffs = detail::MultipatchField&lt;
-            PatchOrdering,
-            ddc::TypeSeq&lt;CoeffsOnPatch&lt;
-                    Patches,
-                    typename MultipatchValues::template TypeOnPatch&lt;Patches&gt;&gt;...&gt;&gt;;
-
-    template &lt;class MultipatchValues&gt;
-    using MultipatchDerivs = detail::MultipatchField&lt;
-            PatchOrdering,
-            ddc::TypeSeq&lt;DerivsOnPatch&lt;
-                    Patches,
-                    typename MultipatchValues::template TypeOnPatch&lt;Patches&gt;&gt;...&gt;&gt;;
-
     template &lt;class Patch&gt;
     using IdxRangeInterpolationOnPatch = typename Traits&lt;Patch&gt;::interpolation_idx_range_type;
 
@@ -695,6 +667,18 @@ private:
             PatchOrdering,
             ddc::TypeSeq&lt;typename Traits&lt;Patches&gt;::template batched_derivs_idx_range_type&lt;
                     typename MultipatchIdxRangeBatched::template TypeOnPatch&lt;Patches&gt;&gt;...&gt;&gt;;
+
+    template &lt;class MultipatchValues&gt;
+    using MultipatchCoeffs = MultipatchField&lt;
+            data_type,
+            MultipatchIdxRangeBatchedBasis&lt;typename MultipatchValues::discrete_domain_type&gt;,
+            memory_space&gt;;
+
+    template &lt;class MultipatchValues&gt;
+    using MultipatchDerivs = MultipatchConstField&lt;
+            data_type,
+            MultipatchIdxRangeBatchedDeriv&lt;typename MultipatchValues::discrete_domain_type&gt;,
+            memory_space&gt;;
 
     using BuilderTuple = std::tuple&lt;Builders const&amp;...&gt;;
 

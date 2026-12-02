@@ -35,8 +35,8 @@ Inherited by the following classes: [InterfacesDerivativeCalculator](classInterf
 
 | Type | Name |
 | ---: | :--- |
-| typedef MultipatchFieldFromSeq&lt; DerivConstFieldOnPatch\_host, relevant\_patches &gt; | [**MultipatchDerivConstField\_host**](#typedef-multipatchderivconstfield_host)  <br>_Type containing a DerivConstField per patch defined on CPU._  |
-| typedef MultipatchFieldFromSeq&lt; DerivFieldOnPatch\_host, relevant\_patches &gt; | [**MultipatchDerivField\_host**](#typedef-multipatchderivfield_host)  <br>_Type containing a_ [_**DerivField**_](classDerivField.md) _per patch defined on CPU._ |
+| typedef MultipatchFieldOfFromSeq&lt; DerivConstFieldOnPatch\_host, relevant\_patches &gt; | [**MultipatchDerivConstField\_host**](#typedef-multipatchderivconstfield_host)  <br>_Type containing a DerivConstField per patch defined on CPU._  |
+| typedef MultipatchFieldOfFromSeq&lt; DerivFieldOnPatch\_host, relevant\_patches &gt; | [**MultipatchDerivField\_host**](#typedef-multipatchderivfield_host)  <br>_Type containing a_ [_**DerivField**_](classDerivField.md) _per patch defined on CPU._ |
 | typedef MultipatchTypeFromSeq&lt; IdxRangeOnPatch, relevant\_patches &gt; | [**MultipatchIdxRange**](#typedef-multipatchidxrange)  <br>_Type of the set of index ranges used in the operator._  |
 | typedef ddc::Deriv&lt; std::conditional\_t&lt; std::is\_same\_v&lt; typename patch\_direction::Grid1, [**grid\_direction**](classDerivativeCalculatorCommon.md#typedef-grid_direction) &gt;, typename patch\_direction::Dim2, typename patch\_direction::Dim1 &gt; &gt; | [**deriv\_par\_dim**](#typedef-deriv_par_dim)  <br>_Derivative dimension of the direction patch parallel to the mesh line._  |
 | typedef ddc::Deriv&lt; typename Grid1D::continuous\_dimension\_type &gt; | [**deriv\_perp\_dim**](#typedef-deriv_perp_dim)  <br>_Derivative dimension of the direction patch perpendicular to the mesh line._  |
@@ -173,7 +173,7 @@ Inherited by the following classes: [InterfacesDerivativeCalculator](classInterf
 
 _Type containing a DerivConstField per patch defined on CPU._ 
 ```C++
-using DerivativeCalculatorCommon< Connectivity, Grid1D >::MultipatchDerivConstField_host =  MultipatchFieldFromSeq<DerivConstFieldOnPatch_host, relevant_patches>;
+using DerivativeCalculatorCommon< Connectivity, Grid1D >::MultipatchDerivConstField_host =  MultipatchFieldOfFromSeq<DerivConstFieldOnPatch_host, relevant_patches>;
 ```
 
 
@@ -187,7 +187,7 @@ using DerivativeCalculatorCommon< Connectivity, Grid1D >::MultipatchDerivConstFi
 
 _Type containing a_ [_**DerivField**_](classDerivField.md) _per patch defined on CPU._
 ```C++
-using DerivativeCalculatorCommon< Connectivity, Grid1D >::MultipatchDerivField_host =  MultipatchFieldFromSeq<DerivFieldOnPatch_host, relevant_patches>;
+using DerivativeCalculatorCommon< Connectivity, Grid1D >::MultipatchDerivField_host =  MultipatchFieldOfFromSeq<DerivFieldOnPatch_host, relevant_patches>;
 ```
 
 

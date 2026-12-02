@@ -38,8 +38,12 @@
 
 | Type | Name |
 | ---: | :--- |
-| typedef detail::MultipatchField&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; T&lt; Patches &gt;... &gt; &gt; | [**MultipatchField**](#typedef-multipatchfield)  <br>_A class to store field objects on patches._  |
-| typedef detail::MultipatchField&lt; PatchSeq, type\_seq\_transform\_t&lt; T, PatchSeq &gt; &gt; | [**MultipatchFieldFromSeq**](#typedef-multipatchfieldfromseq)  <br>_A class to store field objects on patches._  |
+| typedef MultipatchField&lt; ElementType const, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt; | [**MultipatchConstField**](#typedef-multipatchconstfield)  <br>_A class to store a constant Field on each patch. See MultipatchField._  |
+| typedef MultipatchConstField&lt; double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt; | [**MultipatchDConstField**](#typedef-multipatchdconstfield)  <br>_A class to store a constant Field of doubles on each patch. See MultipatchField._  |
+| typedef MultipatchField&lt; double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt; | [**MultipatchDField**](#typedef-multipatchdfield)  <br>_A class to store a Field of doubles on each patch. See MultipatchField._  |
+| typedef typename detail::MultipatchFieldFromIdxRange&lt; ElementType, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy &gt;::type | [**MultipatchField**](#typedef-multipatchfield)  <br>_A class to store a Field on each patch._  |
+| typedef detail::MultipatchField&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; T&lt; Patches &gt;... &gt; &gt; | [**MultipatchFieldOf**](#typedef-multipatchfieldof)  <br>_A class to store field objects on patches._  |
+| typedef detail::MultipatchField&lt; PatchSeq, type\_seq\_transform\_t&lt; T, PatchSeq &gt; &gt; | [**MultipatchFieldOfFromSeq**](#typedef-multipatchfieldoffromseq)  <br>_A class to store field objects on patches._  |
 
 
 
@@ -99,11 +103,131 @@
 
 
 
+### typedef MultipatchConstField 
+
+_A class to store a constant Field on each patch. See MultipatchField._ 
+```C++
+using MultipatchConstField =  MultipatchField<ElementType const, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `ElementType` The type of the elements inside the fields. 
+* `MultipatchIdxRange` A MultipatchType containing the index range on each patch. 
+* `MemorySpace` The memory space (CPU/GPU) where the data is saved. 
+* `LayoutStridedPolicy` The layout of the data in memory. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef MultipatchDConstField 
+
+_A class to store a constant Field of doubles on each patch. See MultipatchField._ 
+```C++
+using MultipatchDConstField =  MultipatchConstField<double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `MultipatchIdxRange` A MultipatchType containing the index range on each patch. 
+* `MemorySpace` The memory space (CPU/GPU) where the data is saved. 
+* `LayoutStridedPolicy` The layout of the data in memory. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef MultipatchDField 
+
+_A class to store a Field of doubles on each patch. See MultipatchField._ 
+```C++
+using MultipatchDField =  MultipatchField<double, MultipatchIdxRange, MemorySpace, LayoutStridedPolicy>;
+```
+
+
+
+
+
+**Template parameters:**
+
+
+* `MultipatchIdxRange` A MultipatchType containing the index range on each patch. 
+* `MemorySpace` The memory space (CPU/GPU) where the data is saved. 
+* `LayoutStridedPolicy` The layout of the data in memory. 
+
+
+
+
+        
+
+<hr>
+
+
+
 ### typedef MultipatchField 
+
+_A class to store a Field on each patch._ 
+```C++
+using MultipatchField =  typename detail::MultipatchFieldFromIdxRange<
+        ElementType,
+        MultipatchIdxRange,
+        MemorySpace,
+        LayoutStridedPolicy>::type;
+```
+
+
+
+This alias is templated in the same way as Field, with the index range replaced by a MultipatchType of index ranges (e.g. `MultipatchType<IdxRangeOnPatch, Patches...>`). The resulting type is the same as `MultipatchFieldOf<T, Patches...>` where `T< Patch > = Field<ElementType, IdxRangeOnPatch< Patch >, MemorySpace, LayoutStridedPolicy>`.
+
+
+Fields which are not plain Fields (e.g. [**DerivField**](classDerivField.md), [**VectorField**](classVectorField.md)) should be stored using MultipatchFieldOf.
+
+
+
+
+**Template parameters:**
+
+
+* `ElementType` The type of the elements inside the fields. 
+* `MultipatchIdxRange` A MultipatchType containing the index range on each patch. 
+* `MemorySpace` The memory space (CPU/GPU) where the data is saved. 
+* `LayoutStridedPolicy` The layout of the data in memory. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### typedef MultipatchFieldOf 
 
 _A class to store field objects on patches._ 
 ```C++
-using MultipatchField =  detail::MultipatchField<ddc::TypeSeq<Patches...>, ddc::TypeSeq<T<Patches>...>>;
+using MultipatchFieldOf =  detail::MultipatchField<ddc::TypeSeq<Patches...>, ddc::TypeSeq<T<Patches>...>>;
 ```
 
 
@@ -128,16 +252,16 @@ See detail::MultipatchField for more details. This alias creates the type T&lt;P
 
 
 
-### typedef MultipatchFieldFromSeq 
+### typedef MultipatchFieldOfFromSeq 
 
 _A class to store field objects on patches._ 
 ```C++
-using MultipatchFieldFromSeq =  detail::MultipatchField<PatchSeq, type_seq_transform_t<T, PatchSeq>>;
+using MultipatchFieldOfFromSeq =  detail::MultipatchField<PatchSeq, type_seq_transform_t<T, PatchSeq>>;
 ```
 
 
 
-This alias is equivalent to MultipatchField but takes the patches as a ddc::TypeSeq. I.e. `MultipatchFieldFromSeq<T, ddc::TypeSeq<Patches...>>` is the same type as `MultipatchField<T, Patches...>`.
+This alias is equivalent to MultipatchFieldOf but takes the patches as a ddc::TypeSeq. I.e. `MultipatchFieldOfFromSeq<T, ddc::TypeSeq<Patches...>>` is the same type as `MultipatchFieldOf<T, Patches...>`.
 
 
 

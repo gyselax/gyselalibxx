@@ -592,42 +592,52 @@ types defined on a multipatch domain.</p>
 <p>The class <code>MultipatchType</code> stores different objects of a type which is templated with
 patches (see <code>Patch</code>). The <code>MultipatchType::get</code> method can be used to
 retrieve an object defined on a specified patch.
-For example we can use fields on different patches which would be the type
-<code>DField&lt;Patch::IdxRange12&gt;</code>.</p>
+For example we can use index ranges on different patches which would be the type
+<code>Patch::IdxRange12</code>.</p>
 <p>So after defining</p>
 <pre><code class="language-cpp">template&lt;class Patch&gt;
-using DFieldOnPatch = DField&lt;Patch::IdxRange12&gt;;
+using IdxRangeOnPatch = typename Patch::IdxRange12;
 </code></pre>
-<p>we could then have three fields <code>field1</code>, <code>field2</code> and <code>field3</code> on
+<p>we could then have three index ranges <code>idx_range1</code>, <code>idx_range2</code> and <code>idx_range3</code> on
 patches 1,2 and 3 respectively. The <code>MultipatchType</code> object would then
 be initialised as</p>
-<pre><code class="language-cpp">MultipatchType&lt;DFieldOnPatch, Patch1, Patch2, Patch3&gt; multipatch_field(field1, field2, field3);
+<pre><code class="language-cpp">MultipatchType&lt;IdxRangeOnPatch, Patch1, Patch2, Patch3&gt; multipatch_idx_range(idx_range1, idx_range2, idx_range3);
 </code></pre>
-<p>and the field on patch 3 can be retrieved via</p>
-<pre><code class="language-cpp">DField&lt;Patch3::IdxRange12&gt; field3_from_multipatch = multipatch_field.get&lt;Patch3&gt;();
+<p>and the index range on patch 3 can be retrieved via</p>
+<pre><code class="language-cpp">typename Patch3::IdxRange12 index_range3_from_multipatch = multipatch_idx_range.get&lt;Patch3&gt;();
 </code></pre>
+<h2 id="multipatchfield-and-multipatchfieldmem">MultipatchField and MultipatchFieldMem</h2>
+<p>Fields defined on each patch are stored in a <code>MultipatchField</code> (references to the data) or a
+<code>MultipatchFieldMem</code> (which owns the memory). These aliases are templated in the same way as
+<code>Field</code> and <code>FieldMem</code>, with the index range replaced by a <code>MultipatchType</code> of index ranges:</p>
+<pre><code class="language-cpp">using MultipatchIdxRange = MultipatchType&lt;IdxRangeOnPatch, Patch1, Patch2&gt;;
+
+MultipatchIdxRange idx_ranges(idx_range_1, idx_range_2);
+MultipatchDFieldMem&lt;MultipatchIdxRange&gt; fields_alloc(idx_ranges);
+MultipatchDField&lt;MultipatchIdxRange&gt; fields(fields_alloc);
+MultipatchDConstField&lt;MultipatchIdxRange&gt; const_fields(fields.get_const_field());
+MultipatchConstField&lt;Coord&lt;R, Theta&gt;, MultipatchIdxRange&gt; coords(coords_1, coords_2);
+</code></pre>
+<p>Objects which are not plain fields (e.g. <code>DerivField</code>, <code>VectorField</code>) are stored with
+<code>MultipatchFieldOf</code> and <code>MultipatchFieldMemOf</code>. These are templated on a type template which
+gives the type stored on each patch, e.g. <code>MultipatchFieldOf&lt;DerivFieldOnPatch, Patch1, Patch2&gt;</code>.</p>
 <h3 id="types">Types</h3>
-<p>In <code>types.hpp</code> file different aliases are defined to use the MultipatchType class:</p>
+<p>In <code>types.hpp</code> file different aliases are defined to use with <code>MultipatchType</code> and <code>MultipatchFieldOf</code>:</p>
 <ul>
 <li>To store 1D grids: <code>Grid1OnPatch</code> and <code>Grid2OnPatch</code>.</li>
-<li>To store fields and constant fields:</li>
-<li>2D: (<code>DFieldMemOnPatch</code>), <code>DFieldOnPatch</code> and <code>DConstFieldOnPatch</code>;</li>
-<li>1D on first dimension: <code>DField1OnPatch</code> and <code>DConstField1OnPatch</code>.</li>
+<li>To store fields: <code>DFieldOnPatch</code> (and <code>DFieldOnPatch_host</code>).</li>
+<li>To store vector fields: <code>DVectorFieldMemOnPatch</code>, <code>DVectorFieldOnPatch</code> and <code>DVectorConstFieldOnPatch</code>.</li>
 <li>To store indices and index ranges:</li>
-<li>2D: <code>IdxRangeOnPatch</code></li>
-<li>1D on first dimension: <code>IdxRange1OnPatch</code> and <code>Idx1OnPatch</code>.</li>
-<li>To store coordinates:</li>
-<li>2D: <code>CoordFieldOnPatch</code></li>
-<li>1D on first dimension: <code>Coord1Field1OnPatch_1D</code>.</li>
-<li>To store the splines:</li>
-<li>Spline grids: <code>BSplines1OnPatch</code> and <code>BSplines2OnPatch</code>.</li>
-<li>2D: 2D spline coefficients <code>SplineCoeffOnPatch_2D</code> and <code>ConstSplineCoeffOnPatch_2D</code>;</li>
-<li>2D: spline coefficients on the first dimension <code>SplineCoeff1OnPatch_2D</code> and <code>ConstSplineCoeff1OnPatch_2D</code>;</li>
-<li>1D on the fist dimension: spline coefficients <code>SplineCoeff1OnPatch_1D</code> and <code>SplineCoeff2OnPatch_1D</code>;</li>
+<li>2D: <code>IdxRangeOnPatch</code> and <code>IdxRangeBSOnPatch</code> (B-splines);</li>
+<li>1D on first dimension: <code>IdxRange1OnPatch</code> and <code>Idx1OnPatch</code>;</li>
+<li>Index range slices: <code>IdxRange1SliceOnPatch</code> and <code>IdxRange2SliceOnPatch</code>.</li>
+<li>To store the spline grids: <code>BSplines1OnPatch</code> and <code>BSplines2OnPatch</code>.</li>
 <li>To store derivatives:</li>
 <li><span class="arithmatex">\(\partial_^{(i)} f(x, y_j)\)</span>: <code>ConstDeriv1_OnPatch_2D</code></li>
 <li><span class="arithmatex">\(\partial_^{(i)} f(x_j, y)\)</span>: <code>ConstDeriv2_OnPatch_2D</code></li>
 <li><span class="arithmatex">\(\partial_^{(i)} \partial_y^{(j)} f(x, y)\)</span>: <code>ConstDeriv12_OnPatch_2D</code></li>
+<li>To store fields with derivatives: <code>DerivFieldMemOnPatch</code>, <code>DerivFieldOnPatch</code> and
+  <code>DerivConstFieldOnPatch</code> (and their <code>_host</code> versions).</li>
 </ul></div>
               
             </div>

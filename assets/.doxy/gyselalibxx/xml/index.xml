@@ -694,8 +694,8 @@
     <member refid="classDerivativeCalculatorCommon_1acb27257615f828aa9145e710e59c3945" kind="typedef"><name>idx_deriv_perp</name></member>
     <member refid="classDerivativeCalculatorCommon_1adee20e281665b9c4755d0f4834dfd6d8" kind="typedef"><name>idx_cross_deriv</name></member>
     <member refid="classDerivativeCalculatorCommon_1a6882c2b60be64970f4a6808d6e8984ba" kind="typedef"><name>MultipatchIdxRange</name></member>
-    <member refid="classDerivativeCalculatorCommon_1a3660e683a8f2311379462a02a1d7099c" kind="typedef"><name>MultipatchDerivField_host</name></member>
-    <member refid="classDerivativeCalculatorCommon_1a6cbdfdddd4dc0b3ab9d4a5b55252d271" kind="typedef"><name>MultipatchDerivConstField_host</name></member>
+    <member refid="classDerivativeCalculatorCommon_1a9f3cfeda2ba50afbeb7b360d0c0c861a" kind="typedef"><name>MultipatchDerivField_host</name></member>
+    <member refid="classDerivativeCalculatorCommon_1adf9b48b871c7129626b50ff74821bd0e" kind="typedef"><name>MultipatchDerivConstField_host</name></member>
     <member refid="classDerivativeCalculatorCommon_1a130cdae24b0b98a757a13990cc310fd3" kind="variable"><name>number_of_interfaces</name></member>
     <member refid="classDerivativeCalculatorCommon_1a641d548ceaff75ae4468ec59777ddd7f" kind="variable"><name>is_periodic</name></member>
     <member refid="classDerivativeCalculatorCommon_1a097e108ffe22b69b6548d597405eb40e" kind="variable"><name>n_inner_interfaces</name></member>
@@ -1900,7 +1900,7 @@
     <member refid="classInterfacesDerivativeCalculator_1aaff9027df846616242a49ad82712ea26" kind="typedef"><name>grid_par2</name></member>
     <member refid="classInterfacesDerivativeCalculator_1a320ee4d41c81f888ce21c77d8639c04f" kind="typedef"><name>deriv_par1</name></member>
     <member refid="classInterfacesDerivativeCalculator_1aa5b7eec6d9dbcd44534f662b42b93002" kind="typedef"><name>deriv_par2</name></member>
-    <member refid="classInterfacesDerivativeCalculator_1a3660e683a8f2311379462a02a1d7099c" kind="typedef"><name>MultipatchDerivField_host</name></member>
+    <member refid="classInterfacesDerivativeCalculator_1a9f3cfeda2ba50afbeb7b360d0c0c861a" kind="typedef"><name>MultipatchDerivField_host</name></member>
     <member refid="classInterfacesDerivativeCalculator_1a6882c2b60be64970f4a6808d6e8984ba" kind="typedef"><name>MultipatchIdxRange</name></member>
     <member refid="classInterfacesDerivativeCalculator_1aa5d87f7b66b50dcc6c78f63adfae9218" kind="typedef"><name>grid_direction</name></member>
     <member refid="classInterfacesDerivativeCalculator_1aa6fb9a5dbb9007ba75df2111f0d66466" kind="typedef"><name>patch_first</name></member>
@@ -1930,8 +1930,8 @@
     <member refid="classInterfacesExactDerivativeCalculator_1a0b0cab63fffa0fa056e19f7fb2bd394e" kind="typedef"><name>deriv_perp2</name></member>
     <member refid="classInterfacesExactDerivativeCalculator_1a8e15d17dc38f253b6e6070961af041cd" kind="typedef"><name>deriv_par1</name></member>
     <member refid="classInterfacesExactDerivativeCalculator_1afaf0d89bc0f57e26908ee3cc188d4512" kind="typedef"><name>deriv_par2</name></member>
-    <member refid="classInterfacesExactDerivativeCalculator_1a6cbdfdddd4dc0b3ab9d4a5b55252d271" kind="typedef"><name>MultipatchDerivConstField_host</name></member>
-    <member refid="classInterfacesExactDerivativeCalculator_1a3660e683a8f2311379462a02a1d7099c" kind="typedef"><name>MultipatchDerivField_host</name></member>
+    <member refid="classInterfacesExactDerivativeCalculator_1adf9b48b871c7129626b50ff74821bd0e" kind="typedef"><name>MultipatchDerivConstField_host</name></member>
+    <member refid="classInterfacesExactDerivativeCalculator_1a9f3cfeda2ba50afbeb7b360d0c0c861a" kind="typedef"><name>MultipatchDerivField_host</name></member>
     <member refid="classInterfacesExactDerivativeCalculator_1a6882c2b60be64970f4a6808d6e8984ba" kind="typedef"><name>MultipatchIdxRange</name></member>
     <member refid="classInterfacesExactDerivativeCalculator_1a07a91fc4a7e4b047c6c91484a76fa67d" kind="typedef"><name>grid_direction</name></member>
     <member refid="classInterfacesExactDerivativeCalculator_1aa6fb9a5dbb9007ba75df2111f0d66466" kind="typedef"><name>patch_first</name></member>
@@ -1977,17 +1977,16 @@
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1ac8846c9ebcf6115bda7aaf28f18e20d0" kind="typedef"><name>Derivs1OnPatch</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a8abd7b594af86f7a3f511d0f2b00f98f" kind="typedef"><name>Derivs2OnPatch</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1aeb3e076ccebbeae9e2de703f74783467" kind="typedef"><name>batched_derivs_idx_range_type_on_patch</name></member>
-    <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a44d0a8b203d836910ca84eeed00a1bc4" kind="typedef"><name>Derivs12OnPatch</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a9df451c5496b471806aa91cd56d3938e" kind="typedef"><name>DerivConstFieldOnPatch</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1ab74c0092c6c2cea2d44c1328f2052dbc" kind="typedef"><name>IdxRangeInterpolationOnPatch</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a05f6a320e21df1c493da4342767878d1" kind="typedef"><name>IdxRangeCoeffOnPatch</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a132094807dc3dc723f2fa36d845e24e3" kind="typedef"><name>MultipatchCoeffs</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a3ef05f835d13e5f40e86a1a7f47bf1f7" kind="typedef"><name>MultipatchDerivs1</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1aaab806aba5ad412090bedcde6f23b946" kind="typedef"><name>MultipatchDerivs2</name></member>
-    <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1af2d6231ec243a638956cfeca40fde52d" kind="typedef"><name>MultipatchDerivs12</name></member>
-    <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a2c5c34a9d8ee6ce5ab515d2ee3355a0b" kind="typedef"><name>MultipatchDerivField</name></member>
+    <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a43bdd23e52a67c8a0f1da15b25e93241" kind="typedef"><name>MultipatchDerivField</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a82813daee187843721b77f5164b4664c" kind="typedef"><name>MultipatchIdxRangeBatchedBasis</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a2b6ee061327ee90fafc1080d0745279f" kind="typedef"><name>MultipatchIdxRangeBatchedDeriv</name></member>
+    <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a25db03a909c0578125b346ee079070ad" kind="typedef"><name>MultipatchDerivs12</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1aa3267b7394384f2087f1bae0c7fcd50b" kind="typedef"><name>BuilderTuple</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a80840f79c2ef6e8ba46456ab8bd72752" kind="typedef"><name>exec_space</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a157320474de75e4f1839cee3f2f630f0" kind="typedef"><name>memory_space</name></member>
@@ -2015,14 +2014,12 @@
     <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1ab257aab3ab27ae6537e058a046c0c9c3" kind="typedef"><name>FirstBuilder</name></member>
     <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1a6bdb47c5483e6bc402cda2a19f2482eb" kind="typedef"><name>BuilderOnPatch</name></member>
     <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1a27f63f9535bea51658f90fa816c3d909" kind="typedef"><name>Traits</name></member>
-    <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1ac51bdd0d4e1162d7b2083de20fd35afe" kind="typedef"><name>CoeffsOnPatch</name></member>
-    <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1a2f929ea670e60e715c5af1a55199fc5a" kind="typedef"><name>DerivsOnPatch</name></member>
-    <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1a3133d53d42382e15894a72adfb5a90b5" kind="typedef"><name>MultipatchCoeffs</name></member>
-    <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1ab195850fd94ddd8766d3a8ea5505c33a" kind="typedef"><name>MultipatchDerivs</name></member>
     <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1ac3be4b90f8e7707a60eeeb0ec3eb10a4" kind="typedef"><name>IdxRangeInterpolationOnPatch</name></member>
     <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1abef101dc2690c2808dbdb8c70cbd8d01" kind="typedef"><name>IdxRangeCoeffOnPatch</name></member>
     <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1a3126331b71aae30caebb34ed3f65fb3a" kind="typedef"><name>MultipatchIdxRangeBatchedBasis</name></member>
     <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1acd51e7f8771034acdb76bf9e02eb80b5" kind="typedef"><name>MultipatchIdxRangeBatchedDeriv</name></member>
+    <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1a8020853693b76d75fb4a49a5e343403c" kind="typedef"><name>MultipatchCoeffs</name></member>
+    <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1a566e4de05a8f231a462cfed3d8e14fe2" kind="typedef"><name>MultipatchDerivs</name></member>
     <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1ade1d7835addac902370d99414198ad91" kind="typedef"><name>BuilderTuple</name></member>
     <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1ae02e528ad9bf34b7f9d4a271642c4f8b" kind="typedef"><name>exec_space</name></member>
     <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1aefdcb9d99907886a541d3a960a594367" kind="typedef"><name>memory_space</name></member>
@@ -2083,13 +2080,15 @@
     <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1ad6fa6f1c6cdbbf1ba36caaa61cd800bc" kind="typedef"><name>FirstEvaluator</name></member>
     <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1ae9b8ef7e7dc99aba3481717cf061ebef" kind="typedef"><name>Traits</name></member>
     <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1a05122ce6eaafa827e150ec1d83a15174" kind="typedef"><name>CoordConstFieldOnPatch</name></member>
-    <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1ad165f523f7ee6e14429a1fcecda2df0b" kind="typedef"><name>MultipatchCoordField</name></member>
-    <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1ae1b350f798acf83f5361fe462a8bc1f9" kind="typedef"><name>MultipatchCoeffs</name></member>
-    <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1abf8dbdc0ff5f31d87a15e0a40c258ecb" kind="typedef"><name>MultipatchEvaluators</name></member>
     <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1a8e524887ebe7f873ada75d9467fbb734" kind="typedef"><name>CDim1</name></member>
     <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1a75def774f94049a39d2d71a5df619ec0" kind="typedef"><name>CDim2</name></member>
     <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1a34e44e97a829650b90796dac0228879d" kind="typedef"><name>DerivDim1</name></member>
     <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1a886dfdcc15f1bb354b6301d30606f084" kind="typedef"><name>DerivDim2</name></member>
+    <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1af2e650152ca9b17ba5de94c6ff63f735" kind="typedef"><name>MultipatchIdxRangeEval</name></member>
+    <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1a5ffbe2a1a8a76d95b5500689a6d2777d" kind="typedef"><name>MultipatchIdxRangeSpline</name></member>
+    <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1aa197fd5324e099be240a98ce2803cc32" kind="typedef"><name>MultipatchCoordField</name></member>
+    <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1a800420f207d03224225f0c54b27304ba" kind="typedef"><name>MultipatchCoeffs</name></member>
+    <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1abf8dbdc0ff5f31d87a15e0a40c258ecb" kind="typedef"><name>MultipatchEvaluators</name></member>
     <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1ae803bb08bac13ed1e7046bab3a6f7998" kind="typedef"><name>EvaluatorOnPatch</name></member>
     <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1a3688de35829c97b3a0c0fd509b90695e" kind="typedef"><name>evaluation_idx_range_type</name></member>
     <member refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1a0555b84bfcd6bd90ca40b0323974db4b" kind="typedef"><name>evaluation_discrete_dimension_type1</name></member>
@@ -5057,13 +5056,19 @@
     <member refid="utils__patch__locators_8hpp_1a07432a82cd197305e54dba1131b3d0f0" kind="variable"><name>is_onion_patch_locator_v</name></member>
   </compound>
   <compound refid="multipatch__field_8hpp" kind="file"><name>multipatch_field.hpp</name>
-    <member refid="multipatch__field_8hpp_1a2a1e62a0bd48815ca3fe9eb0876df2b3" kind="typedef"><name>MultipatchField</name></member>
-    <member refid="multipatch__field_8hpp_1a1253c506bec765813024cff6449ce1ca" kind="typedef"><name>MultipatchFieldFromSeq</name></member>
+    <member refid="multipatch__field_8hpp_1ac400bbf0cecf73a1cfbe9b6b46dec4df" kind="typedef"><name>MultipatchFieldOf</name></member>
+    <member refid="multipatch__field_8hpp_1a739853c5886f0740363954fca37d4863" kind="typedef"><name>MultipatchFieldOfFromSeq</name></member>
+    <member refid="multipatch__field_8hpp_1a3df85a852f540b92b9965110894f8fa2" kind="typedef"><name>MultipatchField</name></member>
+    <member refid="multipatch__field_8hpp_1af7ff463d899f8d7c26bf5679929e1e21" kind="typedef"><name>MultipatchDField</name></member>
+    <member refid="multipatch__field_8hpp_1a160c69ce524baba63f3ba5d1bbd70a21" kind="typedef"><name>MultipatchConstField</name></member>
+    <member refid="multipatch__field_8hpp_1a0438a046659bb95357f56e0817b701ab" kind="typedef"><name>MultipatchDConstField</name></member>
     <member refid="multipatch__field_8hpp_1a077b099d6f85e6518ca7c27eb4b7aeca" kind="variable"><name>enable_multipatch_field</name></member>
     <member refid="multipatch__field_8hpp_1a554c41d0cdd6196870eef050bf92992a" kind="variable"><name>is_multipatch_field_v</name></member>
   </compound>
   <compound refid="multipatch__field__mem_8hpp" kind="file"><name>multipatch_field_mem.hpp</name>
-    <member refid="multipatch__field__mem_8hpp_1a2e93b970729970ba2e1b704c5a5c3a51" kind="typedef"><name>MultipatchFieldMem</name></member>
+    <member refid="multipatch__field__mem_8hpp_1a045fe527395982490721d8560a0a1b6a" kind="typedef"><name>MultipatchFieldMemOf</name></member>
+    <member refid="multipatch__field__mem_8hpp_1a6320128d5d704d3e796f4be89858fbef" kind="typedef"><name>MultipatchFieldMem</name></member>
+    <member refid="multipatch__field__mem_8hpp_1a4ab17885057fd1b0967c6d347c444951" kind="typedef"><name>MultipatchDFieldMem</name></member>
     <member refid="multipatch__field__mem_8hpp_1ad352ad1819417d87cfbc9f0f0c8d3a16" kind="variable"><name>enable_multipatch_field_mem</name></member>
     <member refid="multipatch__field__mem_8hpp_1ab0d2fc20ded29a0b113e6cc2676211a6" kind="variable"><name>is_multipatch_field_mem_v</name></member>
   </compound>
@@ -5076,16 +5081,8 @@
   <compound refid="types_8hpp" kind="file"><name>types.hpp</name>
     <member refid="types_8hpp_1a97c1a351acb6b8bf479ffe86f272c2c3" kind="typedef"><name>Grid1OnPatch</name></member>
     <member refid="types_8hpp_1a19ce49387d672a6cc6e303ab41a66881" kind="typedef"><name>Grid2OnPatch</name></member>
-    <member refid="types_8hpp_1a503446c4a89714a7d57987f7b735157e" kind="typedef"><name>DFieldMemOnPatch</name></member>
-    <member refid="types_8hpp_1a9a7404f8f80d95c1f7112fc396af2912" kind="typedef"><name>DFieldMem1OnPatch</name></member>
-    <member refid="types_8hpp_1af707f2c421334e9740b1dfce6d7aa16b" kind="typedef"><name>DFieldMem2OnPatch</name></member>
     <member refid="types_8hpp_1abd7056a75bab9a48308c5e52c8bb2fe6" kind="typedef"><name>DFieldOnPatch</name></member>
-    <member refid="types_8hpp_1a2a3cb765f38d252cd663d549514480ec" kind="typedef"><name>DField1OnPatch</name></member>
-    <member refid="types_8hpp_1a1d658270635e74ca3c67b6fba79f77a4" kind="typedef"><name>DField2OnPatch</name></member>
-    <member refid="types_8hpp_1ad115e73802088e60cf563d01ef65f7ca" kind="typedef"><name>DConstFieldOnPatch</name></member>
-    <member refid="types_8hpp_1a6f391ab73694daad1f5c41d3674bab62" kind="typedef"><name>DConstField1OnPatch</name></member>
     <member refid="types_8hpp_1af2c01e1d1510bf18977af4567ecf1d7a" kind="typedef"><name>DFieldOnPatch_host</name></member>
-    <member refid="types_8hpp_1aa95012fe0ae6c12151e93bcac42f5e69" kind="typedef"><name>DConstFieldOnPatch_host</name></member>
     <member refid="types_8hpp_1adf0f42f9dee87abbec7813a45f1464fa" kind="typedef"><name>DVectorFieldMemOnPatch</name></member>
     <member refid="types_8hpp_1ad60d5763bfa737a1d0cea5bc6b368d01" kind="typedef"><name>DVectorFieldOnPatch</name></member>
     <member refid="types_8hpp_1a2bb4b07a489d8bf849e80aadaa0707d6" kind="typedef"><name>DVectorConstFieldOnPatch</name></member>
@@ -5095,22 +5092,8 @@
     <member refid="types_8hpp_1a03267b5389722caf08772ec0af6e0880" kind="typedef"><name>IdxRangeBSOnPatch</name></member>
     <member refid="types_8hpp_1adf24b1be2c0abcac9e4380ec5056df32" kind="typedef"><name>IdxRange1SliceOnPatch</name></member>
     <member refid="types_8hpp_1a697d45caeeb304309beb73f8e4faee21" kind="typedef"><name>IdxRange2SliceOnPatch</name></member>
-    <member refid="types_8hpp_1a94c88ef22950e4faef7cffdf5f3a5024" kind="typedef"><name>CoordFieldMemOnPatch</name></member>
-    <member refid="types_8hpp_1afddcc3a3dce39a14c551e4ee9d6bebf3" kind="typedef"><name>CoordFieldOnPatch</name></member>
-    <member refid="types_8hpp_1aac7f80f49282448060010245f9615f74" kind="typedef"><name>CoordConstFieldOnPatch</name></member>
-    <member refid="types_8hpp_1a15503c5d64148ce35bed306d9da11d9a" kind="typedef"><name>Coord1Field1OnPatch_1D</name></member>
     <member refid="types_8hpp_1a3199cb88eca63a53b1f86daf7beb654a" kind="typedef"><name>BSplines1OnPatch</name></member>
     <member refid="types_8hpp_1a8e960b1f416d63f0b2645abc6c3152f5" kind="typedef"><name>BSplines2OnPatch</name></member>
-    <member refid="types_8hpp_1aa2fdcdec788d98e7fc681c057057df3c" kind="typedef"><name>SplineCoeffMemOnPatch_2D</name></member>
-    <member refid="types_8hpp_1a985a26fc11c4b7a561e8093e291275fb" kind="typedef"><name>SplineCoeffOnPatch_2D</name></member>
-    <member refid="types_8hpp_1af62d7b86fe4b8d5c5f034e538edd71dd" kind="typedef"><name>ConstSplineCoeffOnPatch_2D</name></member>
-    <member refid="types_8hpp_1a0cdc4e25c012ccf5379d45f1a73b266a" kind="typedef"><name>SplineCoeff1OnPatch_2D</name></member>
-    <member refid="types_8hpp_1afbe263910dae08bcf84f781310197de8" kind="typedef"><name>ConstSplineCoeff1OnPatch_2D</name></member>
-    <member refid="types_8hpp_1aec44906df96f66bb9f069741ea6c1a31" kind="typedef"><name>SplineCoeff1OnPatch_1D</name></member>
-    <member refid="types_8hpp_1a80d1d902c9db76fa1d2684f79d1e69c8" kind="typedef"><name>ConstSplineCoeff1OnPatch_1D</name></member>
-    <member refid="types_8hpp_1af791dd1b665345834e6c198b49002eda" kind="typedef"><name>SplineCoeffMemOnPatch_2D_host</name></member>
-    <member refid="types_8hpp_1a0a938d5eba8022b84e90f898794e0ce3" kind="typedef"><name>SplineCoeffOnPatch_2D_host</name></member>
-    <member refid="types_8hpp_1a74ce5bf1e9d5167894654db62e18f119" kind="typedef"><name>ConstSplineCoeffOnPatch_2D_host</name></member>
     <member refid="types_8hpp_1a88a9e84dd8bea9051653722997278031" kind="typedef"><name>ConstDeriv1_OnPatch_2D</name></member>
     <member refid="types_8hpp_1a0d4cd557ed0728bc7f33c37e54d8e6b9" kind="typedef"><name>ConstDeriv2_OnPatch_2D</name></member>
     <member refid="types_8hpp_1a2fcbde7d958155e17daa8a9bcc842944" kind="typedef"><name>ConstDeriv12_OnPatch_2D</name></member>

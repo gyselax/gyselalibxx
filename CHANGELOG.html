@@ -767,7 +767,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Add <code>InterfacesExactDerivativeCalculator</code> to compute all the coupled interface derivatives along a direction with the exact formula.</li>
 <li>Added a <code>concepts::Patch</code> concept.</li>
 <li>Added a <code>concepts::Edge</code> concept.</li>
-<li>Add <code>MultipatchTypeFromSeq</code> and <code>MultipatchFieldFromSeq</code> aliases to define a <code>MultipatchType</code>/<code>MultipatchField</code> from a <code>ddc::TypeSeq</code> of patches.</li>
+<li>Add <code>MultipatchTypeFromSeq</code> and <code>MultipatchFieldOfFromSeq</code> aliases to define a <code>MultipatchType</code>/<code>MultipatchFieldOf</code> from a <code>ddc::TypeSeq</code> of patches.</li>
 <li>Add <code>MultipatchConnectivity::get_all_patches_along_direction_t</code> to get the patches along a line which passes through a given grid.</li>
 <li>Add copy operators for <code>MultipatchType</code> and <code>MultipatchField</code>.</li>
 <li>Add <code>InterpolationEvaluatorTraits::basis_idx_range_type</code> to get the basis on which an interpolation is defined (e.g. the Lagrange basis instead of its knot grid).</li>
@@ -777,6 +777,13 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Add <code>InterpolationEvaluator2DCollection::operator()</code> and <code>InterpolationEvaluator2DCollection::deriv()</code> overloads which evaluate the interpolations on meshes at the default coordinates, i.e. the coordinates of the grid points on which the values are defined.</li>
 <li>Add tolerance to <code>OnionPatchLocator</code> near domain boundary.</li>
 <li>Add an <code>OnionPatchLocator::operator()</code> overload taking a logical <code>Coord&lt;R, Theta&gt;</code> which locates the patch without round trip through the physical domain.</li>
+<li>Add multipatch aliases templated like their non-multipatch equivalents:</li>
+<li><code>MultipatchField</code></li>
+<li><code>MultipatchDField</code></li>
+<li><code>MultipatchConstField</code></li>
+<li><code>MultipatchDConstField</code></li>
+<li><code>MultipatchFieldMem</code></li>
+<li><code>MultipatchDFieldMem</code></li>
 </ul>
 <h3 id="fixed">Fixed</h3>
 <ul>
@@ -796,6 +803,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Replace <code>MultipatchSplineEvaluator::deriv_dim_1()</code>, <code>MultipatchSplineEvaluator::deriv_dim_2()</code>, <code>MultipatchSplineEvaluator::deriv_1_and_2()</code>, <code>MultipatchSplineEvaluator::deriv&lt;InterestDim&gt;()</code> by <code>MultipatchSplineEvaluator::deriv()</code> taking as input the derivative order (similar as <code>ddc::SplineEvaluator2D</code>).</li>
 <li><code>MultipatchType</code>, <code>MultipatchField</code> and <code>MultipatchFieldMem</code> are now aliases for <code>detail::</code> classes templated on <code>ddc::detail::TypeSeq</code>s of the patches and of the stored types. Type templates which give the same type on each patch now lead to the same class.</li>
 <li>The constructor of <code>MultipatchField</code> from another multipatch object is now explicit.</li>
+<li>Rename the aliases <code>MultipatchField&lt;T, Patches...&gt;</code> and <code>MultipatchFieldMem&lt;T, Patches...&gt;</code> (templated on a type template) to <code>MultipatchFieldOf</code> and <code>MultipatchFieldMemOf</code>.</li>
 <li>Rewrite of the <code>GyroAverageOperator</code> to enable importing external coefficients for geometries where no inverse mapping is available.</li>
 <li>The default residual tolerance of <code>MatrixBatchCsr</code> is now <code>1e-8</code> (instead of <code>1e-15</code>).</li>
 <li>Speed up the matrix assembly and RHS computation of <code>PolarSplineFEMPoissonLikeSolver</code>.</li>
@@ -838,6 +846,29 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Remove <code>MatrixBatchEll::norm</code>.</li>
 <li>Remove <code>detail::combine_t</code> (prefer <code>ddc::combine_t</code>).</li>
 <li>Remove <code>SingleInterfaceDerivativesCalculatorCollection</code>.</li>
+<li>Remove the per-patch field aliases from <code>types.hpp</code>. Use <code>MultipatchField</code>/<code>MultipatchFieldMem</code> (and their <code>D</code>/<code>Const</code> variants) with a <code>MultipatchType</code> of index ranges instead.:</li>
+<li><code>DFieldMemOnPatch</code></li>
+<li><code>DFieldMem1OnPatch</code></li>
+<li><code>DFieldMem2OnPatch</code></li>
+<li><code>DField1OnPatch</code></li>
+<li><code>DField2OnPatch</code></li>
+<li><code>DConstFieldOnPatch</code></li>
+<li><code>DConstField1OnPatch</code></li>
+<li><code>DConstFieldOnPatch_host</code></li>
+<li><code>CoordFieldMemOnPatch</code></li>
+<li><code>CoordFieldOnPatch</code></li>
+<li><code>CoordConstFieldOnPatch</code></li>
+<li><code>Coord1Field1OnPatch_1D</code></li>
+<li><code>SplineCoeffMemOnPatch_2D</code></li>
+<li><code>SplineCoeffOnPatch_2D</code></li>
+<li><code>ConstSplineCoeffOnPatch_2D</code></li>
+<li><code>SplineCoeff1OnPatch_2D</code></li>
+<li><code>ConstSplineCoeff1OnPatch_2D</code></li>
+<li><code>SplineCoeff1OnPatch_1D</code></li>
+<li><code>ConstSplineCoeff1OnPatch_1D</code></li>
+<li><code>SplineCoeffMemOnPatch_2D_host</code></li>
+<li><code>SplineCoeffOnPatch_2D_host</code></li>
+<li><code>ConstSplineCoeffOnPatch_2D_host</code></li>
 </ul>
 <h3 id="dependency-requirements">Dependency requirements</h3>
 <ul>

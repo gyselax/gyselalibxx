@@ -598,7 +598,10 @@
 #include "vector_index_tools.hpp"
 
 /*
-    List of aliases useful to store data in MultipatchType or MultipatchField. 
+    List of aliases useful to store data in MultipatchType or MultipatchFieldOf.
+    Fields of doubles or coordinates on each patch should rather be stored using the aliases
+    MultipatchField, MultipatchDField, MultipatchFieldMem, etc. with a MultipatchType of the
+    index range aliases below.
 */
 
 
@@ -615,38 +618,12 @@ using Grid2OnPatch = typename Patch::Grid2;
 
 // --- ON DEVICE ---
 template &lt;class Patch&gt;
-using DFieldMemOnPatch = DFieldMem&lt;typename Patch::IdxRange12&gt;;
-
-template &lt;class Patch&gt;
-using DFieldMem1OnPatch = DFieldMem&lt;typename Patch::IdxRange1&gt;;
-
-template &lt;class Patch&gt;
-using DFieldMem2OnPatch = DFieldMem&lt;typename Patch::IdxRange2&gt;;
-
-
-template &lt;class Patch&gt;
 using DFieldOnPatch = DField&lt;typename Patch::IdxRange12&gt;;
-
-template &lt;class Patch&gt;
-using DField1OnPatch = DField&lt;typename Patch::IdxRange1&gt;;
-
-template &lt;class Patch&gt;
-using DField2OnPatch = DField&lt;typename Patch::IdxRange2&gt;;
-
-
-template &lt;class Patch&gt;
-using DConstFieldOnPatch = DConstField&lt;typename Patch::IdxRange12&gt;;
-
-template &lt;class Patch&gt;
-using DConstField1OnPatch = DConstField&lt;typename Patch::IdxRange1&gt;;
 
 
 // --- ON HOST ---
 template &lt;class Patch&gt;
 using DFieldOnPatch_host = host_t&lt;DFieldOnPatch&lt;Patch&gt;&gt;;
-
-template &lt;class Patch&gt;
-using DConstFieldOnPatch_host = host_t&lt;DConstFieldOnPatch&lt;Patch&gt;&gt;;
 
 
 // VECTOR FIELDS ---------------------------------------------------------------------------------
@@ -695,23 +672,6 @@ template &lt;class Patch&gt;
 using IdxRange2SliceOnPatch = IdxRangeSlice&lt;typename Patch::Grid2&gt;;
 
 
-// COORDINATE FIELDS -----------------------------------------------------------------------------
-
-// --- ON DEVICE ---
-template &lt;class Patch&gt;
-using CoordFieldMemOnPatch = FieldMem&lt;typename Patch::Coord12, typename Patch::IdxRange12&gt;;
-
-template &lt;class Patch&gt;
-using CoordFieldOnPatch = Field&lt;typename Patch::Coord12, typename Patch::IdxRange12&gt;;
-
-template &lt;class Patch&gt;
-using CoordConstFieldOnPatch = ConstField&lt;typename Patch::Coord12, typename Patch::IdxRange12&gt;;
-
-
-template &lt;class Patch&gt;
-using Coord1Field1OnPatch_1D = Field&lt;typename Patch::Coord1, typename Patch::IdxRange1&gt;;
-
-
 // SPLINES ---------------------------------------------------------------------------------------
 
 template &lt;class Patch&gt;
@@ -719,43 +679,6 @@ using BSplines1OnPatch = typename Patch::BSplines1;
 
 template &lt;class Patch&gt;
 using BSplines2OnPatch = typename Patch::BSplines2;
-
-
-// --- ON DEVICE ---
-template &lt;class Patch&gt;
-using SplineCoeffMemOnPatch_2D = DFieldMem&lt;typename Patch::IdxRangeBS12&gt;;
-
-template &lt;class Patch&gt;
-using SplineCoeffOnPatch_2D = DField&lt;typename Patch::IdxRangeBS12&gt;;
-
-template &lt;class Patch&gt;
-using ConstSplineCoeffOnPatch_2D = DConstField&lt;typename Patch::IdxRangeBS12&gt;;
-
-
-template &lt;class Patch&gt;
-using SplineCoeff1OnPatch_2D = DField&lt;IdxRange&lt;typename Patch::BSplines1, typename Patch::Grid2&gt;&gt;;
-
-template &lt;class Patch&gt;
-using ConstSplineCoeff1OnPatch_2D
-        = DConstField&lt;IdxRange&lt;typename Patch::BSplines1, typename Patch::Grid2&gt;&gt;;
-
-
-template &lt;class Patch&gt;
-using SplineCoeff1OnPatch_1D = DField&lt;typename Patch::IdxRangeBS1&gt;;
-
-template &lt;class Patch&gt;
-using ConstSplineCoeff1OnPatch_1D = DConstField&lt;typename Patch::IdxRangeBS1&gt;;
-
-
-// --- ON HOST ---
-template &lt;class Patch&gt;
-using SplineCoeffMemOnPatch_2D_host = host_t&lt;SplineCoeffMemOnPatch_2D&lt;Patch&gt;&gt;;
-
-template &lt;class Patch&gt;
-using SplineCoeffOnPatch_2D_host = host_t&lt;SplineCoeffOnPatch_2D&lt;Patch&gt;&gt;;
-
-template &lt;class Patch&gt;
-using ConstSplineCoeffOnPatch_2D_host = host_t&lt;ConstSplineCoeffOnPatch_2D&lt;Patch&gt;&gt;;
 
 
 // DERIVATIVES -----------------------------------------------------------------------------------

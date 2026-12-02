@@ -74,34 +74,6 @@ private:
     template <class Patch>
     using Traits = InterpolationBuilderTraits<BuilderOnPatch<Patch>>;
 
-    template <class Patch, class ValuesType>
-    using CoeffsOnPatch
-            = Field<data_type,
-                    typename Traits<Patch>::template batched_basis_idx_range_type<
-                            typename ValuesType::discrete_domain_type>,
-                    memory_space>;
-
-    template <class Patch, class ValuesType>
-    using DerivsOnPatch = ConstField<
-            data_type,
-            typename Traits<Patch>::template batched_derivs_idx_range_type<
-                    typename ValuesType::discrete_domain_type>,
-            memory_space>;
-
-    template <class MultipatchValues>
-    using MultipatchCoeffs = detail::MultipatchField<
-            PatchOrdering,
-            ddc::TypeSeq<CoeffsOnPatch<
-                    Patches,
-                    typename MultipatchValues::template TypeOnPatch<Patches>>...>>;
-
-    template <class MultipatchValues>
-    using MultipatchDerivs = detail::MultipatchField<
-            PatchOrdering,
-            ddc::TypeSeq<DerivsOnPatch<
-                    Patches,
-                    typename MultipatchValues::template TypeOnPatch<Patches>>...>>;
-
     template <class Patch>
     using IdxRangeInterpolationOnPatch = typename Traits<Patch>::interpolation_idx_range_type;
 
@@ -119,6 +91,18 @@ private:
             PatchOrdering,
             ddc::TypeSeq<typename Traits<Patches>::template batched_derivs_idx_range_type<
                     typename MultipatchIdxRangeBatched::template TypeOnPatch<Patches>>...>>;
+
+    template <class MultipatchValues>
+    using MultipatchCoeffs = MultipatchField<
+            data_type,
+            MultipatchIdxRangeBatchedBasis<typename MultipatchValues::discrete_domain_type>,
+            memory_space>;
+
+    template <class MultipatchValues>
+    using MultipatchDerivs = MultipatchConstField<
+            data_type,
+            MultipatchIdxRangeBatchedDeriv<typename MultipatchValues::discrete_domain_type>,
+            memory_space>;
 
     using BuilderTuple = std::tuple<Builders const&...>;
 
