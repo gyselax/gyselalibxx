@@ -98,7 +98,7 @@ using IdxRangeDeriv12OnPatch
         = IdxRange<ddc::Deriv<typename Patch::Dim1>, ddc::Deriv<typename Patch::Dim2>>;
 
 
-// IDXRANGESLICE ---------------------------------------------------------------------------------
+// INDEX RANGE SLICES ----------------------------------------------------------------------------
 
 /// @brief An index range slice over the grids on the first Patch's 1D logical domain.
 template <class Patch>
