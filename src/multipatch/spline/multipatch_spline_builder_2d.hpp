@@ -287,13 +287,13 @@ public:
     /// @brief Multi-patch batched domain with the interpolation grids replaced by the basis grids.
     template <class MultipatchIdxRangeBatched>
     using batched_basis_idx_range_type =
-            typename SplineBuilderCollection::batched_basis_idx_range_type<
+            typename SplineBuilderCollection::template batched_basis_idx_range_type<
                     MultipatchIdxRangeBatched>;
 
     /// @brief Multi-patch batched domain with the interpolation grids replaced by deriv types.
     template <class MultipatchIdxRangeBatched>
     using batched_derivs_idx_range_type =
-            typename SplineBuilderCollection::batched_derivs_idx_range_type<
+            typename SplineBuilderCollection::template batched_derivs_idx_range_type<
                     MultipatchIdxRangeBatched>;
 
 private:
