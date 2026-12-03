@@ -278,6 +278,7 @@
 ([**metric\_tensor\_detail**](namespacemetric__tensor__detail.md))
 * [**IdxPlaceholder&lt; Coord&lt; Dims... &gt; &gt;**](structmetric__tensor__detail_1_1IdxPlaceholder_3_01Coord_3_01Dims_8_8_8_01_4_01_4.md)
 ([**metric\_tensor\_detail**](namespacemetric__tensor__detail.md))
+* [**IdxRuntimePatch**](classIdxRuntimePatch.md)
 * [**IEquilibrium**](classIEquilibrium.md)
 * [**IInitialisation**](classIInitialisation.md)
 * [**IMPILayout**](classIMPILayout.md)

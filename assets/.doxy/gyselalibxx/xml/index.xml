@@ -1703,6 +1703,8 @@
   <compound refid="structmetric__tensor__detail_1_1IdxPlaceholder_3_01Coord_3_01Dims_8_8_8_01_4_01_4" kind="struct"><name>metric_tensor_detail::IdxPlaceholder&lt; Coord&lt; Dims... &gt; &gt;</name>
     <member refid="structmetric__tensor__detail_1_1IdxPlaceholder_3_01Coord_3_01Dims_8_8_8_01_4_01_4_1afb5fed3e6c72fffe4b59feaf52c2c5d2" kind="typedef"><name>type</name></member>
   </compound>
+  <compound refid="classIdxRuntimePatch" kind="class"><name>IdxRuntimePatch</name>
+  </compound>
   <compound refid="classIEquilibrium" kind="class"><name>IEquilibrium</name>
     <member refid="classIEquilibrium_1a7244af05e0e1176c0c02212cee0cfb43" kind="function"><name>~IEquilibrium</name></member>
     <member refid="classIEquilibrium_1a425f7b104d75900fcc769bdee9c0cdbd" kind="function"><name>operator()</name></member>
@@ -5136,6 +5138,12 @@
   <compound refid="constant__extrapolation__rules__onion_8hpp" kind="file"><name>constant_extrapolation_rules_onion.hpp</name>
   </compound>
   <compound refid="null__extrapolation__rules_8hpp" kind="file"><name>null_extrapolation_rules.hpp</name>
+  </compound>
+  <compound refid="for__each__patch_8hpp" kind="file"><name>for_each_patch.hpp</name>
+    <member refid="for__each__patch_8hpp_1a116a658b54b1b971d4621e7d732e0401" kind="function"><name>visit_patch</name></member>
+    <member refid="for__each__patch_8hpp_1a8bd7a5f86ef44c6022cf5c9c69cd0ccc" kind="function"><name>for_each_patch</name></member>
+    <member refid="for__each__patch_8hpp_1a5e88477cd73d23f7e821fb65a2f7db1b" kind="function"><name>parallel_for_each_patch</name></member>
+    <member refid="for__each__patch_8hpp_1a85ecc96816aacb4a39aa36bd7893e74f" kind="function"><name>parallel_for_each_patch</name></member>
   </compound>
   <compound refid="multipatch__math__tools_8hpp" kind="file"><name>multipatch_math_tools.hpp</name>
     <member refid="multipatch__math__tools_8hpp_1afdae59ce2e4a611786aea5174762ae0c" kind="function"><name>norm_inf</name></member>

@@ -130,6 +130,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
 * **class** [**IdentityCoordinateChange**](classIdentityCoordinateChange.md) _A class describing an identity transformation._     
 * **class** [**IdentityInterpolationBuilder**](classIdentityInterpolationBuilder.md) _A builder class for copying data._     
 * **class** [**IdentityTensor**](classIdentityTensor.md)     
+* **class** [**IdxRuntimePatch**](classIdxRuntimePatch.md) 
 * **class** [**InfNormResidual**](classInfNormResidual.md) _A Ginkgo stopping criterion based on the infinite norm of the residual._     
 * **struct** [**Interface**](structInterface.md) _Represent a simple interface where two edges intersect._     
 * **class** [**InterfaceDerivCoeffs**](classInterfaceDerivCoeffs.md) _Compute the coefficients a, b and c of the interface derivative reconstruction method for a given_ [_**Interface**_](structInterface.md) _between two patches._    

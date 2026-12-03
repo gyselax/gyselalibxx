@@ -50,6 +50,7 @@
 ## f
 
 * **factorial** ([**math\_tools.hpp**](math__tools_8hpp.md))
+* **for\_each\_patch** ([**for\_each\_patch.hpp**](for__each__patch_8hpp.md))
 * **fill\_simpson\_quadrature\_coefficients\_1d** ([**simpson\_quadrature.hpp**](simpson__quadrature_8hpp.md))
 
 
@@ -122,6 +123,7 @@
 * **PDI\_expose\_idx\_range** ([**pdi\_helper.hpp**](pdi__helper_8hpp.md))
 * **PDI\_expose\_vector\_field** ([**pdi\_helper.hpp**](pdi__helper_8hpp.md))
 * **PDI\_get\_arrays** ([**pdi\_helper.hpp**](pdi__helper_8hpp.md))
+* **parallel\_for\_each\_patch** ([**for\_each\_patch.hpp**](for__each__patch_8hpp.md))
 * **PCpp\_bool** ([**paraconfpp.hpp**](paraconfpp_8hpp.md))
 * **PCpp\_double** ([**paraconfpp.hpp**](paraconfpp_8hpp.md))
 * **PCpp\_get** ([**paraconfpp.hpp**](paraconfpp_8hpp.md))
@@ -163,6 +165,7 @@
 ## v
 
 * **vector\_norm** ([**matrix\_utils.hpp**](matrix__utils_8hpp.md))
+* **visit\_patch** ([**for\_each\_patch.hpp**](for__each__patch_8hpp.md))
 
 
 ## w

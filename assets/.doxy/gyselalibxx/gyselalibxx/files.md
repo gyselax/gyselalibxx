@@ -286,6 +286,7 @@ Here is a list of all files with brief descriptions:
             * **file** [**constant\_extrapolation\_rules\_onion.hpp**](constant__extrapolation__rules__onion_8hpp.md)     
             * **file** [**null\_extrapolation\_rules.hpp**](null__extrapolation__rules_8hpp.md)     
         * **dir** [**utils**](dir_573def5310cd01d120c251a7885d602c.md)     
+            * **file** [**for\_each\_patch.hpp**](for__each__patch_8hpp.md)     
             * **file** [**multipatch\_math\_tools.hpp**](multipatch__math__tools_8hpp.md)     
     * **dir** [**paraconfpp**](dir_7700c957c7ac062c1c9c3e42e00e7e24.md)     
         * **file** [**paraconfpp.hpp**](paraconfpp_8hpp.md)     

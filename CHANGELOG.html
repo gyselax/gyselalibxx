@@ -798,6 +798,10 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><code>MultipatchDDerivFieldMem</code></li>
 <li>Add <code>IdxRangeDerivOnPatch</code> alias describing the index range on which a <code>DerivField</code> is defined on a patch.</li>
 <li>Add <code>IdxRangeDeriv1Grid2OnPatch</code>, <code>IdxRangeGrid1Deriv2OnPatch</code> and <code>IdxRangeDeriv12OnPatch</code> aliases describing the index ranges of the derivatives on a patch.</li>
+<li>Add <code>for_each_patch</code> to call a host function templated on the patch once for each patch.</li>
+<li>Add <code>IdxRuntimePatch</code> to describe an index on a patch which is only known at run time.</li>
+<li>Add <code>visit_patch</code> to call a function templated on the patch with the patch-specific index.</li>
+<li>Add <code>parallel_for_each_patch</code> to run a single kernel over the index ranges of all patches. The functor receives an <code>IdxRuntimePatch</code>.</li>
 </ul>
 <h3 id="fixed">Fixed</h3>
 <ul>

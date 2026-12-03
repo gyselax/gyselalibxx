@@ -119,6 +119,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **class** [**IdentityCoordinateChange**](classIdentityCoordinateChange.md) _A class describing an identity transformation._ 
 * **class** [**IdentityInterpolationBuilder**](classIdentityInterpolationBuilder.md) _A builder class for copying data._ 
 * **class** [**IdentityTensor**](classIdentityTensor.md) 
+* **class** [**IdxRuntimePatch**](classIdxRuntimePatch.md) 
 * **class** [**InterpolationBuilder2DCollection**](classInterpolationBuilder2DCollection.md) _A class to call all the builders of all the patches once._ 
 * **class** [**InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;**](classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db.md) _A class to call all the builders of all the patches once._ 
 * **class** [**InterpolationBuilderCollection**](classInterpolationBuilderCollection.md) _A class to call all the builders of all the patches once._ 
