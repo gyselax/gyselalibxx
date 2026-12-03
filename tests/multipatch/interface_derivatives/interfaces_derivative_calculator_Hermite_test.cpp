@@ -24,6 +24,7 @@
 #include "test_utils.hpp"
 #include "types.hpp"
 #include "view.hpp"
+#include "spline_interpolation.hpp"
 
 /*
     Test InterfacesDerivativeCalculator or InterfacesExactDerivativeCalculator on the following geometry:
