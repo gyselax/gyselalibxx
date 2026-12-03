@@ -66,6 +66,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `MultipatchDVectorConstField`
   - `MultipatchVectorFieldMem`
   - `MultipatchDVectorFieldMem`
+  - `MultipatchDerivField`
+  - `MultipatchDDerivField`
+  - `MultipatchDerivConstField`
+  - `MultipatchDDerivConstField`
+  - `MultipatchDerivFieldMem`
+  - `MultipatchDDerivFieldMem`
+- Add `IdxRangeDerivOnPatch` alias describing the index range on which a `DerivField` is defined on a patch.
+- Add `IdxRangeDeriv1Grid2OnPatch`, `IdxRangeGrid1Deriv2OnPatch` and `IdxRangeDeriv12OnPatch` aliases describing the index ranges of the derivatives on a patch.
 - Add `for_each_patch` to call a host function templated on the patch once for each patch.
 - Add `IdxRuntimePatch` to describe an index on a patch which is only known at run time.
 - Add `visit_patch` to call a function templated on the patch with the patch-specific index.
@@ -133,7 +141,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remove `MatrixBatchEll::norm`.
 - Remove `detail::combine_t` (prefer `ddc::combine_t`).
 - Remove `SingleInterfaceDerivativesCalculatorCollection`.
-- Remove the per-patch field and vector field aliases from `types.hpp`:
+- Remove the per-patch field, vector field and derivative field aliases from `types.hpp`:
   - `DFieldMemOnPatch`
   - `DFieldMem1OnPatch`
   - `DFieldMem2OnPatch`
@@ -159,6 +167,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `DVectorFieldMemOnPatch`
   - `DVectorFieldOnPatch`
   - `DVectorConstFieldOnPatch`
+  - `DerivFieldMemOnPatch`
+  - `DerivFieldMemOnPatch_host`
+  - `DerivConstFieldOnPatch`
+  - `DerivConstFieldOnPatch_host`
+  - `DerivFieldOnPatch_host`
+  - `ConstDeriv1_OnPatch_2D`
+  - `ConstDeriv2_OnPatch_2D`
+  - `ConstDeriv12_OnPatch_2D`
 
 ### Dependency requirements
 

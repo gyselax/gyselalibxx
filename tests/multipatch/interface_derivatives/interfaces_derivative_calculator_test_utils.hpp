@@ -63,9 +63,15 @@ void initialise_2D_function(
     });
 }
 
-template <class Xg, class Yg, class... Patches, class... CoordTransformType>
+template <
+        class Xg,
+        class Yg,
+        class... Patches,
+        class TypeSeqInternalTypes,
+        class... CoordTransformType>
 void initialise_all_functions(
-        MultipatchFieldOf<DerivFieldOnPatch_host, Patches...> const& functions_and_derivs,
+        detail::MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes> const&
+                functions_and_derivs,
         std::tuple<CoordTransformType...> coord_transforms)
 {
     static_assert(sizeof...(Patches) == sizeof...(CoordTransformType));
@@ -80,7 +86,7 @@ void initialise_all_functions(
 template <class Patch, class GridDeriv, class CoordTransformType, class SplineXYgEvaluator>
 void initialise_derivatives(
         Idx<GridDeriv> idx_deriv_pos,
-        DerivFieldOnPatch_host<Patch> function_and_derivs,
+        DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs,
         SplineXYgEvaluator const& evaluator_g,
         host_t<DConstField<IdxRange<
                 typename SplineXYgEvaluator::bsplines_type1,
@@ -205,9 +211,11 @@ template <
         class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
         class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2,
         class... Patches,
+        class TypeSeqInternalTypes,
         class... CoordTransformType>
 void initialise_all_cross_derivatives(
-        MultipatchFieldOf<DerivFieldOnPatch_host, Patches...>& functions_and_derivs,
+        detail::MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes>&
+                functions_and_derivs,
         SplineXYgEvaluator const& evaluator_g,
         host_t<DConstField<IdxRange<BSplinesXg, BSplinesYg>>> const& const_function_g_coef,
         std::tuple<CoordTransformType...> coord_transforms)
@@ -217,7 +225,7 @@ void initialise_all_cross_derivatives(
         using GridX = typename Patch::Grid1;
         using GridY = typename Patch::Grid2;
         Idx<ddc::Deriv<typename Patch::Dim1>, ddc::Deriv<typename Patch::Dim2>> idx_dx_dy(1, 1);
-        DerivFieldOnPatch_host<Patch> function_and_derivs
+        DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs
                 = functions_and_derivs.template get<Patch>();
         IdxRange<GridX, GridY> idx_range(get_idx_range(function_and_derivs));
         Idx<GridX> idx_xmin(idx_range.front());
@@ -256,7 +264,7 @@ template <
         class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
         class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2>
 void check_derivatives(
-        DerivFieldOnPatch_host<Patch> function_and_derivs,
+        DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs,
         SplineXYgEvaluator const& evaluator_g,
         host_t<DConstField<IdxRange<BSplinesXg, BSplinesYg>>> const& function_g_coef,
         CoordTransformType const& coord_transform,
@@ -330,9 +338,11 @@ template <
         class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
         class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2,
         class... Patches,
+        class TypeSeqInternalTypes,
         class... CoordTransformType>
 void check_all_x_derivatives(
-        MultipatchFieldOf<DerivFieldOnPatch_host, Patches...>& functions_and_derivs,
+        detail::MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes>&
+                functions_and_derivs,
         SplineXYgEvaluator const& evaluator_g,
         host_t<DConstField<IdxRange<BSplinesXg, BSplinesYg>>> const& function_g_coef,
         std::tuple<CoordTransformType...> coord_transforms,
@@ -360,9 +370,11 @@ template <
         class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
         class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2,
         class... Patches,
+        class TypeSeqInternalTypes,
         class... CoordTransformType>
 void check_all_y_derivatives(
-        MultipatchFieldOf<DerivFieldOnPatch_host, Patches...>& functions_and_derivs,
+        detail::MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes>&
+                functions_and_derivs,
         SplineXYgEvaluator const& evaluator_g,
         host_t<DConstField<IdxRange<BSplinesXg, BSplinesYg>>> const& function_g_coef,
         std::tuple<CoordTransformType...> coord_transforms,
@@ -397,7 +409,7 @@ template <
         class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
         class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2>
 void check_xy_derivatives(
-        DerivFieldOnPatch_host<Patch> function_and_derivs,
+        DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs,
         SplineXYgEvaluator const& evaluator_g,
         host_t<DConstField<IdxRange<BSplinesXg, BSplinesYg>>> const& function_g_coef,
         CoordTransformType const& coord_transform,
@@ -416,9 +428,11 @@ template <
         class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
         class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2,
         class... Patches,
+        class TypeSeqInternalTypes,
         class... CoordTransformType>
 void check_all_xy_derivatives(
-        MultipatchFieldOf<DerivFieldOnPatch_host, Patches...>& functions_and_derivs,
+        detail::MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes>&
+                functions_and_derivs,
         SplineXYgEvaluator const& evaluator_g,
         host_t<DConstField<IdxRange<BSplinesXg, BSplinesYg>>> const& function_g_coef,
         std::tuple<CoordTransformType...> coord_transforms,
@@ -426,7 +440,7 @@ void check_all_xy_derivatives(
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
     for_each_patch(PatchSeq(), [&]<class Patch>() {
-        DerivFieldOnPatch_host<Patch> function_and_derivs
+        DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs
                 = functions_and_derivs.template get<Patch>();
         using GridX = typename Patch::Grid1;
         using GridY = typename Patch::Grid2;
@@ -484,9 +498,11 @@ template <
         class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
         class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2,
         class... Patches,
+        class TypeSeqInternalTypes,
         class... CoordTransformType>
 void check_all_spline_representation_agreement(
-        MultipatchFieldOf<DerivFieldOnPatch_host, Patches...> functions_and_derivs,
+        detail::MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes>
+                functions_and_derivs,
         SplineXYgEvaluator const& evaluator_g,
         host_t<DConstField<IdxRange<BSplinesXg, BSplinesYg>>> const& function_g_coef,
         std::tuple<CoordTransformType...> coord_transforms,
@@ -503,7 +519,7 @@ void check_all_spline_representation_agreement(
         using Xg = typename BSplinesXg::continuous_dimension_type;
         using Yg = typename BSplinesYg::continuous_dimension_type;
 
-        DerivFieldOnPatch_host<Patch> function_and_derivs
+        DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs
                 = functions_and_derivs.template get<Patch>();
 
         using SplineBuilderClosureX = SplineBoundaryClosure::Hermite_Hermite;
