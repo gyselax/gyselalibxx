@@ -74,6 +74,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `MultipatchDDerivFieldMem`
 - Add `IdxRangeDerivOnPatch` alias describing the index range on which a `DerivField` is defined on a patch.
 - Add `IdxRangeDeriv1Grid2OnPatch`, `IdxRangeGrid1Deriv2OnPatch` and `IdxRangeDeriv12OnPatch` aliases describing the index ranges of the derivatives on a patch.
+- Add `for_each_patch` to call a host function templated on the patch once for each patch.
+- Add `IdxRuntimePatch` to describe an index on a patch which is only known at run time.
+- Add `visit_patch` to call a function templated on the patch with the patch-specific index.
+- Add `parallel_for_each_patch` to run a single kernel over the index ranges of all patches. The functor receives an `IdxRuntimePatch`.
 
 ### Fixed
 
