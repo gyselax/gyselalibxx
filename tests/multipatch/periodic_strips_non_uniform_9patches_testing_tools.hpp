@@ -93,41 +93,9 @@ using SplineInterpPointsYg = ddcHelper::NonUniformInterpolationPoints<
         ddc::SplineBuilderClosure::GREVILLE>;
 
 
-using MultipatchIdxRange = MultipatchType<
-        IdxRangeOnPatch,
-        Patch1,
-        Patch2,
-        Patch3,
-        Patch4,
-        Patch5,
-        Patch6,
-        Patch7,
-        Patch8,
-        Patch9>;
-
-using MultipatchIdxRangeBS = MultipatchType<
-        IdxRangeBSOnPatch,
-        Patch1,
-        Patch2,
-        Patch3,
-        Patch4,
-        Patch5,
-        Patch6,
-        Patch7,
-        Patch8,
-        Patch9>;
-
-using MultipatchIdxRangeDeriv = MultipatchType<
-        IdxRangeDerivOnPatch,
-        Patch1,
-        Patch2,
-        Patch3,
-        Patch4,
-        Patch5,
-        Patch6,
-        Patch7,
-        Patch8,
-        Patch9>;
+using MultipatchIdxRange = MultipatchTypeFromSeq<IdxRangeOnPatch, PatchOrdering>;
+using MultipatchIdxRangeBS = MultipatchTypeFromSeq<IdxRangeBSOnPatch, PatchOrdering>;
+using MultipatchIdxRangeDeriv = MultipatchTypeFromSeq<IdxRangeDerivOnPatch, PatchOrdering>;
 
 using MPDerivFieldMem = MultipatchDDerivFieldMem<MultipatchIdxRangeDeriv, 1, Kokkos::HostSpace>;
 using MPDerivField = MultipatchDDerivField<MultipatchIdxRangeDeriv, Kokkos::HostSpace>;
@@ -139,12 +107,8 @@ using GlobalSplineInterpolator = SplineInterpolator<
         IdxRange<GridXg, GridYg>,
         ExtrapolationRule::Periodic,
         ExtrapolationRule::Constant_Constant,
-        SplineBoundaryClosures<
-                ddc::SplineBuilderClosure::PERIODIC,
-                ddc::SplineBuilderClosure::PERIODIC>,
-        SplineBoundaryClosures<
-                ddc::SplineBuilderClosure::GREVILLE,
-                ddc::SplineBuilderClosure::GREVILLE>>;
+        SplineBoundaryClosure::Periodic,
+        SplineBoundaryClosure::Greville_Greville>;
 
 using GlobalSplineBuilder = typename GlobalSplineInterpolator::BuilderType;
 using GlobalSplineEvaluator = typename GlobalSplineInterpolator::EvaluatorType;
