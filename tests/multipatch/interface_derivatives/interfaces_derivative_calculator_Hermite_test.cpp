@@ -124,20 +124,23 @@ using SplineInterpPointsYg = ddcHelper::NonUniformInterpolationPoints<
         ddc::SplineBuilderClosure::HERMITE>;
 
 // Operators on the equivalent global spline.
-using SplineRThetagBuilder = ddc::SplineBuilder2D<
+using GlobalSplineInterpolator = SplineInterpolator<
         HostExecSpace,
-        typename HostExecSpace::memory_space,
-        BSplinesXg,
-        BSplinesYg,
-        GridXg,
-        GridYg,
-        ddc::SplineBuilderClosure::HERMITE,
-        ddc::SplineBuilderClosure::HERMITE,
-        ddc::SplineBuilderClosure::HERMITE,
-        ddc::SplineBuilderClosure::HERMITE,
-        ddc::SplineSolver::LAPACK>;
+        IdxRange<BSplinesXg, BSplinesYg>,
+        IdxRange<GridXg, GridYg>,
+        ExtrapolationRule::Constant_Constant,
+        ExtrapolationRule::Constant_Constant,
+        SplineBoundaryClosures<
+                ddc::SplineBuilderClosure::HERMITE,
+                ddc::SplineBuilderClosure::HERMITE>,
+        SplineBoundaryClosures<
+                ddc::SplineBuilderClosure::HERMITE,
+                ddc::SplineBuilderClosure::HERMITE>>;
 
-using SplineRThetagBuilderDerivField = SplineBuilderDerivField2D<
+using GlobalSplineBuilder = typename GlobalSplineInterpolator::BuilderType;
+using GlobalSplineEvaluator = typename GlobalSplineInterpolator::EvaluatorType;
+
+using GlobalSplineBuilderApplier = SplineBuilderDerivField2D<
         HostExecSpace,
         BSplinesXg,
         BSplinesYg,
@@ -147,17 +150,6 @@ using SplineRThetagBuilderDerivField = SplineBuilderDerivField2D<
         ddc::SplineBuilderClosure::HERMITE,
         ddc::SplineBuilderClosure::HERMITE,
         ddc::SplineBuilderClosure::HERMITE>;
-
-using SplineRThetagEvaluator = ddc::SplineEvaluatorND<
-        HostExecSpace,
-        typename HostExecSpace::memory_space,
-        ddc::TypeSeq<BSplinesXg, BSplinesYg>,
-        ddc::TypeSeq<GridXg, GridYg>,
-        ddc::TypeSeq<
-                ddc::ConstantExtrapolationRule<Xg>,
-                ddc::ConstantExtrapolationRule<Xg>,
-                ddc::ConstantExtrapolationRule<Yg>,
-                ddc::ConstantExtrapolationRule<Yg>>>;
 
 // INTERFACES ------------------------------------------------------------------------------------
 using NorthInterface1 = Interface<OutsideEdge, NorthEdge<1>, true>;
@@ -696,8 +688,8 @@ TYPED_TEST(InterfacesDerivativeCalculatorHermiteFixture, CheckForHermiteBc)
 
     // --- the local derivatives from an equivalent global spline.
     // ------- build global spline representation
-    SplineRThetagBuilder builder_g(this->idx_range_xy_g);
-    SplineRThetagBuilderDerivField apply_builder_g(builder_g);
+    GlobalSplineBuilder builder_g(this->idx_range_xy_g);
+    GlobalSplineBuilderApplier apply_builder_g(builder_g);
 
     host_t<DFieldMem<IdxRange<BSplinesXg, BSplinesYg>>> function_g_coef_alloc(
             builder_g.batched_spline_domain(this->idx_range_xy_g));
@@ -714,7 +706,7 @@ TYPED_TEST(InterfacesDerivativeCalculatorHermiteFixture, CheckForHermiteBc)
     ddc::ConstantExtrapolationRule<Yg> bc_ymax_g(this->yg_max);
     ddc::ConstantExtrapolationRule<Xg> bc_xmin_g(this->xg_min);
     ddc::ConstantExtrapolationRule<Xg> bc_xmax_g(this->xg_max);
-    SplineRThetagEvaluator evaluator_g(bc_xmin_g, bc_xmax_g, bc_ymin_g, bc_ymax_g);
+    GlobalSplineEvaluator evaluator_g(bc_xmin_g, bc_xmax_g, bc_ymin_g, bc_ymax_g);
 
     // ------ initialise the boundary first derivatives from the global spline
     // Left X bound ---
