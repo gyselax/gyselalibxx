@@ -25,6 +25,8 @@ class IdxRuntimePatch;
  * E.g. `IdxRuntimePatch<MultipatchType<IdxRangeOnPatch, Patch1, Patch2>>` is the index type
  * for loops over a `MultipatchType<IdxRangeOnPatch, Patch1, Patch2>`.
  *
+ * This class is designed to be used with parallel_for_each_patch.
+ *
  * @tparam MultipatchIdxRange The type of the MultipatchType containing the index range on
  *          each patch.
  */
@@ -47,16 +49,21 @@ private:
     multipatch_idx_range_type m_idx_ranges;
     /// The rank of the patch on which the index is found (in the order of Patches).
     std::size_t m_patch_rank;
-    /// The position of the index in the index range of that patch.
+    /// The position of the ND index in the ND index range of that patch. (0 <= linear_idx < idx_range.size())
     std::size_t m_linear_idx_on_patch;
 
 public:
     /**
      * @brief Build the index.
+     *
+     * This class is designed to be used with parallel_for_each_patch. The function wraps a Kokkos loop
+     * which provides a linear index. To avoid bad initialisation this class should not usually be
+     * initialised directly.
+     *
      * @param idx_ranges The index range on each patch.
      * @param linear_idx The position of the index in the concatenation of the index ranges,
      *          where the patches are ordered as in Patches and each index range is traversed
-     *          in layout_right order.
+     *          in layout_right order. (0 <= linear_idx < (idx_range_1.size() + idx_range_2.size() + ...))
      */
     KOKKOS_FUNCTION IdxRuntimePatch(
             multipatch_idx_range_type const& idx_ranges,
