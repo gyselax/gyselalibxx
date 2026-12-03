@@ -69,6 +69,14 @@ struct PatchConnection<Patch, ddc::TypeSeq<InterfaceType1, RemainingInterfaceTyp
 template <ddc::concepts::type_seq TypeSeq>
 struct StripOutsideEdges;
 
+/// Specialisation of StripOutsideEdges for an empty list of edges.
+template <>
+struct StripOutsideEdges<ddc::TypeSeq<>>
+{
+    /// The type found by the class.
+    using type = ddc::TypeSeq<>;
+};
+
 /// Specialisation of StripOutsideEdges for the case with one edge in the list.
 template <concepts::Edge EdgeType>
 struct StripOutsideEdges<ddc::TypeSeq<EdgeType>>
