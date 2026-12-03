@@ -21,10 +21,10 @@
 #include "multipatch_field_mem.hpp"
 #include "non_uniform_interpolation_points.hpp"
 #include "orthogonal_coord_transforms.hpp"
+#include "spline_interpolation.hpp"
 #include "test_utils.hpp"
 #include "types.hpp"
 #include "view.hpp"
-#include "spline_interpolation.hpp"
 
 /*
     Test InterfacesDerivativeCalculator or InterfacesExactDerivativeCalculator on the following geometry:
