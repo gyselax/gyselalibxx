@@ -35,7 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add new helper functions `find_point_missing_from_superset` and `points_are_subset`.
 - Add `TensorProductBSplinePoissonAssembler` to assemble a (batched) Poisson-like stiffness matrix on a tensor product B-spline basis.
 - Add an `InterpolationBuilder2DCollection::operator()` which takes a `DerivField`.
-- Add `InterpolationBuilderCollection::batched_basis_idx_ranges()` and `InterpolationBuilder2DCollection::batched_basis_idx_ranges()`.
+- Add `InterpolationBuilderCollection::batched_basis_idx_range()` and `InterpolationBuilder2DCollection::batched_basis_idx_range()`.
 - `InterpolationEvaluator2DCollection` works with `DerivField`.
 - Add `InterfacesDerivativeCalculator` to compute all the coupled interface derivatives along a direction with the approximation formula.
 - Add `DerivativeCalculatorCommon` to avoid code duplication in operators in `src/multipatch/interface_derivatives`.
