@@ -411,7 +411,7 @@ TEST_F(InterpolationBuilderCollectionTest, TwoPatches2DNonSplineBuilder)
 
     MultipatchIdxRange12 idx_ranges(idx_range_xy1, idx_range_xy2);
     MultipatchDFieldMem<MultipatchIdxRangeIdentityCoeff12> function_coef_alloc(
-            builder.batched_basis_idx_ranges(idx_ranges));
+            builder.batched_basis_idx_range(idx_ranges));
     MultipatchDField<MultipatchIdxRangeIdentityCoeff12> function_coef(function_coef_alloc);
 
 
