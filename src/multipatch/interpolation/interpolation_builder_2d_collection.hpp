@@ -480,7 +480,8 @@ private:
  * @brief Specialisation of InterpolationBuilderTraits for InterpolationBuilder2DCollection.
  *
  * The index ranges are MultipatchType objects containing an index range on each patch and
- * the field types are MultipatchField objects containing a field on each patch. This allows
+ * the field types (InterpolationField, CoeffField and DerivInterpolationField) are
+ * MultipatchField objects containing a field on each patch. This allows
  * InterpolationBuilder2DCollection to be used as a concepts::InterpolationBuilder.
  *
  * @tparam Patches The patches.
@@ -496,30 +497,6 @@ private:
     using memory_space = typename Builder::memory_space;
 
 public:
-    /// @brief A MultipatchField of modifiable fields of ElementType defined on MultipatchIdxRange.
-    template <class ElementType, class MultipatchIdxRange>
-    using field_type = MultipatchField<ElementType, MultipatchIdxRange, memory_space>;
-
-    /// @brief A MultipatchField of constant fields of ElementType defined on MultipatchIdxRange.
-    template <class ElementType, class MultipatchIdxRange>
-    using const_field_type = MultipatchConstField<ElementType, MultipatchIdxRange, memory_space>;
-
-    /// @brief A MultipatchField of modifiable vector fields of ElementType defined on MultipatchIdxRange.
-    template <class ElementType, class MultipatchIdxRange, class VectorIndexSetType>
-    using vector_field_type = MultipatchVectorField<
-            ElementType,
-            MultipatchIdxRange,
-            VectorIndexSetType,
-            memory_space>;
-
-    /// @brief A MultipatchField of constant vector fields of ElementType defined on MultipatchIdxRange.
-    template <class ElementType, class MultipatchIdxRange, class VectorIndexSetType>
-    using const_vector_field_type = MultipatchVectorConstField<
-            ElementType,
-            MultipatchIdxRange,
-            VectorIndexSetType,
-            memory_space>;
-
     /// @brief The data type that the data is saved on.
     using data_type = typename Builder::data_type;
 
@@ -544,4 +521,23 @@ public:
     template <class MultipatchIdxRangeBatched>
     using batched_derivs_idx_range_type =
             typename Builder::template batched_derivs_idx_range_type<MultipatchIdxRangeBatched>;
+
+    /// @brief The MultipatchField type containing the values to be interpolated on each patch.
+    template <class MultipatchIdxRangeType>
+    using InterpolationField
+            = MultipatchConstField<data_type, MultipatchIdxRangeType, memory_space>;
+
+    /// @brief The MultipatchField type where the interpolation coefficients of each patch are saved.
+    template <class MultipatchIdxRangeType>
+    using CoeffField = MultipatchField<
+            data_type,
+            batched_basis_idx_range_type<MultipatchIdxRangeType>,
+            memory_space>;
+
+    /// @brief The MultipatchField type containing the derivatives at the boundaries of each patch.
+    template <class MultipatchIdxRangeType>
+    using DerivInterpolationField = MultipatchConstField<
+            data_type,
+            batched_derivs_idx_range_type<MultipatchIdxRangeType>,
+            memory_space>;
 };

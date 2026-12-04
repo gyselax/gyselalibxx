@@ -5,7 +5,6 @@
 #include <utility>
 
 #include "ddc_aliases.hpp"
-#include "interpolation_field_types.hpp"
 
 namespace detail {
 
@@ -52,21 +51,24 @@ struct ToDerivIdx<Idx<Grids...>>
  *   Type calculators
  *   - batched_evaluation_idx_range_type
  *   - batched_coeff_idx_range_type
- *   - field_type<ElementType, IdxRangeType>
- *   - const_field_type<ElementType, IdxRangeType>
- *   - vector_field_type<ElementType, IdxRangeType, VectorIndexSetType>
- *   - const_vector_field_type<ElementType, IdxRangeType, VectorIndexSetType>
+ *   - EvaluationField<IdxRangeType>
+ *   - CoeffField<IdxRangeType>
+ *   - CoordEvaluationField<IdxRangeType>
  *
- * The field type calculators give the type of the objects which store the data passed
- * to the evaluator (e.g. Field for an evaluator on a single index range, MultipatchField
- * for an evaluator acting on several patches).
+ * The field type calculators give the types of the fields passed to the evaluator
+ * (e.g. Field for an evaluator on a single index range, MultipatchField for an evaluator
+ * acting on several patches). Their template parameter IdxRangeType is the (possibly
+ * batched) index range on which the evaluation is carried out.
  *
  * @tparam Evaluator The interpolation evaluator type.
  */
 template <class Evaluator>
 struct InterpolationEvaluatorTraits
-    : detail::InterpolationFieldTypes<typename Evaluator::memory_space>
 {
+private:
+    using memory_space = typename Evaluator::memory_space;
+
+public:
     /// @brief The data type that the data is saved on.
     using data_type = typename Evaluator::data_type;
 
@@ -104,6 +106,19 @@ struct InterpolationEvaluatorTraits
     template <class D>
     using batched_coeff_idx_range_type =
             typename Evaluator::template batched_coeff_idx_range_type<D>;
+
+    /// @brief The type of the field where the evaluated values are saved.
+    template <class IdxRangeType>
+    using EvaluationField = Field<data_type, IdxRangeType, memory_space>;
+
+    /// @brief The type of the field containing the interpolation coefficients.
+    template <class IdxRangeType>
+    using CoeffField
+            = ConstField<data_type, batched_coeff_idx_range_type<IdxRangeType>, memory_space>;
+
+    /// @brief The type of the field containing the coordinates where the interpolation is evaluated.
+    template <class IdxRangeType>
+    using CoordEvaluationField = ConstField<coord_type, IdxRangeType, memory_space>;
 };
 
 /**
@@ -129,7 +144,7 @@ struct InterpolationEvaluatorTraits<ddc::SplineEvaluatorND<
         MemorySpace,
         ddc::TypeSeq<BSplines...>,
         ddc::TypeSeq<EvaluationDDim...>,
-        ddc::TypeSeq<ExtrapolationRule...>>> : detail::InterpolationFieldTypes<MemorySpace>
+        ddc::TypeSeq<ExtrapolationRule...>>>
 {
 private:
     using Evaluator = ddc::SplineEvaluatorND<
@@ -184,6 +199,19 @@ public:
     template <class BatchedInterpolationIdxRange>
     using batched_coeff_idx_range_type =
             typename Evaluator::template batched_spline_domain_type<BatchedInterpolationIdxRange>;
+
+    /// @brief The type of the field where the evaluated values are saved.
+    template <class IdxRangeType>
+    using EvaluationField = Field<data_type, IdxRangeType, MemorySpace>;
+
+    /// @brief The type of the field containing the spline coefficients.
+    template <class IdxRangeType>
+    using CoeffField
+            = ConstField<data_type, batched_coeff_idx_range_type<IdxRangeType>, MemorySpace>;
+
+    /// @brief The type of the field containing the coordinates where the splines are evaluated.
+    template <class IdxRangeType>
+    using CoordEvaluationField = ConstField<coord_type, IdxRangeType, MemorySpace>;
 };
 
 
@@ -203,7 +231,8 @@ namespace concepts {
  *
  * The template alias and method requirements are verified using evaluation_idx_range_type
  * as a representative domain. The types of the fields passed to the evaluator are given by
- * the field type calculators of the traits (field_type and const_field_type).
+ * the field type calculators of the traits (EvaluationField, CoeffField and
+ * CoordEvaluationField).
  */
 template <class Evaluator>
 concept InterpolationEvaluator = requires
@@ -225,16 +254,11 @@ concept InterpolationEvaluator = requires
 }
 &&requires(
         Evaluator const& e,
-        typename InterpolationEvaluatorTraits<Evaluator>::template field_type<
-                typename InterpolationEvaluatorTraits<Evaluator>::data_type,
+        typename InterpolationEvaluatorTraits<Evaluator>::template EvaluationField<
                 typename InterpolationEvaluatorTraits<Evaluator>::evaluation_idx_range_type> eval,
-        typename InterpolationEvaluatorTraits<Evaluator>::template const_field_type<
-                typename InterpolationEvaluatorTraits<Evaluator>::data_type,
-                typename InterpolationEvaluatorTraits<Evaluator>::
-                        template batched_coeff_idx_range_type<typename InterpolationEvaluatorTraits<
-                                Evaluator>::evaluation_idx_range_type>> coeffs,
-        typename InterpolationEvaluatorTraits<Evaluator>::template const_field_type<
-                typename InterpolationEvaluatorTraits<Evaluator>::coord_type,
+        typename InterpolationEvaluatorTraits<Evaluator>::template CoeffField<
+                typename InterpolationEvaluatorTraits<Evaluator>::evaluation_idx_range_type> coeffs,
+        typename InterpolationEvaluatorTraits<Evaluator>::template CoordEvaluationField<
                 typename InterpolationEvaluatorTraits<Evaluator>::evaluation_idx_range_type> coords,
         typename InterpolationEvaluatorTraits<Evaluator>::deriv_idx_type deriv_order)
 {
@@ -245,11 +269,8 @@ concept InterpolationEvaluator = requires
 }
 &&requires(
         Evaluator const& e,
-        typename InterpolationEvaluatorTraits<Evaluator>::template const_field_type<
-                typename InterpolationEvaluatorTraits<Evaluator>::data_type,
-                typename InterpolationEvaluatorTraits<Evaluator>::
-                        template batched_coeff_idx_range_type<typename InterpolationEvaluatorTraits<
-                                Evaluator>::evaluation_idx_range_type>> coeffs,
+        typename InterpolationEvaluatorTraits<Evaluator>::template CoeffField<
+                typename InterpolationEvaluatorTraits<Evaluator>::evaluation_idx_range_type> coeffs,
         typename InterpolationEvaluatorTraits<Evaluator>::coord_type coord,
         typename InterpolationEvaluatorTraits<Evaluator>::deriv_idx_type deriv_order)
 {
