@@ -77,24 +77,16 @@ struct StripOutsideEdges<ddc::TypeSeq<>>
     using type = ddc::TypeSeq<>;
 };
 
-/// Specialisation of StripOutsideEdges for the case with one edge in the list.
-template <concepts::Edge EdgeType>
-struct StripOutsideEdges<ddc::TypeSeq<EdgeType>>
-{
-    /// The type found by the class.
-    using type = std::conditional_t<
-            std::is_same_v<EdgeType, OutsideEdge>,
-            ddc::TypeSeq<>,
-            ddc::TypeSeq<EdgeType>>;
-};
-
 /// Specialisation of StripOutsideEdges to iterate recursively over the edge type sequence.
 template <concepts::Edge EdgeType1, class... RemainingEdgeTypes>
 struct StripOutsideEdges<ddc::TypeSeq<EdgeType1, RemainingEdgeTypes...>>
 {
     /// The type found by the class.
     using type = ddc::type_seq_merge_t<
-            typename StripOutsideEdges<ddc::TypeSeq<EdgeType1>>::type,
+            std::conditional_t<
+                    std::is_same_v<EdgeType1, OutsideEdge>,
+                    ddc::TypeSeq<>,
+                    ddc::TypeSeq<EdgeType1>>,
             typename StripOutsideEdges<ddc::TypeSeq<RemainingEdgeTypes...>>::type>;
 };
 
