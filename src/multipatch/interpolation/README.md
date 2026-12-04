@@ -48,7 +48,7 @@ using MultipatchIdxRange = MultipatchType<IdxRangeOnPatch, Patch1, Patch2>;
 using MultipatchIdxRangeCoeffs = BuilderCollectionType::batched_basis_idx_range_type<MultipatchIdxRange>;
 
 MultipatchIdxRange idx_ranges(idx_range_1, idx_range_2);
-MultipatchDFieldMem<MultipatchIdxRangeCoeffs> coeffs_alloc(builder.batched_basis_idx_range(idx_ranges));
+MultipatchDFieldMem<MultipatchIdxRangeCoeffs> coeffs_alloc(batched_basis_idx_range(builder, idx_ranges));
 MultipatchDField<MultipatchIdxRangeCoeffs> coeffs(coeffs_alloc);
 ```
 

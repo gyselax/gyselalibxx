@@ -88,6 +88,7 @@ using IdentityBuilderCollectionX = InterpolationBuilderCollection<
 // Multipatch index ranges
 using MultipatchIdxRange1 = MultipatchType<IdxRange1OnPatch, Patch1, Patch2>;
 using MultipatchIdxRange12 = MultipatchType<IdxRangeOnPatch, Patch1, Patch2>;
+using MultipatchIdxRangeBS12 = MultipatchType<IdxRangeBSOnPatch, Patch1, Patch2>;
 
 using MultipatchIdxRangeSplineCoeff1
         = SplineBuilderCollectionX::batched_basis_idx_range_type<MultipatchIdxRange1>;
@@ -411,7 +412,7 @@ TEST_F(InterpolationBuilderCollectionTest, TwoPatches2DNonSplineBuilder)
 
     MultipatchIdxRange12 idx_ranges(idx_range_xy1, idx_range_xy2);
     MultipatchDFieldMem<MultipatchIdxRangeIdentityCoeff12> function_coef_alloc(
-            builder.batched_basis_idx_range(idx_ranges));
+            batched_basis_idx_range(builder, idx_ranges));
     MultipatchDField<MultipatchIdxRangeIdentityCoeff12> function_coef(function_coef_alloc);
 
 
