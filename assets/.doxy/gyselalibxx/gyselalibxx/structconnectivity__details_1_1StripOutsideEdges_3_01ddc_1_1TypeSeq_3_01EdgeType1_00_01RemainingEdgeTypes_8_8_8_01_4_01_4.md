@@ -34,7 +34,7 @@ _Specialisation of_ [_**StripOutsideEdges**_](structconnectivity__details_1_1Str
 
 | Type | Name |
 | ---: | :--- |
-| typedef ddc::type\_seq\_merge\_t&lt; typename [**StripOutsideEdges**](structconnectivity__details_1_1StripOutsideEdges.md)&lt; ddc::TypeSeq&lt; EdgeType1 &gt; &gt;::type, typename [**StripOutsideEdges**](structconnectivity__details_1_1StripOutsideEdges.md)&lt; ddc::TypeSeq&lt; RemainingEdgeTypes... &gt; &gt;::type &gt; | [**type**](#typedef-type)  <br>_The type found by the class._  |
+| typedef ddc::type\_seq\_merge\_t&lt; std::conditional\_t&lt; std::is\_same\_v&lt; EdgeType1, [**OutsideEdge**](structOutsideEdge.md) &gt;, ddc::TypeSeq&lt;&gt;, ddc::TypeSeq&lt; EdgeType1 &gt; &gt;, typename [**StripOutsideEdges**](structconnectivity__details_1_1StripOutsideEdges.md)&lt; ddc::TypeSeq&lt; RemainingEdgeTypes... &gt; &gt;::type &gt; | [**type**](#typedef-type)  <br>_The type found by the class._  |
 
 
 
@@ -93,7 +93,10 @@ _Specialisation of_ [_**StripOutsideEdges**_](structconnectivity__details_1_1Str
 _The type found by the class._ 
 ```C++
 using connectivity_details::StripOutsideEdges< ddc::TypeSeq< EdgeType1, RemainingEdgeTypes... > >::type =  ddc::type_seq_merge_t<
-            typename StripOutsideEdges<ddc::TypeSeq<EdgeType1>>::type,
+            std::conditional_t<
+                    std::is_same_v<EdgeType1, OutsideEdge>,
+                    ddc::TypeSeq<>,
+                    ddc::TypeSeq<EdgeType1>>,
             typename StripOutsideEdges<ddc::TypeSeq<RemainingEdgeTypes...>>::type>;
 ```
 

@@ -3586,11 +3586,11 @@
   </compound>
   <compound refid="structconnectivity__details_1_1StripOutsideEdges" kind="struct"><name>connectivity_details::StripOutsideEdges</name>
   </compound>
-  <compound refid="structconnectivity__details_1_1StripOutsideEdges_3_01ddc_1_1TypeSeq_3_01EdgeType_01_4_01_4" kind="struct"><name>connectivity_details::StripOutsideEdges&lt; ddc::TypeSeq&lt; EdgeType &gt; &gt;</name>
-    <member refid="structconnectivity__details_1_1StripOutsideEdges_3_01ddc_1_1TypeSeq_3_01EdgeType_01_4_01_4_1aa12aa6e7bd7ec65bac51f4faa981db52" kind="typedef"><name>type</name></member>
-  </compound>
   <compound refid="structconnectivity__details_1_1StripOutsideEdges_3_01ddc_1_1TypeSeq_3_01EdgeType1_00_01RemainingEdgeTypes_8_8_8_01_4_01_4" kind="struct"><name>connectivity_details::StripOutsideEdges&lt; ddc::TypeSeq&lt; EdgeType1, RemainingEdgeTypes... &gt; &gt;</name>
-    <member refid="structconnectivity__details_1_1StripOutsideEdges_3_01ddc_1_1TypeSeq_3_01EdgeType1_00_01RemainingEdgeTypes_8_8_8_01_4_01_4_1acdee2dabdf68ec7418230c81365b75e8" kind="typedef"><name>type</name></member>
+    <member refid="structconnectivity__details_1_1StripOutsideEdges_3_01ddc_1_1TypeSeq_3_01EdgeType1_00_01RemainingEdgeTypes_8_8_8_01_4_01_4_1afbf59f019ac44e481ec208dd5ebccfe0" kind="typedef"><name>type</name></member>
+  </compound>
+  <compound refid="structconnectivity__details_1_1StripOutsideEdges_3_01ddc_1_1TypeSeq_3_4_01_4" kind="struct"><name>connectivity_details::StripOutsideEdges&lt; ddc::TypeSeq&lt;&gt; &gt;</name>
+    <member refid="structconnectivity__details_1_1StripOutsideEdges_3_01ddc_1_1TypeSeq_3_4_01_4_1ad0c7c88ec361363b282ead1d94efe100" kind="typedef"><name>type</name></member>
   </compound>
   <compound refid="structconnectivity__details_1_1SwapExtremity" kind="struct"><name>connectivity_details::SwapExtremity</name>
   </compound>

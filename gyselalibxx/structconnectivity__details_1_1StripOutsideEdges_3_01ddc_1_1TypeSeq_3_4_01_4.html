@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>Struct connectivity_details::StripOutsideEdges&lt; ddc::TypeSeq&lt; EdgeType &gt; &gt; - GyselalibX</title>
+    <title>Struct connectivity_details::StripOutsideEdges&lt; ddc::TypeSeq&lt;&gt; &gt; - GyselalibX</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -13,8 +13,8 @@
     
       <script>
         // Current page data
-        var mkdocs_page_name = "Struct connectivity_details::StripOutsideEdges\u0026lt; ddc::TypeSeq\u0026lt; EdgeType \u0026gt; \u0026gt;";
-        var mkdocs_page_input_path = "gyselalibxx/structconnectivity__details_1_1StripOutsideEdges_3_01ddc_1_1TypeSeq_3_01EdgeType_01_4_01_4.md";
+        var mkdocs_page_name = "Struct connectivity_details::StripOutsideEdges\u0026lt; ddc::TypeSeq\u0026lt;\u0026gt; \u0026gt;";
+        var mkdocs_page_input_path = "gyselalibxx/structconnectivity__details_1_1StripOutsideEdges_3_01ddc_1_1TypeSeq_3_4_01_4.md";
         var mkdocs_page_url = null;
       </script>
     
@@ -571,9 +571,9 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="../index.html" class="icon icon-home" aria-label="Docs"></a></li>
-      <li class="breadcrumb-item active">Struct connectivity_details::StripOutsideEdges&lt; ddc::TypeSeq&lt; EdgeType &gt; &gt;</li>
+      <li class="breadcrumb-item active">Struct connectivity_details::StripOutsideEdges&lt; ddc::TypeSeq&lt;&gt; &gt;</li>
     <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/gyselax/gyselalibxx/edit/main/gyselalibxx/structconnectivity__details_1_1StripOutsideEdges_3_01ddc_1_1TypeSeq_3_01EdgeType_01_4_01_4.md" class="icon icon-github"> Edit on GitHub</a>
+          <a href="https://github.com/gyselax/gyselalibxx/edit/main/gyselalibxx/structconnectivity__details_1_1StripOutsideEdges_3_01ddc_1_1TypeSeq_3_4_01_4.md" class="icon icon-github"> Edit on GitHub</a>
     </li>
   </ul>
   <hr/>
@@ -581,10 +581,10 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <div><h1 id="struct-connectivity_detailsstripoutsideedges-ddctypeseq-edgetype">Struct connectivity_details::StripOutsideEdges&lt; ddc::TypeSeq&lt; EdgeType &gt; &gt;</h1>
-<p><strong>template &lt;concepts::Edge EdgeType&gt;</strong></p>
-<p><a href="annotated.html"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="namespaceconnectivity__details.html"><strong>connectivity_details</strong></a> <strong>&gt;</strong> <a href="structconnectivity__details_1_1StripOutsideEdges_3_01ddc_1_1TypeSeq_3_01EdgeType_01_4_01_4.html"><strong>StripOutsideEdges&lt; ddc::TypeSeq&lt; EdgeType &gt; &gt;</strong></a></p>
-<p><em>Specialisation of</em> <a href="structconnectivity__details_1_1StripOutsideEdges.html"><em><strong>StripOutsideEdges</strong></em></a> <em>for the case with one edge in the list.</em></p>
+                <div><h1 id="struct-connectivity_detailsstripoutsideedges-ddctypeseq">Struct connectivity_details::StripOutsideEdges&lt; ddc::TypeSeq&lt;&gt; &gt;</h1>
+<p><strong>template &lt;&gt;</strong></p>
+<p><a href="annotated.html"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="namespaceconnectivity__details.html"><strong>connectivity_details</strong></a> <strong>&gt;</strong> <a href="structconnectivity__details_1_1StripOutsideEdges_3_01ddc_1_1TypeSeq_3_4_01_4.html"><strong>StripOutsideEdges&lt; ddc::TypeSeq&lt;&gt; &gt;</strong></a></p>
+<p><em>Specialisation of</em> <a href="structconnectivity__details_1_1StripOutsideEdges.html"><em><strong>StripOutsideEdges</strong></em></a> <em>for an empty list of edges.</em></p>
 <ul>
 <li><code>#include &lt;connectivity_details.hpp&gt;</code></li>
 </ul>
@@ -598,7 +598,7 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">typedef std::conditional_t&lt; std::is_same_v&lt; EdgeType, <a href="structOutsideEdge.html"><strong>OutsideEdge</strong></a> &gt;, ddc::TypeSeq&lt;&gt;, ddc::TypeSeq&lt; EdgeType &gt; &gt;</td>
+<td style="text-align: right;">typedef ddc::TypeSeq&lt;&gt;</td>
 <td style="text-align: left;"><a href="#typedef-type"><strong>type</strong></a>  <br><em>The type found by the class.</em></td>
 </tr>
 </tbody>
@@ -606,10 +606,7 @@
 <h2 id="public-types-documentation">Public Types Documentation</h2>
 <h3 id="typedef-type">typedef type</h3>
 <p><em>The type found by the class.</em> </p>
-<pre><code class="language-C++">using connectivity_details::StripOutsideEdges&lt; ddc::TypeSeq&lt; EdgeType &gt; &gt;::type =  std::conditional_t&lt;
-            std::is_same_v&lt;EdgeType, OutsideEdge&gt;,
-            ddc::TypeSeq&lt;&gt;,
-            ddc::TypeSeq&lt;EdgeType&gt;&gt;;
+<pre><code class="language-C++">using connectivity_details::StripOutsideEdges&lt; ddc::TypeSeq&lt;&gt; &gt;::type =  ddc::TypeSeq&lt;&gt;;
 </code></pre>
 <hr>
 

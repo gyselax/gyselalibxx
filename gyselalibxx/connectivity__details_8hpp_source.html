@@ -634,20 +634,20 @@ struct PatchConnection&lt;Patch, ddc::TypeSeq&lt;InterfaceType1, RemainingInterf
 template &lt;ddc::concepts::type_seq TypeSeq&gt;
 struct StripOutsideEdges;
 
-template &lt;concepts::Edge EdgeType&gt;
-struct StripOutsideEdges&lt;ddc::TypeSeq&lt;EdgeType&gt;&gt;
+template &lt;&gt;
+struct StripOutsideEdges&lt;ddc::TypeSeq&lt;&gt;&gt;
 {
-    using type = std::conditional_t&lt;
-            std::is_same_v&lt;EdgeType, OutsideEdge&gt;,
-            ddc::TypeSeq&lt;&gt;,
-            ddc::TypeSeq&lt;EdgeType&gt;&gt;;
+    using type = ddc::TypeSeq&lt;&gt;;
 };
 
 template &lt;concepts::Edge EdgeType1, class... RemainingEdgeTypes&gt;
 struct StripOutsideEdges&lt;ddc::TypeSeq&lt;EdgeType1, RemainingEdgeTypes...&gt;&gt;
 {
     using type = ddc::type_seq_merge_t&lt;
-            typename StripOutsideEdges&lt;ddc::TypeSeq&lt;EdgeType1&gt;&gt;::type,
+            std::conditional_t&lt;
+                    std::is_same_v&lt;EdgeType1, OutsideEdge&gt;,
+                    ddc::TypeSeq&lt;&gt;,
+                    ddc::TypeSeq&lt;EdgeType1&gt;&gt;,
             typename StripOutsideEdges&lt;ddc::TypeSeq&lt;RemainingEdgeTypes...&gt;&gt;::type&gt;;
 };
 

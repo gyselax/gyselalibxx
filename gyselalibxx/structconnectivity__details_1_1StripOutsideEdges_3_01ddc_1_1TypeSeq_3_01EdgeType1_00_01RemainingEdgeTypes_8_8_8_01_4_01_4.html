@@ -598,7 +598,7 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">typedef ddc::type_seq_merge_t&lt; typename <a href="structconnectivity__details_1_1StripOutsideEdges.html"><strong>StripOutsideEdges</strong></a>&lt; ddc::TypeSeq&lt; EdgeType1 &gt; &gt;::type, typename <a href="structconnectivity__details_1_1StripOutsideEdges.html"><strong>StripOutsideEdges</strong></a>&lt; ddc::TypeSeq&lt; RemainingEdgeTypes... &gt; &gt;::type &gt;</td>
+<td style="text-align: right;">typedef ddc::type_seq_merge_t&lt; std::conditional_t&lt; std::is_same_v&lt; EdgeType1, <a href="structOutsideEdge.html"><strong>OutsideEdge</strong></a> &gt;, ddc::TypeSeq&lt;&gt;, ddc::TypeSeq&lt; EdgeType1 &gt; &gt;, typename <a href="structconnectivity__details_1_1StripOutsideEdges.html"><strong>StripOutsideEdges</strong></a>&lt; ddc::TypeSeq&lt; RemainingEdgeTypes... &gt; &gt;::type &gt;</td>
 <td style="text-align: left;"><a href="#typedef-type"><strong>type</strong></a>  <br><em>The type found by the class.</em></td>
 </tr>
 </tbody>
@@ -607,7 +607,10 @@
 <h3 id="typedef-type">typedef type</h3>
 <p><em>The type found by the class.</em> </p>
 <pre><code class="language-C++">using connectivity_details::StripOutsideEdges&lt; ddc::TypeSeq&lt; EdgeType1, RemainingEdgeTypes... &gt; &gt;::type =  ddc::type_seq_merge_t&lt;
-            typename StripOutsideEdges&lt;ddc::TypeSeq&lt;EdgeType1&gt;&gt;::type,
+            std::conditional_t&lt;
+                    std::is_same_v&lt;EdgeType1, OutsideEdge&gt;,
+                    ddc::TypeSeq&lt;&gt;,
+                    ddc::TypeSeq&lt;EdgeType1&gt;&gt;,
             typename StripOutsideEdges&lt;ddc::TypeSeq&lt;RemainingEdgeTypes...&gt;&gt;::type&gt;;
 </code></pre>
 <hr>
