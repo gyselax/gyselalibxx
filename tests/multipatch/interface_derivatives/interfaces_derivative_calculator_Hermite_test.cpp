@@ -131,12 +131,8 @@ using GlobalSplineInterpolator = SplineInterpolator<
         IdxRange<GridXg, GridYg>,
         ExtrapolationRule::Constant_Constant,
         ExtrapolationRule::Constant_Constant,
-        SplineBoundaryClosures<
-                ddc::SplineBuilderClosure::HERMITE,
-                ddc::SplineBuilderClosure::HERMITE>,
-        SplineBoundaryClosures<
-                ddc::SplineBuilderClosure::HERMITE,
-                ddc::SplineBuilderClosure::HERMITE>>;
+        SplineBoundaryClosure::Hermite_Hermite,
+        SplineBoundaryClosure::Hermite_Hermite>;
 
 using GlobalSplineBuilder = typename GlobalSplineInterpolator::BuilderType;
 using GlobalSplineEvaluator = typename GlobalSplineInterpolator::EvaluatorType;
