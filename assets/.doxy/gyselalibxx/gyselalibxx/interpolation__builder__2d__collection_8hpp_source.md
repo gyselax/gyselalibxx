@@ -302,10 +302,10 @@ public:
     };
 
     template <class MultipatchIdxRangeBatched>
-    MultipatchIdxRangeBatchedBasis<MultipatchIdxRangeBatched> const batched_basis_idx_ranges(
+    MultipatchIdxRangeBatchedBasis<MultipatchIdxRangeBatched> const batched_basis_idx_range(
             MultipatchIdxRangeBatched idx_ranges) const
     {
-        return MultipatchIdxRangeBatchedBasis<MultipatchIdxRangeBatched>(batched_basis_idx_range(
+        return MultipatchIdxRangeBatchedBasis<MultipatchIdxRangeBatched>(::batched_basis_idx_range(
                 get_builder<Patches>(),
                 idx_ranges.template get<Patches>())...);
     };

@@ -2008,7 +2008,7 @@
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a88d2f5c5c44f0721c24f6bda918ab114" kind="function"><name>~InterpolationBuilder2DCollection</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a2a9538800ce8117ba2b8f188aedc459c" kind="function"><name>operator()</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a8cb1a9ba7f9d014850223baab81b73bb" kind="function"><name>operator()</name></member>
-    <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a7f15f562e732b07cc7b185c6d6d1a5da" kind="function"><name>batched_basis_idx_ranges</name></member>
+    <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a7996a0864766b2932e7a89bb87d581c2" kind="function"><name>batched_basis_idx_range</name></member>
   </compound>
   <compound refid="classInterpolationBuilderCollection" kind="class"><name>InterpolationBuilderCollection</name>
   </compound>
@@ -2038,7 +2038,7 @@
     <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1aec71bebbe21e7bafd6a0d33d10c0ca2d" kind="function"><name>InterpolationBuilderCollection</name></member>
     <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1aaee0889d98f6cff9c810613f9306c318" kind="function"><name>~InterpolationBuilderCollection</name></member>
     <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1ac7c0026e196a36643371870fad90ffaa" kind="function"><name>operator()</name></member>
-    <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1a59f7654a990f80d76377aafd6b279951" kind="function"><name>batched_basis_idx_ranges</name></member>
+    <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1a82f37d65fcf57bde3e49c7769f53fb60" kind="function"><name>batched_basis_idx_range</name></member>
   </compound>
   <compound refid="structInterpolationBuilderTraits" kind="struct"><name>InterpolationBuilderTraits</name>
     <member refid="structInterpolationBuilderTraits_1a1cfb37f788c7cf72aba5f9cac0929d90" kind="typedef"><name>data_type</name></member>

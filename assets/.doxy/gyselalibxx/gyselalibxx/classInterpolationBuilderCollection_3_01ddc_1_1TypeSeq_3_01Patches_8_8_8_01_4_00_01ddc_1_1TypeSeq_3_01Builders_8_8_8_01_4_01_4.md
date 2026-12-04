@@ -66,7 +66,7 @@ _A class to call all the builders of all the patches once._ [More...](#detailed-
 | Type | Name |
 | ---: | :--- |
 |   | [**InterpolationBuilderCollection**](#function-interpolationbuildercollection) (Builders const &... builders) <br>_Instantiate the_ [_**InterpolationBuilderCollection**_](classInterpolationBuilderCollection.md) _from the builders on each patch._ |
-|  MultipatchIdxRangeBatchedBasis&lt; MultipatchIdxRangeBatched &gt; const | [**batched\_basis\_idx\_ranges**](#function-batched_basis_idx_ranges) (MultipatchIdxRangeBatched idx\_ranges) const<br>_Get a MultipatchType collecting the index ranges typed on the whole basis dimensions. These index ranges are adapted to allocate interpolation coefficients on the multi-patch domain._  |
+|  MultipatchIdxRangeBatchedBasis&lt; MultipatchIdxRangeBatched &gt; const | [**batched\_basis\_idx\_range**](#function-batched_basis_idx_range) (MultipatchIdxRangeBatched idx\_ranges) const<br>_Get a MultipatchType collecting the index ranges typed on the whole basis dimensions. These index ranges are adapted to allocate interpolation coefficients on the multi-patch domain._  |
 |  void | [**operator()**](#function-operator) (MultipatchCoeffs&lt; MultipatchValues &gt; coeffs, MultipatchValues const & values, std::optional&lt; MultipatchDerivs&lt; MultipatchValues &gt; &gt; derivs\_xmin=std::nullopt, std::optional&lt; MultipatchDerivs&lt; MultipatchValues &gt; &gt; derivs\_xmax=std::nullopt) const<br>_Build the interpolation coefficients of each given function._  |
 |   | [**~InterpolationBuilderCollection**](#function-interpolationbuildercollection) () = default<br> |
 
@@ -259,12 +259,12 @@ The builders have to be sorted in the same order as the patches.
 
 
 
-### function batched\_basis\_idx\_ranges 
+### function batched\_basis\_idx\_range 
 
 _Get a MultipatchType collecting the index ranges typed on the whole basis dimensions. These index ranges are adapted to allocate interpolation coefficients on the multi-patch domain._ 
 ```C++
 template<class MultipatchIdxRangeBatched>
-inline MultipatchIdxRangeBatchedBasis< MultipatchIdxRangeBatched > const InterpolationBuilderCollection< ddc::TypeSeq< Patches... >, ddc::TypeSeq< Builders... > >::batched_basis_idx_ranges (
+inline MultipatchIdxRangeBatchedBasis< MultipatchIdxRangeBatched > const InterpolationBuilderCollection< ddc::TypeSeq< Patches... >, ddc::TypeSeq< Builders... > >::batched_basis_idx_range (
     MultipatchIdxRangeBatched idx_ranges
 ) const
 ```

@@ -645,14 +645,14 @@ public:
     explicit MultipatchFieldMem(InternalTypes... args) : MultipatchFieldMem("no-label", args...) {}
 
     template &lt;class MultipatchObj&gt;
-    explicit MultipatchFieldMem(std::string const&amp; label, MultipatchObj&amp; other)
+    explicit MultipatchFieldMem(std::string const&amp; label, MultipatchObj const&amp; other)
         : base_type(InternalTypes(label, other.template get&lt;Patches&gt;())...)
     {
         static_assert(is_multipatch_type_v&lt;MultipatchObj&gt;);
     }
 
     template &lt;class MultipatchObj&gt;
-    explicit MultipatchFieldMem(MultipatchObj&amp; other) : MultipatchFieldMem("no-label", other)
+    explicit MultipatchFieldMem(MultipatchObj const&amp; other) : MultipatchFieldMem("no-label", other)
     {
     }
 
