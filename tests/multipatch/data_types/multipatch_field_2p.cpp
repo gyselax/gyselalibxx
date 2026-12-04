@@ -5,6 +5,8 @@
  */
 
 
+#include <type_traits>
+
 #include <ddc/ddc.hpp>
 #include <ddc/kernels/splines.hpp>
 
@@ -34,6 +36,24 @@ using ConstField2 = DConstField<Patch2::IdxRange12>;
 
 using MultipatchIdxRange = MultipatchType<IdxRangeOnPatch, Patch1, Patch2>;
 using MultipatchIdxRangeDeriv = MultipatchType<IdxRangeDerivOnPatch, Patch1, Patch2>;
+
+struct VecDimA
+{
+};
+struct VecDimB
+{
+};
+using VecIndexSet = VectorIndexSet<VecDimA, VecDimB>;
+
+static_assert(std::is_same_v<
+              vectorised_t<MultipatchDFieldMem<MultipatchIdxRange>, VecIndexSet>,
+              MultipatchDVectorFieldMem<MultipatchIdxRange, VecIndexSet>>);
+static_assert(std::is_same_v<
+              vectorised_t<MultipatchDField<MultipatchIdxRange>, VecIndexSet>,
+              MultipatchDVectorField<MultipatchIdxRange, VecIndexSet>>);
+static_assert(std::is_same_v<
+              vectorised_t<MultipatchDConstField<MultipatchIdxRange>, VecIndexSet>,
+              MultipatchVectorConstField<double, MultipatchIdxRange, VecIndexSet>>);
 
 } // namespace
 

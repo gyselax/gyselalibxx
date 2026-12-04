@@ -413,6 +413,23 @@ struct MultipatchVectorFieldFromIdxRange<
                     LayoutStridedPolicy>...>>;
 };
 
+/**
+ * @brief Get the MultipatchField of vector fields equivalent to a MultipatchField.
+ * @tparam Patches The patches on which the fields are defined.
+ * @tparam InternalTypes The types of the fields stored on each patch.
+ * @tparam VectorIndexSetType A VectorIndexSet describing the components of the vector field.
+ */
+template <class... Patches, class... InternalTypes, class VectorIndexSetType>
+struct Vectorised<
+        MultipatchField<ddc::TypeSeq<Patches...>, ddc::TypeSeq<InternalTypes...>>,
+        VectorIndexSetType>
+{
+    /// The MultipatchField of vector fields.
+    using type = MultipatchField<
+            ddc::TypeSeq<Patches...>,
+            ddc::TypeSeq<vectorised_t<InternalTypes, VectorIndexSetType>...>>;
+};
+
 } // namespace detail
 
 /**
