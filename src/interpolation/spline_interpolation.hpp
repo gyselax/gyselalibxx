@@ -111,7 +111,7 @@ private:
     static constexpr ddc::SplineBuilderClosure MinBound = BoundaryClosures::min::value;
     static constexpr ddc::SplineBuilderClosure MaxBound = BoundaryClosures::max::value;
 
-    static constexpr bool is_periodic = continuous_dimension_type::PERIODIC;
+    static constexpr bool is_periodic = Basis::is_periodic();
 
     static_assert(is_periodic == (MinBound == ddc::SplineBuilderClosure::PERIODIC));
     static_assert(is_periodic == (MaxBound == ddc::SplineBuilderClosure::PERIODIC));
@@ -375,8 +375,8 @@ private:
     using continuous_dimension_type1 = typename InterpGrid1::continuous_dimension_type;
     using continuous_dimension_type2 = typename InterpGrid2::continuous_dimension_type;
 
-    static constexpr bool is_periodic1 = continuous_dimension_type1::PERIODIC;
-    static constexpr bool is_periodic2 = continuous_dimension_type2::PERIODIC;
+    static constexpr bool is_periodic1 = Basis1::is_periodic();
+    static constexpr bool is_periodic2 = Basis2::is_periodic();
 
     using MinExtrapolationRule1 = ddc::type_seq_element_t<0, ExtrapRules1>;
     using MaxExtrapolationRule1 = ddc::type_seq_element_t<1, ExtrapRules1>;
@@ -654,9 +654,9 @@ private:
     using continuous_dimension_type2 = typename InterpGrid2::continuous_dimension_type;
     using continuous_dimension_type3 = typename InterpGrid3::continuous_dimension_type;
 
-    static constexpr bool is_periodic1 = continuous_dimension_type1::PERIODIC;
-    static constexpr bool is_periodic2 = continuous_dimension_type2::PERIODIC;
-    static constexpr bool is_periodic3 = continuous_dimension_type3::PERIODIC;
+    static constexpr bool is_periodic1 = Basis1::is_periodic();
+    static constexpr bool is_periodic2 = Basis2::is_periodic();
+    static constexpr bool is_periodic3 = Basis3::is_periodic();
 
     using MinExtrapolationRule1 = ddc::type_seq_element_t<0, ExtrapRules1>;
     using MaxExtrapolationRule1 = ddc::type_seq_element_t<1, ExtrapRules1>;
