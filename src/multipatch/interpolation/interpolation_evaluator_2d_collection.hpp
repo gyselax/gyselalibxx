@@ -941,7 +941,8 @@ private:
  * @brief Specialisation of InterpolationEvaluatorTraits for InterpolationEvaluator2DCollection.
  *
  * The index ranges are MultipatchType objects containing an index range on each patch and
- * the field types are MultipatchField objects containing a field on each patch. This allows
+ * the field types (EvaluationField, CoeffField and CoordEvaluationField) are MultipatchField
+ * objects containing a field on each patch. This allows
  * InterpolationEvaluator2DCollection to be used as a concepts::InterpolationEvaluator.
  *
  * @tparam Patches The patches.
@@ -970,30 +971,6 @@ private:
     using memory_space = typename Evaluator::memory_space;
 
 public:
-    /// @brief A MultipatchField of modifiable fields of ElementType defined on MultipatchIdxRange.
-    template <class ElementType, class MultipatchIdxRange>
-    using field_type = MultipatchField<ElementType, MultipatchIdxRange, memory_space>;
-
-    /// @brief A MultipatchField of constant fields of ElementType defined on MultipatchIdxRange.
-    template <class ElementType, class MultipatchIdxRange>
-    using const_field_type = MultipatchConstField<ElementType, MultipatchIdxRange, memory_space>;
-
-    /// @brief A MultipatchField of modifiable vector fields of ElementType defined on MultipatchIdxRange.
-    template <class ElementType, class MultipatchIdxRange, class VectorIndexSetType>
-    using vector_field_type = MultipatchVectorField<
-            ElementType,
-            MultipatchIdxRange,
-            VectorIndexSetType,
-            memory_space>;
-
-    /// @brief A MultipatchField of constant vector fields of ElementType defined on MultipatchIdxRange.
-    template <class ElementType, class MultipatchIdxRange, class VectorIndexSetType>
-    using const_vector_field_type = MultipatchVectorConstField<
-            ElementType,
-            MultipatchIdxRange,
-            VectorIndexSetType,
-            memory_space>;
-
     /// @brief The data type that the data is saved on.
     using data_type = typename Evaluator::data_type;
 
@@ -1045,4 +1022,21 @@ public:
                                  template batched_coeff_idx_range_type<
                                          typename MultipatchIdxRangeBatched::template TypeOnPatch<
                                                  Patches>>...>>;
+
+    /// @brief The MultipatchField type where the evaluated values of each patch are saved.
+    template <class MultipatchIdxRangeType>
+    using EvaluationField = MultipatchField<data_type, MultipatchIdxRangeType, memory_space>;
+
+    /// @brief The MultipatchField type containing the interpolation coefficients of each patch.
+    template <class MultipatchIdxRangeType>
+    using CoeffField = MultipatchConstField<
+            data_type,
+            batched_coeff_idx_range_type<MultipatchIdxRangeType>,
+            memory_space>;
+
+    /// @brief The MultipatchField type containing the coordinates where the interpolation is
+    /// evaluated on each patch.
+    template <class MultipatchIdxRangeType>
+    using CoordEvaluationField
+            = MultipatchConstField<coord_type, MultipatchIdxRangeType, memory_space>;
 };

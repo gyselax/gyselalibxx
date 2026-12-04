@@ -78,7 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `IdxRuntimePatch` to describe an index on a patch which is only known at run time.
 - Add `visit_patch` to call a function templated on the patch with the patch-specific index.
 - Add `parallel_for_each_patch` to run a single kernel over the index ranges of all patches. The functor receives an `IdxRuntimePatch`.
-- Add `field_type`, `const_field_type`, `vector_field_type` and `const_vector_field_type` type calculators to `InterpolationBuilderTraits` and `InterpolationEvaluatorTraits`, and a `deriv_idx_type` alias to `InterpolationEvaluatorTraits`.
+- Add `InterpolationField`, `CoeffField` and `DerivInterpolationField` type calculators to `InterpolationBuilderTraits`, and `EvaluationField`, `CoeffField` and `CoordEvaluationField` type calculators and a `deriv_idx_type` alias to `InterpolationEvaluatorTraits`.
 - Specialise `InterpolationBuilderTraits` and `InterpolationEvaluatorTraits` for `InterpolationBuilder2DCollection` and `InterpolationEvaluator2DCollection` so `MultipatchInterpolation2D` satisfies `concepts::Interpolation`.
 - Add `is_multipatch_interpolation_v` and use it to raise a compile-time error when a multipatch interpolation is passed to an operator which does not support it.
 
