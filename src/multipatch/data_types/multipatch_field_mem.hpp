@@ -102,7 +102,7 @@ public:
      * @param other The equivalent MultipatchFieldMem being copied.
      */
     template <class MultipatchObj>
-    explicit MultipatchFieldMem(std::string const& label, MultipatchObj& other)
+    explicit MultipatchFieldMem(std::string const& label, MultipatchObj const& other)
         : base_type(InternalTypes(label, other.template get<Patches>())...)
     {
         static_assert(is_multipatch_type_v<MultipatchObj>);
@@ -110,7 +110,7 @@ public:
 
     /// Version without a label
     template <class MultipatchObj>
-    explicit MultipatchFieldMem(MultipatchObj& other) : MultipatchFieldMem("no-label", other)
+    explicit MultipatchFieldMem(MultipatchObj const& other) : MultipatchFieldMem("no-label", other)
     {
     }
 
