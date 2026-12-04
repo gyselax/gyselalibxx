@@ -65,10 +65,6 @@ struct ToDerivIdx<Idx<Grids...>>
 template <class Evaluator>
 struct InterpolationEvaluatorTraits
 {
-private:
-    using memory_space = typename Evaluator::memory_space;
-
-public:
     /// @brief The data type that the data is saved on.
     using data_type = typename Evaluator::data_type;
 
@@ -109,16 +105,19 @@ public:
 
     /// @brief The type of the field where the evaluated values are saved.
     template <class IdxRangeType>
-    using EvaluationField = Field<data_type, IdxRangeType, memory_space>;
+    using EvaluationField = Field<data_type, IdxRangeType, typename Evaluator::memory_space>;
 
     /// @brief The type of the field containing the interpolation coefficients.
     template <class IdxRangeType>
-    using CoeffField
-            = ConstField<data_type, batched_coeff_idx_range_type<IdxRangeType>, memory_space>;
+    using CoeffField = ConstField<
+            data_type,
+            batched_coeff_idx_range_type<IdxRangeType>,
+            typename Evaluator::memory_space>;
 
     /// @brief The type of the field containing the coordinates where the interpolation is evaluated.
     template <class IdxRangeType>
-    using CoordEvaluationField = ConstField<coord_type, IdxRangeType, memory_space>;
+    using CoordEvaluationField
+            = ConstField<coord_type, IdxRangeType, typename Evaluator::memory_space>;
 };
 
 /**
