@@ -361,31 +361,6 @@ public:
     }
 
     /**
-     * @brief Evaluate 2D interpolations (described by their interpolation coefficients) on the
-     * evaluation meshes of each patch.
-     *
-     * The interpolation of each patch is evaluated at the coordinates of the mesh points of
-     * that patch. As these points are always located on the patch, no patch location is
-     * required.
-     *
-     * See @ref InterpolationEvaluator2DCollectionOperator.
-     *
-     * @tparam MultipatchValues A MultipatchField of DField.
-     * @param[out] patches_values A MultipatchType of DField to store the values of the interpolations
-     *          on the evaluation mesh of each patch.
-     * @param[in] patches_coeffs A MultipatchType of DField storing the 2D interpolation coefficients.
-     */
-    template <class MultipatchValues>
-    void operator()(MultipatchValues const& patches_values, MultipatchCoeffs const& patches_coeffs)
-            const requires(is_multipatch_field_v<MultipatchValues>)
-    {
-        (m_evaluators.template get<Patches>()(
-                 patches_values.template get<Patches>(),
-                 patches_coeffs.template get<Patches>()),
-         ...);
-    }
-
-    /**
      * @brief Evaluate 2D interpolations (described by their interpolation coefficients) on meshes.
      *
      * See @ref InterpolationEvaluator2DCollectionOperator.
@@ -473,42 +448,6 @@ public:
                 coord_eval,
                 patches_coeffs,
                 patch_idx);
-    }
-
-    /**
-     * @brief Differentiate 2D interpolations (described by their interpolation coefficients) on
-     * the evaluation meshes of each patch.
-     *
-     * The derivative of the interpolation of each patch is evaluated at the coordinates of the
-     * mesh points of that patch. As these points are always located on the patch, no patch
-     * location is required.
-     *
-     * See @ref InterpolationEvaluator2DCollectionOperator.
-     *
-     * @tparam MultipatchValues A MultipatchField of DField.
-     * @tparam DerivDims Derivative dimension types, it can be on the first dimension, the second
-     * or both.
-     * @param[in] deriv_order Order (k,l) of the derivatives (e.g. d_x^k d_y^l f(x,y)).
-     * @param[out] patches_deriv A MultipatchType of DField to store the derivatives of the
-     *          interpolations on the evaluation mesh of each patch.
-     * @param[in] patches_coeffs A MultipatchType of DField storing the 2D interpolation coefficients.
-     */
-    template <class MultipatchValues, class... DerivDims>
-    void deriv(
-            Idx<DerivDims...> const& deriv_order,
-            MultipatchValues const& patches_deriv,
-            MultipatchCoeffs const& patches_coeffs) const
-            requires(is_multipatch_field_v<MultipatchValues>)
-    {
-        static_assert(
-                (ddc::in_tags_v<DerivDims, ddc::TypeSeq<DerivDim1, DerivDim2>> && ...),
-                "Please provide a deriv_order indexed on the derivative dimensions of the patches "
-                "(same dimensions for all the patches).");
-        (apply_evaluator_on_mesh<Patches>(
-                 deriv_order,
-                 patches_deriv.template get<Patches>(),
-                 patches_coeffs.template get<Patches>()),
-         ...);
     }
 
     /**
@@ -946,46 +885,6 @@ private:
                 return evaluator.deriv(order_1, coord, coeffs);
             } else {
                 return evaluator.deriv(deriv_order, coord, coeffs);
-            }
-        }
-    }
-
-    /**
-     * @brief Call the evaluator of a patch on the evaluation mesh of that patch with the
-     * given derivative order.
-     *
-     * The dimensions with a zero derivative order are removed from the derivative order
-     * before calling the evaluator (see evaluate_on_patch).
-     */
-    template <class Patch, class ValuesField, class... DerivDims>
-    void apply_evaluator_on_mesh(
-            Idx<DerivDims...> const& deriv_order,
-            ValuesField const& patch_values,
-            ConstField<data_type, coeff_idx_range_type<Patch>, memory_space> const& coeffs) const
-    {
-        EvaluatorOnPatch<Patch> const evaluator = m_evaluators.template get<Patch>();
-        if constexpr (sizeof...(DerivDims) == 0) {
-            evaluator(patch_values, coeffs);
-        } else if constexpr (sizeof...(DerivDims) == 1) {
-            if (deriv_order == order_zero(deriv_order)) {
-                evaluator(patch_values, coeffs);
-            } else {
-                evaluator.deriv(deriv_order, patch_values, coeffs);
-            }
-        } else {
-            static_assert(sizeof...(DerivDims) == 2);
-            Idx<DerivDim1> const order_1(deriv_order);
-            Idx<DerivDim2> const order_2(deriv_order);
-            bool const is_zero_1 = (order_1 == Idx<DerivDim1>(0));
-            bool const is_zero_2 = (order_2 == Idx<DerivDim2>(0));
-            if (is_zero_1 && is_zero_2) {
-                evaluator(patch_values, coeffs);
-            } else if (is_zero_1) {
-                evaluator.deriv(order_2, patch_values, coeffs);
-            } else if (is_zero_2) {
-                evaluator.deriv(order_1, patch_values, coeffs);
-            } else {
-                evaluator.deriv(deriv_order, patch_values, coeffs);
             }
         }
     }
