@@ -426,7 +426,7 @@ public:
         return this->get_approx_with_change_of_sign(derivs_1, derivs_2, sign_deriv_2);
     }
 
-    public: 
+public:
     /**
      * @brief Get the linear combination of the function values (c), changing the sign
      * of the values on patch 2 if required.
