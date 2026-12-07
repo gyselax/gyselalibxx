@@ -20,7 +20,6 @@
 
 enum class DerivApproxType { APPROXIMATION, EXACT };
 
-
 /**
  * @brief Tag to indicate to compute a perpendicular derivative with 
  * a derivative calculator.
@@ -110,7 +109,6 @@ using derivative_calculator_seq_t =
         typename ToDerivativeCalculatorSeq<DerivApprox, Connectivity, DirectionDerivSeq>::type;
 
 } // namespace multipatch_spline_builder_details
-
 
 
 /**
@@ -208,7 +206,6 @@ public:
 
     /// @brief The data type that the data is saved on.
     using data_type = typename SplineBuilderCollection::data_type;
-
 
 private:
     /// A structure to get the index range of the function values stored in a field.
@@ -316,7 +313,6 @@ private:
 
 private:
     SplineBuilderCollection const m_builders_collection;
-
     DerivativeCalculatorCollection m_deriv_calculator_collection;
 
 public:
