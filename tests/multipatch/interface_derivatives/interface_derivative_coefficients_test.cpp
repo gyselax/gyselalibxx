@@ -896,7 +896,8 @@ TYPED_TEST(InterfaceDerivCoeffsFixture, InterfaceDerivativesExactAndApproximatio
 
     host_t<DFieldMem<IdxRange<BSplinesRg, BSplinesThetag>>> function_g_coef_alloc(
             builder_g.batched_spline_domain(TestFixture::idx_range_rtheta_g));
-    host_t<DField<IdxRange<BSplinesRg, BSplinesThetag>>> function_g_coef = get_field(function_g_coef_alloc);
+    host_t<DField<IdxRange<BSplinesRg, BSplinesThetag>>> function_g_coef
+            = get_field(function_g_coef_alloc);
 
     if constexpr (closure == ddc::SplineBuilderClosure::GREVILLE) {
         // --- Spline builder

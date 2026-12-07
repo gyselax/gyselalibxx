@@ -224,8 +224,9 @@ private:
                 (ddc::in_tags_v<DerivCoeffs, deriv_coeffs_type_seq> && ...),
                 "Please only provide InterfaceDerivCoeffs defined on the inner interfaces in "
                 "the given Grid1D direction.");
-        return deriv_coeffs_tuple(std::get<InterfaceDerivCoeffs<stored_interface<I>,Kokkos::HostSpace> const&>(
-                unsorted_deriv_coeffs)...);
+        return deriv_coeffs_tuple(
+                std::get<InterfaceDerivCoeffs<stored_interface<I>, Kokkos::HostSpace> const&>(
+                        unsorted_deriv_coeffs)...);
     }
 
 public:
@@ -301,7 +302,7 @@ protected:
      * @return A constant reference to the InterfaceDerivCoeffs.
      */
     template <std::size_t I>
-    InterfaceDerivCoeffs<stored_interface<I>,Kokkos::HostSpace> const& get_deriv_coeffs() const
+    InterfaceDerivCoeffs<stored_interface<I>, Kokkos::HostSpace> const& get_deriv_coeffs() const
     {
         return std::get<I>(m_deriv_coeffs);
     }

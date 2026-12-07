@@ -461,8 +461,10 @@ protected:
 
         const std::source_location location = std::source_location::current();
 
-        DConstField<IdxRange1DPerp_1, memory_space> weights_1_proxy = get_const_field(m_weights_patch_1);
-        DConstField<IdxRange1DPerp_2, memory_space> weights_2_proxy = get_const_field(m_weights_patch_2);
+        DConstField<IdxRange1DPerp_1, memory_space> weights_1_proxy
+                = get_const_field(m_weights_patch_1);
+        DConstField<IdxRange1DPerp_2, memory_space> weights_2_proxy
+                = get_const_field(m_weights_patch_2);
 
         double coeff_values = ddc::parallel_transform_reduce(
                 location.function_name(),
@@ -1260,7 +1262,7 @@ protected:
     template <class Grid1D>
     KOKKOS_INLINE_FUNCTION static Idx<Grid1D> get_extremity_idx(
             Extremity const extremity,
-            IdxRange<Grid1D> const& idx_range) 
+            IdxRange<Grid1D> const& idx_range)
     {
         return (extremity == FRONT) ? idx_range.front() : idx_range.back();
     }

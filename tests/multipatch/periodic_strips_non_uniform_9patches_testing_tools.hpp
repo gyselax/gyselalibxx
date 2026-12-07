@@ -120,7 +120,7 @@ using InterfacesDerivativeCalculatorType = std::conditional_t<
         InterfacesExactDerivativeCalculator<Connectivity, Grid1D, SBC, SBC>>;
 
 template <bool is_approximation, class InterfaceType, class IdxRange1, class IdxRange2>
-InterfaceDerivCoeffs<InterfaceType,Kokkos::HostSpace> build_interface(
+InterfaceDerivCoeffs<InterfaceType, Kokkos::HostSpace> build_interface(
         IdxRange1 idx_range_1,
         IdxRange2 idx_range_2,
         std::size_t nb_chosen_cells,
@@ -128,9 +128,13 @@ InterfaceDerivCoeffs<InterfaceType,Kokkos::HostSpace> build_interface(
         ddc::SplineBuilderClosure BC2)
 {
     if constexpr (is_approximation) {
-        return InterfaceDerivCoeffs<InterfaceType,Kokkos::HostSpace>(idx_range_1, idx_range_2, nb_chosen_cells);
+        return InterfaceDerivCoeffs<
+                InterfaceType,
+                Kokkos::HostSpace>(idx_range_1, idx_range_2, nb_chosen_cells);
     } else {
-        return InterfaceDerivCoeffs<InterfaceType,Kokkos::HostSpace>(idx_range_1, idx_range_2, BC1, BC2);
+        return InterfaceDerivCoeffs<
+                InterfaceType,
+                Kokkos::HostSpace>(idx_range_1, idx_range_2, BC1, BC2);
     }
 }
 
