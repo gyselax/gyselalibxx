@@ -890,7 +890,7 @@ TYPED_TEST(InterfaceDerivCoeffsFixture, InterfaceDerivativesExactAndApproximatio
     }
 
     // --- global
-    initialise_2D_function < GridRg, GridThetag, HostExecSpace(function_g);
+    initialise_2D_function<GridRg, GridThetag, HostExecSpace>(function_g);
 
 
     // Build an equivalent global spline =========================================================
