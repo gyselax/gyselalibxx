@@ -80,7 +80,7 @@ public:
      * @return The value of the coefficient (a) or (b).
      */
     template <class Patch>
-    KOKKOS_FUNCTION double get_coeff_deriv_on_patch() const requires(is_patch_v<Patch>)
+    double get_coeff_deriv_on_patch() const requires(is_patch_v<Patch>)
     {
         static_assert(
                 (std::is_same_v<Patch, Patch1>) || (std::is_same_v<Patch, Patch2>),

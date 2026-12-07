@@ -337,7 +337,7 @@ public:
      * @brief Get the coefficient (a) in front of the derivative on the patch 1 of the given Interface.
      * @return The value of the coefficient a. 
      */
-    KOKKOS_FUNCTION double get_coeff_deriv_patch_1() const
+    double get_coeff_deriv_patch_1() const
     {
         return m_coeff_deriv_patch_1;
     }
@@ -346,7 +346,7 @@ public:
      * @brief Get the coefficient (b) in front of the derivative on the patch 2 of the given Interface.
      * @return The value of the coefficient b. 
      */
-    KOKKOS_FUNCTION double get_coeff_deriv_patch_2() const
+    double get_coeff_deriv_patch_2() const
     {
         return m_coeff_deriv_patch_2;
     }
