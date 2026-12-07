@@ -14,6 +14,14 @@ template <class T>
 inline constexpr bool is_multipatch_field_v
         = enable_multipatch_field<std::remove_const_t<std::remove_reference_t<T>>>;
 
+
+template <class T>
+inline constexpr bool enable_multipatch_deriv_field = false;
+
+template <class T>
+inline constexpr bool is_multipatch_deriv_field_v
+        = enable_multipatch_deriv_field<std::remove_const_t<std::remove_reference_t<T>>>;
+
 namespace detail {
 
 template <class TypeSeqPatches, class TypeSeqInternalTypes>
@@ -632,6 +640,11 @@ template <class... VectorFieldType, class PatchTypeSeq>
 inline constexpr bool enable_vector_field<detail::MultipatchField<
         PatchTypeSeq,
         ddc::TypeSeq<VectorFieldType...>>> = (is_vector_field_v<VectorFieldType> && ...);
+
+template <class PatchTypeSeq, class... DerivFieldType>
+inline constexpr bool enable_multipatch_deriv_field<detail::MultipatchField<
+        PatchTypeSeq,
+        ddc::TypeSeq<DerivFieldType...>>> = (is_deriv_field_v<DerivFieldType> && ...);
 
 namespace ddcHelper {
 

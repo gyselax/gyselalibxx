@@ -242,18 +242,6 @@ private:
                     Patches,
                     typename MultipatchValues::template TypeOnPatch<Patches>>...>>;
 
-    template <class P>
-    using DerivFieldOnPatch = DerivField<
-            data_type,
-            IdxRange<
-                    ddc::Deriv<typename P::Dim1>,
-                    typename P::Grid1,
-                    ddc::Deriv<typename P::Dim2>,
-                    typename P::Grid2>,
-            memory_space>;
-
-    using MultipatchDerivField = MultipatchFieldOf<DerivFieldOnPatch, Patches...>;
-
     using MultipatchIdxRangeBS = typename SplineBuilderCollection::coeff_idx_range_type;
 
     template <class Patch, class BatchedIdxRange>
@@ -395,9 +383,7 @@ private:
     template <
             std::size_t... IOp,
             class MultipatchValueField,
-            std::enable_if_t<
-                    std::is_same_v<MultipatchValueField, MultipatchDerivField>,
-                    bool> = true>
+            std::enable_if_t<is_multipatch_deriv_field_v<MultipatchValueField>, bool> = true>
     void set_all_interface_derivatives(
             std::integer_sequence<std::size_t, IOp...>,
             MultipatchValueField functions_and_derivs)
@@ -410,7 +396,7 @@ private:
             std::size_t... IOp,
             class MultipatchValueField,
             std::enable_if_t<
-                    !std::is_same_v<MultipatchValueField, MultipatchDerivField>,
+                    !is_multipatch_deriv_field_v<MultipatchValueField>,
                     bool> = true>
     static void set_all_interface_derivatives(
             std::integer_sequence<std::size_t, IOp...>,
@@ -420,11 +406,11 @@ private:
 
     /**
      * @brief Apply the correct derivative calculator 
-     * to set the correct derivatives of the given MultipatchDerivField
+     * to set the correct derivatives of the given multi-patch field with derivatives
      * at the step IOpth of the algorithm. 
      */
-    template <std::size_t IOp>
-    void set_interface_derivatives(MultipatchDerivField functions_and_derivs)
+    template <std::size_t IOp, class MultipatchValueField>
+    void set_interface_derivatives(MultipatchValueField functions_and_derivs)
     {
         get<IOp>()(get_index<IOp>(), functions_and_derivs);
     }
