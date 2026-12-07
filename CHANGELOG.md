@@ -35,7 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add new helper functions `find_point_missing_from_superset` and `points_are_subset`.
 - Add `TensorProductBSplinePoissonAssembler` to assemble a (batched) Poisson-like stiffness matrix on a tensor product B-spline basis.
 - Add an `InterpolationBuilder2DCollection::operator()` which takes a `DerivField`.
-- Add `InterpolationBuilderCollection::batched_basis_idx_ranges()` and `InterpolationBuilder2DCollection::batched_basis_idx_ranges()`.
+- Add `InterpolationBuilderCollection::batched_basis_idx_range()` and `InterpolationBuilder2DCollection::batched_basis_idx_range()`.
 - `InterpolationEvaluator2DCollection` works with `DerivField`.
 - `InterpolationEvaluator2DCollection` supports batched values and coefficients.
 - Add `InterfacesDerivativeCalculator` to compute all the coupled interface derivatives along a direction with the approximation formula.
@@ -87,6 +87,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix Jean-Zay environment with missing environment variables.
 - Fix missing error when using `find_grid_t`.
 - Modify the default non uniformity value of `build_random_non_uniform_break_points()` from 1 to 0.9 to avoid having non-uniform break points too close to each other.
+- Fix incorrect periodicity in `detail::SplineInterpolator`, `detail::SplineInterpolator2D`, and `detail::SplineInterpolator3D`.
 
 ### Changed
 

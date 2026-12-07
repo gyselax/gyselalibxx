@@ -739,13 +739,13 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2DHermiteWithDerivField)
     // Spline representations
     // --- patch 1
     DFieldMem<typename Patch1::IdxRangeBS12> function_1_coef_expected_alloc(
-            builder1.batched_spline_domain(idx_range_xy1));
+            batched_basis_idx_range(builder1, idx_range_xy1));
     DField<typename Patch1::IdxRangeBS12> function_1_coef_expected
             = get_field(function_1_coef_expected_alloc);
 
     // --- patch 2
     DFieldMem<typename Patch2::IdxRangeBS12> function_2_coef_expected_alloc(
-            builder2.batched_spline_domain(idx_range_xy2));
+            batched_basis_idx_range(builder2, idx_range_xy2));
     DField<typename Patch2::IdxRangeBS12> function_2_coef_expected
             = get_field(function_2_coef_expected_alloc);
 
