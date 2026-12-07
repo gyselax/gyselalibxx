@@ -50,8 +50,16 @@
  * 
  * All the formulae and more details are given in the README.md. 
  * 
- * @tparam InterfaceType The interface between two patches where we want 
- * to compute the derivatives.  
+ * This operator also works without providing an interface with directly the edges and
+ * associated extremities. 
+ * 
+ * @tparam EdgePerpGrid1Type Edge perpendicular to the interface on Patch1.  
+ * @tparam EdgePerpGrid2Type Edge perpendicular to the interface on Patch2.  
+ * @tparam BSplinesPerp1Type B-splines type on the perpendicular dimension to the interface on Patch1.
+ * @tparam BSplinesPerp2Type B-splines type on the perpendicular dimension to the interface on Patch2.
+ * @tparam extremity_1 Extremity connected to the interface on Patch1.
+ * @tparam extremity_2 Extremity connected to the interface on Patch2.
+ * @tparam ExecSpace Execution space. 
  * 
  * @warning The applied method only works for interpolation points located on 
  * the break points. In the case where "ddc::SplineBuilderClosure::GREVILLE" is specified,
@@ -66,7 +74,8 @@ template <
         class BSplinesPerp1Type,
         class BSplinesPerp2Type,
         Extremity extremity_1,
-        Extremity extremity_2>
+        Extremity extremity_2,
+        class ExecSpace = typename Kokkos::DefaultExecutionSpace>
 class DerivReconstructionCoeffs
 {
 protected:
@@ -94,6 +103,13 @@ protected:
     using GridBreakPt1 = ddc::knot_discrete_dimension_t<BSplinesPerp1>;
     /// @brief The grid of break points of the B-splines on patch 2.
     using GridBreakPt2 = ddc::knot_discrete_dimension_t<BSplinesPerp2>;
+
+public:
+    /// @brief Execution space.
+    using exec_space = ExecSpace;
+
+    /// @brief Memory space.
+    using memory_space = typename ExecSpace::memory_space;
 
 protected:
     /// @brief True if patch 1 has an additional interpolation point in its boundary cell (Greville closure).
@@ -124,14 +140,14 @@ protected:
     double m_coeff_deriv_patch_2;
 
     /// @brief The memory allocated for the weights of the function values on patch 1.
-    host_t<DFieldMem<IdxRange1DPerp_1>> m_weights_patch_1_alloc;
+    DFieldMem<IdxRange1DPerp_1, memory_space> m_weights_patch_1_alloc;
     /// @brief The memory allocated for the weights of the function values on patch 2.
-    host_t<DFieldMem<IdxRange1DPerp_2>> m_weights_patch_2_alloc;
+    DFieldMem<IdxRange1DPerp_2, memory_space> m_weights_patch_2_alloc;
 
     /// @brief The weights @f$ \omega_k @f$ of the function values on patch 1 in the coefficient (c).
-    host_t<DField<IdxRange1DPerp_1>> m_weights_patch_1;
+    DField<IdxRange1DPerp_1, memory_space> m_weights_patch_1;
     /// @brief The weights @f$ \omega_k @f$ of the function values on patch 2 in the coefficient (c).
-    host_t<DField<IdxRange1DPerp_2>> m_weights_patch_2;
+    DField<IdxRange1DPerp_2, memory_space> m_weights_patch_2;
 
 public:
     /**
@@ -321,7 +337,7 @@ public:
      * @brief Get the coefficient (a) in front of the derivative on the patch 1 of the given Interface.
      * @return The value of the coefficient a. 
      */
-    double get_coeff_deriv_patch_1() const
+    KOKKOS_FUNCTION double get_coeff_deriv_patch_1() const
     {
         return m_coeff_deriv_patch_1;
     }
@@ -330,7 +346,7 @@ public:
      * @brief Get the coefficient (b) in front of the derivative on the patch 2 of the given Interface.
      * @return The value of the coefficient b. 
      */
-    double get_coeff_deriv_patch_2() const
+    KOKKOS_FUNCTION double get_coeff_deriv_patch_2() const
     {
         return m_coeff_deriv_patch_2;
     }
@@ -360,8 +376,8 @@ public:
      */
     template <class Layout1, class Layout2>
     inline double get_approx_deriv(
-            DConstField<IdxRange1DPerp_1, Kokkos::HostSpace, Layout1> const& function_1,
-            DConstField<IdxRange1DPerp_2, Kokkos::HostSpace, Layout2> const& function_2) const
+            DConstField<IdxRange1DPerp_1, memory_space, Layout1> const& function_1,
+            DConstField<IdxRange1DPerp_2, memory_space, Layout2> const& function_2) const
     {
         return get_approx_with_change_of_sign(function_1, function_2, 1);
     }
@@ -375,8 +391,8 @@ public:
      */
     template <class Layout1, class Layout2>
     inline double get_approx_deriv(
-            DConstField<IdxRange1DPerp_2, Kokkos::HostSpace, Layout2> const& function_2,
-            DConstField<IdxRange1DPerp_1, Kokkos::HostSpace, Layout1> const& function_1) const
+            DConstField<IdxRange1DPerp_2, memory_space, Layout2> const& function_2,
+            DConstField<IdxRange1DPerp_1, memory_space, Layout1> const& function_1) const
             requires(!std::is_same_v<IdxRange1DPerp_2, IdxRange1DPerp_1>)
     {
         return get_approx_with_change_of_sign(function_1, function_2, 1);
@@ -403,8 +419,8 @@ public:
      */
     template <class Layout1, class Layout2>
     inline double get_approx_cross_deriv(
-            DConstField<IdxRange1DPerp_1, Kokkos::HostSpace, Layout1> const& derivs_1,
-            DConstField<IdxRange1DPerp_2, Kokkos::HostSpace, Layout2> const& derivs_2,
+            DConstField<IdxRange1DPerp_1, memory_space, Layout1> const& derivs_1,
+            DConstField<IdxRange1DPerp_2, memory_space, Layout2> const& derivs_2,
             int const sign_deriv_2) const
     {
         return this->get_approx_with_change_of_sign(derivs_1, derivs_2, sign_deriv_2);
@@ -422,29 +438,50 @@ protected:
      */
     template <class Layout1, class Layout2>
     double get_approx_with_change_of_sign(
-            DConstField<IdxRange1DPerp_1, Kokkos::HostSpace, Layout1> const& function_1,
-            DConstField<IdxRange1DPerp_2, Kokkos::HostSpace, Layout2> const& function_2,
+            DConstField<IdxRange1DPerp_1, memory_space, Layout1> const& function_1,
+            DConstField<IdxRange1DPerp_2, memory_space, Layout2> const& function_2,
             int const sign_function_2) const
     {
+#ifndef NDEBUG
         // The function needs to be continuous at the interface.
-        assert(abs(function_1(get_extremity_idx(s_extremity_1, m_idx_range_perp_1))
-                   - sign_function_2
-                             * function_2(get_extremity_idx(s_extremity_2, m_idx_range_perp_2)))
-               < 1e-13);
+        IdxEdgePerp1 const interface_idx_1 = get_extremity_idx(s_extremity_1, m_idx_range_perp_1);
+        IdxEdgePerp2 const interface_idx_2 = get_extremity_idx(s_extremity_2, m_idx_range_perp_2);
+        double discontinuity = 0.0;
+        Kokkos::parallel_reduce(
+                "check_continuity_at_interface",
+                Kokkos::RangePolicy<exec_space>(0, 1),
+                KOKKOS_LAMBDA(const int, double& diff) {
+                    diff += Kokkos::abs(
+                            function_1(interface_idx_1)
+                            - sign_function_2 * function_2(interface_idx_2));
+                },
+                discontinuity);
+        assert(discontinuity < 1e-13);
+#endif
 
-        double coeff_values = ddc::host_transform_reduce(
+        const std::source_location location = std::source_location::current();
+
+        DConstField<IdxRange1DPerp_1, memory_space> weights_1_proxy = get_const_field(m_weights_patch_1);
+        DConstField<IdxRange1DPerp_2, memory_space> weights_2_proxy = get_const_field(m_weights_patch_2);
+
+        double coeff_values = ddc::parallel_transform_reduce(
+                location.function_name(),
+                exec_space(),
                 m_idx_range_perp_1,
                 0.0,
                 ddc::reducer::sum<double>(),
-                [&](IdxEdgePerp1 const& idx) { return function_1(idx) * m_weights_patch_1(idx); });
+                KOKKOS_LAMBDA(IdxEdgePerp1 const& idx) {
+                    return function_1(idx) * weights_1_proxy(idx);
+                });
 
-        // To avoid counting twice the value at the interface.
-        coeff_values += ddc::host_transform_reduce(
+        coeff_values += ddc::parallel_transform_reduce(
+                location.function_name(),
+                exec_space(),
                 m_idx_range_perp_2,
                 0.0,
                 ddc::reducer::sum<double>(),
-                [&](IdxEdgePerp2 const& idx) {
-                    return sign_function_2 * function_2(idx) * m_weights_patch_2(idx);
+                KOKKOS_LAMBDA(IdxEdgePerp2 const& idx) {
+                    return sign_function_2 * function_2(idx) * weights_2_proxy(idx);
                 });
         return coeff_values;
     }
@@ -534,26 +571,28 @@ protected:
     // ===========================================================================================
     /**
      * @brief Compute the coefficients a, b and the weights omega applying the recursive
-     * formula. 
+     * formula. The computation is made on host. 
      */
     void set_coefficients_non_uniform_case()
     {
         // Memory allocation ---------------------------------------------------------------------
         // Define weight fields for number of cells equal to n, n-1 and n-2 in the recursion.
-        host_t<DFieldMem<IdxRange1DPerp_1>> weights_1_buffer_1_alloc(m_idx_range_perp_1);
-        host_t<DFieldMem<IdxRange1DPerp_1>> weights_1_buffer_2_alloc(m_idx_range_perp_1);
+        host_t<DFieldMem<IdxRange1DPerp_1>> weights_1_host_alloc(m_idx_range_perp_1);
+        host_t<DFieldMem<IdxRange1DPerp_1>> weights_1_buffer_1_host_alloc(m_idx_range_perp_1);
+        host_t<DFieldMem<IdxRange1DPerp_1>> weights_1_buffer_2_host_alloc(m_idx_range_perp_1);
 
-        host_t<DFieldMem<IdxRange1DPerp_2>> weights_2_buffer_1_alloc(m_idx_range_perp_2);
-        host_t<DFieldMem<IdxRange1DPerp_2>> weights_2_buffer_2_alloc(m_idx_range_perp_2);
+        host_t<DFieldMem<IdxRange1DPerp_2>> weights_2_host_alloc(m_idx_range_perp_2);
+        host_t<DFieldMem<IdxRange1DPerp_2>> weights_2_buffer_1_host_alloc(m_idx_range_perp_2);
+        host_t<DFieldMem<IdxRange1DPerp_2>> weights_2_buffer_2_host_alloc(m_idx_range_perp_2);
 
         int const n_points_1 = m_idx_range_perp_1.size();
         int const n_points_2 = m_idx_range_perp_2.size();
 
         // Please provide at least 2 cells.
-        if (n_points_1 < 2) {
+        if (n_points_1 < 3) {
             throw std::runtime_error("Please provide at least 2 cells in the Patch1.");
         }
-        if (n_points_2 < 2) {
+        if (n_points_2 < 3) {
             throw std::runtime_error("Please provide at least 2 cells in the Patch2.");
         }
 
@@ -575,14 +614,14 @@ protected:
         // Store the 3 last steps for the recursion in an array.
         std::array<host_t<DField<IdxRange1DPerp_1>>, 3> weights_patch1 = build_array(
                 input_position,
-                m_weights_patch_1,
-                get_field(weights_1_buffer_1_alloc),
-                get_field(weights_1_buffer_2_alloc));
+                get_field(weights_1_host_alloc),
+                get_field(weights_1_buffer_1_host_alloc),
+                get_field(weights_1_buffer_2_host_alloc));
         std::array<host_t<DField<IdxRange1DPerp_2>>, 3> weights_patch2 = build_array(
                 input_position,
-                m_weights_patch_2,
-                get_field(weights_2_buffer_1_alloc),
-                get_field(weights_2_buffer_2_alloc));
+                get_field(weights_2_host_alloc),
+                get_field(weights_2_buffer_1_host_alloc),
+                get_field(weights_2_buffer_2_host_alloc));
 
         // Initialise fields
         ddc::parallel_fill(weights_patch1[n], 0.0);
@@ -746,8 +785,10 @@ protected:
         // Store the final values.
         m_coeff_deriv_patch_1 = coeff_deriv_patch1[n];
         m_coeff_deriv_patch_2 = coeff_deriv_patch2[n];
-        m_weights_patch_1(interface_idx_1) *= 0.5;
-        m_weights_patch_2(interface_idx_2) *= 0.5;
+        get_field(weights_1_host_alloc)(interface_idx_1) *= 0.5;
+        get_field(weights_2_host_alloc)(interface_idx_2) *= 0.5;
+        ddc::parallel_deepcopy(m_weights_patch_1, get_field(weights_1_host_alloc));
+        ddc::parallel_deepcopy(m_weights_patch_2, get_field(weights_2_host_alloc));
     }
 
 
@@ -1037,14 +1078,31 @@ protected:
         double const factor_a = 3 * a_11 / cell_length_right / denominator;
         double const factor_b = 3 * b_11 / cell_length_left / denominator;
 
+        auto weights_patch_1_host_alloc = ddc::create_mirror(m_weights_patch_1);
+        auto weights_patch_2_host_alloc = ddc::create_mirror(m_weights_patch_2);
+
         // --- for k = 0
-        m_weights_patch_2(interface_idx_2) = -factor_b * un2 * (un1 - un1_minus);
+        weights_patch_2_host_alloc(interface_idx_2) = -factor_b * un2 * (un1 - un1_minus);
 
         // --- for k = 1, ..., NR
-        set_local_uniform_weights(m_weights_patch_2, factor_a, un1, interface_idx_2);
+        set_local_uniform_weights(
+                get_field(weights_patch_2_host_alloc),
+                factor_a,
+                un1,
+                interface_idx_2);
 
-        m_weights_patch_1(interface_idx_1) = factor_a * un1 * (un2 - un2_minus);
-        set_local_uniform_weights(m_weights_patch_1, -factor_b, un2, interface_idx_1);
+        // --- for k = 0
+        weights_patch_1_host_alloc(interface_idx_1) = factor_a * un1 * (un2 - un2_minus);
+
+        // --- for k = -1, ..., -NL
+        set_local_uniform_weights(
+                get_field(weights_patch_1_host_alloc),
+                -factor_b,
+                un2,
+                interface_idx_1);
+
+        ddc::parallel_deepcopy(m_weights_patch_1, get_field(weights_patch_1_host_alloc));
+        ddc::parallel_deepcopy(m_weights_patch_2, get_field(weights_patch_2_host_alloc));
     };
 
     /**
@@ -1200,9 +1258,9 @@ protected:
      * @return The first index if extremity is FRONT, the last index otherwise.
      */
     template <class Grid1D>
-    KOKKOS_INLINE_FUNCTION Idx<Grid1D> get_extremity_idx(
+    KOKKOS_INLINE_FUNCTION static Idx<Grid1D> get_extremity_idx(
             Extremity const extremity,
-            IdxRange<Grid1D> const& idx_range) const
+            IdxRange<Grid1D> const& idx_range) 
     {
         return (extremity == FRONT) ? idx_range.front() : idx_range.back();
     }
