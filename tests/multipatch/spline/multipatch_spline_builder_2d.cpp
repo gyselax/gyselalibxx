@@ -14,6 +14,7 @@
 #include "ddc_helper.hpp"
 #include "derivative_field.hpp"
 #include "derivative_field_mem.hpp"
+#include "for_each_patch.hpp"
 #include "interface.hpp"
 #include "interface_derivative_coefficients.hpp"
 #include "interfaces_derivative_calculator.hpp"
@@ -46,6 +47,7 @@ struct MultipatchSplineBuilder2DTest
 {
 };
 
+// Closure conditions for the local splines.
 constexpr ddc::SplineBuilderClosure SBC_H = ddc::SplineBuilderClosure::HERMITE;
 constexpr ddc::SplineBuilderClosure SBC_G = ddc::SplineBuilderClosure::GREVILLE;
 
@@ -110,66 +112,28 @@ struct ClosurePatch<Patch9> : ClosureConditions<SBC_H, SBC_H, SBC_G, SBC_H>
 {
 };
 
+// Local spline operators.
 template <class P>
-using LocalSplineBuilder = ddc::SplineBuilder2D<
+using LocalSplineInterpolator = SplineInterpolator<
         Kokkos::DefaultExecutionSpace,
-        Kokkos::DefaultExecutionSpace::memory_space,
-        BSplines1OnPatch<P>,
-        BSplines2OnPatch<P>,
-        Grid1OnPatch<P>,
-        Grid2OnPatch<P>,
-        ClosurePatch<P>::BC1min,
-        ClosurePatch<P>::BC1max,
-        ClosurePatch<P>::BC2min,
-        ClosurePatch<P>::BC2max,
-        ddc::SplineSolver::LAPACK>;
+        typename P::IdxRangeBS12,
+        typename P::IdxRange12,
+        ExtrapolationRule::Null_Null,
+        ExtrapolationRule::Null_Null,
+        SplineBoundaryClosures<ClosurePatch<P>::BC1min, ClosurePatch<P>::BC1max>,
+        SplineBoundaryClosures<ClosurePatch<P>::BC2min, ClosurePatch<P>::BC2max>>;
 
 template <class P>
-using LocalSplineEvaluator = ddc::SplineEvaluatorND<
-        Kokkos::DefaultExecutionSpace,
-        Kokkos::DefaultExecutionSpace::memory_space,
-        ddc::TypeSeq<BSplines1OnPatch<P>, BSplines2OnPatch<P>>,
-        ddc::TypeSeq<Grid1OnPatch<P>, Grid2OnPatch<P>>,
-        ddc::TypeSeq<
-                ddc::NullExtrapolationRule,
-                ddc::NullExtrapolationRule,
-                ddc::NullExtrapolationRule,
-                ddc::NullExtrapolationRule>>;
+using LocalSplineBuilder = typename LocalSplineInterpolator<P>::BuilderType;
+
+template <class P>
+using LocalSplineEvaluator = typename LocalSplineInterpolator<P>::EvaluatorType;
 
 
-template <class P, class CoordTransformType>
-void check_spline(
-        std::vector<double>& random_values_x,
-        std::vector<double>& random_values_y,
-        DField<typename P::IdxRangeBS> const& spline_l,
-        host_t<DField<IdxRange<BSplinesXg, BSplinesYg>>> const& spline_g,
-        LocalSplineEvaluator<P> const& evaluator_l,
-        GlobalSplineEvaluator const& evaluator_g,
-        CoordTransformType const& coord_transform,
-        double const TOL = 1e-14)
-{
-    inverse_mapping_t<typename CoordTransformType::XYTransform> coord_transform_l_to_g_2d
-            = coord_transform.coord_transform.get_inverse_mapping();
-
-    // Evaluate and compare the local and global spline representations ----------------------
-    double xmin = ddc::discrete_space<typename P::BSplines1>().rmin();
-    double ymin = ddc::discrete_space<typename P::BSplines2>().rmin();
-    double length_x = ddc::discrete_space<typename P::BSplines1>().length();
-    double length_y = ddc::discrete_space<typename P::BSplines2>().length();
-
-    for (double const val_x : random_values_x) {
-        for (double const val_y : random_values_y) {
-            typename P::Coord12 eval_point_l(xmin + val_x * length_x, ymin + val_y * length_y);
-            Coord<Xg, Yg> eval_point_g(coord_transform_l_to_g_2d(eval_point_l));
-            double local_spline = evaluator_l(eval_point_l, get_const_field(spline_l));
-            double global_spline = evaluator_g(eval_point_g, get_const_field(spline_g));
-            EXPECT_NEAR(local_spline, global_spline, TOL);
-        }
-    }
-};
-
+// Test functions.
 template <class... Patches, class CoordTransformTuple, class SplineEvaluatorPatchTuple>
-void check_all_splines(
+void check_splines(
+        ddc::TypeSeq<Patches...>,
         std::vector<double>& random_values_x,
         std::vector<double>& random_values_y,
         MultipatchDField<MultipatchIdxRangeBS> const& splines_l,
@@ -179,16 +143,29 @@ void check_all_splines(
         CoordTransformTuple const& coord_transforms,
         double const TOL = 1e-14)
 {
-    (check_spline<Patches>(
-             random_values_x,
-             random_values_y,
-             splines_l.template get<Patches>(),
-             spline_g,
-             std::get<ddc::type_seq_rank_v<Patches, PatchOrdering>>(evaluators_l),
-             evaluator_g,
-             std::get<ddc::type_seq_rank_v<Patches, PatchOrdering>>(coord_transforms),
-             TOL),
-     ...);
+    using patch_seq = ddc::TypeSeq<Patches...>;
+    for_each_patch(patch_seq(), [&]<class P>() {
+        inverse_mapping_t<typename CoordTransformGroup<P::id>::XYTransform>
+                coord_transform_l_to_g_2d
+                = std::get<P::id - 1>(coord_transforms).coord_transform.get_inverse_mapping();
+
+        // Evaluate and compare the local and global spline representations ----------------------
+        double xmin = ddc::discrete_space<typename P::BSplines1>().rmin();
+        double ymin = ddc::discrete_space<typename P::BSplines2>().rmin();
+        double length_x = ddc::discrete_space<typename P::BSplines1>().length();
+        double length_y = ddc::discrete_space<typename P::BSplines2>().length();
+
+        for (double const val_x : random_values_x) {
+            for (double const val_y : random_values_y) {
+                typename P::Coord12 eval_point_l(xmin + val_x * length_x, ymin + val_y * length_y);
+                Coord<Xg, Yg> eval_point_g(coord_transform_l_to_g_2d(eval_point_l));
+                double local_spline = std::get<LocalSplineEvaluator<P>&>(
+                        evaluators_l)(eval_point_l, get_const_field(splines_l.template get<P>()));
+                double global_spline = evaluator_g(eval_point_g, get_const_field(spline_g));
+                EXPECT_NEAR(local_spline, global_spline, TOL);
+            }
+        }
+    });
 };
 
 } // end namespace
@@ -358,7 +335,9 @@ TEST_F(MultipatchSplineBuilder2DTest, DerivFieldTypeTest)
 
     builders(splines, functions_and_derivs);
 
-    // Test the values of the derivatives ========================================================
+    // -------------------------------------------------------------------------------------------
+    // Test the values of the derivatives
+    // -------------------------------------------------------------------------------------------
     // --- Define an equivalent global spline.
     // Build global spline representation ---
     host_t<DFieldMem<IdxRange<BSplinesXg, BSplinesYg>>> spline_g_alloc(
@@ -369,7 +348,8 @@ TEST_F(MultipatchSplineBuilder2DTest, DerivFieldTypeTest)
     // Check
     std::vector<double> random_values_x = {0, 1. / 3, 0.5, M_PI / 4, 1};
     std::vector<double> random_values_y = {0, 1. / 3, 0.5, M_PI / 4, 1};
-    check_all_splines(
+    check_splines(
+            PatchOrdering(),
             random_values_x,
             random_values_y,
             splines,
@@ -379,8 +359,9 @@ TEST_F(MultipatchSplineBuilder2DTest, DerivFieldTypeTest)
             this->coord_transforms,
             1e-6);
 
-
-    // Test if the interface derivative calculator sequence is empty =============================
+    // -------------------------------------------------------------------------------------------
+    // Test if the interface derivative calculator sequence is empty
+    // -------------------------------------------------------------------------------------------
     MultipatchSplineBuilder2D<LocalSplineBuilder, Connectivity> builders_only(
             builder1,
             builder2,
@@ -394,7 +375,8 @@ TEST_F(MultipatchSplineBuilder2DTest, DerivFieldTypeTest)
 
     builders_only(splines, functions_and_derivs);
 
-    check_all_splines(
+    check_splines(
+            PatchOrdering(),
             random_values_x,
             random_values_y,
             splines,
