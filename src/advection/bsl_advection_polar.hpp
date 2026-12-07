@@ -5,11 +5,16 @@
 
 #include "ddc_alias_inline_functions.hpp"
 #include "ddc_aliases.hpp"
+#include "for_each_patch.hpp"
 #include "i_interpolation.hpp"
 #include "i_interpolation_builder.hpp"
+#include "i_interpolation_evaluator.hpp"
 #include "indexed_tensor.hpp"
 #include "l_norm_tools.hpp"
 #include "metric_tensor_evaluator.hpp"
+#include "multipatch_field.hpp"
+#include "multipatch_field_mem.hpp"
+#include "multipatch_type.hpp"
 #include "vector_field.hpp"
 #include "vector_field_mem.hpp"
 
@@ -48,43 +53,38 @@
  * The interpolation of the function is always done in the logical domain,
  * where the interpolation is defined.
  *
+ * The operator can be used on a single patch or on a multipatch geometry. In the multipatch
+ * case the interpolation is a multipatch interpolation (e.g. MultipatchInterpolation2D),
+ * the foot finder acts on a MultipatchType of index ranges, and all the patches must be
+ * defined on the same logical continuous dimensions (e.g. onion geometries). The feet
+ * of the characteristics may then be located on a different patch from the mesh point.
+ *
+ * @tparam FootFinder The operator which computes the feet of the characteristics.
+ * @tparam LogicalToPhysicalMapping The mapping from the logical domain to the physical domain.
+ * @tparam Interpolator2D The interpolation used to interpolate the function at the feet.
+ * @tparam UnifyCentrePt True if the values at the centre point (r = 0) must be unified
+ *          after the advection (see unify_value_at_centre_pt). This is not yet supported for
+ *          multipatch interpolations.
  *
  * @see IPolarFootFinder
  */
-template <class FootFinder, class LogicalToPhysicalMapping, concepts::Interpolation Interpolator2D>
+template <
+        class FootFinder,
+        class LogicalToPhysicalMapping,
+        concepts::Interpolation Interpolator2D,
+        bool UnifyCentrePt = true>
 class BslAdvectionPolar
 {
+    static constexpr bool is_multipatch = is_multipatch_interpolation_v<Interpolator2D>;
+
+    // TODO: Relax this once unify_value_at_centre_pt supports multipatch geometries
+    // (applied on each patch, and unified across the patches which meet at the O-point).
     static_assert(
-            !is_multipatch_interpolation_v<Interpolator2D>,
-            "BslAdvectionPolar does not support multipatch interpolations.");
-
-    using R = typename CoordWithOPoint<
-            typename LogicalToPhysicalMapping::CoordArg>::curvilinear_tag_r;
-    using Theta = typename CoordWithOPoint<
-            typename LogicalToPhysicalMapping::CoordArg>::curvilinear_tag_theta;
-
-    using CoordRTheta = typename LogicalToPhysicalMapping::CoordArg;
-    using CoordXY = typename LogicalToPhysicalMapping::CoordResult;
-
-    using CartesianBasis = ddc::to_type_seq_t<CoordXY>;
-    using CurvilinearBasis = ddc::to_type_seq_t<CoordRTheta>;
+            !(is_multipatch && UnifyCentrePt),
+            "unify_value_at_centre_pt is not yet supported for multipatch interpolations. "
+            "Please set UnifyCentrePt to false.");
 
     using IdxRangeBatched = typename FootFinder::IdxRangeOperator;
-
-    using GridR = find_grid_t<R, ddc::to_type_seq_t<IdxRangeBatched>>;
-    using GridTheta = find_grid_t<Theta, ddc::to_type_seq_t<IdxRangeBatched>>;
-
-    using IdxRangeRTheta = IdxRange<GridR, GridTheta>;
-    using IdxRangeR = IdxRange<GridR>;
-    using IdxRangeTheta = IdxRange<GridTheta>;
-    using IdxRangeBatch = ddc::remove_dims_of_t<IdxRangeBatched, GridR, GridTheta>;
-
-    using IdxRTheta = typename IdxRangeRTheta::discrete_element_type;
-    using IdxR = Idx<GridR>;
-    using IdxTheta = Idx<GridTheta>;
-    using IdxBatched = typename IdxRangeBatched::discrete_element_type;
-    using IdxBatch = typename IdxRangeBatch::discrete_element_type;
-    using IdxStepR = typename IdxRangeR::discrete_vector_type;
 
     using MemorySpace = typename FootFinder::memory_space;
     using ExecSpace = typename FootFinder::ExecSpace;
@@ -92,34 +92,40 @@ class BslAdvectionPolar
     using Builder2D = typename Interpolator2D::BuilderType;
     using Evaluator2D = typename Interpolator2D::EvaluatorType;
 
-    using IdxRangeCoeffBatchedRTheta = typename InterpolationBuilderTraits<
-            Builder2D>::template batched_basis_idx_range_type<IdxRangeBatched>;
+    using BuilderTraits = InterpolationBuilderTraits<Builder2D>;
+    using EvaluatorTraits = InterpolationEvaluatorTraits<Evaluator2D>;
 
-    using DFieldFDistribu = DField<IdxRangeBatched, MemorySpace>;
+    // All the patches are defined on the same continuous dimensions.
+    using CoordRTheta = typename LogicalToPhysicalMapping::CoordArg;
+    using R = typename CoordWithOPoint<CoordRTheta>::curvilinear_tag_r;
+    using Theta = typename CoordWithOPoint<CoordRTheta>::curvilinear_tag_theta;
 
-    using CFieldMemFeetRTheta = FieldMem<CoordRTheta, IdxRangeBatched, MemorySpace>;
+    using DataType = typename BuilderTraits::data_type;
 
-    using CFieldFeetRTheta = Field<CoordRTheta, IdxRangeBatched, MemorySpace>;
+    // The grids on which the function is defined on a given patch.
+    template <class IdxRangeBatchedOnPatch>
+    using GridR = find_grid_t<R, ddc::to_type_seq_t<IdxRangeBatchedOnPatch>>;
+    template <class IdxRangeBatchedOnPatch>
+    using GridTheta = find_grid_t<Theta, ddc::to_type_seq_t<IdxRangeBatchedOnPatch>>;
 
-    using DVectorFieldMemAdvectionXY
-            = DVectorFieldMem<IdxRangeBatched, CartesianBasis, MemorySpace>;
-    using DVectorFieldAdvectionXY = DVectorField<IdxRangeBatched, CartesianBasis, MemorySpace>;
-    using DVectorConstFieldAdvectionXY
-            = DVectorConstField<IdxRangeBatched, CartesianBasis, MemorySpace>;
+    // The batch dimensions (identical on all patches) of the index range on a given patch.
+    template <class IdxRangeBatchedOnPatch>
+    using IdxRangeBatch = ddc::remove_dims_of_t<
+            IdxRangeBatchedOnPatch,
+            GridR<IdxRangeBatchedOnPatch>,
+            GridTheta<IdxRangeBatchedOnPatch>>;
 
-    using DVectorConstFieldAdvection = DVectorConstField<
-            IdxRangeBatched,
-            VectorIndexSet<typename FootFinder::AdvDim1, typename FootFinder::AdvDim2>,
-            MemorySpace>;
+    using IdxRangeCoeffBatched =
+            typename BuilderTraits::template batched_basis_idx_range_type<IdxRangeBatched>;
 
-    using DVectorFieldMemAdvectionXYOnBatch
-            = DVectorFieldMem<IdxRangeBatch, CartesianBasis, MemorySpace>;
-    using DVectorFieldAdvectionXYOnBatch = DVectorField<IdxRangeBatch, CartesianBasis, MemorySpace>;
+    using DFieldFDistribu = typename EvaluatorTraits::template EvaluationField<IdxRangeBatched>;
 
-    using DVectorFieldAdvectionRTheta
-            = DVectorField<IdxRangeBatched, CurvilinearBasis, MemorySpace>;
-    using DVectorConstFieldAdvectionRTheta
-            = DVectorConstField<IdxRangeBatched, CurvilinearBasis, MemorySpace>;
+    using DFieldMemCoeffs = typename EvaluatorTraits::template CoeffFieldMem<IdxRangeBatched>;
+    using DConstFieldCoeffs = DFieldMemCoeffs::view_type;
+
+    using DVectorConstFieldAdvection = vectorised_t<
+            typename BuilderTraits::template InterpolationField<IdxRangeBatched>,
+            VectorIndexSet<typename FootFinder::AdvDim1, typename FootFinder::AdvDim2>>;
 
 private:
     Builder2D const& m_builder_2d;
@@ -186,7 +192,7 @@ public:
         Kokkos::Profiling::ScopedRegion region("(GSLX) BslAdvectionPolar");
 
         // Pre-allocate coefficient storage
-        DFieldMem<IdxRangeCoeffBatchedRTheta, MemorySpace> coefs_alloc(
+        DFieldMemCoeffs coefs_alloc(
                 batched_basis_idx_range(m_builder_2d, get_idx_range(allfdistribu)));
 
         // Compute the feet of the characteristics at tn -----------------------------------------
@@ -195,34 +201,81 @@ public:
         typename FootFinder::ElementwiseOperator::GPUCompat find_foot = find_foot_alloc(dt);
 
         // Interpolate the function on the feet of the characteristics. --------------------------
+        // The coefficients are computed on all the patches before any value is overwritten.
         m_builder_2d(get_field(coefs_alloc), get_const_field(allfdistribu));
 
         Evaluator2D const& evaluator_2d_proxy = m_evaluator_2d;
 
-        DConstField<IdxRangeCoeffBatchedRTheta, MemorySpace> coefs = get_const_field(coefs_alloc);
+        DConstFieldCoeffs coefs = get_const_field(coefs_alloc);
 
-        IdxRangeBatched idx_range_advected_points;
-        if (m_idx_range_advected_points) {
-            idx_range_advected_points = *m_idx_range_advected_points;
+        IdxRangeBatched const idx_range_advected_points
+                = m_idx_range_advected_points.value_or(get_idx_range(allfdistribu));
+
+        if constexpr (is_multipatch) {
+            // The foot may be located on a different patch from the mesh point. The evaluator
+            // finds the patch on which the foot is located.
+            for_each_patch(typename IdxRangeBatched::PatchOrdering(), [&]<class Patch>() {
+                advect_on_patch(
+                        allfdistribu.template get<Patch>(),
+                        idx_range_advected_points.template get<Patch>(),
+                        find_foot,
+                        evaluator_2d_proxy,
+                        coefs);
+            });
         } else {
-            idx_range_advected_points = get_idx_range(allfdistribu);
+            advect_on_patch(
+                    allfdistribu,
+                    idx_range_advected_points,
+                    find_foot,
+                    evaluator_2d_proxy,
+                    coefs);
         }
 
+        if constexpr (UnifyCentrePt) {
+            unify_value_at_centre_pt(allfdistribu);
+        }
+
+        return allfdistribu;
+    }
+
+
+    /**
+     * @brief Advect the function on the points of one patch.
+     *
+     * The function at each point is replaced by the interpolation of the function at the
+     * foot of the characteristic. The foot may be located on another patch.
+     * In the single patch case, this function is called once on the whole index range.
+     *
+     * This function must be public to be used in a Kokkos lambda on GPU.
+     *
+     * @param[out] allfdistribu_on_patch The values of the function on the patch.
+     * @param[in] idx_range_advected_points The batched index range of the advected points
+     *      on the patch.
+     * @param[in] find_foot The elementwise operator which computes the foot of the
+     *      characteristic of each point.
+     * @param[in] evaluator The evaluator of the interpolation.
+     * @param[in] coefs The interpolation coefficients of the function (on all patches).
+     */
+    template <class IdxRangeBatchedOnPatch, class FindFoot>
+    static void advect_on_patch(
+            DField<IdxRangeBatchedOnPatch, MemorySpace> allfdistribu_on_patch,
+            IdxRangeBatchedOnPatch const& idx_range_advected_points,
+            FindFoot const& find_foot,
+            Evaluator2D const& evaluator,
+            DConstFieldCoeffs coefs)
+    {
+        using IdxBatched = typename IdxRangeBatchedOnPatch::discrete_element_type;
+        using IdxBatch = typename IdxRangeBatch<IdxRangeBatchedOnPatch>::discrete_element_type;
         const std::source_location location = std::source_location::current();
         ddc::parallel_for_each(
                 location.function_name(),
                 ExecSpace(),
                 idx_range_advected_points,
                 KOKKOS_LAMBDA(IdxBatched const idx) {
-                    IdxBatch batch_idx(idx);
-                    allfdistribu(idx) = evaluator_2d_proxy(find_foot(idx), coefs[batch_idx]);
+                    IdxBatch const batch_idx(idx);
+                    allfdistribu_on_patch(idx) = evaluator(find_foot(idx), coefs[batch_idx]);
                 });
-
-        unify_value_at_centre_pt(allfdistribu);
-
-        return allfdistribu;
     }
-
 
     /**
      * @brief Replace the value at @f$  (r=0, \theta)@f$  point
@@ -234,14 +287,21 @@ public:
      *  this function is useful to reset the values at the central point at
      *  the same value.
      *
+     *  This function is only available on a single patch.
+     *
      *  @param[in, out] values
      *      The table of values we want to unify at the central point.
      */
-    template <class T>
-    static void unify_value_at_centre_pt(Field<T, IdxRangeBatched, MemorySpace> values)
+    static void unify_value_at_centre_pt(Field<DataType, IdxRangeBatched, MemorySpace> values)
     {
+        using IdxRangeR = IdxRange<GridR<IdxRangeBatched>>;
+        using IdxRangeTheta = IdxRange<GridTheta<IdxRangeBatched>>;
+        using IdxR = Idx<GridR<IdxRangeBatched>>;
+        using IdxTheta = Idx<GridTheta<IdxRangeBatched>>;
+        using IdxBatch = typename IdxRangeBatch<IdxRangeBatched>::discrete_element_type;
+
         IdxRangeBatched full_idx_range = get_idx_range(values);
-        IdxRangeBatch const batched_idx_range(full_idx_range);
+        IdxRangeBatch<IdxRangeBatched> const batched_idx_range(full_idx_range);
         IdxRangeR const r_idx_range(full_idx_range);
         IdxRangeTheta const theta_idx_range(full_idx_range);
         IdxR r0_idx = r_idx_range.front();
