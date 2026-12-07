@@ -4,7 +4,7 @@ This directory defines structures and methods to deal with different splines on 
 The multi-patch patch operators implemented are
 
 - [Multi-patch extrapolation rules](#multi-patch-extrapolation-rules) - Definition of extrapolation rules depending on the geometries for `InterpolationEvaluator2DCollection`.
-- [Multi-patch spline builder](#multi-patch-extrapolation-rules) - Definition of `MultipatchSplineBuilder2D`. 
+- [Multi-patch spline builder](#multi-patch-extrapolation-rules) - Definition of `MultipatchSplineBuilder2D`.
 
 The spline builders and evaluators can be applied on every patch using `InterpolationBuilderCollection`, `InterpolationBuilder2DCollection` and `InterpolationEvaluator2DCollection` (see [multipatch interpolation](./../interpolation/README.md)).
 
@@ -19,17 +19,18 @@ To evaluate at a given coordinate outside the domain, extrapolation rules have b
 
 ## Multi-patch spline builders
 
-To construct the multi-patch spline representation of a function using Hermite boundary conditions as closure conditions, we may need to compute the interface derivatives before building the spline. `MultipatchSplineBuilder2D` collects local spline builders in an `InterpolationBuilder2DCollection` and interface derivative calculators (of type `InterfacesDerivativeCalculator` or `InterfacesExactDerivativeCalculator`). 
-To instantiate it, we provide `DerivApproxType` and a type sequence of `DerivPerp` or `CrossDeriv`. This sequence defines the sorted steps of the algorithm to compute all the interface derivatives. 
+To construct the multi-patch spline representation of a function using Hermite boundary conditions as closure conditions, we may need to compute the interface derivatives before building the spline. `MultipatchSplineBuilder2D` collects local spline builders in an `InterpolationBuilder2DCollection` and interface derivative calculators (of type `InterfacesDerivativeCalculator` or `InterfacesExactDerivativeCalculator`).
+To instantiate it, we provide `DerivApproxType` and a type sequence of `DerivPerp` or `CrossDeriv`. This sequence defines the sorted steps of the algorithm to compute all the interface derivatives.
 Currently, we are working on conforming multi-patch domains, so the algorithm is simpler: first we compute all the first derivatives, then the needed cross-derivatives. On non-conforming multi-patch domains, this may change if we use `DerivApproxType::EXACT`.
 
-There are two types of `DerivApproxType`: 
+There are two types of `DerivApproxType`:
+
 | `DerivApproxType` | Derivative calculator type |
 | ----------------- | ---------------------------|
-| `APPROXIMATION` | `InterfacesDerivativeCalculator` | 
-| `EXACT` | `InterfacesExactDerivativeCalculator` | 
+| `APPROXIMATION` | `InterfacesDerivativeCalculator` |
+| `EXACT` | `InterfacesExactDerivativeCalculator` |
 
-For `DerivApproxType::APPROXIMATION`, we only need to provide a grid direction to `DerivPerp` and `CrossDeriv`. 
+For `DerivApproxType::APPROXIMATION`, we only need to provide a grid direction to `DerivPerp` and `CrossDeriv`.
 
 ```cpp
 // To compute the first derivatives along the mesh lines given by the direction of GridX<1>.
@@ -39,7 +40,7 @@ using DerivStep1 = DerivPerp<GridX<1>>;
 using DerivStepN = CrossDeriv<GridY<1>>; 
 ```
 
-For `DerivApproxType::EXACT`, `InterfacesExactDerivativeCalculator` needs to know the closure conditions we set at the left boundary of the first patch and the right boundary of the last patch (see [interface\_derivatives](../interface_derivatives/README.md)). This is provided by `DerivPerp` and `CrossDeriv`. By default, the closure conditions are `ddc::SplineBuilderClosure::GREVILLE`. 
+For `DerivApproxType::EXACT`, `InterfacesExactDerivativeCalculator` needs to know the closure conditions we set at the left boundary of the first patch and the right boundary of the last patch (see [interface\_derivatives](../interface_derivatives/README.md)). This is provided by `DerivPerp` and `CrossDeriv`. By default, the closure conditions are `ddc::SplineBuilderClosure::GREVILLE`.
 
 ```cpp
 // To compute the first derivatives along the mesh lines given by the direction of GridX<1>.
@@ -49,7 +50,7 @@ using DerivStep1 = DerivPerp<GridX<1>, ddc::SplineBuilderClosure::HERMITE, ddc::
 using DerivStepN = CrossDeriv<GridY<1>, ddc::SplineBuilderClosure::PERIODIC, ddc::SplineBuilderClosure::PERIODIC>; 
 ```
 
-To instantiate `MultipatchSplineBuilder2D`, we provide a list of local builders or directly an `InterpolationBuilder2DCollection`. The order of the builders follows the order of the patches in `Connectivity::all_patches`. We also provide (not needed if `DerivsToCompute` is empty) a list of derivative calculators. The order follows the order given by `DerivsToCompute` without duplication: e.g. if `GridX<1>` appears in `DerivPerp` and `CrossDeriv`, we do not add a second time the associated derivative calculator to `CrossDeriv<GridX<1>>` to the list. 
+To instantiate `MultipatchSplineBuilder2D`, we provide a list of local builders or directly an `InterpolationBuilder2DCollection`. The order of the builders follows the order of the patches in `Connectivity::all_patches`. We also provide (not needed if `DerivsToCompute` is empty) a list of derivative calculators. The order follows the order given by `DerivsToCompute` without duplication: e.g. if `GridX<1>` appears in `DerivPerp` and `CrossDeriv`, we do not add a second time the associated derivative calculator to `CrossDeriv<GridX<1>>` to the list.
 
 ```cpp
 // Sequence of ordered grid directions to compute the derivatives.
@@ -75,7 +76,7 @@ MultipatchSplineBuilder2D<
                 ...);                       // List of derivative calculators (sorted). 
 ```
 
-We apply `MultipatchSplineBuilder2D` as the mono-patch operator (`ddc::SplineBuilder2D`). It computes the derivatives following the order defined by `DerivsToCompute` (if not empty), and call the stored `InterpolationBuilder2DCollection::operator()`. 
+We apply `MultipatchSplineBuilder2D` as the mono-patch operator (`ddc::SplineBuilder2D`). It computes the derivatives following the order defined by `DerivsToCompute` (if not empty), and call the stored `InterpolationBuilder2DCollection::operator()`.
 
 ```cpp
 MultipatchDField<MultipatchIdxRangeBS> splines (...); 
@@ -89,5 +90,5 @@ builders(splines, get_const_field(functions_and_deriv));
 ## Contents
 
 - `constant_extrapolation_rules_onion.hpp`: Define `ConstantExtrapolationRuleOnion`, constant extrapolation rule for onion geometries.
-- `multipatch_spline_builder_2d.hpp`: Define `MultipatchSplineBuilder2D`, a multi-patch spline builder that pre-compute the interface derivatives. 
+- `multipatch_spline_builder_2d.hpp`: Define `MultipatchSplineBuilder2D`, a multi-patch spline builder that pre-compute the interface derivatives.
 - `null_extrapolation_rules.hpp`: Define `NullExtrapolationRule`, a null extrapolation rule for every geometry.  
