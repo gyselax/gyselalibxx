@@ -139,13 +139,13 @@ using SplineRThetagEvaluator = ddc::SplineEvaluatorND<
 
 
 /// @brief Initialise the function with f(r,theta) = r(3-r)sin(theta).
-template <class Grid1, class Grid2, class MemorySpace>
-void initialise_2D_function(DField<IdxRange<Grid1, Grid2>, MemorySpace> function)
+template <class Grid1, class Grid2, class ExecSpace = DeviceExecSpace>
+void initialise_2D_function(DField<IdxRange<Grid1, Grid2>, typename ExecSpace::memory> function)
 {
     const std::source_location location = std::source_location::current();
     ddc::parallel_for_each(
             location.function_name(),
-            DeviceExecSpace(),
+            ExecSpace(),
             get_idx_range(function),
             KOKKOS_LAMBDA(Idx<Grid1, Grid2> idx) {
                 // Get the coordinate on the equivalent global mesh.
@@ -200,13 +200,13 @@ void initialise_2D_function_diff_dim(
 
 /// @brief Initialise the derivatives with +/- 3*sin(theta).
 void set_global_derivatives(
-        DField<IdxRange<ddc::Deriv<Rg>, GridThetag>> derivs_rgmin,
-        DField<IdxRange<ddc::Deriv<Rg>, GridThetag>> derivs_rgmax)
+        host_t<DField<IdxRange<ddc::Deriv<Rg>, GridThetag>>> derivs_rgmin,
+        host_t<DField<IdxRange<ddc::Deriv<Rg>, GridThetag>>> derivs_rgmax)
 {
     const std::source_location location = std::source_location::current();
     ddc::parallel_for_each(
             location.function_name(),
-            DeviceExecSpace(),
+            HostExecSpace(),
             IdxRange<GridThetag>(get_idx_range(derivs_rgmin)),
             KOKKOS_LAMBDA(Idx<GridThetag> const& idx_thetag) {
                 derivs_rgmin(Idx<ddc::Deriv<Rg>>(1), idx_thetag)
@@ -889,7 +889,7 @@ TYPED_TEST(InterfaceDerivCoeffsFixture, InterfaceDerivativesExactAndApproximatio
     }
 
     // --- global
-    initialise_2D_function<GridRg, GridThetag>(function_g);
+    initialise_2D_function < GridRg, GridThetag, HostExecSpace(function_g);
 
 
     // Build an equivalent global spline =========================================================
@@ -912,11 +912,15 @@ TYPED_TEST(InterfaceDerivCoeffsFixture, InterfaceDerivativesExactAndApproximatio
         IdxRange<ddc::Deriv<Rg>, GridThetag>
                 derivs_rg_idx_range(deriv_rg_idx_range, TestFixture::idx_range_theta_g);
 
-        DFieldMem<IdxRange<ddc::Deriv<Rg>, GridThetag>> derivs_rgmin_alloc(derivs_rg_idx_range);
-        DField<IdxRange<ddc::Deriv<Rg>, GridThetag>> derivs_rgmin = get_field(derivs_rgmin_alloc);
+        host_t<DFieldMem<IdxRange<ddc::Deriv<Rg>, GridThetag>>> derivs_rgmin_alloc(
+                derivs_rg_idx_range);
+        host_t<DField<IdxRange<ddc::Deriv<Rg>, GridThetag>>> derivs_rgmin
+                = get_field(derivs_rgmin_alloc);
 
-        DFieldMem<IdxRange<ddc::Deriv<Rg>, GridThetag>> derivs_rgmax_alloc(derivs_rg_idx_range);
-        DField<IdxRange<ddc::Deriv<Rg>, GridThetag>> derivs_rgmax = get_field(derivs_rgmax_alloc);
+        host_t<DFieldMem<IdxRange<ddc::Deriv<Rg>, GridThetag>>> derivs_rgmax_alloc(
+                derivs_rg_idx_range);
+        host_t<DField<IdxRange<ddc::Deriv<Rg>, GridThetag>>> derivs_rgmax
+                = get_field(derivs_rgmax_alloc);
 
         set_global_derivatives(derivs_rgmin, derivs_rgmax);
 
