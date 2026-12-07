@@ -864,7 +864,7 @@ void check_batched_deriv_match(
         typename PatchP::IdxRange12 const& idx_range_eval_rtheta,
         BatchedDerivFieldOnPatch<PatchP> eval_function_and_derivs,
         SplineRThetaEvaluator<
-                ddc::type_seq_rank_v<PatchP, ddc::TypeSeq<Patch1, Patch2>> + 1,
+                PatchP::id,
                 DeviceExecSpace> const& evaluator,
         BatchedConstSplineCoeffOnPatch<PatchP> batched_coeffs)
 {
@@ -952,7 +952,7 @@ void check_batched_cross_deriv_match(
         typename PatchP::IdxRange12 const& idx_range_eval_rtheta,
         BatchedDerivFieldOnPatch<PatchP> eval_function_and_derivs,
         SplineRThetaEvaluator<
-                ddc::type_seq_rank_v<PatchP, ddc::TypeSeq<Patch1, Patch2>> + 1,
+               PatchP::id,
                 DeviceExecSpace> const& evaluator,
         BatchedConstSplineCoeffOnPatch<PatchP> batched_coeffs)
 {
