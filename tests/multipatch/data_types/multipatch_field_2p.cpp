@@ -55,6 +55,16 @@ static_assert(std::is_same_v<
               vectorised_t<MultipatchDConstField<MultipatchIdxRange>, VecIndexSet>,
               MultipatchVectorConstField<double, MultipatchIdxRange, VecIndexSet>>);
 
+// A batch dimension, shared by all the patches.
+struct GridBatch
+{
+};
+
+template <class Patch>
+using IdxRangeBatchedOnPatch = IdxRange<GridBatch, typename Patch::Grid1, typename Patch::Grid2>;
+
+using MultipatchIdxRangeBatched = MultipatchType<IdxRangeBatchedOnPatch, Patch1, Patch2>;
+
 } // namespace
 
 class MultiPatchField2Patches : public ::testing::Test
@@ -250,6 +260,57 @@ TEST_F(MultiPatchField2Patches, ConstField)
 
     EXPECT_NEAR(field1_from_multipatch_host(idx_1), x1 * x1 + y1 * y1, 1e-14);
     EXPECT_NEAR(field2_from_multipatch_host(idx_2), x2 * x2 - y2 * y2, 1e-14);
+}
+
+TEST_F(MultiPatchField2Patches, BatchSlice)
+{
+    IdxRange<GridBatch> const idx_range_batch(Idx<GridBatch>(0), IdxStep<GridBatch>(3));
+    IdxRangeBatchedOnPatch<Patch1> const idx_range_batched_1(idx_range_batch, index_range_xy1);
+    IdxRangeBatchedOnPatch<Patch2> const idx_range_batched_2(idx_range_batch, index_range_xy2);
+
+    MultipatchDFieldMem<MultipatchIdxRangeBatched, Kokkos::HostSpace> batched_field_alloc(
+            MultipatchIdxRangeBatched(idx_range_batched_1, idx_range_batched_2));
+    MultipatchDField<MultipatchIdxRangeBatched, Kokkos::HostSpace> batched_field(
+            batched_field_alloc);
+
+    // f(b, x, y) = b + x^2 + y^2 on the first patch and b + x^2 - y^2 on the second.
+    ddc::host_for_each(idx_range_batched_1, [&](Idx<GridBatch, Patch1::Grid1, Patch1::Grid2> idx) {
+        Patch1::Coord12 const xy = ddc::coordinate(Patch1::Idx12(idx));
+        double const x = ddc::get<Patch1::Dim1>(xy);
+        double const y = ddc::get<Patch1::Dim2>(xy);
+        double const b = (Idx<GridBatch>(idx) - idx_range_batch.front()).value();
+        batched_field.get<Patch1>()(idx) = b + x * x + y * y;
+    });
+    ddc::host_for_each(idx_range_batched_2, [&](Idx<GridBatch, Patch2::Grid1, Patch2::Grid2> idx) {
+        Patch2::Coord12 const xy = ddc::coordinate(Patch2::Idx12(idx));
+        double const x = ddc::get<Patch2::Dim1>(xy);
+        double const y = ddc::get<Patch2::Dim2>(xy);
+        double const b = (Idx<GridBatch>(idx) - idx_range_batch.front()).value();
+        batched_field.get<Patch2>()(idx) = b + x * x - y * y;
+    });
+
+    // Act
+    Idx<GridBatch> const batch_idx(2);
+    // The slice must be convertible to a (layout_right) field on the unbatched index ranges.
+    MultipatchDConstField<MultipatchIdxRange, Kokkos::HostSpace> const slice(
+            get_const_field(batched_field)[batch_idx]);
+
+    // Assert
+    EXPECT_EQ(get_idx_range(slice.get<Patch1>()), index_range_xy1);
+    EXPECT_EQ(get_idx_range(slice.get<Patch2>()), index_range_xy2);
+
+    ddc::host_for_each(index_range_xy1, [&](Patch1::Idx12 idx) {
+        Patch1::Coord12 const xy = ddc::coordinate(idx);
+        double const x = ddc::get<Patch1::Dim1>(xy);
+        double const y = ddc::get<Patch1::Dim2>(xy);
+        EXPECT_NEAR(slice.get<Patch1>()(idx), 2.0 + x * x + y * y, 1e-14);
+    });
+    ddc::host_for_each(index_range_xy2, [&](Patch2::Idx12 idx) {
+        Patch2::Coord12 const xy = ddc::coordinate(idx);
+        double const x = ddc::get<Patch2::Dim1>(xy);
+        double const y = ddc::get<Patch2::Dim2>(xy);
+        EXPECT_NEAR(slice.get<Patch2>()(idx), 2.0 + x * x - y * y, 1e-14);
+    });
 }
 
 TEST_F(MultiPatchField2Patches, DerivField)
