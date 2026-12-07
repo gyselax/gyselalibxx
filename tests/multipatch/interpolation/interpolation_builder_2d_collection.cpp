@@ -752,7 +752,7 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2DHermiteWithDerivField)
     // --- collection
     MultipatchIdxRange12 idx_ranges(idx_range_xy1, idx_range_xy2);
     MultipatchDFieldMem<MultipatchIdxRangeSplineCoeff> function_coef_alloc(
-            builder.batched_basis_idx_ranges(idx_ranges));
+            batched_basis_idx_range(builder, idx_ranges));
     MultipatchDField<MultipatchIdxRangeSplineCoeff> function_coef(function_coef_alloc);
 
 
@@ -831,7 +831,7 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2DNonSplineBuilder)
     // Interpolation coefficients
     MultipatchIdxRange12 idx_ranges(idx_range_xy1, idx_range_xy2);
     MultipatchDFieldMem<MultipatchIdxRangeIdentityCoeff> function_coef_alloc(
-            builder.batched_basis_idx_ranges(idx_ranges));
+            batched_basis_idx_range(builder, idx_ranges));
     MultipatchDField<MultipatchIdxRangeIdentityCoeff> function_coef(function_coef_alloc);
 
     DFieldMem<IdxRangeIdentityCoeff<Patch1>> function_1_coef_expected_alloc(
@@ -907,7 +907,7 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2DNonSplineBuilderWithDer
     // Interpolation coefficients
     MultipatchIdxRange12 idx_ranges(idx_range_xy1, idx_range_xy2);
     MultipatchDFieldMem<MultipatchIdxRangeIdentityCoeff> function_coef_alloc(
-            builder.batched_basis_idx_ranges(idx_ranges));
+            batched_basis_idx_range(builder, idx_ranges));
     MultipatchDField<MultipatchIdxRangeIdentityCoeff> function_coef(function_coef_alloc);
 
     DFieldMem<IdxRangeIdentityCoeff<Patch1>> function_1_coef_expected_alloc(
