@@ -863,9 +863,7 @@ void check_batched_deriv_match(
         IdxRange<GridBatch> const& batch_idx_range,
         typename PatchP::IdxRange12 const& idx_range_eval_rtheta,
         BatchedDerivFieldOnPatch<PatchP> eval_function_and_derivs,
-        SplineRThetaEvaluator<
-                PatchP::id,
-                DeviceExecSpace> const& evaluator,
+        SplineRThetaEvaluator<PatchP::id, DeviceExecSpace> const& evaluator,
         BatchedConstSplineCoeffOnPatch<PatchP> batched_coeffs)
 {
     using GridEdge = std::conditional_t<
@@ -951,9 +949,7 @@ void check_batched_cross_deriv_match(
         IdxRange<GridBatch> const& batch_idx_range,
         typename PatchP::IdxRange12 const& idx_range_eval_rtheta,
         BatchedDerivFieldOnPatch<PatchP> eval_function_and_derivs,
-        SplineRThetaEvaluator<
-               PatchP::id,
-                DeviceExecSpace> const& evaluator,
+        SplineRThetaEvaluator<PatchP::id, DeviceExecSpace> const& evaluator,
         BatchedConstSplineCoeffOnPatch<PatchP> batched_coeffs)
 {
     typename PatchP::IdxRange1 idx_range_eval_1(idx_range_eval_rtheta);
