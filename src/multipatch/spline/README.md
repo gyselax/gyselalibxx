@@ -26,7 +26,7 @@ Currently, we are working on conforming multi-patch domains, so the algorithm is
 There are two types of `DerivApproxType`:
 
 | `DerivApproxType` | Derivative calculator type |
-| ----------------- | ---------------------------|
+| ----------------- | -------------------------- |
 | `APPROXIMATION` | `InterfacesDerivativeCalculator` |
 | `EXACT` | `InterfacesExactDerivativeCalculator` |
 
