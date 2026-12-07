@@ -78,6 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `IdxRuntimePatch` to describe an index on a patch which is only known at run time.
 - Add `visit_patch` to call a function templated on the patch with the patch-specific index.
 - Add `parallel_for_each_patch` to run a single kernel over the index ranges of all patches. The functor receives an `IdxRuntimePatch`.
+- Add `is_multipatch_idx_range_v<T>` to check if `T` is a `MultipatchType` of index ranges.
 
 ### Fixed
 
