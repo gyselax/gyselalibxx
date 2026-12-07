@@ -7,9 +7,13 @@
 #include <gtest/gtest.h>
 
 #include "coord_transformation_tools.hpp"
+#include "for_each_patch.hpp"
+#include "i_interpolation_builder.hpp"
 #include "multipatch_field.hpp"
 #include "spline_builder_deriv_field_2d.hpp"
+#include "spline_interpolation.hpp"
 #include "types.hpp"
+
 
 /*
     This file defined useful operators for the test on the InterfaceExactDerivativeMatrix.
@@ -73,10 +77,11 @@ void initialise_all_functions(
 {
     static_assert(sizeof...(Patches) == sizeof...(CoordTransformType));
     using PatchSeq = ddc::TypeSeq<Patches...>;
-    (initialise_2D_function<Xg, Yg, typename Patches::Grid1, typename Patches::Grid2>(
-             (functions_and_derivs.template get<Patches>()).get_values_field(),
-             std::get<ddc::type_seq_rank_v<Patches, PatchSeq>>(coord_transforms)),
-     ...);
+    for_each_patch(PatchSeq(), [&]<class Patch>() {
+        initialise_2D_function<Xg, Yg, typename Patch::Grid1, typename Patch::Grid2>(
+                functions_and_derivs.template get<Patch>().get_values_field(),
+                std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms));
+    });
 }
 
 template <class Patch, class GridDeriv, class CoordTransformType, class SplineXYgEvaluator>
@@ -85,12 +90,13 @@ void initialise_derivatives(
         DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs,
         SplineXYgEvaluator const& evaluator_g,
         host_t<DConstField<IdxRange<
-                typename SplineXYgEvaluator::bsplines_type1,
-                typename SplineXYgEvaluator::bsplines_type2>>> const& const_function_g_coef,
+                typename SplineXYgEvaluator::template bsplines_type<0>,
+                typename SplineXYgEvaluator::template bsplines_type<1>>>> const&
+                const_function_g_coef,
         CoordTransformType coord_transform)
 {
-    using BSplinesXg = typename SplineXYgEvaluator::bsplines_type1;
-    using BSplinesYg = typename SplineXYgEvaluator::bsplines_type2;
+    using BSplinesXg = typename SplineXYgEvaluator::template bsplines_type<0>;
+    using BSplinesYg = typename SplineXYgEvaluator::template bsplines_type<1>;
     using Xg = typename BSplinesXg::continuous_dimension_type;
     using Yg = typename BSplinesYg::continuous_dimension_type;
 
@@ -140,8 +146,8 @@ template <
         class IdxRangeType,
         class CoordTransformType,
         class SplineXYgEvaluator,
-        class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
-        class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2>
+        class BSplinesXg = typename SplineXYgEvaluator::template bsplines_type<0>,
+        class BSplinesYg = typename SplineXYgEvaluator::template bsplines_type<1>>
 std::tuple<double, double, double, double> get_cross_derivatives(
         IdxRangeType idx_range,
         SplineXYgEvaluator const& evaluator_g,
@@ -201,43 +207,11 @@ std::tuple<double, double, double, double> get_cross_derivatives(
 }
 
 
-/// @brief Initialise the cross-derivatives of a given DerivField from the global spline.
-template <
-        class Patch,
-        class CoordTransformType,
-        class SplineXYgEvaluator,
-        class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
-        class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2,
-        class Xg = typename BSplinesXg::continuous_dimension_type,
-        class Yg = typename BSplinesYg::continuous_dimension_type>
-void initialise_cross_derivatives(
-        DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs,
-        SplineXYgEvaluator const& evaluator_g,
-        host_t<DConstField<IdxRange<BSplinesXg, BSplinesYg>>> const& const_function_g_coef,
-        CoordTransformType const& coord_transform_handler)
-{
-    using GridX = typename Patch::Grid1;
-    using GridY = typename Patch::Grid2;
-    Idx<ddc::Deriv<typename Patch::Dim1>, ddc::Deriv<typename Patch::Dim2>> idx_dx_dy(1, 1);
-    IdxRange<GridX, GridY> idx_range(get_idx_range(function_and_derivs));
-    Idx<GridX> idx_xmin(idx_range.front());
-    Idx<GridX> idx_xmax(idx_range.back());
-    Idx<GridY> idx_ymin(idx_range.front());
-    Idx<GridY> idx_ymax(idx_range.back());
-    std::
-            tie(function_and_derivs(idx_dx_dy, idx_xmin, idx_ymin),
-                function_and_derivs(idx_dx_dy, idx_xmax, idx_ymin),
-                function_and_derivs(idx_dx_dy, idx_xmin, idx_ymax),
-                function_and_derivs(idx_dx_dy, idx_xmax, idx_ymax))
-            = get_cross_derivatives<
-                    Patch>(idx_range, evaluator_g, const_function_g_coef, coord_transform_handler);
-}
-
 /// @brief Initialise all the cross-derivatives of the given DerivFields from the global spline.
 template <
         class SplineXYgEvaluator,
-        class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
-        class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2,
+        class BSplinesXg = typename SplineXYgEvaluator::template bsplines_type<0>,
+        class BSplinesYg = typename SplineXYgEvaluator::template bsplines_type<1>,
         class... Patches,
         class TypeSeqInternalTypes,
         class... CoordTransformType>
@@ -249,18 +223,33 @@ void initialise_all_cross_derivatives(
         std::tuple<CoordTransformType...> coord_transforms)
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
-    (initialise_cross_derivatives<Patches>(
-             functions_and_derivs.template get<Patches>(),
-             evaluator_g,
-             const_function_g_coef,
-             std::get<ddc::type_seq_rank_v<Patches, PatchSeq>>(coord_transforms)),
-     ...);
+    for_each_patch(PatchSeq(), [&]<class Patch>() {
+        using GridX = typename Patch::Grid1;
+        using GridY = typename Patch::Grid2;
+        Idx<ddc::Deriv<typename Patch::Dim1>, ddc::Deriv<typename Patch::Dim2>> idx_dx_dy(1, 1);
+        DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs
+                = functions_and_derivs.template get<Patch>();
+        IdxRange<GridX, GridY> idx_range(get_idx_range(function_and_derivs));
+        Idx<GridX> idx_xmin(idx_range.front());
+        Idx<GridX> idx_xmax(idx_range.back());
+        Idx<GridY> idx_ymin(idx_range.front());
+        Idx<GridY> idx_ymax(idx_range.back());
+        std::
+                tie(function_and_derivs(idx_dx_dy, idx_xmin, idx_ymin),
+                    function_and_derivs(idx_dx_dy, idx_xmax, idx_ymin),
+                    function_and_derivs(idx_dx_dy, idx_xmin, idx_ymax),
+                    function_and_derivs(idx_dx_dy, idx_xmax, idx_ymax))
+                = get_cross_derivatives<Patch>(
+                        idx_range,
+                        evaluator_g,
+                        const_function_g_coef,
+                        std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms));
+    });
 }
 
 // -----------------------------------------------------------------------------------------------
 // CHECK OPERATORS -------------------------------------------------------------------------------
 // -----------------------------------------------------------------------------------------------
-
 
 /** 
  * @brief Check agreement between the computed x-derivatives and the global x-derivatives at 
@@ -273,8 +262,8 @@ template <
         class Patch,
         class CoordTransformType,
         class SplineXYgEvaluator,
-        class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
-        class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2>
+        class BSplinesXg = typename SplineXYgEvaluator::template bsplines_type<0>,
+        class BSplinesYg = typename SplineXYgEvaluator::template bsplines_type<1>>
 void check_derivatives(
         DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs,
         SplineXYgEvaluator const& evaluator_g,
@@ -347,8 +336,8 @@ void check_derivatives(
  */
 template <
         class SplineXYgEvaluator,
-        class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
-        class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2,
+        class BSplinesXg = typename SplineXYgEvaluator::template bsplines_type<0>,
+        class BSplinesYg = typename SplineXYgEvaluator::template bsplines_type<1>,
         class... Patches,
         class TypeSeqInternalTypes,
         class... CoordTransformType>
@@ -361,13 +350,14 @@ void check_all_x_derivatives(
         double TOL = 5e-14)
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
-    (check_derivatives<typename Patches::Dim1, true, true, Patches>(
-             functions_and_derivs.template get<Patches>(),
-             evaluator_g,
-             function_g_coef,
-             std::get<ddc::type_seq_rank_v<Patches, PatchSeq>>(coord_transforms),
-             TOL),
-     ...);
+    for_each_patch(PatchSeq(), [&]<class Patch>() {
+        check_derivatives<typename Patch::Dim1, true, true, Patch>(
+                functions_and_derivs.template get<Patch>(),
+                evaluator_g,
+                function_g_coef,
+                std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms),
+                TOL);
+    });
 }
 
 /** 
@@ -378,8 +368,8 @@ template <
         class PatchSeqMin,
         class PatchSeqMax,
         class SplineXYgEvaluator,
-        class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
-        class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2,
+        class BSplinesXg = typename SplineXYgEvaluator::template bsplines_type<0>,
+        class BSplinesYg = typename SplineXYgEvaluator::template bsplines_type<1>,
         class... Patches,
         class TypeSeqInternalTypes,
         class... CoordTransformType>
@@ -392,17 +382,18 @@ void check_all_y_derivatives(
         double const TOL = 5e-14)
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
-    (check_derivatives<
-             typename Patches::Dim2,
-             !ddc::in_tags_v<Patches, PatchSeqMin>,
-             !ddc::in_tags_v<Patches, PatchSeqMax>,
-             Patches>(
-             functions_and_derivs.template get<Patches>(),
-             evaluator_g,
-             function_g_coef,
-             std::get<ddc::type_seq_rank_v<Patches, PatchSeq>>(coord_transforms),
-             TOL),
-     ...);
+    for_each_patch(PatchSeq(), [&]<class Patch>() {
+        check_derivatives<
+                typename Patch::Dim2,
+                !ddc::in_tags_v<Patch, PatchSeqMin>,
+                !ddc::in_tags_v<Patch, PatchSeqMax>,
+                Patch>(
+                functions_and_derivs.template get<Patch>(),
+                evaluator_g,
+                function_g_coef,
+                std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms),
+                TOL);
+    });
 }
 
 
@@ -416,8 +407,8 @@ template <
         class PatchSeqMax,
         class CoordTransformType,
         class SplineXYgEvaluator,
-        class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
-        class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2>
+        class BSplinesXg = typename SplineXYgEvaluator::template bsplines_type<0>,
+        class BSplinesYg = typename SplineXYgEvaluator::template bsplines_type<1>>
 void check_xy_derivatives(
         DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs,
         SplineXYgEvaluator const& evaluator_g,
@@ -425,30 +416,6 @@ void check_xy_derivatives(
         CoordTransformType const& coord_transform,
         double const TOL = 5e-13)
 {
-    using GridX = typename Patch::Grid1;
-    using GridY = typename Patch::Grid2;
-    Idx<ddc::Deriv<typename Patch::Dim1>, ddc::Deriv<typename Patch::Dim2>> idx_dx_dy(1, 1);
-    IdxRange<GridX, GridY> idx_range(get_idx_range(function_and_derivs));
-    Idx<GridX> idx_xmin(idx_range.front());
-    Idx<GridX> idx_xmax(idx_range.back());
-    Idx<GridY> idx_ymin(idx_range.front());
-    Idx<GridY> idx_ymax(idx_range.back());
-    auto [global_deriv_min_min, global_deriv_max_min, global_deriv_min_max, global_deriv_max_max]
-            = get_cross_derivatives<
-                    Patch>(idx_range, evaluator_g, function_g_coef, coord_transform);
-
-    // For Patches in PatchSeqMin, we defined ddc::SplineBuilderClosure::GREVILLE the local lower Y-boundary,
-    // we don't need the cross-derivatives for y = ymin. Their value is not checked.
-    if constexpr (!ddc::in_tags_v<Patch, PatchSeqMin>) {
-        EXPECT_NEAR(function_and_derivs(idx_dx_dy, idx_xmin, idx_ymin), global_deriv_min_min, TOL);
-        EXPECT_NEAR(function_and_derivs(idx_dx_dy, idx_xmax, idx_ymin), global_deriv_max_min, TOL);
-    }
-    // For Patches in PatchSeqMax, we defined ddc::SplineBuilderClosure::GREVILLE the local upper Y-boundary,
-    // we don't need the cross-derivatives for y = ymax. Their value is not checked.
-    if constexpr (!ddc::in_tags_v<Patch, PatchSeqMax>) {
-        EXPECT_NEAR(function_and_derivs(idx_dx_dy, idx_xmin, idx_ymax), global_deriv_min_max, TOL);
-        EXPECT_NEAR(function_and_derivs(idx_dx_dy, idx_xmax, idx_ymax), global_deriv_max_max, TOL);
-    }
 }
 
 /** 
@@ -459,8 +426,8 @@ template <
         class PatchSeqMin,
         class PatchSeqMax,
         class SplineXYgEvaluator,
-        class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
-        class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2,
+        class BSplinesXg = typename SplineXYgEvaluator::template bsplines_type<0>,
+        class BSplinesYg = typename SplineXYgEvaluator::template bsplines_type<1>,
         class... Patches,
         class TypeSeqInternalTypes,
         class... CoordTransformType>
@@ -473,144 +440,51 @@ void check_all_xy_derivatives(
         double const TOL = 5e-13)
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
-    (check_xy_derivatives<Patches, PatchSeqMin, PatchSeqMax>(
-             functions_and_derivs.template get<Patches>(),
-             evaluator_g,
-             function_g_coef,
-             std::get<ddc::type_seq_rank_v<Patches, PatchSeq>>(coord_transforms),
-             TOL),
-     ...);
-}
+    for_each_patch(PatchSeq(), [&]<class Patch>() {
+        DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs
+                = functions_and_derivs.template get<Patch>();
+        using GridX = typename Patch::Grid1;
+        using GridY = typename Patch::Grid2;
+        Idx<ddc::Deriv<typename Patch::Dim1>, ddc::Deriv<typename Patch::Dim2>> idx_dx_dy(1, 1);
+        IdxRange<GridX, GridY> idx_range(get_idx_range(function_and_derivs));
+        Idx<GridX> idx_xmin(idx_range.front());
+        Idx<GridX> idx_xmax(idx_range.back());
+        Idx<GridY> idx_ymin(idx_range.front());
+        Idx<GridY> idx_ymax(idx_range.back());
+        auto [global_deriv_min_min,
+              global_deriv_max_min,
+              global_deriv_min_max,
+              global_deriv_max_max]
+                = get_cross_derivatives<Patch>(
+                        idx_range,
+                        evaluator_g,
+                        function_g_coef,
+                        std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms));
 
-
-/** 
- * @brief Check agreement between the local splines defined with the computed derivatives 
- * and the global spline for a given patch.  
- */
-template <
-        class Patch,
-        class PatchSeqMin,
-        class PatchSeqMax,
-        class CoordTransformType,
-        class SplineXYgEvaluator,
-        class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
-        class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2>
-void check_spline_representation_agreement(
-        DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs,
-        SplineXYgEvaluator const& evaluator_g,
-        host_t<DConstField<IdxRange<BSplinesXg, BSplinesYg>>> const& function_g_coef,
-        CoordTransformType const& coord_transform,
-        double const TOL = 1e-14)
-{
-    using HostExecSpace = Kokkos::DefaultHostExecutionSpace;
-
-    using DimX = typename Patch::Dim1;
-    using DimY = typename Patch::Dim2;
-    using GridX = typename Patch::Grid1;
-    using GridY = typename Patch::Grid2;
-
-    using Xg = typename BSplinesXg::continuous_dimension_type;
-    using Yg = typename BSplinesYg::continuous_dimension_type;
-
-    const ddc::SplineBuilderClosure SplineBuilderClosureXmin = ddc::SplineBuilderClosure::HERMITE;
-    const ddc::SplineBuilderClosure SplineBuilderClosureXmax = ddc::SplineBuilderClosure::HERMITE;
-
-    // For Patches in PatchSeqMin, the local lower Y-boundary is with the outside.
-    const ddc::SplineBuilderClosure SplineBuilderClosureYmin
-            = ddc::in_tags_v<Patch, PatchSeqMin> ? ddc::SplineBuilderClosure::GREVILLE
-                                                 : ddc::SplineBuilderClosure::HERMITE;
-    // For Patches in PatchSeqMax, the local upper Y-boundary is with the outside.
-    const ddc::SplineBuilderClosure SplineBuilderClosureYmax
-            = ddc::in_tags_v<Patch, PatchSeqMax> ? ddc::SplineBuilderClosure::GREVILLE
-                                                 : ddc::SplineBuilderClosure::HERMITE;
-
-    IdxRange<GridX, GridY> idx_range_xy = get_idx_range(function_and_derivs);
-
-    // Build the local spline representation -------------------------------------------------
-    ddc::SplineBuilder2D<
-            HostExecSpace,
-            typename HostExecSpace::memory_space,
-            typename Patch::BSplines1,
-            typename Patch::BSplines2,
-            typename Patch::Grid1,
-            typename Patch::Grid2,
-            SplineBuilderClosureXmin,
-            SplineBuilderClosureXmax,
-            SplineBuilderClosureYmin,
-            SplineBuilderClosureYmax,
-            ddc::SplineSolver::LAPACK>
-            builder(idx_range_xy);
-
-    SplineBuilderDerivField2D<
-            HostExecSpace,
-            typename Patch::BSplines1,
-            typename Patch::BSplines2,
-            typename Patch::Grid1,
-            typename Patch::Grid2,
-            SplineBuilderClosureXmin,
-            SplineBuilderClosureXmax,
-            SplineBuilderClosureYmin,
-            SplineBuilderClosureYmax>
-            apply_builder(builder);
-
-    DFieldMem<typename Patch::IdxRangeBS12, Kokkos::HostSpace> function_coef_alloc(
-            builder.batched_spline_domain(idx_range_xy));
-    DField<typename Patch::IdxRangeBS12, Kokkos::HostSpace> function_coef
-            = get_field(function_coef_alloc);
-
-    apply_builder(function_coef, function_and_derivs);
-
-    // Define local spline evaluator ---------------------------------------------------------
-    Coord<DimX> const x_min(ddc::discrete_space<typename Patch::BSplines1>().rmin());
-    Coord<DimX> const x_max(ddc::discrete_space<typename Patch::BSplines1>().rmax());
-    Coord<DimY> const y_min(ddc::discrete_space<typename Patch::BSplines2>().rmin());
-    Coord<DimY> const y_max(ddc::discrete_space<typename Patch::BSplines2>().rmax());
-    ddc::ConstantExtrapolationRule<DimX> bc_xmin(x_min);
-    ddc::ConstantExtrapolationRule<DimX> bc_xmax(x_max);
-    ddc::ConstantExtrapolationRule<DimY> bc_ymin(y_min);
-    ddc::ConstantExtrapolationRule<DimY> bc_ymax(y_max);
-    ddc::SplineEvaluator2D<
-            HostExecSpace,
-            typename HostExecSpace::memory_space,
-            typename Patch::BSplines1,
-            typename Patch::BSplines2,
-            typename Patch::Grid1,
-            typename Patch::Grid2,
-            ddc::ConstantExtrapolationRule<DimX>,
-            ddc::ConstantExtrapolationRule<DimX>,
-            ddc::ConstantExtrapolationRule<DimY>,
-            ddc::ConstantExtrapolationRule<DimY>>
-            evaluator(bc_xmin, bc_xmax, bc_ymin, bc_ymax);
-
-    // Define evaluation points at the centre of the cells -----------------------------------
-    FieldMem<typename Patch::Coord12, typename Patch::IdxRange12, Kokkos::HostSpace>
-            eval_points_alloc(idx_range_xy);
-    Field<typename Patch::Coord12, typename Patch::IdxRange12, Kokkos::HostSpace> eval_points(
-            eval_points_alloc);
-
-    // The evaluation points are placed in the middle of the cells, except for the last one.
-    ddc::host_for_each(idx_range_xy, [&](typename Patch::Idx12 const idx) {
-        Coord<DimX, DimY> const mesh_point(ddc::coordinate(idx));
-        typename Patch::Idx1 idx_1(idx);
-        typename Patch::Idx2 idx_2(idx);
-        Coord<DimX> dx = (idx_1 != typename Patch::IdxRange1(idx_range_xy).back())
-                                 ? distance_at_right(idx_1)
-                                 : Coord<DimX>(0);
-        Coord<DimY> dy = (idx_2 != typename Patch::IdxRange2(idx_range_xy).back())
-                                 ? distance_at_right(idx_2)
-                                 : Coord<DimY>(0);
-        eval_points(idx) = mesh_point + Coord<DimX, DimY>(dx, dy);
-    });
-
-    inverse_mapping_t<typename CoordTransformType::XYTransform> coord_transform_l_to_g_2d
-            = coord_transform.coord_transform.get_inverse_mapping();
-
-    // Evaluate and compare the local and global spline representations ----------------------
-    ddc::host_for_each(idx_range_xy, [&](typename Patch::Idx12 const idx) {
-        Coord<Xg, Yg> eval_point_g(coord_transform_l_to_g_2d(eval_points(idx)));
-        double local_spline = evaluator(eval_points(idx), get_const_field(function_coef));
-        double global_spline = evaluator_g(eval_point_g, get_const_field(function_g_coef));
-        EXPECT_NEAR(local_spline, global_spline, TOL);
+        // For Patches in PatchSeqMin, we defined ddc::SplineBuilderClosure::GREVILLE the local lower Y-boundary,
+        // we don't need the cross-derivatives for y = ymin. Their value is not checked.
+        if constexpr (!ddc::in_tags_v<Patch, PatchSeqMin>) {
+            EXPECT_NEAR(
+                    function_and_derivs(idx_dx_dy, idx_xmin, idx_ymin),
+                    global_deriv_min_min,
+                    TOL);
+            EXPECT_NEAR(
+                    function_and_derivs(idx_dx_dy, idx_xmax, idx_ymin),
+                    global_deriv_max_min,
+                    TOL);
+        }
+        // For Patches in PatchSeqMax, we defined ddc::SplineBuilderClosure::GREVILLE the local upper Y-boundary,
+        // we don't need the cross-derivatives for y = ymax. Their value is not checked.
+        if constexpr (!ddc::in_tags_v<Patch, PatchSeqMax>) {
+            EXPECT_NEAR(
+                    function_and_derivs(idx_dx_dy, idx_xmin, idx_ymax),
+                    global_deriv_min_max,
+                    TOL);
+            EXPECT_NEAR(
+                    function_and_derivs(idx_dx_dy, idx_xmax, idx_ymax),
+                    global_deriv_max_max,
+                    TOL);
+        }
     });
 }
 
@@ -622,8 +496,8 @@ template <
         class PatchSeqMin,
         class PatchSeqMax,
         class SplineXYgEvaluator,
-        class BSplinesXg = typename SplineXYgEvaluator::bsplines_type1,
-        class BSplinesYg = typename SplineXYgEvaluator::bsplines_type2,
+        class BSplinesXg = typename SplineXYgEvaluator::template bsplines_type<0>,
+        class BSplinesYg = typename SplineXYgEvaluator::template bsplines_type<1>,
         class... Patches,
         class TypeSeqInternalTypes,
         class... CoordTransformType>
@@ -636,11 +510,97 @@ void check_all_spline_representation_agreement(
         double const TOL = 5e-14)
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
-    (check_spline_representation_agreement<Patches, PatchSeqMin, PatchSeqMax>(
-             functions_and_derivs.template get<Patches>(),
-             evaluator_g,
-             get_const_field(function_g_coef),
-             std::get<ddc::type_seq_rank_v<Patches, PatchSeq>>(coord_transforms),
-             TOL),
-     ...);
+    using HostExecSpace = Kokkos::DefaultHostExecutionSpace;
+    for_each_patch(PatchSeq(), [&]<class Patch>() {
+        using DimX = typename Patch::Dim1;
+        using DimY = typename Patch::Dim2;
+        using GridX = typename Patch::Grid1;
+        using GridY = typename Patch::Grid2;
+
+        using Xg = typename BSplinesXg::continuous_dimension_type;
+        using Yg = typename BSplinesYg::continuous_dimension_type;
+
+        DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs
+                = functions_and_derivs.template get<Patch>();
+
+        using SplineBuilderClosureX = SplineBoundaryClosure::Hermite_Hermite;
+
+        // For Patches in PatchSeqMin, the local lower Y-boundary is with the outside.
+        constexpr ddc::SplineBuilderClosure SplineBuilderClosureYmin
+                = ddc::in_tags_v<Patch, PatchSeqMin> ? ddc::SplineBuilderClosure::GREVILLE
+                                                     : ddc::SplineBuilderClosure::HERMITE;
+        // For Patches in PatchSeqMax, the local upper Y-boundary is with the outside.
+        constexpr ddc::SplineBuilderClosure SplineBuilderClosureYmax
+                = ddc::in_tags_v<Patch, PatchSeqMax> ? ddc::SplineBuilderClosure::GREVILLE
+                                                     : ddc::SplineBuilderClosure::HERMITE;
+        using SplineBuilderClosureY
+                = SplineBoundaryClosures<SplineBuilderClosureYmin, SplineBuilderClosureYmax>;
+
+        IdxRange<GridX, GridY> idx_range_xy = get_idx_range(function_and_derivs);
+
+        // Build the local spline representation -------------------------------------------------
+        SplineInterpolator<
+                HostExecSpace,
+                typename Patch::IdxRangeBS12,
+                typename Patch::IdxRange12,
+                ExtrapolationRule::Constant_Constant,
+                ExtrapolationRule::Constant_Constant,
+                SplineBuilderClosureX,
+                SplineBuilderClosureY>
+                interpolator(idx_range_xy);
+
+        SplineBuilderDerivField2D<
+                HostExecSpace,
+                typename Patch::BSplines1,
+                typename Patch::BSplines2,
+                typename Patch::Grid1,
+                typename Patch::Grid2,
+                SplineBuilderClosureX::min::value,
+                SplineBuilderClosureX::max::value,
+                SplineBuilderClosureY::min::value,
+                SplineBuilderClosureY::max::value>
+                apply_builder(interpolator.get_builder());
+
+        host_t<DFieldMem<typename Patch::IdxRangeBS12>> function_coef_alloc(
+                batched_basis_idx_range(interpolator.get_builder(), idx_range_xy));
+        host_t<DField<typename Patch::IdxRangeBS12>> function_coef = get_field(function_coef_alloc);
+
+        apply_builder(function_coef, function_and_derivs);
+
+        // Define evaluation points at the centre of the cells -----------------------------------
+        host_t<FieldMem<Coord<DimX, DimY>, typename Patch::IdxRange12>> eval_points_alloc(
+                idx_range_xy);
+        host_t<Field<Coord<DimX, DimY>, typename Patch::IdxRange12>> eval_points(eval_points_alloc);
+
+        // The evaluation points are placed in the middle of the cells, except for the last one.
+        ddc::host_for_each(idx_range_xy, [&](typename Patch::Idx12 const idx) {
+            Coord<DimX, DimY> const mesh_point(ddc::coordinate(idx));
+            typename Patch::Idx1 idx_1(idx);
+            typename Patch::Idx2 idx_2(idx);
+            Coord<DimX> dx = (idx_1 != typename Patch::IdxRange1(idx_range_xy).back())
+                                     ? distance_at_right(idx_1)
+                                     : Coord<DimX>(0);
+            Coord<DimY> dy = (idx_2 != typename Patch::IdxRange2(idx_range_xy).back())
+                                     ? distance_at_right(idx_2)
+                                     : Coord<DimY>(0);
+            eval_points(idx) = mesh_point + Coord<DimX, DimY>(dx, dy);
+        });
+
+        constexpr std::size_t PatchIdx = ddc::type_seq_rank_v<Patch, PatchSeq>;
+        using Mapping =
+                typename ddc::type_seq_element_t<PatchIdx, ddc::TypeSeq<CoordTransformType...>>;
+
+        inverse_mapping_t<typename Mapping::XYTransform> coord_transform_l_to_g_2d
+                = std::get<PatchIdx>(coord_transforms).coord_transform.get_inverse_mapping();
+
+        // Evaluate and compare the local and global spline representations ----------------------
+        ddc::host_for_each(idx_range_xy, [&](typename Patch::Idx12 const idx) {
+            Coord<Xg, Yg> eval_point_g(coord_transform_l_to_g_2d(eval_points(idx)));
+            double local_spline
+                    = interpolator
+                              .get_evaluator()(eval_points(idx), get_const_field(function_coef));
+            double global_spline = evaluator_g(eval_point_g, get_const_field(function_g_coef));
+            EXPECT_NEAR(local_spline, global_spline, TOL);
+        });
+    });
 };
