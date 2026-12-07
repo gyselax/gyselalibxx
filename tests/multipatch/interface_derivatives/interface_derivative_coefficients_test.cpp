@@ -139,8 +139,8 @@ using SplineRThetagEvaluator = ddc::SplineEvaluatorND<
 
 
 /// @brief Initialise the function with f(r,theta) = r(3-r)sin(theta).
-template <class Grid1, class Grid2>
-void initialise_2D_function(DField<IdxRange<Grid1, Grid2>> function)
+template <class Grid1, class Grid2, class MemorySpace>
+void initialise_2D_function(DField<IdxRange<Grid1, Grid2>, MemorySpace> function)
 {
     const std::source_location location = std::source_location::current();
     ddc::parallel_for_each(
