@@ -3,12 +3,12 @@
 This directory defines structures and methods to deal with different splines on every patches.
 The multi-patch patch operators implemented are
 
-- [Multi-patch extrapolation rules](#multi-patch-extrapolation-rules) - Definition of extrapolation rules depending on the geometries for `InterpolationEvaluator2DCollection`.
-- [Multi-patch spline builder](#multi-patch-extrapolation-rules) - Definition of `MultipatchSplineBuilder2D`.
+- [Multi-patch extrapolation rules](#multipatch-extrapolation-rules) - Definition of extrapolation rules depending on the geometries for `InterpolationEvaluator2DCollection`.
+- [Multi-patch spline builder](#multipatch-extrapolation-rules) - Definition of `MultipatchSplineBuilder2D`.
 
 The spline builders and evaluators can be applied on every patch using `InterpolationBuilderCollection`, `InterpolationBuilder2DCollection` and `InterpolationEvaluator2DCollection` (see [multipatch interpolation](./../interpolation/README.md)).
 
-## Multi-patch extrapolation rules
+## Multipatch extrapolation rules
 
 To evaluate at a given coordinate outside the domain, extrapolation rules have been implemented. They are declined according to the geometry:
 
@@ -17,7 +17,7 @@ To evaluate at a given coordinate outside the domain, extrapolation rules have b
 - `ConstantExtrapolationRuleOnion`: specialised for onion geometries (see `OnionPatchLocator` and [Connectivity](./../connectivity/README.md)) and spline interpolations. It calls `ddc::ConstantExtrapolationRule` to evaluate the outside coordinate.
  Two areas are considered as outside: with radius inferior to the minimum radius and with radius superior to the maximum radius.
 
-## Multi-patch spline builders
+## Multipatch spline builders
 
 To construct the multi-patch spline representation of a function using Hermite boundary conditions as closure conditions, we may need to compute the interface derivatives before building the spline. `MultipatchSplineBuilder2D` collects local spline builders in an `InterpolationBuilder2DCollection` and interface derivative calculators (of type `InterfacesDerivativeCalculator` or `InterfacesExactDerivativeCalculator`).
 To instantiate it, we provide `DerivApproxType` and a type sequence of `DerivPerp` or `CrossDeriv`. This sequence defines the sorted steps of the algorithm to compute all the interface derivatives.
