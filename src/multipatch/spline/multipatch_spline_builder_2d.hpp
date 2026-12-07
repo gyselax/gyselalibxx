@@ -395,9 +395,7 @@ private:
     template <
             std::size_t... IOp,
             class MultipatchValueField,
-            std::enable_if_t<
-                    !is_multipatch_deriv_field_v<MultipatchValueField>,
-                    bool> = true>
+            std::enable_if_t<!is_multipatch_deriv_field_v<MultipatchValueField>, bool> = true>
     static void set_all_interface_derivatives(
             std::integer_sequence<std::size_t, IOp...>,
             MultipatchValueField functions_and_derivs)
