@@ -1382,7 +1382,7 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateOnCoordField)
     MultipatchDConstField<MultipatchIdxRange> const values = get_const_field(values_alloc);
 
     MultipatchDFieldMem<MultipatchIdxRangeBS> coeffs_alloc(
-            interpolation.get_builder().batched_basis_idx_ranges(all_idx_ranges));
+            batched_basis_idx_range(interpolation.get_builder(), all_idx_ranges));
     MultipatchDField<MultipatchIdxRangeBS> const coeffs = get_field(coeffs_alloc);
     interpolation.get_builder()(coeffs, values);
 
@@ -2173,7 +2173,7 @@ TEST_F(InterpolationEvaluator2DCollectionTest, EvaluateBatchedOnCoordField)
 
     // --- collection
     MultipatchType<IdxRangeBatchedSplineCoeffOnPatch, Patch1, Patch2> batched_spline_idx_ranges(
-            interpolator.get_builder().batched_basis_idx_ranges(batched_idx_range_rtheta));
+            batched_basis_idx_range(interpolator.get_builder(), batched_idx_range_rtheta));
     MultipatchDFieldMem<MultipatchIdxRangeBatchedBS> batched_splines_alloc(
             batched_spline_idx_ranges);
     interpolator
@@ -2634,7 +2634,7 @@ TEST_F(InterpolationEvaluator2DCollectionLagrangeTest, EvaluateBatchedOnCoordFie
 
     // --- collection
     MultipatchType<IdxRangeBatchedLagCoeffOnPatch, Patch1, Patch2> batched_coeffs_idx_ranges(
-            builder_collection.batched_basis_idx_ranges(batched_idx_range_rtheta));
+            batched_basis_idx_range(builder_collection, batched_idx_range_rtheta));
     MultipatchDFieldMem<MultipatchIdxRangeBatchedL> batched_coeffs_alloc(batched_coeffs_idx_ranges);
     builder_collection(get_field(batched_coeffs_alloc), get_const_field(batched_values_alloc));
     MultipatchDConstField<MultipatchIdxRangeBatchedL> const batched_coeffs(
