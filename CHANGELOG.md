@@ -131,6 +131,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `InterpolationEvaluator2DCollection` is no longer templated on the values type (the type of the values is deduced in each method).
 - `InterpolationEvaluator2DCollection` accepts any 2D interpolation evaluator (see `concepts::InterpolationEvaluator`) and is now templated on a `ddc::TypeSeq` of the patches, a `ddc::TypeSeq` of the evaluators, the patch locator and the extrapolation rule. The evaluators are passed to the constructor.
 - `InterpolationEvaluator2DCollection` can locate the patch of a coordinate from its logical value instead of round-tripping through the physical domain.
+- `InterfaceDerivCoeffs` is ported on GPU.
 
 ### Deprecated
 
