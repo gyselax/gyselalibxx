@@ -198,7 +198,7 @@ private:
     struct DerivCoeffsTypes<std::index_sequence<I...>>
     {
         using type = std::tuple<
-                InterfaceDerivCoeffs<stored_interface<I>, Kokkos::HostSpace> const&...>;
+                InterfaceDerivCoeffs<stored_interface<I>, Kokkos::DefaultHostExecutionSpace> const&...>;
     };
 
     /// A tuple of references to the InterfaceDerivCoeffs, sorted in the order of inner_interface_collection.
@@ -215,7 +215,7 @@ private:
             std::tuple<DerivCoeffs const&...> unsorted_deriv_coeffs)
     {
         using deriv_coeffs_type_seq
-                = ddc::TypeSeq<InterfaceDerivCoeffs<stored_interface<I>, Kokkos::HostSpace>...>;
+                = ddc::TypeSeq<InterfaceDerivCoeffs<stored_interface<I>, Kokkos::DefaultHostExecutionSpace>...>;
         static_assert(
                 sizeof...(DerivCoeffs) == n_inner_interfaces,
                 "Please provide exactly one InterfaceDerivCoeffs for each inner interface in "
@@ -225,7 +225,7 @@ private:
                 "Please only provide InterfaceDerivCoeffs defined on the inner interfaces in "
                 "the given Grid1D direction.");
         return deriv_coeffs_tuple(
-                std::get<InterfaceDerivCoeffs<stored_interface<I>, Kokkos::HostSpace> const&>(
+                std::get<InterfaceDerivCoeffs<stored_interface<I>, Kokkos::DefaultHostExecutionSpace> const&>(
                         unsorted_deriv_coeffs)...);
     }
 
@@ -302,7 +302,7 @@ protected:
      * @return A constant reference to the InterfaceDerivCoeffs.
      */
     template <std::size_t I>
-    InterfaceDerivCoeffs<stored_interface<I>, Kokkos::HostSpace> const& get_deriv_coeffs() const
+    InterfaceDerivCoeffs<stored_interface<I>, Kokkos::DefaultHostExecutionSpace> const& get_deriv_coeffs() const
     {
         return std::get<I>(m_deriv_coeffs);
     }
