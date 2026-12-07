@@ -14,6 +14,13 @@ template <class T>
 inline constexpr bool is_multipatch_type_v
         = enable_multipatch_type<std::remove_const_t<std::remove_reference_t<T>>>;
 
+template <class T>
+inline constexpr bool enable_multipatch_idx_range = false;
+
+template <class T>
+inline constexpr bool is_multipatch_idx_range_v
+        = enable_multipatch_idx_range<std::remove_const_t<std::remove_reference_t<T>>>;
+
 namespace detail {
 
 template <class TypeSeqPatches, class TypeSeqInternalTypes>
@@ -166,6 +173,12 @@ public:
 template <class TypeSeqPatches, class TypeSeqInternalTypes>
 inline constexpr bool
         enable_multipatch_type<detail::MultipatchType<TypeSeqPatches, TypeSeqInternalTypes>> = true;
+
+template <class... InternalTypes, class PatchTypeSeq>
+inline constexpr bool enable_multipatch_idx_range<detail::MultipatchType<
+        PatchTypeSeq,
+        ddc::TypeSeq<InternalTypes...>>> = (ddc::is_discrete_domain_v<InternalTypes> && ...);
+
 
 /**
  * @brief A class to store several objects that are of a type which is templated by the patch.
