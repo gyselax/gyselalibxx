@@ -353,7 +353,7 @@ TEST_F(MultipatchSplineBuilder2DTest, DerivFieldTypeTest)
 
 
     MultipatchDFieldMem<MultipatchIdxRangeBS> splines_alloc(
-            builders.batched_basis_idx_ranges(this->idx_ranges));
+            builders.batched_basis_idx_range(this->idx_ranges));
     MultipatchDField<MultipatchIdxRangeBS> splines(splines_alloc);
 
     builders(splines, functions_and_derivs);

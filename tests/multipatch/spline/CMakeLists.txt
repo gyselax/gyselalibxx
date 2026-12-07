@@ -17,6 +17,7 @@ PUBLIC
         gyselalibxx::multipatch_interface_derivatives
         gyselalibxx::multipatch_geometries
         gyselalibxx::multipatch_spline
+        gyselalibxx::multipatch_utils
         gyselalibxx::utils
 )
 target_compile_definitions("${test_name_gtest}" PUBLIC)

@@ -378,28 +378,16 @@ public:
     }
 
     /**
-     * @brief Get a MultipatchType collecting the index ranges typed on the B-splines dimensions
-     * of the patches. 
-     * These index ranges are adapted to allocate splines on the multi-patch domain. 
-     * @return a MultipatchType collecting the index ranges typed on the B-splines dimensions
-     * of the patches. 
-     */
-    MultipatchIdxRangeBS const spline_idx_ranges() const
-    {
-        return m_builders_collection.spline_idx_ranges();
-    }
-
-    /**
      * @brief Get a MultipatchType collecting the index ranges typed on the whole B-splines dimensions.
      * These index ranges are adapted to allocate splines on the multi-patch domain. 
      * @param[in] idx_ranges MultipatchType collecting the index ranges on the grids of the patches. 
      * @return a MultipatchType collecting the index ranges typed on the whole B-splines dimensions.
      */
     template <class MultipatchIdxRangeBatched>
-    MultipatchIdxRangeBatchedBS<MultipatchIdxRangeBatched> const batched_basis_idx_ranges(
+    MultipatchIdxRangeBatchedBS<MultipatchIdxRangeBatched> const batched_basis_idx_range(
             MultipatchIdxRangeBatched idx_ranges) const
     {
-        return m_builders_collection.batched_basis_idx_ranges(idx_ranges);
+        return m_builders_collection.batched_basis_idx_range(idx_ranges);
     }
 
 private:
