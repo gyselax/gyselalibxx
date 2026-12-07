@@ -852,8 +852,8 @@ TYPED_TEST(InterfaceDerivCoeffsFixture, InterfaceDerivativesExactAndApproximatio
     DField<Patch2::IdxRange12> function_2 = get_field(function_2_alloc);
 
     // --- global
-    DFieldMem<IdxRange<GridRg, GridThetag>> function_g_alloc(TestFixture::idx_range_rtheta_g);
-    DField<IdxRange<GridRg, GridThetag>> function_g = get_field(function_g_alloc);
+    host_t<DFieldMem<IdxRange<GridRg, GridThetag>>> function_g_alloc(TestFixture::idx_range_rtheta_g);
+    host_t<DField<IdxRange<GridRg, GridThetag>>> function_g = get_field(function_g_alloc);
 
     // Fill in with the correct value.
     // --- patch 1
