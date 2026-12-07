@@ -426,7 +426,7 @@ public:
         return this->get_approx_with_change_of_sign(derivs_1, derivs_2, sign_deriv_2);
     }
 
-protected:
+    public: 
     /**
      * @brief Get the linear combination of the function values (c), changing the sign
      * of the values on patch 2 if required.
@@ -488,6 +488,7 @@ protected:
         return coeff_values;
     }
 
+protected:
     /**
      * @brief Check that the break points of the B-splines are interpolation points.
      * An exception is raised if this is not the case.
