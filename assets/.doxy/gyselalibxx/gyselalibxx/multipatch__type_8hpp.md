@@ -46,7 +46,9 @@
 
 | Type | Name |
 | ---: | :--- |
+|  bool | [**enable\_multipatch\_idx\_range**](#variable-enable_multipatch_idx_range)   = `false`<br> |
 |  bool | [**enable\_multipatch\_type**](#variable-enable_multipatch_type)   = `false`<br> |
+|  bool | [**is\_multipatch\_idx\_range\_v**](#variable-is_multipatch_idx_range_v)   = `enable\_multipatch\_idx\_range&lt;std::remove\_const\_t&lt;std::remove\_reference\_t&lt;T&gt;&gt;&gt;`<br> |
 |  bool | [**is\_multipatch\_type\_v**](#variable-is_multipatch_type_v)   = `enable\_multipatch\_type&lt;std::remove\_const\_t&lt;std::remove\_reference\_t&lt;T&gt;&gt;&gt;`<br> |
 
 
@@ -157,10 +159,36 @@ This alias is equivalent to MultipatchType but takes the patches as a ddc::TypeS
 
 
 
+### variable enable\_multipatch\_idx\_range 
+
+```C++
+bool enable_multipatch_idx_range;
+```
+
+
+
+
+<hr>
+
+
+
 ### variable enable\_multipatch\_type 
 
 ```C++
 bool enable_multipatch_type;
+```
+
+
+
+
+<hr>
+
+
+
+### variable is\_multipatch\_idx\_range\_v 
+
+```C++
+bool is_multipatch_idx_range_v;
 ```
 
 

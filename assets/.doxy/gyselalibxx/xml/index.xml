@@ -5092,6 +5092,8 @@
     <member refid="multipatch__type_8hpp_1aa59c961035f3da4dbbdec14a01d55d60" kind="typedef"><name>MultipatchTypeFromSeq</name></member>
     <member refid="multipatch__type_8hpp_1a59ab731c02d44c4ec5ad863df0858c5a" kind="variable"><name>enable_multipatch_type</name></member>
     <member refid="multipatch__type_8hpp_1a65e97c3c36f361003c0e4603a8e314cd" kind="variable"><name>is_multipatch_type_v</name></member>
+    <member refid="multipatch__type_8hpp_1aa61ab64884b0e987ab26afa24f64b4a5" kind="variable"><name>enable_multipatch_idx_range</name></member>
+    <member refid="multipatch__type_8hpp_1a693be985fefb2b2ead55de170da77a7b" kind="variable"><name>is_multipatch_idx_range_v</name></member>
   </compound>
   <compound refid="types_8hpp" kind="file"><name>types.hpp</name>
     <member refid="types_8hpp_1a97c1a351acb6b8bf479ffe86f272c2c3" kind="typedef"><name>Grid1OnPatch</name></member>
