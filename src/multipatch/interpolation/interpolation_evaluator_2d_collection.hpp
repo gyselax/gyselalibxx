@@ -10,7 +10,7 @@
 #include "ddc_helper.hpp"
 #include "deriv_details.hpp"
 #include "i_interpolation_evaluator.hpp"
-#include "multipatch_field.hpp"
+#include "multipatch_field_mem.hpp"
 #include "multipatch_type.hpp"
 #include "spline_interpolation.hpp"
 #include "types.hpp"
