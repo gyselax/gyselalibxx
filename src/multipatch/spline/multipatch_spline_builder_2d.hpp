@@ -124,8 +124,7 @@ using derivative_calculator_seq_t =
  * @tparam DerivativeCalculatorSeq  A TypeSeq of DerivativeCalculator derivative calculators (non sorted).
  */
 template <
-        template <class P>
-        typename LocalBuilder,
+        class SplineBuilderCollection,
         class Connectivity,
         ddc::concepts::type_seq DerivList = ddc::TypeSeq<>,
         DerivApproxType DerivApprox = DerivApproxType::APPROXIMATION,
@@ -143,8 +142,7 @@ class MultipatchSplineBuilder2D;
  * @tparam DerivativeCalculators  Derivative calculators (non sorted).
  */
 template <
-        template <class P>
-        typename LocalBuilder,
+        class SplineBuilderCollection,
         class Connectivity,
         class... DirectionDerivs,
         DerivApproxType DerivApprox,
@@ -186,9 +184,8 @@ public:
     using PatchOrdering = typename Connectivity::all_patches;
 
 private:
-    using SplineBuilderCollection = InterpolationBuilder2DCollection<
-            PatchOrdering,
-            type_seq_transform_t<LocalBuilder, PatchOrdering>>;
+    static_assert(
+            ddc::type_seq_same_v<typename SplineBuilderCollection::PatchOrdering, PatchOrdering>);
 
     using DerivativeCalculatorCollection = std::tuple<DerivativeCalculators&...>;
 
