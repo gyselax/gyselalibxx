@@ -474,26 +474,21 @@ protected:
     }
 
 public:
-    template <class P, class IdxType>
-    void assign_on_device(
-            DerivField<double, IdxRangeDerivOnPatch<P>, memory_space> function_and_derivs,
-            IdxType idx,
-            double value)
+    template <class FieldType, class IdxType>
+    void assign_on_device(FieldType function_and_derivs, IdxType idx, double value)
     {
         Kokkos::parallel_for(
-                "set_interface_derivative",
+                "assign_on_device",
                 Kokkos::RangePolicy<exec_space>(0, 1),
                 KOKKOS_LAMBDA(const int) { function_and_derivs(idx) = value; });
     }
 
-    template <class P, class IdxType>
-    double get_from_device(
-            DerivField<double, IdxRangeDerivOnPatch<P>, memory_space> function_and_derivs,
-            IdxType idx)
+    template <class FieldType, class IdxType>
+    double get_from_device(FieldType function_and_derivs, IdxType idx)
     {
         double value = 0;
         Kokkos::parallel_reduce(
-                "set_interface_derivative",
+                "get_from_device",
                 Kokkos::RangePolicy<exec_space>(0, 1),
                 KOKKOS_LAMBDA(const int, double& val) { val = function_and_derivs(idx); },
                 value);

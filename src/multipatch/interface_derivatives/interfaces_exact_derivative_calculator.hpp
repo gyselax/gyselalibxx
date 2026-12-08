@@ -470,20 +470,16 @@ public:
             double deriv_bound_2;
             if constexpr (is_first_deriv) {
                 // Select the first derivatives at the other interfaces/bounds.
-                deriv_bound_1
-                        = get_from_device<patch1<I>>(function_and_derivs_1, idx_deriv_bound_1);
-                deriv_bound_1
-                        = get_from_device<patch2<I>>(function_and_derivs_2, idx_deriv_bound_2);
+                deriv_bound_1 = get_from_device(function_and_derivs_1, idx_deriv_bound_1);
+                deriv_bound_2 = get_from_device(function_and_derivs_2, idx_deriv_bound_2);
             } else {
                 // Select the cross-derivatives at the other interfaces/bounds.
                 typename base_type::template idx_cross_deriv1<I>
                         idx_cross_deriv_1(Idx<deriv_par1<I>>(1), idx_deriv_bound_1);
                 typename base_type::template idx_cross_deriv2<I>
                         idx_cross_deriv_2(Idx<deriv_par2<I>>(1), idx_deriv_bound_2);
-                deriv_bound_1
-                        = get_from_device<patch1<I>>(function_and_derivs_1, idx_cross_deriv_1);
-                deriv_bound_1
-                        = get_from_device<patch2<I>>(function_and_derivs_2, idx_cross_deriv_2);
+                deriv_bound_1 = get_from_device(function_and_derivs_1, idx_cross_deriv_1);
+                deriv_bound_2 = get_from_device(function_and_derivs_2, idx_cross_deriv_2);
             }
 
 
@@ -601,10 +597,8 @@ public:
         //         });
         if constexpr (is_first_deriv) {
             // Update the first derivatives.
-            assign_on_device<patch1<
-                    I>>(function_and_derivs_1, idx_interface_deriv_1, interface_derivative_1);
-            assign_on_device<patch2<
-                    I>>(function_and_derivs_2, idx_interface_deriv_2, interface_derivative_2);
+            assign_on_device(function_and_derivs_1, idx_interface_deriv_1, interface_derivative_1);
+            assign_on_device(function_and_derivs_2, idx_interface_deriv_2, interface_derivative_2);
         } else {
             typename base_type::template idx_cross_deriv1<I>
                     idx_cross_deriv_1(Idx<deriv_par1<I>>(1), idx_interface_deriv_1);
@@ -612,10 +606,8 @@ public:
                     idx_cross_deriv_2(Idx<deriv_par2<I>>(1), idx_interface_deriv_2);
 
             // Update the cross-derivative.
-            assign_on_device<
-                    patch1<I>>(function_and_derivs_1, idx_cross_deriv_1, interface_derivative_1);
-            assign_on_device<
-                    patch2<I>>(function_and_derivs_2, idx_cross_deriv_2, interface_derivative_2);
+            assign_on_device(function_and_derivs_1, idx_cross_deriv_1, interface_derivative_1);
+            assign_on_device(function_and_derivs_2, idx_cross_deriv_2, interface_derivative_2);
         }
     }
 

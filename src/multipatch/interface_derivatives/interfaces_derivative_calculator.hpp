@@ -97,6 +97,9 @@ public:
     /// @brief Index on the two derivative dimensions of patch_direction.
     using typename base_type::idx_cross_deriv;
 
+public:
+    using base_type::assign_on_device;
+
 private:
     using base_type::m_idx_ranges;
     using typename base_type::MPDDerivField;
@@ -287,10 +290,8 @@ public:
             typename base_type::template idx_deriv_perp2<I>
                     idx_deriv2(i_dperp2, idx_perp_2, idx_to_slice_2);
 
-            assign_on_device<
-                    patch1<I>>(function_and_derivs_1, idx_deriv1, reconstructed_derivative_1);
-            assign_on_device<
-                    patch2<I>>(function_and_derivs_2, idx_deriv2, reconstructed_derivative_2);
+            assign_on_device(function_and_derivs_1, idx_deriv1, reconstructed_derivative_1);
+            assign_on_device(function_and_derivs_2, idx_deriv2, reconstructed_derivative_2);
             // function_and_derivs_1(idx_deriv1) = reconstructed_derivative_1;
             // function_and_derivs_2(idx_deriv2) = reconstructed_derivative_2;
         } else {
@@ -301,10 +302,8 @@ public:
 
             // function_and_derivs_1(idx_deriv1) = reconstructed_derivative_1;
             // function_and_derivs_2(idx_deriv2) = reconstructed_derivative_2;
-            assign_on_device<
-                    patch1<I>>(function_and_derivs_1, idx_deriv1, reconstructed_derivative_1);
-            assign_on_device<
-                    patch2<I>>(function_and_derivs_2, idx_deriv2, reconstructed_derivative_2);
+            assign_on_device(function_and_derivs_1, idx_deriv1, reconstructed_derivative_1);
+            assign_on_device(function_and_derivs_2, idx_deriv2, reconstructed_derivative_2);
         }
         // Kokkos::parallel_for(
         //         "set_interface_derivative",
