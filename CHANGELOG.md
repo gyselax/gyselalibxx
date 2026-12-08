@@ -86,6 +86,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `MultipatchField::operator[]` to slice the field on every patch (e.g. at a batch index).
 - Allow `BslAdvectionPolar` to be used with a multipatch interpolation and foot finder.
 - Add a template parameter to `BslAdvectionPolar` to choose whether `unify_value_at_centre_pt` is called.
+- Add a helper function to get an element of a GPU field on CPU.
 
 ### Fixed
 
