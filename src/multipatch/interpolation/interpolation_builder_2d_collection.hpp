@@ -204,6 +204,7 @@ private:
     template <class Patch>
     using IdxRangeCoeffOnPatch = typename Traits<Patch>::coeff_idx_range_type;
 
+public:
     /// The type of the batched interpolation coefficients.
     template <class MultipatchValues>
     using MultipatchCoeffs = detail::MultipatchField<
@@ -212,6 +213,7 @@ private:
                     Patches,
                     typename MultipatchValues::template TypeOnPatch<Patches>>...>>;
 
+private:
     /// The type of the batched derivatives along the first dimension.
     template <class MultipatchValues>
     using MultipatchDerivs1 = detail::MultipatchField<
