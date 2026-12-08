@@ -594,10 +594,10 @@ protected:
         int const n_points_2 = m_idx_range_perp_2.size();
 
         // Please provide at least 2 cells.
-        if (n_points_1 < 2) {
+        if (n_points_1 < 3) {
             throw std::runtime_error("Please provide at least 2 cells in the Patch1.");
         }
-        if (n_points_2 < 2) {
+        if (n_points_2 < 3) {
             throw std::runtime_error("Please provide at least 2 cells in the Patch2.");
         }
 
