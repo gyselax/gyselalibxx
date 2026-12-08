@@ -13,6 +13,7 @@
 * `#include <array>`
 * `#include <cassert>`
 * `#include <cmath>`
+* `#include <type_traits>`
 * `#include <utility>`
 * `#include <ddc/ddc.hpp>`
 * `#include "ddc_aliases.hpp"`

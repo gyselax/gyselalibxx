@@ -93,6 +93,7 @@
 |  KOKKOS\_INLINE\_FUNCTION CoordType | [**get\_coordinate**](#function-get_coordinate) (CoordOrIdxType const & coord\_or\_idx) <br>_Get the coordinate described by a coordinate or an index._  |
 |  KOKKOS\_INLINE\_FUNCTION Idx&lt; Dims... &gt; | [**get\_idx\_from\_linear\_index**](#function-get_idx_from_linear_index) (IdxRange&lt; Dims... &gt; const & idx\_range, std::size\_t linear\_idx) <br>_Get the multi-dimensional index found at a given position in an index range._  |
 |  KOKKOS\_INLINE\_FUNCTION std::size\_t | [**get\_linear\_index\_from\_idx**](#function-get_linear_index_from_idx) (IdxRange&lt; Dims... &gt; const & idx\_range, Idx&lt; Dims... &gt; const & idx) <br>_Get the position of a multi-dimensional index in an index range._  |
+|  ElementType | [**get\_value\_on\_host**](#function-get_value_on_host) (ConstField&lt; ElementType, IdxRange&lt; Dims... &gt;, MemorySpace, Layout &gt; field, std::type\_identity\_t&lt; Idx&lt; Dims... &gt; &gt; const & idx) <br>_Get the value of an element of a Field from the CPU._  |
 |  double | [**maximum\_distance\_between\_adjacent\_points**](#function-maximum_distance_between_adjacent_points) (IdxRange&lt; GridDim &gt; const & idx\_range) <br>_Computes the maximum distance between two adjacent points within an IdxRange._  |
 |  bool | [**points\_are\_subset**](#function-points_are_subset) (IdxRange&lt; GridSubSet &gt; const & idx\_range\_subset, IdxRange&lt; GridSuperSet &gt; const & idx\_range\_superset, ddc::Real tol=std::numeric\_limits&lt; ddc::Real &gt;::epsilon()) <br> |
 |  KOKKOS\_INLINE\_FUNCTION void | [**restrict\_to\_bspline\_domain**](#function-restrict_to_bspline_domain) (Coord&lt; typename BSpline::continuous\_dimension\_type &gt; & coord) <br>_Calculate the Coordinate inside the domain._  |
@@ -903,6 +904,46 @@ The index range is traversed in layout\_right order (the last dimension varies f
 **Returns:**
 
 The position of the index in the index range. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_value\_on\_host 
+
+_Get the value of an element of a Field from the CPU._ 
+```C++
+template<class ElementType, class... Dims, class Layout, class MemorySpace>
+ElementType ddcHelper::get_value_on_host (
+    ConstField< ElementType, IdxRange< Dims... >, MemorySpace, Layout > field,
+    std::type_identity_t< Idx< Dims... > > const & idx
+) 
+```
+
+
+
+If the Field is stored in a memory space which is not accessible from the host (e.g. on GPU) then the element is copied to the host. Only the requested element is copied. This function should not be called in a loop; it is designed for occasional access (e.g. to read a single value for diagnostics or tests).
+
+
+
+
+**Parameters:**
+
+
+* `field` The field containing the element. 
+* `idx` The index of the element in the field.
+
+
+
+**Returns:**
+
+A copy of the element on the host. 
 
 
 

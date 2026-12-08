@@ -591,6 +591,7 @@
 #include &lt;array&gt;
 #include &lt;cassert&gt;
 #include &lt;cmath&gt;
+#include &lt;type_traits&gt;
 #include &lt;utility&gt;
 
 #include &lt;ddc/ddc.hpp&gt;
@@ -803,6 +804,21 @@ KOKKOS_INLINE_FUNCTION std::size_t get_linear_index_from_idx(
             linear_idx = linear_idx * extents[i] + offsets[i];
         }
         return linear_idx;
+    }
+}
+
+template &lt;class ElementType, class... Dims, class Layout, class MemorySpace&gt;
+ElementType get_value_on_host(
+        ConstField&lt;ElementType, IdxRange&lt;Dims...&gt;, MemorySpace, Layout&gt; field,
+        std::type_identity_t&lt;Idx&lt;Dims...&gt;&gt; const&amp; idx)
+{
+    assert(field.domain().contains(idx));
+    if constexpr (Kokkos::SpaceAccessibility&lt;Kokkos::HostSpace, MemorySpace&gt;::accessible) {
+        return field(idx);
+    } else {
+        ElementType value;
+        Kokkos::deep_copy(value, field[idx].allocation_kokkos_view());
+        return value;
     }
 }
 } // namespace ddcHelper

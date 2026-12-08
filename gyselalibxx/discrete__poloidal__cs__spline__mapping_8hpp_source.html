@@ -593,6 +593,7 @@
 #include "coord_transformation_tools.hpp"
 #include "ddc_alias_inline_functions.hpp"
 #include "ddc_aliases.hpp"
+#include "ddc_helper.hpp"
 #include "math_tools.hpp"
 #include "tensor.hpp"
 #include "view.hpp"
@@ -668,8 +669,9 @@ public:
                     = get_field(coord_centre_field_alloc);
             using ExecSpace = typename SplineEvaluator::exec_space;
             (*this)(ExecSpace(), coord_centre_field);
-            auto coord_centre_field_host = ddc::create_mirror_view_and_copy(coord_centre_field);
-            m_o_point = coord_centre_field_host(idx_range_o_point.front());
+            m_o_point = ddcHelper::get_value_on_host(
+                    get_const_field(coord_centre_field),
+                    idx_range_o_point.front());
         }
     }
 

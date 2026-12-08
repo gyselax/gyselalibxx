@@ -15,6 +15,7 @@
 * `#include "coord_transformation_tools.hpp"`
 * `#include "ddc_alias_inline_functions.hpp"`
 * `#include "ddc_aliases.hpp"`
+* `#include "ddc_helper.hpp"`
 * `#include "math_tools.hpp"`
 * `#include "tensor.hpp"`
 * `#include "view.hpp"`

@@ -44,6 +44,8 @@
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
         <childnode refid="2" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
@@ -68,6 +70,9 @@
         <label>source_location</label>
       </node>
       <node id="10">
+        <label>type_traits</label>
+      </node>
+      <node id="11">
         <label>utility</label>
       </node>
     </incdepgraph>

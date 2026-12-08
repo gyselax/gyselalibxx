@@ -51,6 +51,7 @@
 * **get\_coordinate** ([**ddcHelper**](namespaceddcHelper.md))
 * **get\_idx\_from\_linear\_index** ([**ddcHelper**](namespaceddcHelper.md))
 * **get\_linear\_index\_from\_idx** ([**ddcHelper**](namespaceddcHelper.md))
+* **get\_value\_on\_host** ([**ddcHelper**](namespaceddcHelper.md))
 * **get\_overlapping\_bsplines\_1d** ([**detail\_poisson**](namespacedetail__poisson.md))
 * **get\_overlapping\_knots\_1d** ([**detail\_poisson**](namespacedetail__poisson.md))
 * **get\_polar\_bspline\_vals\_and\_derivs** ([**detail\_poisson**](namespacedetail__poisson.md))
