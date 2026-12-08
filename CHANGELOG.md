@@ -78,6 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `IdxRuntimePatch` to describe an index on a patch which is only known at run time.
 - Add `visit_patch` to call a function templated on the patch with the patch-specific index.
 - Add `parallel_for_each_patch` to run a single kernel over the index ranges of all patches. The functor receives an `IdxRuntimePatch`.
+- Add `is_multipatch_idx_range_v<T>` to check if `T` is a `MultipatchType` of index ranges.
 - Add `vectorised_t` to get the vector field type equivalent to a (multipatch) field type.
 
 ### Fixed
@@ -87,6 +88,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix Jean-Zay environment with missing environment variables.
 - Fix missing error when using `find_grid_t`.
 - Modify the default non uniformity value of `build_random_non_uniform_break_points()` from 1 to 0.9 to avoid having non-uniform break points too close to each other.
+- Fix incorrect periodicity in `detail::SplineInterpolator`, `detail::SplineInterpolator2D`, and `detail::SplineInterpolator3D`.
 
 ### Changed
 
