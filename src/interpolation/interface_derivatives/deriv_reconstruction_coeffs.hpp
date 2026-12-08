@@ -12,6 +12,11 @@
 /**
  * @brief Compute the coefficients a, b and c of the interface derivative reconstruction method. 
  * 
+ * This operator works without providing an interface, but directly with the edges and
+ * associated extremities. It computes the derivative coefficients as if there was an interface
+ * between a Patch1 and a Patch2, defined by the given edges and extremities. 
+ * The computation is as follows: 
+ * 
  * For a given Interface, this operator computes the coefficients 
  * a, b and c of the following relation between the interface derivative and the derivatives 
  * at the other boundaries of the two patches:
@@ -50,15 +55,12 @@
  * 
  * All the formulae and more details are given in the README.md. 
  * 
- * This operator also works without providing an interface with directly the edges and
- * associated extremities. 
- * 
- * @tparam EdgePerpGrid1Type Edge perpendicular to the interface on Patch1.  
- * @tparam EdgePerpGrid2Type Edge perpendicular to the interface on Patch2.  
- * @tparam BSplinesPerp1Type B-splines type on the perpendicular dimension to the interface on Patch1.
- * @tparam BSplinesPerp2Type B-splines type on the perpendicular dimension to the interface on Patch2.
- * @tparam extremity_1 Extremity connected to the interface on Patch1.
- * @tparam extremity_2 Extremity connected to the interface on Patch2.
+ * @tparam EdgePerpGrid1Type Edge perpendicular to the interface on "Patch1".  
+ * @tparam EdgePerpGrid2Type Edge perpendicular to the interface on "Patch2".  
+ * @tparam BSplinesPerp1Type B-splines type on the perpendicular dimension to the interface on "Patch1".
+ * @tparam BSplinesPerp2Type B-splines type on the perpendicular dimension to the interface on "Patch2".
+ * @tparam extremity_1 Extremity connected to the interface on "Patch1".
+ * @tparam extremity_2 Extremity connected to the interface on "Patch2".
  * @tparam ExecSpace Execution space. 
  * 
  * @warning The applied method only works for interpolation points located on 
