@@ -118,13 +118,14 @@ class BslAdvectionPolar
     using IdxRangeCoeffBatched =
             typename BuilderTraits::template batched_basis_idx_range_type<IdxRangeBatched>;
 
-    using DFieldFDistribu = typename EvaluatorTraits::template EvaluationField<IdxRangeBatched>;
+    using DFieldFDistribu =
+            typename EvaluatorTraits::template FieldMemEvaluation<IdxRangeBatched>::span_type;
 
-    using DFieldMemCoeffs = typename EvaluatorTraits::template CoeffFieldMem<IdxRangeBatched>;
+    using DFieldMemCoeffs = typename EvaluatorTraits::template FieldMemCoeff<IdxRangeBatched>;
     using DConstFieldCoeffs = DFieldMemCoeffs::view_type;
 
     using DVectorConstFieldAdvection = vectorised_t<
-            typename BuilderTraits::template InterpolationField<IdxRangeBatched>,
+            typename BuilderTraits::template FieldMemInterpolation<IdxRangeBatched>::view_type,
             VectorIndexSet<typename FootFinder::AdvDim1, typename FootFinder::AdvDim2>>;
 
 private:
