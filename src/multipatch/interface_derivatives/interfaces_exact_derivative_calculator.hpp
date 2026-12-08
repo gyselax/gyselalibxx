@@ -95,10 +95,6 @@ private:
     using base_type::to_sign;
 
 public:
-    using base_type::assign_on_device;
-    using base_type::get_from_device;
-
-public:
     /// @brief Execution space.
     using exec_space = typename base_type::exec_space;
 
@@ -445,17 +441,20 @@ public:
             double deriv_bound_2;
             if constexpr (is_first_deriv) {
                 // Select the first derivatives at the other interfaces/bounds.
-                deriv_bound_1 = get_from_device(function_and_derivs_1, idx_deriv_bound_1) * sign_1;
-                deriv_bound_2 = get_from_device(function_and_derivs_2, idx_deriv_bound_2) * sign_2;
+                Kokkos::deep_copy(deriv_bound_1, function_and_derivs_1[idx_deriv_bound_1].allocation_kokkos_view());
+                Kokkos::deep_copy(deriv_bound_2, function_and_derivs_2[idx_deriv_bound_2].allocation_kokkos_view());
             } else {
                 // Select the cross-derivatives at the other interfaces/bounds.
                 typename base_type::template idx_cross_deriv1<I>
                         idx_cross_deriv_1(Idx<deriv_par1<I>>(1), idx_deriv_bound_1);
                 typename base_type::template idx_cross_deriv2<I>
                         idx_cross_deriv_2(Idx<deriv_par2<I>>(1), idx_deriv_bound_2);
-                deriv_bound_1 = get_from_device(function_and_derivs_1, idx_cross_deriv_1) * sign_1;
-                deriv_bound_2 = get_from_device(function_and_derivs_2, idx_cross_deriv_2) * sign_2;
+
+                Kokkos::deep_copy(deriv_bound_1, function_and_derivs_1[idx_cross_deriv_1].allocation_kokkos_view());
+                Kokkos::deep_copy(deriv_bound_2, function_and_derivs_2[idx_cross_deriv_2].allocation_kokkos_view());
             }
+            deriv_bound_1 *= sign_1;
+            deriv_bound_2 *= sign_2;
 
 
             const double coeff_deriv_1
@@ -554,8 +553,12 @@ public:
 
         if constexpr (is_first_deriv) {
             // Update the first derivatives.
-            assign_on_device(function_and_derivs_1, idx_interface_deriv_1, interface_derivative_1);
-            assign_on_device(function_and_derivs_2, idx_interface_deriv_2, interface_derivative_2);
+            Kokkos::deep_copy(
+                    function_and_derivs_1[idx_interface_deriv_1].allocation_kokkos_view(),
+                    interface_derivative_1);
+            Kokkos::deep_copy(
+                    function_and_derivs_2[idx_interface_deriv_2].allocation_kokkos_view(),
+                    interface_derivative_2);
         } else {
             typename base_type::template idx_cross_deriv1<I>
                     idx_cross_deriv_1(Idx<deriv_par1<I>>(1), idx_interface_deriv_1);
@@ -563,8 +566,12 @@ public:
                     idx_cross_deriv_2(Idx<deriv_par2<I>>(1), idx_interface_deriv_2);
 
             // Update the cross-derivative.
-            assign_on_device(function_and_derivs_1, idx_cross_deriv_1, interface_derivative_1);
-            assign_on_device(function_and_derivs_2, idx_cross_deriv_2, interface_derivative_2);
+            Kokkos::deep_copy(
+                    function_and_derivs_1[idx_cross_deriv_1].allocation_kokkos_view(),
+                    interface_derivative_1);
+            Kokkos::deep_copy(
+                    function_and_derivs_2[idx_cross_deriv_2].allocation_kokkos_view(),
+                    interface_derivative_2);
         }
     }
 
