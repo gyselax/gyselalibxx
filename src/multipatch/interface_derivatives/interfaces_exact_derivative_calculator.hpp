@@ -441,8 +441,12 @@ public:
             double deriv_bound_2;
             if constexpr (is_first_deriv) {
                 // Select the first derivatives at the other interfaces/bounds.
-                Kokkos::deep_copy(deriv_bound_1, function_and_derivs_1[idx_deriv_bound_1].allocation_kokkos_view());
-                Kokkos::deep_copy(deriv_bound_2, function_and_derivs_2[idx_deriv_bound_2].allocation_kokkos_view());
+                Kokkos::deep_copy(
+                        deriv_bound_1,
+                        function_and_derivs_1[idx_deriv_bound_1].allocation_kokkos_view());
+                Kokkos::deep_copy(
+                        deriv_bound_2,
+                        function_and_derivs_2[idx_deriv_bound_2].allocation_kokkos_view());
             } else {
                 // Select the cross-derivatives at the other interfaces/bounds.
                 typename base_type::template idx_cross_deriv1<I>
@@ -450,8 +454,12 @@ public:
                 typename base_type::template idx_cross_deriv2<I>
                         idx_cross_deriv_2(Idx<deriv_par2<I>>(1), idx_deriv_bound_2);
 
-                Kokkos::deep_copy(deriv_bound_1, function_and_derivs_1[idx_cross_deriv_1].allocation_kokkos_view());
-                Kokkos::deep_copy(deriv_bound_2, function_and_derivs_2[idx_cross_deriv_2].allocation_kokkos_view());
+                Kokkos::deep_copy(
+                        deriv_bound_1,
+                        function_and_derivs_1[idx_cross_deriv_1].allocation_kokkos_view());
+                Kokkos::deep_copy(
+                        deriv_bound_2,
+                        function_and_derivs_2[idx_cross_deriv_2].allocation_kokkos_view());
             }
             deriv_bound_1 *= sign_1;
             deriv_bound_2 *= sign_2;
