@@ -28,6 +28,7 @@ target_link_libraries("interpolation"
     INTERFACE
         DDC::core
         gyselalibxx::math_tools
+        gyselalibxx::multipatch_data_types
         gyselalibxx::utils
 )
 
