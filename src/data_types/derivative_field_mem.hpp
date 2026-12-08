@@ -593,6 +593,7 @@ struct OnMemorySpace<NewMemorySpace, DerivFieldMem<ElementType, SupportType, NDe
 namespace ddcHelper {
 
 /// @brief Create a copy on host of a DerivField.
+/// @tparam NDerivs The parameter NDerivs needed for DerivFieldMem.
 template <
         int NDerivs = 1,
         class ElementType,
