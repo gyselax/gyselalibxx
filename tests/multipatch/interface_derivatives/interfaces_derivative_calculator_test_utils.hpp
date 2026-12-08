@@ -259,7 +259,7 @@ void initialise_all_cross_derivatives(
                         evaluator_g,
                         const_function_g_coef,
                         std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms));
-                        
+
         ddcHelper::deepcopy(
                 functions_and_derivs.template get<Patch>(),
                 get_field(function_and_derivs_host_alloc));
