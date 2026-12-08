@@ -13,6 +13,7 @@
 #include "9patches_2d_periodic_strips_uniform.hpp"
 #include "ddc_alias_inline_functions.hpp"
 #include "ddc_aliases.hpp"
+#include "ddc_helper.hpp"
 #include "multipatch_field.hpp"
 #include "multipatch_field_mem.hpp"
 #include "multipatch_type.hpp"
@@ -102,13 +103,24 @@ TEST(MultipatchFieldMorePatches, ConstantOnEveryOne)
     DField_P7 field_p7_from_multipatch = global_field.get<Patch7>();
 
     // Assert
-    auto field_p3_from_multipatch_host = ddc::create_mirror_and_copy(field_p3_from_multipatch);
-    auto field_p5_from_multipatch_host = ddc::create_mirror_and_copy(field_p5_from_multipatch);
-    auto field_p7_from_multipatch_host = ddc::create_mirror_and_copy(field_p7_from_multipatch);
-
-    EXPECT_NEAR(field_p3_from_multipatch_host(Patch3::Idx12(4, 5)), 3.0, 1e-14);
-    EXPECT_NEAR(field_p5_from_multipatch_host(Patch5::Idx12(7, 2)), 5.0, 1e-14);
-    EXPECT_NEAR(field_p7_from_multipatch_host(Patch7::Idx12(2, 6)), 7.0, 1e-14);
+    EXPECT_NEAR(
+            ddcHelper::get_value_on_host(
+                    get_const_field(field_p3_from_multipatch),
+                    Patch3::Idx12(4, 5)),
+            3.0,
+            1e-14);
+    EXPECT_NEAR(
+            ddcHelper::get_value_on_host(
+                    get_const_field(field_p5_from_multipatch),
+                    Patch5::Idx12(7, 2)),
+            5.0,
+            1e-14);
+    EXPECT_NEAR(
+            ddcHelper::get_value_on_host(
+                    get_const_field(field_p7_from_multipatch),
+                    Patch7::Idx12(2, 6)),
+            7.0,
+            1e-14);
 }
 
 TEST(MultipatchFieldMorePatches, Subpatches)
