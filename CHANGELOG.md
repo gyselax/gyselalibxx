@@ -35,7 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add new helper functions `find_point_missing_from_superset` and `points_are_subset`.
 - Add `TensorProductBSplinePoissonAssembler` to assemble a (batched) Poisson-like stiffness matrix on a tensor product B-spline basis.
 - Add an `InterpolationBuilder2DCollection::operator()` which takes a `DerivField`.
-- Add `InterpolationBuilderCollection::batched_basis_idx_ranges()` and `InterpolationBuilder2DCollection::batched_basis_idx_ranges()`.
+- Add `InterpolationBuilderCollection::batched_basis_idx_range()` and `InterpolationBuilder2DCollection::batched_basis_idx_range()`.
 - `InterpolationEvaluator2DCollection` works with `DerivField`.
 - Add `InterfacesDerivativeCalculator` to compute all the coupled interface derivatives along a direction with the approximation formula.
 - Add `DerivativeCalculatorCommon` to avoid code duplication in operators in `src/multipatch/interface_derivatives`.
@@ -78,6 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `IdxRuntimePatch` to describe an index on a patch which is only known at run time.
 - Add `visit_patch` to call a function templated on the patch with the patch-specific index.
 - Add `parallel_for_each_patch` to run a single kernel over the index ranges of all patches. The functor receives an `IdxRuntimePatch`.
+- Add `is_multipatch_idx_range_v<T>` to check if `T` is a `MultipatchType` of index ranges.
 - Add `InterpolationField`, `CoeffField` and `DerivInterpolationField` type calculators to `InterpolationBuilderTraits`, and `EvaluationField`, `CoeffField` and `CoordEvaluationField` type calculators and a `deriv_idx_type` alias to `InterpolationEvaluatorTraits`.
 - Specialise `InterpolationBuilderTraits` and `InterpolationEvaluatorTraits` for `InterpolationBuilder2DCollection` and `InterpolationEvaluator2DCollection` so `MultipatchInterpolation2D` satisfies `concepts::Interpolation`.
 - Add `is_multipatch_interpolation_v` and use it to raise a compile-time error when a multipatch interpolation is passed to an operator which does not support it.
@@ -89,6 +90,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix Jean-Zay environment with missing environment variables.
 - Fix missing error when using `find_grid_t`.
 - Modify the default non uniformity value of `build_random_non_uniform_break_points()` from 1 to 0.9 to avoid having non-uniform break points too close to each other.
+- Fix incorrect periodicity in `detail::SplineInterpolator`, `detail::SplineInterpolator2D`, and `detail::SplineInterpolator3D`.
 
 ### Changed
 
