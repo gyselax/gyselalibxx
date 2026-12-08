@@ -26,9 +26,9 @@
  *   Type calculators:
  *   - batched_basis_idx_range_type
  *   - batched_derivs_idx_range_type  (1D builders only; not required by the concept)
- *   - InterpolationField<IdxRangeType>
- *   - CoeffField<IdxRangeType>
- *   - DerivInterpolationField<IdxRangeType>  (1D builders only; not required by the concept)
+ *   - FieldMemInterpolation<IdxRangeType>
+ *   - FieldMemCoeff<IdxRangeType>
+ *   - FieldMemDerivInterpolation<IdxRangeType>  (1D builders only; not required by the concept)
  *
  * The field type calculators give the types of the fields passed to the builder
  * (e.g. Field for a builder on a single index range, MultipatchField for a builder acting
@@ -71,16 +71,17 @@ public:
 
     /// @brief The type of the field containing the values to be interpolated.
     template <class IdxRangeType>
-    using InterpolationField = ConstField<data_type, IdxRangeType, memory_space>;
+    using FieldMemInterpolation = FieldMem<data_type, IdxRangeType, memory_space>;
 
     /// @brief The type of the field where the interpolation coefficients are saved.
     template <class IdxRangeType>
-    using CoeffField = Field<data_type, batched_basis_idx_range_type<IdxRangeType>, memory_space>;
+    using FieldMemCoeff
+            = FieldMem<data_type, batched_basis_idx_range_type<IdxRangeType>, memory_space>;
 
     /// @brief The type of the field containing the derivatives at a boundary of the interpolation mesh.
     template <class IdxRangeType>
-    using DerivInterpolationField
-            = ConstField<data_type, batched_derivs_idx_range_type<IdxRangeType>, memory_space>;
+    using FieldMemDerivInterpolation
+            = FieldMem<data_type, batched_derivs_idx_range_type<IdxRangeType>, memory_space>;
 };
 
 /**
@@ -154,16 +155,17 @@ public:
 
     /// @brief The type of the field containing the values to be interpolated.
     template <class IdxRangeType>
-    using InterpolationField = ConstField<data_type, IdxRangeType, MemorySpace>;
+    using FieldMemInterpolation = FieldMem<data_type, IdxRangeType, MemorySpace>;
 
     /// @brief The type of the field where the interpolation coefficients are saved.
     template <class IdxRangeType>
-    using CoeffField = Field<data_type, batched_basis_idx_range_type<IdxRangeType>, MemorySpace>;
+    using FieldMemCoeff
+            = FieldMem<data_type, batched_basis_idx_range_type<IdxRangeType>, MemorySpace>;
 
     /// @brief The type of the field containing the derivatives at a boundary of the interpolation mesh.
     template <class IdxRangeType>
-    using DerivInterpolationField
-            = ConstField<data_type, batched_derivs_idx_range_type<IdxRangeType>, MemorySpace>;
+    using FieldMemDerivInterpolation
+            = FieldMem<data_type, batched_derivs_idx_range_type<IdxRangeType>, MemorySpace>;
 };
 
 /**
@@ -250,16 +252,17 @@ public:
 
     /// @brief The type of the field containing the values to be interpolated.
     template <class IdxRangeType>
-    using InterpolationField = ConstField<data_type, IdxRangeType, MemorySpace>;
+    using FieldMemInterpolation = FieldMem<data_type, IdxRangeType, MemorySpace>;
 
     /// @brief The type of the field where the interpolation coefficients are saved.
     template <class IdxRangeType>
-    using CoeffField = Field<data_type, batched_basis_idx_range_type<IdxRangeType>, MemorySpace>;
+    using FieldMemCoeff
+            = FieldMem<data_type, batched_basis_idx_range_type<IdxRangeType>, MemorySpace>;
 
     /// @brief The type of the field containing the derivatives at a boundary of the interpolation mesh.
     template <class IdxRangeType>
-    using DerivInterpolationField
-            = ConstField<data_type, batched_derivs_idx_range_type<IdxRangeType>, MemorySpace>;
+    using FieldMemDerivInterpolation
+            = FieldMem<data_type, batched_derivs_idx_range_type<IdxRangeType>, MemorySpace>;
 };
 
 /**
@@ -361,16 +364,17 @@ public:
 
     /// @brief The type of the field containing the values to be interpolated.
     template <class IdxRangeType>
-    using InterpolationField = ConstField<data_type, IdxRangeType, MemorySpace>;
+    using FieldMemInterpolation = FieldMem<data_type, IdxRangeType, MemorySpace>;
 
     /// @brief The type of the field where the interpolation coefficients are saved.
     template <class IdxRangeType>
-    using CoeffField = Field<data_type, batched_basis_idx_range_type<IdxRangeType>, MemorySpace>;
+    using FieldMemCoeff
+            = FieldMem<data_type, batched_basis_idx_range_type<IdxRangeType>, MemorySpace>;
 
     /// @brief The type of the field containing the derivatives at a boundary of the interpolation mesh.
     template <class IdxRangeType>
-    using DerivInterpolationField
-            = ConstField<data_type, batched_derivs_idx_range_type<IdxRangeType>, MemorySpace>;
+    using FieldMemDerivInterpolation
+            = FieldMem<data_type, batched_derivs_idx_range_type<IdxRangeType>, MemorySpace>;
 };
 
 /**
@@ -412,8 +416,8 @@ namespace concepts {
  * The callable requirement is verified using interpolation_idx_range_type as the
  * representative non-batched domain:
  *  - b(coeffs, vals) — build interpolation coefficients from function values.
- * The types of coeffs and vals are given by the field type calculators of the traits
- * (CoeffField and InterpolationField).
+ * The types of coeffs and vals are found using the field type calculators of the traits
+ * (FieldMemCoeff and FieldMemInterpolation).
  */
 template <class Builder>
 concept InterpolationBuilder = requires
@@ -425,10 +429,12 @@ concept InterpolationBuilder = requires
 }
 &&requires(
         Builder const& b,
-        typename InterpolationBuilderTraits<Builder>::template CoeffField<
-                typename InterpolationBuilderTraits<Builder>::interpolation_idx_range_type> coeffs,
-        typename InterpolationBuilderTraits<Builder>::template InterpolationField<
-                typename InterpolationBuilderTraits<Builder>::interpolation_idx_range_type> vals)
+        typename InterpolationBuilderTraits<Builder>::template FieldMemCoeff<
+                typename InterpolationBuilderTraits<Builder>::interpolation_idx_range_type>::
+                span_type coeffs,
+        typename InterpolationBuilderTraits<Builder>::template FieldMemInterpolation<
+                typename InterpolationBuilderTraits<Builder>::interpolation_idx_range_type>::
+                view_type vals)
 {
     {b(coeffs, vals)};
 };
@@ -446,16 +452,17 @@ concept InterpolationBuilder1D
           && requires(
                   Builder const& b,
                   typename InterpolationBuilderTraits<Builder>::interpolation_idx_range_type domain,
-                  typename InterpolationBuilderTraits<Builder>::template CoeffField<
+                  typename InterpolationBuilderTraits<Builder>::template FieldMemCoeff<
                           typename InterpolationBuilderTraits<
-                                  Builder>::interpolation_idx_range_type> coeffs,
-                  typename InterpolationBuilderTraits<Builder>::template InterpolationField<
+                                  Builder>::interpolation_idx_range_type>::span_type coeffs,
+                  typename InterpolationBuilderTraits<Builder>::template FieldMemInterpolation<
                           typename InterpolationBuilderTraits<
-                                  Builder>::interpolation_idx_range_type> vals,
+                                  Builder>::interpolation_idx_range_type>::view_type vals,
                   std::optional<typename InterpolationBuilderTraits<Builder>::
-                                        template DerivInterpolationField<
+                                        template FieldMemDerivInterpolation<
                                                 typename InterpolationBuilderTraits<Builder>::
-                                                        interpolation_idx_range_type>> derivs)
+                                                        interpolation_idx_range_type>::view_type>
+                          derivs)
 {
     {b(coeffs, vals, derivs, derivs)};
     {

@@ -480,8 +480,8 @@ private:
  * @brief Specialisation of InterpolationBuilderTraits for InterpolationBuilder2DCollection.
  *
  * The index ranges are MultipatchType objects containing an index range on each patch and
- * the field types (InterpolationField, CoeffField and DerivInterpolationField) are
- * MultipatchField objects containing a field on each patch. This allows
+ * the field types (FieldMemInterpolation, FieldMemCoeff and FieldMemDerivInterpolation) are
+ * MultipatchFieldMem objects containing a field mem on each patch. This allows
  * InterpolationBuilder2DCollection to be used as a concepts::InterpolationBuilder.
  *
  * @tparam Patches The patches.
@@ -524,19 +524,19 @@ public:
 
     /// @brief The MultipatchField type containing the values to be interpolated on each patch.
     template <class MultipatchIdxRangeType>
-    using InterpolationField
-            = MultipatchConstField<data_type, MultipatchIdxRangeType, memory_space>;
+    using FieldMemInterpolation
+            = MultipatchFieldMem<data_type, MultipatchIdxRangeType, memory_space>;
 
     /// @brief The MultipatchField type where the interpolation coefficients of each patch are saved.
     template <class MultipatchIdxRangeType>
-    using CoeffField = MultipatchField<
+    using FieldMemCoeff = MultipatchFieldMem<
             data_type,
             batched_basis_idx_range_type<MultipatchIdxRangeType>,
             memory_space>;
 
     /// @brief The MultipatchField type containing the derivatives at the boundaries of each patch.
     template <class MultipatchIdxRangeType>
-    using DerivInterpolationField = MultipatchConstField<
+    using FieldMemDerivInterpolation = MultipatchFieldMem<
             data_type,
             batched_derivs_idx_range_type<MultipatchIdxRangeType>,
             memory_space>;
