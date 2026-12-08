@@ -332,19 +332,6 @@ public:
     }
 
     /**
-     * @brief Instantiate a MultipatchSplineBuilder2D.
-     * 
-     * @param builders Builder types that will be stored in an InterpolationBuilder2DCollection. 
-     * @param deriv_calculators DerivativeCalculatorCommon types that compute the interface derivatives 
-     *      in a given direction.
-     */
-    MultipatchSplineBuilder2D(
-            LocalBuilder<Patches> const&... builders,
-            DerivativeCalculators&... deriv_calculators)
-        : m_builders_collection(builders...)
-        , m_deriv_calculator_collection(deriv_calculators...) {};
-
-    /**
      * @brief Get the spline coefficients of the given function. 
      * The interface derivatives in the given DerivFields are computed using the derivative calculators
      * of the class and the builders are called to build the splines. 
