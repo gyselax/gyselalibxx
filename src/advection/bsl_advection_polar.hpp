@@ -18,6 +18,13 @@
 #include "vector_field.hpp"
 #include "vector_field_mem.hpp"
 
+namespace bsl_advection_polar {
+
+using UnifyCentrePtTrue = ddc::TypeSeq<ddc::TypeSeq<>>;
+
+using UnifyCentrePtFalse = ddc::TypeSeq<>;
+
+} // namespace bsl_advection_polar
 
 
 /**
@@ -72,17 +79,10 @@ template <
         class FootFinder,
         class LogicalToPhysicalMapping,
         concepts::Interpolation Interpolator2D,
-        bool UnifyCentrePt = true>
+        ddc::concepts::type_seq UnifyCentrePtPatches = bsl_advection_polar::UnifyCentrePtTrue>
 class BslAdvectionPolar
 {
     static constexpr bool is_multipatch = is_multipatch_interpolation_v<Interpolator2D>;
-
-    // TODO: Relax this once unify_value_at_centre_pt supports multipatch geometries
-    // (applied on each patch, and unified across the patches which meet at the O-point).
-    static_assert(
-            !(is_multipatch && UnifyCentrePt),
-            "unify_value_at_centre_pt is not yet supported for multipatch interpolations. "
-            "Please set UnifyCentrePt to false.");
 
     using IdxRangeBatched = typename FootFinder::IdxRangeOperator;
 
@@ -221,6 +221,25 @@ public:
                         evaluator_2d_proxy,
                         coefs);
             });
+            if constexpr (!std::is_same_v<UnifyCentrePtPatches, ddc::TypeSeq<>>) {
+                static_assert(
+                        !is_multipatch
+                        || ddc::type_seq_contains_v<
+                                UnifyCentrePtPatches,
+                                typename IdxRangeBatched::PatchOrdering>);
+                using PatchRef = ddc::type_seq_element_t<0, UnifyCentrePtPatches>;
+                using IdxRangeBatchedRef = IdxRangeBatched::template TypeOnPatch<PatchRef>;
+                using IdxBatchedRef = typename IdxRangeBatchedRef::discrete_element_type;
+                IdxBatchedRef front_idx = get_index_range(allfdistribu).front();
+                Idx<GridR<IdxRangeBatchedRef>> r0_idx(front_idx);
+                if (std::fabs(ddc::coordinate(r0_idx)) < 1e-15) {
+                    DataType centre_value
+                            = get_value_on_host(allfdistribu.template get<PatchRef>(), front_idx);
+                    for_each_patch(UnifyCentrePtPatches(), [&]<class Patch>() {
+                        unify_value_at_centre_pt(allfdistribu.template get<Patch>(), centre_value);
+                    });
+                }
+            }
         } else {
             advect_on_patch(
                     allfdistribu,
@@ -228,10 +247,15 @@ public:
                     find_foot,
                     evaluator_2d_proxy,
                     coefs);
-        }
-
-        if constexpr (UnifyCentrePt) {
-            unify_value_at_centre_pt(allfdistribu);
+            if constexpr (!std::is_same_v<UnifyCentrePtPatches, ddc::TypeSeq<>>) {
+                using IdxBatched = typename IdxRangeBatched::discrete_element_type;
+                IdxBatched front_idx = get_index_range(allfdistribu).front();
+                Idx<GridR<IdxRangeBatched>> r0_idx(front_idx);
+                if (std::fabs(ddc::coordinate(r0_idx)) < 1e-15) {
+                    DataType centre_value = get_value_on_host(allfdistribu, front_idx);
+                    unify_value_at_centre_pt(allfdistribu, centre_value);
+                }
+            }
         }
 
         return allfdistribu;
@@ -290,16 +314,21 @@ public:
      *
      *  @param[in, out] values
      *      The table of values we want to unify at the central point.
+     *  @param[in] centre_value
+     *      The value at the central point.
      */
-    static void unify_value_at_centre_pt(Field<DataType, IdxRangeBatched, MemorySpace> values)
+    template <class IdxRangeBatchedOnPatch>
+    static void unify_value_at_centre_pt_on_patch(
+            DField<IdxRangeBatchedOnPatch, MemorySpace> values,
+            double centre_value)
     {
-        using IdxRangeR = IdxRange<GridR<IdxRangeBatched>>;
-        using IdxRangeTheta = IdxRange<GridTheta<IdxRangeBatched>>;
-        using IdxR = Idx<GridR<IdxRangeBatched>>;
-        using IdxTheta = Idx<GridTheta<IdxRangeBatched>>;
-        using IdxBatch = typename IdxRangeBatch<IdxRangeBatched>::discrete_element_type;
+        using IdxRangeR = IdxRange<GridR<IdxRangeBatchedOnPatch>>;
+        using IdxRangeTheta = IdxRange<GridTheta<IdxRangeBatchedOnPatch>>;
+        using IdxR = Idx<GridR<IdxRangeBatchedOnPatch>>;
+        using IdxTheta = Idx<GridTheta<IdxRangeBatchedOnPatch>>;
+        using IdxBatch = typename IdxRangeBatch<IdxRangeBatchedOnPatch>::discrete_element_type;
 
-        IdxRangeBatched full_idx_range = get_idx_range(values);
+        IdxRangeBatchedOnPatch full_idx_range = get_idx_range(values);
         IdxRangeBatch<IdxRangeBatched> const batched_idx_range(full_idx_range);
         IdxRangeR const r_idx_range(full_idx_range);
         IdxRangeTheta const theta_idx_range(full_idx_range);
@@ -313,7 +342,7 @@ public:
                     batched_idx_range,
                     KOKKOS_LAMBDA(const IdxBatch ib) {
                         for (IdxTheta itheta : theta_idx_range) {
-                            values(ib, r0_idx, itheta) = values(ib, r0_idx, theta0_idx);
+                            values(ib, r0_idx, itheta) = centre_value;
                         }
                     });
         }

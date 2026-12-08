@@ -210,7 +210,11 @@ TEST_F(BslAdvectionPolarMultipatchTest, EulerFootFinderRadialAdvection)
     initialise_radial_advection_field(get_field(advection_field_alloc), c, r_min, r_max);
 
     EulerFootFinder foot_finder;
-    BslAdvectionPolar<EulerFootFinder, LogicalToPhysicalMapping, Interpolation, false>
+    BslAdvectionPolar<
+            EulerFootFinder,
+            LogicalToPhysicalMapping,
+            Interpolation,
+            bsl_advection_polar::UnifyCentrePtFalse>
             advection(interpolation, foot_finder, to_physical_mapping);
 
     advection(get_field(function_alloc), get_const_field(advection_field_alloc), dt);
