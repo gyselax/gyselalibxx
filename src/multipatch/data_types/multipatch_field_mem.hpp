@@ -309,6 +309,23 @@ struct MultipatchVectorFieldMemFromIdxRange<
                     VectorFieldMem<ElementType, IdxRanges, VectorIndexSetType, MemorySpace>...>>;
 };
 
+/**
+ * @brief Get the MultipatchFieldMem of vector fields equivalent to a MultipatchFieldMem.
+ * @tparam Patches The patches on which the fields are defined.
+ * @tparam InternalTypes The types of the fields stored on each patch.
+ * @tparam VectorIndexSetType A VectorIndexSet describing the components of the vector field.
+ */
+template <class... Patches, class... InternalTypes, class VectorIndexSetType>
+struct Vectorised<
+        MultipatchFieldMem<ddc::TypeSeq<Patches...>, ddc::TypeSeq<InternalTypes...>>,
+        VectorIndexSetType>
+{
+    /// The MultipatchFieldMem of vector fields.
+    using type = MultipatchFieldMem<
+            ddc::TypeSeq<Patches...>,
+            ddc::TypeSeq<vectorised_t<InternalTypes, VectorIndexSetType>...>>;
+};
+
 } // namespace detail
 
 /**
