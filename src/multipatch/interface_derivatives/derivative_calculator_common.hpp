@@ -472,21 +472,4 @@ protected:
     {
         return agree - !agree;
     }
-
-private:
-    /// Assign a value to a Field on device from host.
-    template <class FieldType, class IdxType>
-    void assign_on_device(FieldType field, IdxType idx, double value)
-    {
-        Kokkos::deep_copy(field[idx].allocation_kokkos_view(), value);
-    }
-
-    /// Get a value from a Field on device from host.
-    template <class FieldType, class IdxType>
-    double get_from_device(FieldType field, IdxType idx)
-    {
-        double value;
-        Kokkos::deep_copy(value, field[idx].allocation_kokkos_view());
-        return value;
-    }
 };
