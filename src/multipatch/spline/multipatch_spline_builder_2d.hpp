@@ -121,15 +121,12 @@ using derivative_calculator_seq_t =
  * @tparam Connectivity A MultipatchConnectivity object describing the interfaces between patches.
  * @tparam DerivList A TypeSeq that stores the sorted DerivPerp and/or CrossDeriv.
  *                   Their order acts as an indication on the algorithm to follow to compute all the derivatives. 
- * @tparam DerivativeCalculatorSeq  A TypeSeq of DerivativeCalculator derivative calculators (non sorted).
  */
 template <
         class SplineBuilderCollection,
         class Connectivity,
         ddc::concepts::type_seq DerivList = ddc::TypeSeq<>,
-        DerivApproxType DerivApprox = DerivApproxType::APPROXIMATION,
-        ddc::concepts::type_seq DerivativeCalculatorSeq = multipatch_spline_builder_details::
-                derivative_calculator_seq_t<DerivApprox, Connectivity, DerivList>>
+        DerivApproxType DerivApprox = DerivApproxType::APPROXIMATION>
 class MultipatchSplineBuilder2D;
 
 /**
@@ -139,40 +136,18 @@ class MultipatchSplineBuilder2D;
  * @tparam Connectivity A MultipatchConnectivity object describing the interfaces between patches.
  * @tparam DirectionDerivs Sorted DerivPerp and/or CrossDeriv.
  *                      Their order acts as an indication on the algorithm to follow to compute all the derivatives. 
- * @tparam DerivativeCalculators  Derivative calculators (non sorted).
  */
 template <
         class SplineBuilderCollection,
         class Connectivity,
         class... DirectionDerivs,
-        DerivApproxType DerivApprox,
-        class... DerivativeCalculators>
+        DerivApproxType DerivApprox>
 class MultipatchSplineBuilder2D<
         LocalBuilder,
         Connectivity,
         ddc::TypeSeq<DirectionDerivs...>,
-        DerivApprox,
-        ddc::TypeSeq<DerivativeCalculators...>>
+        DerivApprox>
 {
-    static_assert(
-            sizeof...(DerivativeCalculators) <= sizeof...(DirectionDerivs),
-            "Please provide enough indices for the derivative calculators.");
-
-    static_assert(
-            ((is_deriv_calculator_v<DerivativeCalculators>)&&...),
-            "Please provide derivative calculators.");
-
-    template <class Grid1D>
-    static constexpr std::size_t number_of_calculators_on
-            = (std::size_t(0) + ...
-               + std::is_same_v<Grid1D, typename DerivativeCalculators::grid_direction>);
-    static_assert(
-            ((number_of_calculators_on<typename DerivativeCalculators::grid_direction> == 1)
-             && ...),
-            "Two derivative calculators share the same grid_direction.");
-
-    using grid_calculator_seq = ddc::TypeSeq<typename DerivativeCalculators::grid_direction...>;
-
     static_assert(
             (ddc::type_seq_contains_v<
                      ddc::TypeSeq<typename DirectionDerivs::grid_direction>,
@@ -187,7 +162,15 @@ private:
     static_assert(
             ddc::type_seq_same_v<typename SplineBuilderCollection::PatchOrdering, PatchOrdering>);
 
-    using DerivativeCalculatorCollection = std::tuple<DerivativeCalculators&...>;
+    using DerivativeCalculatorSeq = multipatch_spline_builder_details::
+            derivative_calculator_seq_t<DerivApprox, Connectivity, DerivList>;
+
+    using DerivativeCalculatorCollection = to_tuple_t<DerivativeCalculatorSeq>;
+
+    template <class DerivativeCalculators>
+    using DerivGridDirection = typename DerivativeCalculators::grid_direction;
+
+    using grid_calculator_seq = type_seq_transform_t<DerivGridDirection, DerivativeCalculatorSeq>;
 
 public:
     /// @brief Execution space.
@@ -229,9 +212,6 @@ private:
     /// @brief Number of steps in the algorithm (i.e. of given derivative indices).
     static constexpr std::size_t size = sizeof...(DirectionDerivs);
 
-    /// @brief Type sequence of derivative calculators.
-    using derivative_calculator_seq = ddc::TypeSeq<DerivativeCalculators...>;
-
     /// @brief 1D grid indicating the direction to follow at the step IOpth.
     template <std::size_t IOp>
     using grid_direction =
@@ -241,7 +221,7 @@ private:
     template <std::size_t IOp>
     using derivative_calculator_type = ddc::type_seq_element_t<
             ddc::type_seq_rank_v<grid_direction<IOp>, grid_calculator_seq>,
-            derivative_calculator_seq>;
+            DerivativeCalculatorSeq>;
 
     /// @brief Derivative index to apply at the step IOpth.
     template <std::size_t IOp>
@@ -270,6 +250,7 @@ public:
      * @param deriv_calculators DerivativeCalculatorCommon types that compute the interface derivatives 
      *      in a given direction.
      */
+    template <class... DerivativeCalculators>
     MultipatchSplineBuilder2D(
             SplineBuilderCollection const& builders_collection,
             DerivativeCalculators&... deriv_calculators)
