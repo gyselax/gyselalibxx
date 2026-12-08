@@ -61,8 +61,11 @@ class InterpolationBuilderCollection<ddc::TypeSeq<Patches...>, ddc::TypeSeq<Buil
             "The builders must be provided in the same order as the patches and must "
             "interpolate on one of the grids (Grid1 or Grid2) of their patch.");
 
+public:
+    /// @brief The patches used in the InterpolationBuilderCollection.
     using PatchOrdering = ddc::TypeSeq<Patches...>;
 
+private:
     using FirstBuilder = ddc::type_seq_element_t<0, ddc::TypeSeq<Builders...>>;
 
 public:
