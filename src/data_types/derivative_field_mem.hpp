@@ -610,9 +610,9 @@ auto create_deriv_mirror_and_copy(
                                SupportType,
                                MemorySpace,
                                LayoutStridedPolicy>::deriv_tags>));
-
+    typename DerivFieldType::physical_idx_range_type const idx_range = deriv_field.idx_range();
     host_t<DerivFieldMem<std::remove_const_t<ElementType>, SupportType, NDerivs>>
-            deriv_field_host_alloc(deriv_field.idx_range());
+            deriv_field_host_alloc(idx_range);
     ddcHelper::deepcopy(get_field(deriv_field_host_alloc), deriv_field);
     return deriv_field_host_alloc;
 }
