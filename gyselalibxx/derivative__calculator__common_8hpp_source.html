@@ -751,7 +751,9 @@ private:
     template &lt;std::size_t... I&gt;
     struct DerivCoeffsTypes&lt;std::index_sequence&lt;I...&gt;&gt;
     {
-        using type = std::tuple&lt;InterfaceDerivCoeffs&lt;stored_interface&lt;I&gt;&gt; const&amp;...&gt;;
+        using type = std::tuple&lt;InterfaceDerivCoeffs&lt;
+                stored_interface&lt;I&gt;,
+                Kokkos::DefaultHostExecutionSpace&gt; const&amp;...&gt;;
     };
 
     using deriv_coeffs_tuple =
@@ -762,7 +764,8 @@ private:
             std::index_sequence&lt;I...&gt;,
             std::tuple&lt;DerivCoeffs const&amp;...&gt; unsorted_deriv_coeffs)
     {
-        using deriv_coeffs_type_seq = ddc::TypeSeq&lt;InterfaceDerivCoeffs&lt;stored_interface&lt;I&gt;&gt;...&gt;;
+        using deriv_coeffs_type_seq = ddc::TypeSeq&lt;
+                InterfaceDerivCoeffs&lt;stored_interface&lt;I&gt;, Kokkos::DefaultHostExecutionSpace&gt;...&gt;;
         static_assert(
                 sizeof...(DerivCoeffs) == n_inner_interfaces,
                 "Please provide exactly one InterfaceDerivCoeffs for each inner interface in "
@@ -771,8 +774,10 @@ private:
                 (ddc::in_tags_v&lt;DerivCoeffs, deriv_coeffs_type_seq&gt; &amp;&amp; ...),
                 "Please only provide InterfaceDerivCoeffs defined on the inner interfaces in "
                 "the given Grid1D direction.");
-        return deriv_coeffs_tuple(std::get&lt;InterfaceDerivCoeffs&lt;stored_interface&lt;I&gt;&gt; const&amp;&gt;(
-                unsorted_deriv_coeffs)...);
+        return deriv_coeffs_tuple(
+                std::get&lt;InterfaceDerivCoeffs&lt;
+                        stored_interface&lt;I&gt;,
+                        Kokkos::DefaultHostExecutionSpace&gt; const&amp;&gt;(unsorted_deriv_coeffs)...);
     }
 
 public:
@@ -821,7 +826,8 @@ public:
 
 protected:
     template &lt;std::size_t I&gt;
-    InterfaceDerivCoeffs&lt;stored_interface&lt;I&gt;&gt; const&amp; get_deriv_coeffs() const
+    InterfaceDerivCoeffs&lt;stored_interface&lt;I&gt;, Kokkos::DefaultHostExecutionSpace&gt; const&amp;
+    get_deriv_coeffs() const
     {
         return std::get&lt;I&gt;(m_deriv_coeffs);
     }

@@ -17,7 +17,7 @@
 #include "edge_transformation.hpp"
 #include "types.hpp"
 
-template <class InterfaceType>
+template <class InterfaceType, class ExecSpace = typename Kokkos::DefaultExecutionSpace>
 class InterfaceDerivCoeffs
     : public DerivReconstructionCoeffs<
               typename InterfaceType::Edge1::perpendicular_grid,
@@ -33,7 +33,8 @@ class InterfaceDerivCoeffs
                               typename InterfaceType::Edge2::associated_patch::BSplines1,
                               typename InterfaceType::Edge2::associated_patch::BSplines2>>,
               InterfaceType::Edge1::extremity,
-              InterfaceType::Edge2::extremity>
+              InterfaceType::Edge2::extremity,
+              ExecSpace>
 {
     using base_type = DerivReconstructionCoeffs<
             typename InterfaceType::Edge1::perpendicular_grid,
@@ -49,7 +50,8 @@ class InterfaceDerivCoeffs
                             typename InterfaceType::Edge2::associated_patch::BSplines1,
                             typename InterfaceType::Edge2::associated_patch::BSplines2>>,
             InterfaceType::Edge1::extremity,
-            InterfaceType::Edge2::extremity>;
+            InterfaceType::Edge2::extremity,
+            ExecSpace>;
 
     using Patch1 = typename InterfaceType::Edge1::associated_patch;
     using Patch2 = typename InterfaceType::Edge2::associated_patch;
@@ -58,6 +60,10 @@ class InterfaceDerivCoeffs
     using IdxRange1DPerp_2 = typename base_type::IdxRange1DPerp_2;
 
 public:
+    using exec_space = ExecSpace;
+
+    using memory_space = typename ExecSpace::memory_space;
+
     using associated_interface = InterfaceType;
 
 public:
@@ -79,8 +85,8 @@ public:
 
     template <class Layout1, class Layout2>
     inline double get_approx_cross_deriv(
-            DConstField<IdxRange1DPerp_1, Kokkos::HostSpace, Layout1> const& derivs_1,
-            DConstField<IdxRange1DPerp_2, Kokkos::HostSpace, Layout2> const& derivs_2) const
+            DConstField<IdxRange1DPerp_1, memory_space, Layout1> const& derivs_1,
+            DConstField<IdxRange1DPerp_2, memory_space, Layout2> const& derivs_2) const
     {
         return base_type::get_approx_cross_deriv(
                 derivs_1,
@@ -90,8 +96,8 @@ public:
 
     template <class Layout1, class Layout2>
     inline double get_approx_cross_deriv(
-            DConstField<IdxRange1DPerp_2, Kokkos::HostSpace, Layout2> const& derivs_2,
-            DConstField<IdxRange1DPerp_1, Kokkos::HostSpace, Layout1> const& derivs_1) const
+            DConstField<IdxRange1DPerp_2, memory_space, Layout2> const& derivs_2,
+            DConstField<IdxRange1DPerp_1, memory_space, Layout1> const& derivs_1) const
             requires(!std::is_same_v<IdxRange1DPerp_2, IdxRange1DPerp_1>)
     {
         return base_type::get_approx_cross_deriv(

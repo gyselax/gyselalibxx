@@ -582,7 +582,7 @@
             <div class="section" itemprop="articleBody">
               
                 <div><h1 id="class-interfacederivcoeffs">Class InterfaceDerivCoeffs</h1>
-<p><strong>template &lt;class InterfaceType&gt;</strong></p>
+<p><strong>template &lt;class InterfaceType, class ExecSpace&gt;</strong></p>
 <p><a href="annotated.html"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="classInterfaceDerivCoeffs.html"><strong>InterfaceDerivCoeffs</strong></a></p>
 <p><em>Compute the coefficients a, b and c of the interface derivative reconstruction method for a given</em> <a href="structInterface.html"><em><strong>Interface</strong></em></a> <em>between two patches.</em><a href="#detailed-description">More...</a></p>
 <ul>
@@ -602,6 +602,34 @@
 <td style="text-align: right;">typedef InterfaceType</td>
 <td style="text-align: left;"><a href="#typedef-associated_interface"><strong>associated_interface</strong></a>  <br><a href="structInterface.html"><em><strong>Interface</strong></em></a> <em>between the two involved patches.</em></td>
 </tr>
+<tr>
+<td style="text-align: right;">typedef ExecSpace</td>
+<td style="text-align: left;"><a href="#typedef-exec_space"><strong>exec_space</strong></a>  <br><em>Execution space.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef typename ExecSpace::memory_space</td>
+<td style="text-align: left;"><a href="#typedef-memory_space"><strong>memory_space</strong></a>  <br><em>Memory space.</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-types-inherited-from-derivreconstructioncoeffs">Public Types inherited from DerivReconstructionCoeffs</h2>
+<p>See <a href="classDerivReconstructionCoeffs.html">DerivReconstructionCoeffs</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">typedef ExecSpace</td>
+<td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#typedef-exec_space"><strong>exec_space</strong></a>  <br><em>Execution space.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef typename ExecSpace::memory_space</td>
+<td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a>  <br><em>Memory space.</em></td>
+</tr>
 </tbody>
 </table>
 <h2 id="public-functions">Public Functions</h2>
@@ -615,11 +643,11 @@
 <tbody>
 <tr>
 <td style="text-align: right;">double</td>
-<td style="text-align: left;"><a href="#function-get_approx_cross_deriv-12"><strong>get_approx_cross_deriv</strong></a> (DConstField&lt; IdxRange1DPerp_1, Kokkos::HostSpace, Layout1 &gt; const &amp; derivs_1, DConstField&lt; IdxRange1DPerp_2, Kokkos::HostSpace, Layout2 &gt; const &amp; derivs_2) const<br><em>Get the linear combination of the derivatives values (c).</em></td>
+<td style="text-align: left;"><a href="#function-get_approx_cross_deriv-12"><strong>get_approx_cross_deriv</strong></a> (DConstField&lt; IdxRange1DPerp_1, <a href="classInterfaceDerivCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a>, Layout1 &gt; const &amp; derivs_1, DConstField&lt; IdxRange1DPerp_2, <a href="classInterfaceDerivCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a>, Layout2 &gt; const &amp; derivs_2) const<br><em>Get the linear combination of the derivatives values (c).</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">double</td>
-<td style="text-align: left;"><a href="#function-get_approx_cross_deriv-22"><strong>get_approx_cross_deriv</strong></a> (DConstField&lt; IdxRange1DPerp_2, Kokkos::HostSpace, Layout2 &gt; const &amp; derivs_2, DConstField&lt; IdxRange1DPerp_1, Kokkos::HostSpace, Layout1 &gt; const &amp; derivs_1) const<br><em>Get the linear combination of the derivatives values (c). See</em> get_approx_cross_deriv <em>.</em></td>
+<td style="text-align: left;"><a href="#function-get_approx_cross_deriv-22"><strong>get_approx_cross_deriv</strong></a> (DConstField&lt; IdxRange1DPerp_2, <a href="classInterfaceDerivCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a>, Layout2 &gt; const &amp; derivs_2, DConstField&lt; IdxRange1DPerp_1, <a href="classInterfaceDerivCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a>, Layout1 &gt; const &amp; derivs_1) const<br><em>Get the linear combination of the derivatives values (c). See</em> get_approx_cross_deriv <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">double</td>
@@ -655,15 +683,19 @@
 </tr>
 <tr>
 <td style="text-align: right;">double</td>
-<td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-get_approx_cross_deriv"><strong>get_approx_cross_deriv</strong></a> (DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_1"><strong>IdxRange1DPerp_1</strong></a>, Kokkos::HostSpace, Layout1 &gt; const &amp; derivs_1, DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_2"><strong>IdxRange1DPerp_2</strong></a>, Kokkos::HostSpace, Layout2 &gt; const &amp; derivs_2, int const sign_deriv_2) const<br><em>Get the linear combination of the derivatives values (c).</em></td>
+<td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-get_approx_cross_deriv"><strong>get_approx_cross_deriv</strong></a> (DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_1"><strong>IdxRange1DPerp_1</strong></a>, <a href="classDerivReconstructionCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a>, Layout1 &gt; const &amp; derivs_1, DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_2"><strong>IdxRange1DPerp_2</strong></a>, <a href="classDerivReconstructionCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a>, Layout2 &gt; const &amp; derivs_2, int const sign_deriv_2) const<br><em>Get the linear combination of the derivatives values (c).</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">double</td>
-<td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-get_approx_deriv-12"><strong>get_approx_deriv</strong></a> (DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_1"><strong>IdxRange1DPerp_1</strong></a>, Kokkos::HostSpace, Layout1 &gt; const &amp; function_1, DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_2"><strong>IdxRange1DPerp_2</strong></a>, Kokkos::HostSpace, Layout2 &gt; const &amp; function_2) const<br><em>Get the linear combination of the function values (c).</em></td>
+<td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-get_approx_deriv-12"><strong>get_approx_deriv</strong></a> (DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_1"><strong>IdxRange1DPerp_1</strong></a>, <a href="classDerivReconstructionCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a>, Layout1 &gt; const &amp; function_1, DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_2"><strong>IdxRange1DPerp_2</strong></a>, <a href="classDerivReconstructionCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a>, Layout2 &gt; const &amp; function_2) const<br><em>Get the linear combination of the function values (c).</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">double</td>
-<td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-get_approx_deriv-22"><strong>get_approx_deriv</strong></a> (DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_2"><strong>IdxRange1DPerp_2</strong></a>, Kokkos::HostSpace, Layout2 &gt; const &amp; function_2, DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_1"><strong>IdxRange1DPerp_1</strong></a>, Kokkos::HostSpace, Layout1 &gt; const &amp; function_1) const<br><em>Get the linear combination of the function values (c). See</em> get_approx_deriv <em>.</em></td>
+<td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-get_approx_deriv-22"><strong>get_approx_deriv</strong></a> (DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_2"><strong>IdxRange1DPerp_2</strong></a>, <a href="classDerivReconstructionCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a>, Layout2 &gt; const &amp; function_2, DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_1"><strong>IdxRange1DPerp_1</strong></a>, <a href="classDerivReconstructionCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a>, Layout1 &gt; const &amp; function_1) const<br><em>Get the linear combination of the function values (c). See</em> get_approx_deriv <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">double</td>
+<td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-get_approx_with_change_of_sign"><strong>get_approx_with_change_of_sign</strong></a> (DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_1"><strong>IdxRange1DPerp_1</strong></a>, <a href="classDerivReconstructionCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a>, Layout1 &gt; const &amp; function_1, DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_2"><strong>IdxRange1DPerp_2</strong></a>, <a href="classDerivReconstructionCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a>, Layout2 &gt; const &amp; function_2, int const sign_function_2) const<br><em>Get the linear combination of the function values (c), changing the sign of the values on patch 2 if required.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">double</td>
@@ -762,19 +794,19 @@
 <td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#variable-m_is_cell_bound_2_with_extra_interpol_pt"><strong>m_is_cell_bound_2_with_extra_interpol_pt</strong></a>  <br><em>True if patch 2 has an additional interpolation point in its boundary cell (Greville closure).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">host_t&lt; DField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_1"><strong>IdxRange1DPerp_1</strong></a> &gt; &gt;</td>
+<td style="text-align: right;">DField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_1"><strong>IdxRange1DPerp_1</strong></a>, <a href="classDerivReconstructionCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#variable-m_weights_patch_1"><strong>m_weights_patch_1</strong></a>  <br><em>The weights</em> <span class="arithmatex">\(\omega_k\)</span> <em>of the function values on patch 1 in the coefficient (c).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">host_t&lt; DFieldMem&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_1"><strong>IdxRange1DPerp_1</strong></a> &gt; &gt;</td>
+<td style="text-align: right;">DFieldMem&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_1"><strong>IdxRange1DPerp_1</strong></a>, <a href="classDerivReconstructionCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#variable-m_weights_patch_1_alloc"><strong>m_weights_patch_1_alloc</strong></a>  <br><em>The memory allocated for the weights of the function values on patch 1.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">host_t&lt; DField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_2"><strong>IdxRange1DPerp_2</strong></a> &gt; &gt;</td>
+<td style="text-align: right;">DField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_2"><strong>IdxRange1DPerp_2</strong></a>, <a href="classDerivReconstructionCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#variable-m_weights_patch_2"><strong>m_weights_patch_2</strong></a>  <br><em>The weights</em> <span class="arithmatex">\(\omega_k\)</span> <em>of the function values on patch 2 in the coefficient (c).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">host_t&lt; DFieldMem&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_2"><strong>IdxRange1DPerp_2</strong></a> &gt; &gt;</td>
+<td style="text-align: right;">DFieldMem&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_2"><strong>IdxRange1DPerp_2</strong></a>, <a href="classDerivReconstructionCoeffs.html#typedef-memory_space"><strong>memory_space</strong></a> &gt;</td>
 <td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#variable-m_weights_patch_2_alloc"><strong>m_weights_patch_2_alloc</strong></a>  <br><em>The memory allocated for the weights of the function values on patch 2.</em></td>
 </tr>
 </tbody>
@@ -834,16 +866,8 @@
 <td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-correction_boundary"><strong>correction_boundary</strong></a> (int const n_points, Idx1D const interface_idx, std::array&lt; double, 3 &gt; &amp; coeff_deriv_patch, std::array&lt; double, 3 &gt; &amp; coeff_deriv_other_patch, std::array&lt; host_t&lt; DField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_1"><strong>IdxRange1DPerp_1</strong></a> &gt; &gt;, 3 &gt; &amp; weights_patch1, std::array&lt; host_t&lt; DField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_2"><strong>IdxRange1DPerp_2</strong></a> &gt; &gt;, 3 &gt; &amp; weights_patch2) <br><em>Correction of the local coefficients on the boundary for additional interpolation points in the middle of a cell.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">double</td>
-<td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-get_approx_with_change_of_sign"><strong>get_approx_with_change_of_sign</strong></a> (DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_1"><strong>IdxRange1DPerp_1</strong></a>, Kokkos::HostSpace, Layout1 &gt; const &amp; function_1, DConstField&lt; <a href="classDerivReconstructionCoeffs.html#typedef-idxrange1dperp_2"><strong>IdxRange1DPerp_2</strong></a>, Kokkos::HostSpace, Layout2 &gt; const &amp; function_2, int const sign_function_2) const<br><em>Get the linear combination of the function values (c), changing the sign of the values on patch 2 if required.</em></td>
-</tr>
-<tr>
 <td style="text-align: right;">std::tuple&lt; double, double &gt;</td>
 <td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-get_cell_lengths"><strong>get_cell_lengths</strong></a> (Idx1D const &amp; idx) const<br><em>Get the lengths of the cell on the right side and the left side of the given index.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">KOKKOS_INLINE_FUNCTION Idx&lt; Grid1D &gt;</td>
-<td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-get_extremity_idx"><strong>get_extremity_idx</strong></a> (Extremity const extremity, IdxRange&lt; Grid1D &gt; const &amp; idx_range) const<br><em>Get the index at the given extremity of an index range.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">std::array&lt; double, 3 &gt;</td>
@@ -855,7 +879,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-set_coefficients_non_uniform_case"><strong>set_coefficients_non_uniform_case</strong></a> () <br><em>Compute the coefficients a, b and the weights omega applying the recursive formula.</em></td>
+<td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-set_coefficients_non_uniform_case"><strong>set_coefficients_non_uniform_case</strong></a> () <br><em>Compute the coefficients a, b and the weights omega applying the recursive formula. The computation is made on host.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -894,6 +918,10 @@
 <td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-get_beta"><strong>get_beta</strong></a> (double const cell_length_left, double const cell_length_right) <br><em>Compute the coefficient beta_i.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">KOKKOS_INLINE_FUNCTION Idx&lt; Grid1D &gt;</td>
+<td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-get_extremity_idx"><strong>get_extremity_idx</strong></a> (Extremity const extremity, IdxRange&lt; Grid1D &gt; const &amp; idx_range) <br><em>Get the index at the given extremity of an index range.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="classDerivReconstructionCoeffs.html#function-set_local_uniform_weights"><strong>set_local_uniform_weights</strong></a> (host_t&lt; DField&lt; IdxRange&lt; EdgePerpGrid &gt; &gt; &gt; weights, double factor, double un_other_patch, Idx&lt; EdgePerpGrid &gt; idx_interface) <br><em>Apply the explicit formula for the uniform case to weights on one side of the interface.</em></td>
 </tr>
@@ -904,11 +932,24 @@
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>InterfaceType</code> The interface between two patches where we want to compute the derivatives. </li>
+<li><code>ExecSpace</code> The execution space. </li>
 </ul>
 <h2 id="public-types-documentation">Public Types Documentation</h2>
 <h3 id="typedef-associated_interface">typedef associated_interface</h3>
 <p><a href="structInterface.html"><em><strong>Interface</strong></em></a> <em>between the two involved patches.</em></p>
-<pre><code class="language-C++">using InterfaceDerivCoeffs&lt; InterfaceType &gt;::associated_interface =  InterfaceType;
+<pre><code class="language-C++">using InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;::associated_interface =  InterfaceType;
+</code></pre>
+<hr>
+
+<h3 id="typedef-exec_space">typedef exec_space</h3>
+<p><em>Execution space.</em> </p>
+<pre><code class="language-C++">using InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;::exec_space =  ExecSpace;
+</code></pre>
+<hr>
+
+<h3 id="typedef-memory_space">typedef memory_space</h3>
+<p><em>Memory space.</em> </p>
+<pre><code class="language-C++">using InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;::memory_space =  typename ExecSpace::memory_space;
 </code></pre>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation</h2>
@@ -916,8 +957,8 @@
 <p><em>Get the linear combination of the derivatives values (c).</em> </p>
 <pre><code class="language-C++">template&lt;class Layout1, class Layout2&gt;
 inline double InterfaceDerivCoeffs::get_approx_cross_deriv (
-    DConstField&lt; IdxRange1DPerp_1, Kokkos::HostSpace, Layout1 &gt; const &amp; derivs_1,
-    DConstField&lt; IdxRange1DPerp_2, Kokkos::HostSpace, Layout2 &gt; const &amp; derivs_2
+    DConstField&lt; IdxRange1DPerp_1, memory_space , Layout1 &gt; const &amp; derivs_1,
+    DConstField&lt; IdxRange1DPerp_2, memory_space , Layout2 &gt; const &amp; derivs_2
 ) const
 </code></pre>
 <p>This linear combination corresponds to an approximation of the interface cross-derivative.</p>
@@ -935,8 +976,8 @@ inline double InterfaceDerivCoeffs::get_approx_cross_deriv (
 <p><em>Get the linear combination of the derivatives values (c). See</em> get_approx_cross_deriv <em>.</em></p>
 <pre><code class="language-C++">template&lt;class Layout1, class Layout2&gt;
 inline double InterfaceDerivCoeffs::get_approx_cross_deriv (
-    DConstField&lt; IdxRange1DPerp_2, Kokkos::HostSpace, Layout2 &gt; const &amp; derivs_2,
-    DConstField&lt; IdxRange1DPerp_1, Kokkos::HostSpace, Layout1 &gt; const &amp; derivs_1
+    DConstField&lt; IdxRange1DPerp_2, memory_space , Layout2 &gt; const &amp; derivs_2,
+    DConstField&lt; IdxRange1DPerp_1, memory_space , Layout1 &gt; const &amp; derivs_1
 ) const
 </code></pre>
 <p><strong>Parameters:</strong></p>

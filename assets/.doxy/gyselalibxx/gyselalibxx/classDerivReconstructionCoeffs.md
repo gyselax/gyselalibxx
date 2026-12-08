@@ -2,7 +2,7 @@
 
 # Class DerivReconstructionCoeffs
 
-**template &lt;class EdgePerpGrid1Type, class EdgePerpGrid2Type, class BSplinesPerp1Type, class BSplinesPerp2Type, Extremity extremity\_1, Extremity extremity\_2&gt;**
+**template &lt;class EdgePerpGrid1Type, class EdgePerpGrid2Type, class BSplinesPerp1Type, class BSplinesPerp2Type, Extremity extremity\_1, Extremity extremity\_2, class ExecSpace&gt;**
 
 
 
@@ -30,6 +30,12 @@ _Compute the coefficients a, b and c of the interface derivative reconstruction 
 
 
 
+## Public Types
+
+| Type | Name |
+| ---: | :--- |
+| typedef ExecSpace | [**exec\_space**](#typedef-exec_space)  <br>_Execution space._  |
+| typedef typename ExecSpace::memory\_space | [**memory\_space**](#typedef-memory_space)  <br>_Memory space._  |
 
 
 
@@ -58,9 +64,10 @@ _Compute the coefficients a, b and c of the interface derivative reconstruction 
 |   | [**DerivReconstructionCoeffs**](#function-derivreconstructioncoeffs-24) (IdxRangeA const & idx\_range\_a, IdxRangeB const & idx\_range\_b, ddc::SplineBuilderClosure const & Closure1=ddc::SplineBuilderClosure::HERMITE, ddc::SplineBuilderClosure const & Closure2=ddc::SplineBuilderClosure::HERMITE) <br>_Instantiate_ [_**DerivReconstructionCoeffs**_](classDerivReconstructionCoeffs.md) _. See_InterfaceDerivCoeffsInstantiator _._ |
 |   | [**DerivReconstructionCoeffs**](#function-derivreconstructioncoeffs-34) ([**IdxRange1DPerp\_1**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_1) const & idx\_range\_1d\_1, [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2) const & idx\_range\_1d\_2, std::size\_t const number\_chosen\_cells) <br>_Instantiate_ [_**DerivReconstructionCoeffs**_](classDerivReconstructionCoeffs.md) _. See_InterfaceDerivCoeffsInstantiator _. This constructor calculates an approximation of the formula._ |
 |   | [**DerivReconstructionCoeffs**](#function-derivreconstructioncoeffs-44) (IdxRangeA const & idx\_range\_a, IdxRangeB const & idx\_range\_b, std::size\_t const number\_chosen\_cells) <br>_Instantiate_ [_**DerivReconstructionCoeffs**_](classDerivReconstructionCoeffs.md) _. See_InterfaceDerivCoeffsInstantiator _. This constructor calculates an approximation of the formula._ |
-|  double | [**get\_approx\_cross\_deriv**](#function-get_approx_cross_deriv) (DConstField&lt; [**IdxRange1DPerp\_1**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_1), Kokkos::HostSpace, Layout1 &gt; const & derivs\_1, DConstField&lt; [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2), Kokkos::HostSpace, Layout2 &gt; const & derivs\_2, int const sign\_deriv\_2) const<br>_Get the linear combination of the derivatives values (c)._  |
-|  double | [**get\_approx\_deriv**](#function-get_approx_deriv-12) (DConstField&lt; [**IdxRange1DPerp\_1**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_1), Kokkos::HostSpace, Layout1 &gt; const & function\_1, DConstField&lt; [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2), Kokkos::HostSpace, Layout2 &gt; const & function\_2) const<br>_Get the linear combination of the function values (c)._  |
-|  double | [**get\_approx\_deriv**](#function-get_approx_deriv-22) (DConstField&lt; [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2), Kokkos::HostSpace, Layout2 &gt; const & function\_2, DConstField&lt; [**IdxRange1DPerp\_1**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_1), Kokkos::HostSpace, Layout1 &gt; const & function\_1) const<br>_Get the linear combination of the function values (c). See_ get\_approx\_deriv _._ |
+|  double | [**get\_approx\_cross\_deriv**](#function-get_approx_cross_deriv) (DConstField&lt; [**IdxRange1DPerp\_1**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_1), [**memory\_space**](classDerivReconstructionCoeffs.md#typedef-memory_space), Layout1 &gt; const & derivs\_1, DConstField&lt; [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2), [**memory\_space**](classDerivReconstructionCoeffs.md#typedef-memory_space), Layout2 &gt; const & derivs\_2, int const sign\_deriv\_2) const<br>_Get the linear combination of the derivatives values (c)._  |
+|  double | [**get\_approx\_deriv**](#function-get_approx_deriv-12) (DConstField&lt; [**IdxRange1DPerp\_1**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_1), [**memory\_space**](classDerivReconstructionCoeffs.md#typedef-memory_space), Layout1 &gt; const & function\_1, DConstField&lt; [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2), [**memory\_space**](classDerivReconstructionCoeffs.md#typedef-memory_space), Layout2 &gt; const & function\_2) const<br>_Get the linear combination of the function values (c)._  |
+|  double | [**get\_approx\_deriv**](#function-get_approx_deriv-22) (DConstField&lt; [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2), [**memory\_space**](classDerivReconstructionCoeffs.md#typedef-memory_space), Layout2 &gt; const & function\_2, DConstField&lt; [**IdxRange1DPerp\_1**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_1), [**memory\_space**](classDerivReconstructionCoeffs.md#typedef-memory_space), Layout1 &gt; const & function\_1) const<br>_Get the linear combination of the function values (c). See_ get\_approx\_deriv _._ |
+|  double | [**get\_approx\_with\_change\_of\_sign**](#function-get_approx_with_change_of_sign) (DConstField&lt; [**IdxRange1DPerp\_1**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_1), [**memory\_space**](classDerivReconstructionCoeffs.md#typedef-memory_space), Layout1 &gt; const & function\_1, DConstField&lt; [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2), [**memory\_space**](classDerivReconstructionCoeffs.md#typedef-memory_space), Layout2 &gt; const & function\_2, int const sign\_function\_2) const<br>_Get the linear combination of the function values (c), changing the sign of the values on patch 2 if required._  |
 |  double | [**get\_coeff\_deriv\_patch\_1**](#function-get_coeff_deriv_patch_1) () const<br>_Get the coefficient (a) in front of the derivative on the patch 1 of the given_ [_**Interface**_](structInterface.md) _._ |
 |  double | [**get\_coeff\_deriv\_patch\_2**](#function-get_coeff_deriv_patch_2) () const<br>_Get the coefficient (b) in front of the derivative on the patch 2 of the given_ [_**Interface**_](structInterface.md) _._ |
 
@@ -95,10 +102,10 @@ _Compute the coefficients a, b and c of the interface derivative reconstruction 
 |  [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2) const | [**m\_idx\_range\_perp\_2**](#variable-m_idx_range_perp_2)  <br>_The index range of the interpolation points used on patch 2._  |
 |  const bool | [**m\_is\_cell\_bound\_1\_with\_extra\_interpol\_pt**](#variable-m_is_cell_bound_1_with_extra_interpol_pt)  <br>_True if patch 1 has an additional interpolation point in its boundary cell (Greville closure)._  |
 |  const bool | [**m\_is\_cell\_bound\_2\_with\_extra\_interpol\_pt**](#variable-m_is_cell_bound_2_with_extra_interpol_pt)  <br>_True if patch 2 has an additional interpolation point in its boundary cell (Greville closure)._  |
-|  host\_t&lt; DField&lt; [**IdxRange1DPerp\_1**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_1) &gt; &gt; | [**m\_weights\_patch\_1**](#variable-m_weights_patch_1)  <br>_The weights_ \(\omega_k\) _of the function values on patch 1 in the coefficient (c)._ |
-|  host\_t&lt; DFieldMem&lt; [**IdxRange1DPerp\_1**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_1) &gt; &gt; | [**m\_weights\_patch\_1\_alloc**](#variable-m_weights_patch_1_alloc)  <br>_The memory allocated for the weights of the function values on patch 1._  |
-|  host\_t&lt; DField&lt; [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2) &gt; &gt; | [**m\_weights\_patch\_2**](#variable-m_weights_patch_2)  <br>_The weights_ \(\omega_k\) _of the function values on patch 2 in the coefficient (c)._ |
-|  host\_t&lt; DFieldMem&lt; [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2) &gt; &gt; | [**m\_weights\_patch\_2\_alloc**](#variable-m_weights_patch_2_alloc)  <br>_The memory allocated for the weights of the function values on patch 2._  |
+|  DField&lt; [**IdxRange1DPerp\_1**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_1), [**memory\_space**](classDerivReconstructionCoeffs.md#typedef-memory_space) &gt; | [**m\_weights\_patch\_1**](#variable-m_weights_patch_1)  <br>_The weights_ \(\omega_k\) _of the function values on patch 1 in the coefficient (c)._ |
+|  DFieldMem&lt; [**IdxRange1DPerp\_1**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_1), [**memory\_space**](classDerivReconstructionCoeffs.md#typedef-memory_space) &gt; | [**m\_weights\_patch\_1\_alloc**](#variable-m_weights_patch_1_alloc)  <br>_The memory allocated for the weights of the function values on patch 1._  |
+|  DField&lt; [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2), [**memory\_space**](classDerivReconstructionCoeffs.md#typedef-memory_space) &gt; | [**m\_weights\_patch\_2**](#variable-m_weights_patch_2)  <br>_The weights_ \(\omega_k\) _of the function values on patch 2 in the coefficient (c)._ |
+|  DFieldMem&lt; [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2), [**memory\_space**](classDerivReconstructionCoeffs.md#typedef-memory_space) &gt; | [**m\_weights\_patch\_2\_alloc**](#variable-m_weights_patch_2_alloc)  <br>_The memory allocated for the weights of the function values on patch 2._  |
 
 
 ## Protected Static Attributes
@@ -131,12 +138,10 @@ _Compute the coefficients a, b and c of the interface derivative reconstruction 
 |  void | [**check\_additional\_interpolation\_points\_location**](#function-check_additional_interpolation_points_location) (IdxRange&lt; EdgePerpGrid &gt; const & idx\_range\_perp, Extremity const extremity) <br>_Check that the additional interpolation point is located in the boundary cell of the patch opposite the interface. An exception is raised if this is not the case._  |
 |  void | [**check\_break\_points\_are\_interpolation\_points**](#function-check_break_points_are_interpolation_points) (bool const is\_cell\_bound\_with\_extra\_interpol\_pt, IdxRange&lt; EdgePerpGrid &gt; const & idx\_range\_perp, Extremity const extremity) const<br>_Check that the break points of the B-splines are interpolation points. An exception is raised if this is not the case._  |
 |  void | [**correction\_boundary**](#function-correction_boundary) (int const n\_points, Idx1D const interface\_idx, std::array&lt; double, 3 &gt; & coeff\_deriv\_patch, std::array&lt; double, 3 &gt; & coeff\_deriv\_other\_patch, std::array&lt; host\_t&lt; DField&lt; [**IdxRange1DPerp\_1**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_1) &gt; &gt;, 3 &gt; & weights\_patch1, std::array&lt; host\_t&lt; DField&lt; [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2) &gt; &gt;, 3 &gt; & weights\_patch2) <br>_Correction of the local coefficients on the boundary for additional interpolation points in the middle of a cell._  |
-|  double | [**get\_approx\_with\_change\_of\_sign**](#function-get_approx_with_change_of_sign) (DConstField&lt; [**IdxRange1DPerp\_1**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_1), Kokkos::HostSpace, Layout1 &gt; const & function\_1, DConstField&lt; [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2), Kokkos::HostSpace, Layout2 &gt; const & function\_2, int const sign\_function\_2) const<br>_Get the linear combination of the function values (c), changing the sign of the values on patch 2 if required._  |
 |  std::tuple&lt; double, double &gt; | [**get\_cell\_lengths**](#function-get_cell_lengths) (Idx1D const & idx) const<br>_Get the lengths of the cell on the right side and the left side of the given index._  |
-|  KOKKOS\_INLINE\_FUNCTION Idx&lt; Grid1D &gt; | [**get\_extremity\_idx**](#function-get_extremity_idx) (Extremity const extremity, IdxRange&lt; Grid1D &gt; const & idx\_range) const<br>_Get the index at the given extremity of an index range._  |
 |  std::array&lt; double, 3 &gt; | [**get\_gammas**](#function-get_gammas) (double const cell\_length\_left, double const cell\_length\_right) const<br>_Compute the coefficients gammas\_i._  |
 |  void | [**recursion**](#function-recursion) (int const n\_cells, Idx1D const interface\_idx, std::array&lt; double, 3 &gt; & coeff\_deriv\_patch, std::array&lt; double, 3 &gt; & coeff\_deriv\_other\_patch, std::array&lt; host\_t&lt; DField&lt; [**IdxRange1DPerp\_1**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_1) &gt; &gt;, 3 &gt; & weights\_patch1, std::array&lt; host\_t&lt; DField&lt; [**IdxRange1DPerp\_2**](classDerivReconstructionCoeffs.md#typedef-idxrange1dperp_2) &gt; &gt;, 3 &gt; & weights\_patch2) <br>_Recursion to compute the coefficients a, b and the weights omega._  |
-|  void | [**set\_coefficients\_non\_uniform\_case**](#function-set_coefficients_non_uniform_case) () <br>_Compute the coefficients a, b and the weights omega applying the recursive formula._  |
+|  void | [**set\_coefficients\_non\_uniform\_case**](#function-set_coefficients_non_uniform_case) () <br>_Compute the coefficients a, b and the weights omega applying the recursive formula. The computation is made on host._  |
 |  void | [**set\_coefficients\_uniform\_per\_patch\_case**](#function-set_coefficients_uniform_per_patch_case) () <br>_Compute the coefficients a, b and the weights omega applying the explicit formula for the uniform case._  |
 
 
@@ -149,10 +154,14 @@ _Compute the coefficients a, b and c of the interface derivative reconstruction 
 |  void | [**cycle\_buffers**](#function-cycle_buffers-22) (std::array&lt; DField&lt; IdxRangeType, MemorySpace &gt;, 3 &gt; & buffer) <br>_Cycle the memory pointers in the array._  |
 |  double | [**get\_alpha**](#function-get_alpha) (double const cell\_length\_left, double const cell\_length\_right) <br>_Compute the coefficient alpha\_i._  |
 |  double | [**get\_beta**](#function-get_beta) (double const cell\_length\_left, double const cell\_length\_right) <br>_Compute the coefficient beta\_i._  |
+|  KOKKOS\_INLINE\_FUNCTION Idx&lt; Grid1D &gt; | [**get\_extremity\_idx**](#function-get_extremity_idx) (Extremity const extremity, IdxRange&lt; Grid1D &gt; const & idx\_range) <br>_Get the index at the given extremity of an index range._  |
 |  void | [**set\_local\_uniform\_weights**](#function-set_local_uniform_weights) (host\_t&lt; DField&lt; IdxRange&lt; EdgePerpGrid &gt; &gt; &gt; weights, double factor, double un\_other\_patch, Idx&lt; EdgePerpGrid &gt; idx\_interface) <br>_Apply the explicit formula for the uniform case to weights on one side of the interface._  |
 
 
 ## Detailed Description
+
+
+This operator works without providing an interface, but directly with the edges and associated extremities. It computes the derivative coefficients as if there was an interface between a Patch1 and a Patch2, defined by the given edges and extremities. The computation is as follows:
 
 
 For a given [**Interface**](structInterface.md), this operator computes the coefficients a, b and c of the following relation between the interface derivative and the derivatives at the other boundaries of the two patches: \(s'(X_I) = c + a s'(X_{I+1}) + b s'(X_{I+1})\),
@@ -190,8 +199,15 @@ All the formulae and more details are given in the README.md.
 **Template parameters:**
 
 
-* `InterfaceType` The interface between two patches where we want to compute the derivatives. 
-
+* `EdgePerpGrid1Type` [**Edge**](structEdge.md) perpendicular to the interface on "Patch1". 
+ 
+* `EdgePerpGrid2Type` [**Edge**](structEdge.md) perpendicular to the interface on "Patch2". 
+ 
+* `BSplinesPerp1Type` B-splines type on the perpendicular dimension to the interface on "Patch1". 
+* `BSplinesPerp2Type` B-splines type on the perpendicular dimension to the interface on "Patch2". 
+* `extremity_1` Extremity connected to the interface on "Patch1". 
+* `extremity_2` Extremity connected to the interface on "Patch2". 
+* `ExecSpace` Execution space.
 
 
 
@@ -204,6 +220,36 @@ The applied method only works for interpolation points located on the break poin
 
 
     
+## Public Types Documentation
+
+
+
+
+### typedef exec\_space 
+
+_Execution space._ 
+```C++
+using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::exec_space =  ExecSpace;
+```
+
+
+
+
+<hr>
+
+
+
+### typedef memory\_space 
+
+_Memory space._ 
+```C++
+using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::memory_space =  typename ExecSpace::memory_space;
+```
+
+
+
+
+<hr>
 ## Public Functions Documentation
 
 
@@ -365,8 +411,8 @@ _Get the linear combination of the derivatives values (c)._
 ```C++
 template<class Layout1, class Layout2>
 inline double DerivReconstructionCoeffs::get_approx_cross_deriv (
-    DConstField< IdxRange1DPerp_1 , Kokkos::HostSpace, Layout1 > const & derivs_1,
-    DConstField< IdxRange1DPerp_2 , Kokkos::HostSpace, Layout2 > const & derivs_2,
+    DConstField< IdxRange1DPerp_1 , memory_space , Layout1 > const & derivs_1,
+    DConstField< IdxRange1DPerp_2 , memory_space , Layout2 > const & derivs_2,
     int const sign_deriv_2
 ) const
 ```
@@ -410,8 +456,8 @@ _Get the linear combination of the function values (c)._
 ```C++
 template<class Layout1, class Layout2>
 inline double DerivReconstructionCoeffs::get_approx_deriv (
-    DConstField< IdxRange1DPerp_1 , Kokkos::HostSpace, Layout1 > const & function_1,
-    DConstField< IdxRange1DPerp_2 , Kokkos::HostSpace, Layout2 > const & function_2
+    DConstField< IdxRange1DPerp_1 , memory_space , Layout1 > const & function_1,
+    DConstField< IdxRange1DPerp_2 , memory_space , Layout2 > const & function_2
 ) const
 ```
 
@@ -452,8 +498,8 @@ _Get the linear combination of the function values (c). See_ get\_approx\_deriv 
 ```C++
 template<class Layout1, class Layout2>
 inline double DerivReconstructionCoeffs::get_approx_deriv (
-    DConstField< IdxRange1DPerp_2 , Kokkos::HostSpace, Layout2 > const & function_2,
-    DConstField< IdxRange1DPerp_1 , Kokkos::HostSpace, Layout1 > const & function_1
+    DConstField< IdxRange1DPerp_2 , memory_space , Layout2 > const & function_2,
+    DConstField< IdxRange1DPerp_1 , memory_space , Layout1 > const & function_1
 ) const
 ```
 
@@ -466,6 +512,45 @@ inline double DerivReconstructionCoeffs::get_approx_deriv (
 
 * `function_1` Function values at the interpolation points on patch 1. 
 * `function_2` Function values at the interpolation points on patch 2. 
+
+
+
+**Returns:**
+
+the linear combination of the function values (c). 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function get\_approx\_with\_change\_of\_sign 
+
+_Get the linear combination of the function values (c), changing the sign of the values on patch 2 if required._ 
+```C++
+template<class Layout1, class Layout2>
+inline double DerivReconstructionCoeffs::get_approx_with_change_of_sign (
+    DConstField< IdxRange1DPerp_1 , memory_space , Layout1 > const & function_1,
+    DConstField< IdxRange1DPerp_2 , memory_space , Layout2 > const & function_2,
+    int const sign_function_2
+) const
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `function_1` Function values at the interpolation points on patch 1. 
+* `function_2` Function values at the interpolation points on patch 2. 
+* `sign_function_2` The sign (+1 or -1) applied to the function values on patch 2. 
 
 
 
@@ -539,7 +624,7 @@ The value of the coefficient b.
 
 _The B-splines in the direction perpendicular to the interface on patch 1._ 
 ```C++
-using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::BSplinesPerp1 =  BSplinesPerp1Type;
+using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::BSplinesPerp1 =  BSplinesPerp1Type;
 ```
 
 
@@ -553,7 +638,7 @@ using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesP
 
 _The B-splines in the direction perpendicular to the interface on patch 2._ 
 ```C++
-using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::BSplinesPerp2 =  BSplinesPerp2Type;
+using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::BSplinesPerp2 =  BSplinesPerp2Type;
 ```
 
 
@@ -567,7 +652,7 @@ using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesP
 
 _The grid of break points of the B-splines on patch 1._ 
 ```C++
-using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::GridBreakPt1 =  ddc::knot_discrete_dimension_t<BSplinesPerp1>;
+using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::GridBreakPt1 =  ddc::knot_discrete_dimension_t<BSplinesPerp1>;
 ```
 
 
@@ -581,7 +666,7 @@ using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesP
 
 _The grid of break points of the B-splines on patch 2._ 
 ```C++
-using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::GridBreakPt2 =  ddc::knot_discrete_dimension_t<BSplinesPerp2>;
+using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::GridBreakPt2 =  ddc::knot_discrete_dimension_t<BSplinesPerp2>;
 ```
 
 
@@ -595,7 +680,7 @@ using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesP
 
 _The grid of interpolation points perpendicular to the interface on patch 1._ 
 ```C++
-using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::GridEdgePerp1 =  EdgePerpGrid1Type;
+using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::GridEdgePerp1 =  EdgePerpGrid1Type;
 ```
 
 
@@ -609,7 +694,7 @@ using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesP
 
 _The grid of interpolation points perpendicular to the interface on patch 2._ 
 ```C++
-using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::GridEdgePerp2 =  EdgePerpGrid2Type;
+using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::GridEdgePerp2 =  EdgePerpGrid2Type;
 ```
 
 
@@ -623,7 +708,7 @@ using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesP
 
 _An index of_ [_**GridEdgePerp1**_](classDerivReconstructionCoeffs.md#typedef-gridedgeperp1) _._
 ```C++
-using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::IdxEdgePerp1 =  Idx<GridEdgePerp1>;
+using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::IdxEdgePerp1 =  Idx<GridEdgePerp1>;
 ```
 
 
@@ -637,7 +722,7 @@ using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesP
 
 _An index of_ [_**GridEdgePerp2**_](classDerivReconstructionCoeffs.md#typedef-gridedgeperp2) _._
 ```C++
-using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::IdxEdgePerp2 =  Idx<GridEdgePerp2>;
+using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::IdxEdgePerp2 =  Idx<GridEdgePerp2>;
 ```
 
 
@@ -651,7 +736,7 @@ using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesP
 
 _The index range over the interpolation points perpendicular to the interface on patch 1._ 
 ```C++
-using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::IdxRange1DPerp_1 =  IdxRange<GridEdgePerp1>;
+using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::IdxRange1DPerp_1 =  IdxRange<GridEdgePerp1>;
 ```
 
 
@@ -665,7 +750,7 @@ using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesP
 
 _The index range over the interpolation points perpendicular to the interface on patch 2._ 
 ```C++
-using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::IdxRange1DPerp_2 =  IdxRange<GridEdgePerp2>;
+using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::IdxRange1DPerp_2 =  IdxRange<GridEdgePerp2>;
 ```
 
 
@@ -681,7 +766,7 @@ using DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesP
 
 _The coefficient (a) in front of the derivative on patch 1._ 
 ```C++
-double DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::m_coeff_deriv_patch_1;
+double DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::m_coeff_deriv_patch_1;
 ```
 
 
@@ -695,7 +780,7 @@ double DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplines
 
 _The coefficient (b) in front of the derivative on patch 2._ 
 ```C++
-double DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::m_coeff_deriv_patch_2;
+double DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::m_coeff_deriv_patch_2;
 ```
 
 
@@ -709,7 +794,7 @@ double DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplines
 
 _The index range of the interpolation points used on patch 1._ 
 ```C++
-IdxRange1DPerp_1 const DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::m_idx_range_perp_1;
+IdxRange1DPerp_1 const DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::m_idx_range_perp_1;
 ```
 
 
@@ -723,7 +808,7 @@ IdxRange1DPerp_1 const DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGri
 
 _The index range of the interpolation points used on patch 2._ 
 ```C++
-IdxRange1DPerp_2 const DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::m_idx_range_perp_2;
+IdxRange1DPerp_2 const DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::m_idx_range_perp_2;
 ```
 
 
@@ -737,7 +822,7 @@ IdxRange1DPerp_2 const DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGri
 
 _True if patch 1 has an additional interpolation point in its boundary cell (Greville closure)._ 
 ```C++
-const bool DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::m_is_cell_bound_1_with_extra_interpol_pt;
+const bool DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::m_is_cell_bound_1_with_extra_interpol_pt;
 ```
 
 
@@ -751,7 +836,7 @@ const bool DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSpl
 
 _True if patch 2 has an additional interpolation point in its boundary cell (Greville closure)._ 
 ```C++
-const bool DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::m_is_cell_bound_2_with_extra_interpol_pt;
+const bool DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::m_is_cell_bound_2_with_extra_interpol_pt;
 ```
 
 
@@ -765,7 +850,7 @@ const bool DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSpl
 
 _The weights_ \(\omega_k\) _of the function values on patch 1 in the coefficient (c)._
 ```C++
-host_t<DField<IdxRange1DPerp_1> > DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::m_weights_patch_1;
+DField<IdxRange1DPerp_1, memory_space> DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::m_weights_patch_1;
 ```
 
 
@@ -779,7 +864,7 @@ host_t<DField<IdxRange1DPerp_1> > DerivReconstructionCoeffs< EdgePerpGrid1Type, 
 
 _The memory allocated for the weights of the function values on patch 1._ 
 ```C++
-host_t<DFieldMem<IdxRange1DPerp_1> > DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::m_weights_patch_1_alloc;
+DFieldMem<IdxRange1DPerp_1, memory_space> DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::m_weights_patch_1_alloc;
 ```
 
 
@@ -793,7 +878,7 @@ host_t<DFieldMem<IdxRange1DPerp_1> > DerivReconstructionCoeffs< EdgePerpGrid1Typ
 
 _The weights_ \(\omega_k\) _of the function values on patch 2 in the coefficient (c)._
 ```C++
-host_t<DField<IdxRange1DPerp_2> > DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::m_weights_patch_2;
+DField<IdxRange1DPerp_2, memory_space> DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::m_weights_patch_2;
 ```
 
 
@@ -807,7 +892,7 @@ host_t<DField<IdxRange1DPerp_2> > DerivReconstructionCoeffs< EdgePerpGrid1Type, 
 
 _The memory allocated for the weights of the function values on patch 2._ 
 ```C++
-host_t<DFieldMem<IdxRange1DPerp_2> > DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::m_weights_patch_2_alloc;
+DFieldMem<IdxRange1DPerp_2, memory_space> DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::m_weights_patch_2_alloc;
 ```
 
 
@@ -823,7 +908,7 @@ host_t<DFieldMem<IdxRange1DPerp_2> > DerivReconstructionCoeffs< EdgePerpGrid1Typ
 
 _The position of the n-th index in the arrays used for the recursive calculation._ 
 ```C++
-std::size_t DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::n;
+std::size_t DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::n;
 ```
 
 
@@ -837,7 +922,7 @@ std::size_t DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSp
 
 _The position of the (n-1)-th index in the arrays used for the recursive calculation._ 
 ```C++
-std::size_t DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::n_minus_1;
+std::size_t DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::n_minus_1;
 ```
 
 
@@ -851,7 +936,7 @@ std::size_t DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSp
 
 _The position of the (n-2)-th index in the arrays used for the recursive calculation._ 
 ```C++
-std::size_t DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::n_minus_2;
+std::size_t DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::n_minus_2;
 ```
 
 
@@ -865,7 +950,7 @@ std::size_t DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSp
 
 _The extremity of patch 1 where the interface is located._ 
 ```C++
-Extremity constexpr DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::s_extremity_1;
+Extremity constexpr DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::s_extremity_1;
 ```
 
 
@@ -879,7 +964,7 @@ Extremity constexpr DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2T
 
 _The extremity of patch 2 where the interface is located._ 
 ```C++
-Extremity constexpr DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 >::s_extremity_2;
+Extremity constexpr DerivReconstructionCoeffs< EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace >::s_extremity_2;
 ```
 
 
@@ -997,45 +1082,6 @@ The following parameters are array with three elements corresponding to the valu
 
 
 
-### function get\_approx\_with\_change\_of\_sign 
-
-_Get the linear combination of the function values (c), changing the sign of the values on patch 2 if required._ 
-```C++
-template<class Layout1, class Layout2>
-inline double DerivReconstructionCoeffs::get_approx_with_change_of_sign (
-    DConstField< IdxRange1DPerp_1 , Kokkos::HostSpace, Layout1 > const & function_1,
-    DConstField< IdxRange1DPerp_2 , Kokkos::HostSpace, Layout2 > const & function_2,
-    int const sign_function_2
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `function_1` Function values at the interpolation points on patch 1. 
-* `function_2` Function values at the interpolation points on patch 2. 
-* `sign_function_2` The sign (+1 or -1) applied to the function values on patch 2. 
-
-
-
-**Returns:**
-
-the linear combination of the function values (c). 
-
-
-
-
-
-        
-
-<hr>
-
-
-
 ### function get\_cell\_lengths 
 
 _Get the lengths of the cell on the right side and the left side of the given index._ 
@@ -1048,43 +1094,6 @@ inline std::tuple< double, double > DerivReconstructionCoeffs::get_cell_lengths 
 
 
 
-
-<hr>
-
-
-
-### function get\_extremity\_idx 
-
-_Get the index at the given extremity of an index range._ 
-```C++
-template<class Grid1D>
-inline KOKKOS_INLINE_FUNCTION Idx< Grid1D > DerivReconstructionCoeffs::get_extremity_idx (
-    Extremity const extremity,
-    IdxRange< Grid1D > const & idx_range
-) const
-```
-
-
-
-
-
-**Parameters:**
-
-
-* `extremity` The extremity (FRONT or BACK). 
-* `idx_range` The index range. 
-
-
-
-**Returns:**
-
-The first index if extremity is FRONT, the last index otherwise. 
-
-
-
-
-
-        
 
 <hr>
 
@@ -1153,7 +1162,7 @@ The following parameters are array with three elements corresponding to the valu
 
 ### function set\_coefficients\_non\_uniform\_case 
 
-_Compute the coefficients a, b and the weights omega applying the recursive formula._ 
+_Compute the coefficients a, b and the weights omega applying the recursive formula. The computation is made on host._ 
 ```C++
 inline void DerivReconstructionCoeffs::set_coefficients_non_uniform_case () 
 ```
@@ -1305,6 +1314,43 @@ static inline double DerivReconstructionCoeffs::get_beta (
 
 
 
+
+<hr>
+
+
+
+### function get\_extremity\_idx 
+
+_Get the index at the given extremity of an index range._ 
+```C++
+template<class Grid1D>
+static inline KOKKOS_INLINE_FUNCTION Idx< Grid1D > DerivReconstructionCoeffs::get_extremity_idx (
+    Extremity const extremity,
+    IdxRange< Grid1D > const & idx_range
+) 
+```
+
+
+
+
+
+**Parameters:**
+
+
+* `extremity` The extremity (FRONT or BACK). 
+* `idx_range` The index range. 
+
+
+
+**Returns:**
+
+The first index if extremity is FRONT, the last index otherwise. 
+
+
+
+
+
+        
 
 <hr>
 

@@ -707,7 +707,7 @@
     <member refid="classDerivativeCalculatorCommon_1a48188dac333013e68565a0e2d8b527b4" kind="variable"><name>m_deriv_coeffs</name></member>
     <member refid="classDerivativeCalculatorCommon_1ae8dc9b1b742cf652226f97df1ead3396" kind="function"><name>sort_deriv_coeffs</name></member>
     <member refid="classDerivativeCalculatorCommon_1a644355ce151cfa2130218cf59b416349" kind="function"><name>DerivativeCalculatorCommon</name></member>
-    <member refid="classDerivativeCalculatorCommon_1a02a7ca38f21adf7d43951a719255ae66" kind="function"><name>get_deriv_coeffs</name></member>
+    <member refid="classDerivativeCalculatorCommon_1abaa1ec0a9d30049707696796458e3b0e" kind="function"><name>get_deriv_coeffs</name></member>
     <member refid="classDerivativeCalculatorCommon_1ad6cd759d4d4b5ccbac09418500987774" kind="function"><name>get_approximated_deriv</name></member>
     <member refid="classDerivativeCalculatorCommon_1ad6cd759d4d4b5ccbac09418500987774" kind="function"><name>get_approximated_deriv</name></member>
     <member refid="classDerivativeCalculatorCommon_1a5f2ed9b7dac09672a3c0bfbd73e09c5b" kind="function"><name>set_slice_indexes</name></member>
@@ -717,7 +717,7 @@
   <compound refid="structDerivativeCalculatorCommon_1_1DerivCoeffsTypes" kind="struct"><name>DerivativeCalculatorCommon::DerivCoeffsTypes</name>
   </compound>
   <compound refid="structDerivativeCalculatorCommon_1_1DerivCoeffsTypes_3_01std_1_1index__sequence_3_01I_8_8_8_01_4_01_4" kind="struct"><name>DerivativeCalculatorCommon::DerivCoeffsTypes&lt; std::index_sequence&lt; I... &gt; &gt;</name>
-    <member refid="structDerivativeCalculatorCommon_1_1DerivCoeffsTypes_3_01std_1_1index__sequence_3_01I_8_8_8_01_4_01_4_1ac845dcc1a725d087d701949a472e05f9" kind="typedef"><name>type</name></member>
+    <member refid="structDerivativeCalculatorCommon_1_1DerivCoeffsTypes_3_01std_1_1index__sequence_3_01I_8_8_8_01_4_01_4_1aa92eec7480e2918f20bded9cff54f6fe" kind="typedef"><name>type</name></member>
   </compound>
   <compound refid="classDerivField" kind="class"><name>DerivField</name>
   </compound>
@@ -861,56 +861,58 @@
     <member refid="classDerivFieldMem_3_01ElementType_00_01IdxRange_3_01DDims_8_8_8_01_4_00_01NDerivs_00_01MemSpace_01_4_1aeaf31a49114948727061c31416922675" kind="function"><name>get_deriv_range</name></member>
   </compound>
   <compound refid="classDerivReconstructionCoeffs" kind="class"><name>DerivReconstructionCoeffs</name>
-    <member refid="classDerivReconstructionCoeffs_1a4c34fc4e6be079835c1ee6e264daebbc" kind="typedef"><name>GridEdgePerp1</name></member>
-    <member refid="classDerivReconstructionCoeffs_1ad8cd99be915ca1cb5e79cc560a79b166" kind="typedef"><name>GridEdgePerp2</name></member>
-    <member refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" kind="typedef"><name>IdxRange1DPerp_1</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" kind="typedef"><name>IdxRange1DPerp_2</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a0e7b4af709d2a2784246528565187aed" kind="typedef"><name>IdxEdgePerp1</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a27de88232a335fb74b152f1a803d6dc1" kind="typedef"><name>IdxEdgePerp2</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a2ab62a16b7cbf78885ada95d93813b20" kind="typedef"><name>BSplinesPerp1</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a44743fee783a25ef9e18ba7000ad7663" kind="typedef"><name>BSplinesPerp2</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a8fe749a0c0fed2ad7999833af7bc8125" kind="typedef"><name>GridBreakPt1</name></member>
-    <member refid="classDerivReconstructionCoeffs_1ae04ff28af0d37dd6884f1214234bf42c" kind="typedef"><name>GridBreakPt2</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a0473b569f896664a0247200e389e91d6" kind="variable"><name>m_is_cell_bound_1_with_extra_interpol_pt</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a34bd3cf46355bbfdd44b1b0c10e7cb54" kind="variable"><name>m_is_cell_bound_2_with_extra_interpol_pt</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a6cd5d4d40ab3941fb9bd0255e2210e09" kind="variable"><name>m_idx_range_perp_1</name></member>
-    <member refid="classDerivReconstructionCoeffs_1acbe097804372a470e384fe577918b135" kind="variable"><name>m_idx_range_perp_2</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a6ce944391a5962b25d36627570da8767" kind="variable"><name>m_coeff_deriv_patch_1</name></member>
-    <member refid="classDerivReconstructionCoeffs_1ab59f97d0d2152e84a2fdbcbeeb9984fb" kind="variable"><name>m_coeff_deriv_patch_2</name></member>
-    <member refid="classDerivReconstructionCoeffs_1adae1f3c68e143dc193f2e2556baed582" kind="variable"><name>m_weights_patch_1_alloc</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a06d16e790b0e0992aceb1397da96918a" kind="variable"><name>m_weights_patch_2_alloc</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a9d7673eb28e038836898114061254348" kind="variable"><name>m_weights_patch_1</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a0b1224d8d5954a2563bd0a7b65e2cdbf" kind="variable"><name>m_weights_patch_2</name></member>
-    <member refid="classDerivReconstructionCoeffs_1aa139b29b77ec43767a4355a630339c44" kind="variable"><name>s_extremity_1</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a88a28c61c5ad8f1810e6a249f82cbba6" kind="variable"><name>s_extremity_2</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a210b158f448973e199c9a992af4201bf" kind="variable"><name>n</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a89f6c2bc565135b33198230fc4da1b35" kind="variable"><name>n_minus_1</name></member>
-    <member refid="classDerivReconstructionCoeffs_1ad069aa6a3a46c5ca5979cc1d80d75c1f" kind="variable"><name>n_minus_2</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a70c422f5f745126ea3f2b43beb0eb788" kind="function"><name>DerivReconstructionCoeffs</name></member>
-    <member refid="classDerivReconstructionCoeffs_1ab9c25a800909d8ba88c0af003ac42266" kind="function"><name>DerivReconstructionCoeffs</name></member>
-    <member refid="classDerivReconstructionCoeffs_1abd3ffab7ab39dc56208e565250d6cf13" kind="function"><name>DerivReconstructionCoeffs</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a9bebca5f3882aa228cd2ed304ed34cb9" kind="function"><name>DerivReconstructionCoeffs</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a347028801163ac2cc78449abc21028b0" kind="function"><name>get_coeff_deriv_patch_1</name></member>
-    <member refid="classDerivReconstructionCoeffs_1aac4181a5765b26e8348f75ac8bb3eb26" kind="function"><name>get_coeff_deriv_patch_2</name></member>
-    <member refid="classDerivReconstructionCoeffs_1ad73c73e016410038fb7a4263809f9840" kind="function"><name>get_approx_deriv</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a52a488987af9fef8c426e44e49fa384f" kind="function"><name>get_approx_deriv</name></member>
-    <member refid="classDerivReconstructionCoeffs_1ad4614ad3d65630291c9b41a350bae252" kind="function"><name>get_approx_cross_deriv</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a94daca67972f743ac86dba2a1e26236d" kind="function"><name>get_approx_with_change_of_sign</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a782c687d6b10882fc148426831495892" kind="function"><name>check_break_points_are_interpolation_points</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a625c02984662993d85942c2c332a5dc8" kind="function"><name>check_additional_interpolation_points_location</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a6b5e96e29caff274deb59bfef6fe76f6" kind="function"><name>set_coefficients_non_uniform_case</name></member>
-    <member refid="classDerivReconstructionCoeffs_1af377b9adef54e9e3cdb8aace5a61f68d" kind="function"><name>recursion</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a808a5732d09b2ee406d8072b3dd1607f" kind="function"><name>correction_boundary</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a5756c1025be09d770b451f1f832ebc9c" kind="function"><name>set_coefficients_uniform_per_patch_case</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a933c65a003ee79e647db580d162c391d" kind="function"><name>get_cell_lengths</name></member>
-    <member refid="classDerivReconstructionCoeffs_1ab3df11f9ab08e639af636933a70bb3e2" kind="function"><name>get_gammas</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a73bad45001ff309d39ba7ac4e616dedf" kind="function"><name>get_extremity_idx</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a55dd497107eb65b6ba3dd84ea3afa492" kind="function"><name>set_local_uniform_weights</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a860007cca0676980cd84f31a2cd97cc9" kind="function"><name>get_alpha</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a8c2288a3d24baf8ec729068968589c09" kind="function"><name>get_beta</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a117bacc2a473b087401cf2e702ef18c7" kind="function"><name>cycle_buffers</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a3d207e8b856fd0cdf353da6cadc625d2" kind="function"><name>cycle_buffers</name></member>
-    <member refid="classDerivReconstructionCoeffs_1a457e8c29025079182a1ada6c8b00b53c" kind="function"><name>build_array</name></member>
+    <member refid="classDerivReconstructionCoeffs_1ac6d1ec2a3633bddc432165262091e61f" kind="typedef"><name>GridEdgePerp1</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a671ef693985ace13f5b11ee21b5a7d9c" kind="typedef"><name>GridEdgePerp2</name></member>
+    <member refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" kind="typedef"><name>IdxRange1DPerp_1</name></member>
+    <member refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" kind="typedef"><name>IdxRange1DPerp_2</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a908b7f1a283a1fc5312db0f1bdfdc8ad" kind="typedef"><name>IdxEdgePerp1</name></member>
+    <member refid="classDerivReconstructionCoeffs_1adfd0f081587ca65ab48797c82a6f3a2d" kind="typedef"><name>IdxEdgePerp2</name></member>
+    <member refid="classDerivReconstructionCoeffs_1ac99c9fd6deb35ffe4d8f35c9f4bb4d98" kind="typedef"><name>BSplinesPerp1</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a7f97d41e00ae74567ce526e1c605428b" kind="typedef"><name>BSplinesPerp2</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a79781c748d600842d4bf061c35928c87" kind="typedef"><name>GridBreakPt1</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a9234f1250d0d7d0174d0f44783724c76" kind="typedef"><name>GridBreakPt2</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a752551051c540adbc6542229ca987c49" kind="typedef"><name>exec_space</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a6a7e516b4ceee5bddf3b02645e1f0e45" kind="typedef"><name>memory_space</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a21514aa8c14aa65103691e7823ed54ec" kind="variable"><name>m_is_cell_bound_1_with_extra_interpol_pt</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a5edca02b547131a6eb4158a926e4ed86" kind="variable"><name>m_is_cell_bound_2_with_extra_interpol_pt</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a92ffc78b0c24284f8ce1bda892b83349" kind="variable"><name>m_idx_range_perp_1</name></member>
+    <member refid="classDerivReconstructionCoeffs_1ad0fba9f06378a504ee205977c49b7408" kind="variable"><name>m_idx_range_perp_2</name></member>
+    <member refid="classDerivReconstructionCoeffs_1ac077b709e4cae0a9e2c52e22a360b7e5" kind="variable"><name>m_coeff_deriv_patch_1</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a8fc616bf6824ed57dcd60a294f379121" kind="variable"><name>m_coeff_deriv_patch_2</name></member>
+    <member refid="classDerivReconstructionCoeffs_1ac586838e67fc04cfd72ac66ab63e0b64" kind="variable"><name>m_weights_patch_1_alloc</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a3ab6a2997b575cc9b5f14be9640a0a70" kind="variable"><name>m_weights_patch_2_alloc</name></member>
+    <member refid="classDerivReconstructionCoeffs_1ad4a3329e91ca693ee457ffa7d2f73683" kind="variable"><name>m_weights_patch_1</name></member>
+    <member refid="classDerivReconstructionCoeffs_1abb41e3022970b2c0121190634c775db3" kind="variable"><name>m_weights_patch_2</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a7a2b0d28a0b426ff20afbaffbedccde4" kind="variable"><name>s_extremity_1</name></member>
+    <member refid="classDerivReconstructionCoeffs_1ad3a54815fccc48bc8149477925b9fe51" kind="variable"><name>s_extremity_2</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a5382fd226332a04c10a4e7235e1165d6" kind="variable"><name>n</name></member>
+    <member refid="classDerivReconstructionCoeffs_1addd0e4584819a682e1ed7e14c98d8805" kind="variable"><name>n_minus_1</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a549d76c4f0855681f159dca88254a862" kind="variable"><name>n_minus_2</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a4bc1d4f7dd7752e4ac81bdf047d6cf6a" kind="function"><name>DerivReconstructionCoeffs</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a548e07d016e0f7ed62fbe0ba37d61fa7" kind="function"><name>DerivReconstructionCoeffs</name></member>
+    <member refid="classDerivReconstructionCoeffs_1adf754afb6cac1111cbba66252166b955" kind="function"><name>DerivReconstructionCoeffs</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a23094d5e321c7ae9ad6d3f3ad89af28b" kind="function"><name>DerivReconstructionCoeffs</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a130e37775881c3f9c58c8cc4594d5f70" kind="function"><name>get_coeff_deriv_patch_1</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a4aa62d540654d69f914d14457947a342" kind="function"><name>get_coeff_deriv_patch_2</name></member>
+    <member refid="classDerivReconstructionCoeffs_1ae24e3cc8e99bd2f123055e6ebe389bea" kind="function"><name>get_approx_deriv</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a2cf8c411900c723bbca12b46a9a33dff" kind="function"><name>get_approx_deriv</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a1c18135dda34057eb95a3e0456079c9c" kind="function"><name>get_approx_cross_deriv</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a02b31e1d0daea27d887871bad000f17a" kind="function"><name>get_approx_with_change_of_sign</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a09ad6a96a32f24600f178bb29f2fe7dd" kind="function"><name>check_break_points_are_interpolation_points</name></member>
+    <member refid="classDerivReconstructionCoeffs_1acdc948bc70688211728e2c65a306a9ac" kind="function"><name>check_additional_interpolation_points_location</name></member>
+    <member refid="classDerivReconstructionCoeffs_1ace399bf55a2bdc88e97b0f920cfd100d" kind="function"><name>set_coefficients_non_uniform_case</name></member>
+    <member refid="classDerivReconstructionCoeffs_1aeb578f6b55edf45ed762349f3bad66f1" kind="function"><name>recursion</name></member>
+    <member refid="classDerivReconstructionCoeffs_1af847008be94341c083c0966e8e95faac" kind="function"><name>correction_boundary</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a37523256646a48476bbf06ebafd8a134" kind="function"><name>set_coefficients_uniform_per_patch_case</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a7e1ec5516599788c1c62d259ec233bdf" kind="function"><name>get_cell_lengths</name></member>
+    <member refid="classDerivReconstructionCoeffs_1aafaed964288602aff572ec3c65120ebc" kind="function"><name>get_gammas</name></member>
+    <member refid="classDerivReconstructionCoeffs_1ad2ea81efe45394d2502e99c33b8a3c59" kind="function"><name>set_local_uniform_weights</name></member>
+    <member refid="classDerivReconstructionCoeffs_1ab303b6655270abadfb4eb3cba2f3d97c" kind="function"><name>get_alpha</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a136c483e02f49d4e3292e70d39f1ca78" kind="function"><name>get_beta</name></member>
+    <member refid="classDerivReconstructionCoeffs_1aa067ba37ece283725916af505de5b00f" kind="function"><name>get_extremity_idx</name></member>
+    <member refid="classDerivReconstructionCoeffs_1a15ccf1d972e93b4f1b770200ba4e5497" kind="function"><name>cycle_buffers</name></member>
+    <member refid="classDerivReconstructionCoeffs_1ad74f2070c0fc345da9a0ac5b62867b44" kind="function"><name>cycle_buffers</name></member>
+    <member refid="classDerivReconstructionCoeffs_1acee9113815259235416f6172c5f83848" kind="function"><name>build_array</name></member>
   </compound>
   <compound refid="classDiocotronDensitySolution" kind="class"><name>DiocotronDensitySolution</name>
     <member refid="classDiocotronDensitySolution_1a3b7f61f099cebe7de300b01f3b0f23d1" kind="variable"><name>m_W1</name></member>
@@ -1883,15 +1885,17 @@
     <member refid="structInterface_1ae0bdd297037fb4c4415bc7f9a3ca9fff" kind="function"><name>connected_to_patch</name></member>
   </compound>
   <compound refid="classInterfaceDerivCoeffs" kind="class"><name>InterfaceDerivCoeffs</name>
-    <member refid="classInterfaceDerivCoeffs_1a2c119bf439186353470225f27af127f1" kind="typedef"><name>base_type</name></member>
-    <member refid="classInterfaceDerivCoeffs_1a09ab28344ad5f0e7751add630d9f799a" kind="typedef"><name>Patch1</name></member>
-    <member refid="classInterfaceDerivCoeffs_1a43330f146f3f2d3b1fa059092510eccc" kind="typedef"><name>Patch2</name></member>
-    <member refid="classInterfaceDerivCoeffs_1a4c984d45663527ddccc2f60acf473283" kind="typedef"><name>IdxRange1DPerp_1</name></member>
-    <member refid="classInterfaceDerivCoeffs_1ab8d75a46d6be335a3f64679086e699f9" kind="typedef"><name>IdxRange1DPerp_2</name></member>
-    <member refid="classInterfaceDerivCoeffs_1a61d1ec3aee1fcc9b526b832ba9536f1b" kind="typedef"><name>associated_interface</name></member>
-    <member refid="classInterfaceDerivCoeffs_1a02d631de1d089369b37a8aebf2b1b344" kind="function"><name>get_coeff_deriv_on_patch</name></member>
-    <member refid="classInterfaceDerivCoeffs_1a17072fb17cfd3827842f56654213f682" kind="function"><name>get_approx_cross_deriv</name></member>
-    <member refid="classInterfaceDerivCoeffs_1a5cc3be98942f108123cf4ca1cd26c55f" kind="function"><name>get_approx_cross_deriv</name></member>
+    <member refid="classInterfaceDerivCoeffs_1a081746251354eaac3ed34210b62944a4" kind="typedef"><name>base_type</name></member>
+    <member refid="classInterfaceDerivCoeffs_1ae93022c8102fbeceec5ca34bf011c237" kind="typedef"><name>Patch1</name></member>
+    <member refid="classInterfaceDerivCoeffs_1aa0abd9a326ccffa288ac4b6818a5f4c6" kind="typedef"><name>Patch2</name></member>
+    <member refid="classInterfaceDerivCoeffs_1a513cdb649d9325263812b7895ffff291" kind="typedef"><name>IdxRange1DPerp_1</name></member>
+    <member refid="classInterfaceDerivCoeffs_1afb8ff0f13c7d5c2cddc6c20050c15376" kind="typedef"><name>IdxRange1DPerp_2</name></member>
+    <member refid="classInterfaceDerivCoeffs_1ad58b90999fe45ba5926858e71657450a" kind="typedef"><name>exec_space</name></member>
+    <member refid="classInterfaceDerivCoeffs_1a612bf518d7a4e83e225f1e0818c471a9" kind="typedef"><name>memory_space</name></member>
+    <member refid="classInterfaceDerivCoeffs_1ad2f1b3532d87fe1dba86eed6cf2c0407" kind="typedef"><name>associated_interface</name></member>
+    <member refid="classInterfaceDerivCoeffs_1aa27228bedf9c8868c54cead783f52dc3" kind="function"><name>get_coeff_deriv_on_patch</name></member>
+    <member refid="classInterfaceDerivCoeffs_1a5aa0e539040aa80d9352f39615099d42" kind="function"><name>get_approx_cross_deriv</name></member>
+    <member refid="classInterfaceDerivCoeffs_1a725e9cb3e86619e7b8b9714018179c46" kind="function"><name>get_approx_cross_deriv</name></member>
   </compound>
   <compound refid="classInterfacesDerivativeCalculator" kind="class"><name>InterfacesDerivativeCalculator</name>
     <member refid="classInterfacesDerivativeCalculator_1a87c728a56becff52746a62d6895650b2" kind="typedef"><name>base_type</name></member>

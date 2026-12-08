@@ -855,6 +855,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><code>InterpolationEvaluator2DCollection</code> is no longer templated on the values type (the type of the values is deduced in each method).</li>
 <li><code>InterpolationEvaluator2DCollection</code> accepts any 2D interpolation evaluator (see <code>concepts::InterpolationEvaluator</code>) and is now templated on a <code>ddc::TypeSeq</code> of the patches, a <code>ddc::TypeSeq</code> of the evaluators, the patch locator and the extrapolation rule. The evaluators are passed to the constructor.</li>
 <li><code>InterpolationEvaluator2DCollection</code> can locate the patch of a coordinate from its logical value instead of round-tripping through the physical domain.</li>
+<li><code>InterfaceDerivCoeffs</code> is ported to GPU.</li>
 </ul>
 <h3 id="deprecated">Deprecated</h3>
 <h3 id="removed">Removed</h3>

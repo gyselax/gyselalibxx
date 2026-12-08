@@ -33,7 +33,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| typedef std::tuple&lt; [**InterfaceDerivCoeffs**](classInterfaceDerivCoeffs.md)&lt; [**stored\_interface**](classDerivativeCalculatorCommon.md#typedef-stored_interface)&lt; I &gt; &gt; const  &... &gt; | [**type**](#typedef-type)  <br> |
+| typedef std::tuple&lt; [**InterfaceDerivCoeffs**](classInterfaceDerivCoeffs.md)&lt; [**stored\_interface**](classDerivativeCalculatorCommon.md#typedef-stored_interface)&lt; I &gt;, Kokkos::DefaultHostExecutionSpace &gt; const  &... &gt; | [**type**](#typedef-type)  <br> |
 
 
 
@@ -90,7 +90,9 @@
 ### typedef type 
 
 ```C++
-using DerivativeCalculatorCommon< Connectivity, Grid1D >::DerivCoeffsTypes< std::index_sequence< I... > >::type =  std::tuple<InterfaceDerivCoeffs<stored_interface<I>> const&...>;
+using DerivativeCalculatorCommon< Connectivity, Grid1D >::DerivCoeffsTypes< std::index_sequence< I... > >::type =  std::tuple<InterfaceDerivCoeffs<
+                stored_interface<I>,
+                Kokkos::DefaultHostExecutionSpace> const&...>;
 ```
 
 

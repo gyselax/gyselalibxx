@@ -33,7 +33,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| class | [**DerivReconstructionCoeffs**](classDerivReconstructionCoeffs.md) &lt;class EdgePerpGrid1Type, class EdgePerpGrid2Type, class BSplinesPerp1Type, class BSplinesPerp2Type, extremity\_1, extremity\_2&gt;<br>_Compute the coefficients a, b and c of the interface derivative reconstruction method._  |
+| class | [**DerivReconstructionCoeffs**](classDerivReconstructionCoeffs.md) &lt;class EdgePerpGrid1Type, class EdgePerpGrid2Type, class BSplinesPerp1Type, class BSplinesPerp2Type, extremity\_1, extremity\_2, class ExecSpace&gt;<br>_Compute the coefficients a, b and c of the interface derivative reconstruction method._  |
 
 
 

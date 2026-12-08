@@ -878,7 +878,7 @@
 <td style="text-align: left;"><a href="classDerivativeCalculatorCommon.html#function-get_approximated_deriv-12"><strong>get_approximated_deriv</strong></a> (Idx&lt; <a href="classDerivativeCalculatorCommon.html#typedef-grid_par1"><strong>grid_par1</strong></a>&lt; I &gt; &gt; const &amp; idx_to_slice_1, Idx&lt; <a href="classDerivativeCalculatorCommon.html#typedef-grid_par2"><strong>grid_par2</strong></a>&lt; I &gt; &gt; const &amp; idx_to_slice_2, <a href="classDerivativeCalculatorCommon.html#typedef-multipatchderivconstfield_host"><strong>MultipatchDerivConstField_host</strong></a> functions_and_derivs) const<br><em>Compute the approximated cross-derivative (or coefficient "c") at the interface along the mesh line indexed at the given indices. Work only for indices in the corners of the patches (where the cross-derivatives are supposed to be computed).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="classInterfaceDerivCoeffs.html"><strong>InterfaceDerivCoeffs</strong></a>&lt; <a href="classDerivativeCalculatorCommon.html#typedef-stored_interface"><strong>stored_interface</strong></a>&lt; I &gt; &gt; const &amp;</td>
+<td style="text-align: right;"><a href="classInterfaceDerivCoeffs.html"><strong>InterfaceDerivCoeffs</strong></a>&lt; <a href="classDerivativeCalculatorCommon.html#typedef-stored_interface"><strong>stored_interface</strong></a>&lt; I &gt;, Kokkos::DefaultHostExecutionSpace &gt; const &amp;</td>
 <td style="text-align: left;"><a href="classDerivativeCalculatorCommon.html#function-get_deriv_coeffs"><strong>get_deriv_coeffs</strong></a> () const<br><em>Get the</em> <a href="classInterfaceDerivCoeffs.html"><em><strong>InterfaceDerivCoeffs</strong></em></a> <em>defined on the I-th inner interface.</em></td>
 </tr>
 <tr>

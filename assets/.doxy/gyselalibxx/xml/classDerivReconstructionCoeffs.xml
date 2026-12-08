@@ -26,11 +26,15 @@
         <declname>extremity_2</declname>
         <defname>extremity_2</defname>
       </param>
+      <param>
+        <type>class ExecSpace</type>
+        <defval>typename Kokkos::DefaultExecutionSpace</defval>
+      </param>
     </templateparamlist>
     <sectiondef kind="protected-type">
-      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1a4c34fc4e6be079835c1ee6e264daebbc" prot="protected" static="no">
+      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1ac6d1ec2a3633bddc432165262091e61f" prot="protected" static="no">
         <type>EdgePerpGrid1Type</type>
-        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::GridEdgePerp1 =  EdgePerpGrid1Type</definition>
+        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::GridEdgePerp1 =  EdgePerpGrid1Type</definition>
         <argsstring></argsstring>
         <name>GridEdgePerp1</name>
         <qualifiedname>DerivReconstructionCoeffs::GridEdgePerp1</qualifiedname>
@@ -41,11 +45,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="74" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="74" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="85" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="85" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1ad8cd99be915ca1cb5e79cc560a79b166" prot="protected" static="no">
+      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1a671ef693985ace13f5b11ee21b5a7d9c" prot="protected" static="no">
         <type>EdgePerpGrid2Type</type>
-        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::GridEdgePerp2 =  EdgePerpGrid2Type</definition>
+        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::GridEdgePerp2 =  EdgePerpGrid2Type</definition>
         <argsstring></argsstring>
         <name>GridEdgePerp2</name>
         <qualifiedname>DerivReconstructionCoeffs::GridEdgePerp2</qualifiedname>
@@ -56,11 +60,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="76" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="76" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="87" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="87" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" prot="protected" static="no">
-        <type>IdxRange&lt; <ref refid="classDerivReconstructionCoeffs_1a4c34fc4e6be079835c1ee6e264daebbc" kindref="member">GridEdgePerp1</ref> &gt;</type>
-        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::IdxRange1DPerp_1 =  IdxRange&lt;GridEdgePerp1&gt;</definition>
+      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" prot="protected" static="no">
+        <type>IdxRange&lt; <ref refid="classDerivReconstructionCoeffs_1ac6d1ec2a3633bddc432165262091e61f" kindref="member">GridEdgePerp1</ref> &gt;</type>
+        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::IdxRange1DPerp_1 =  IdxRange&lt;GridEdgePerp1&gt;</definition>
         <argsstring></argsstring>
         <name>IdxRange1DPerp_1</name>
         <qualifiedname>DerivReconstructionCoeffs::IdxRange1DPerp_1</qualifiedname>
@@ -71,11 +75,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="79" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="79" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="90" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="90" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" prot="protected" static="no">
-        <type>IdxRange&lt; <ref refid="classDerivReconstructionCoeffs_1ad8cd99be915ca1cb5e79cc560a79b166" kindref="member">GridEdgePerp2</ref> &gt;</type>
-        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::IdxRange1DPerp_2 =  IdxRange&lt;GridEdgePerp2&gt;</definition>
+      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" prot="protected" static="no">
+        <type>IdxRange&lt; <ref refid="classDerivReconstructionCoeffs_1a671ef693985ace13f5b11ee21b5a7d9c" kindref="member">GridEdgePerp2</ref> &gt;</type>
+        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::IdxRange1DPerp_2 =  IdxRange&lt;GridEdgePerp2&gt;</definition>
         <argsstring></argsstring>
         <name>IdxRange1DPerp_2</name>
         <qualifiedname>DerivReconstructionCoeffs::IdxRange1DPerp_2</qualifiedname>
@@ -86,41 +90,41 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="81" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="81" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="92" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="92" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1a0e7b4af709d2a2784246528565187aed" prot="protected" static="no">
-        <type>Idx&lt; <ref refid="classDerivReconstructionCoeffs_1a4c34fc4e6be079835c1ee6e264daebbc" kindref="member">GridEdgePerp1</ref> &gt;</type>
-        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::IdxEdgePerp1 =  Idx&lt;GridEdgePerp1&gt;</definition>
+      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1a908b7f1a283a1fc5312db0f1bdfdc8ad" prot="protected" static="no">
+        <type>Idx&lt; <ref refid="classDerivReconstructionCoeffs_1ac6d1ec2a3633bddc432165262091e61f" kindref="member">GridEdgePerp1</ref> &gt;</type>
+        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::IdxEdgePerp1 =  Idx&lt;GridEdgePerp1&gt;</definition>
         <argsstring></argsstring>
         <name>IdxEdgePerp1</name>
         <qualifiedname>DerivReconstructionCoeffs::IdxEdgePerp1</qualifiedname>
         <briefdescription>
-<para>An index of <ref refid="classDerivReconstructionCoeffs_1a4c34fc4e6be079835c1ee6e264daebbc" kindref="member">GridEdgePerp1</ref>. </para>
+<para>An index of <ref refid="classDerivReconstructionCoeffs_1ac6d1ec2a3633bddc432165262091e61f" kindref="member">GridEdgePerp1</ref>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="84" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="84" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="95" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="95" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1a27de88232a335fb74b152f1a803d6dc1" prot="protected" static="no">
-        <type>Idx&lt; <ref refid="classDerivReconstructionCoeffs_1ad8cd99be915ca1cb5e79cc560a79b166" kindref="member">GridEdgePerp2</ref> &gt;</type>
-        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::IdxEdgePerp2 =  Idx&lt;GridEdgePerp2&gt;</definition>
+      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1adfd0f081587ca65ab48797c82a6f3a2d" prot="protected" static="no">
+        <type>Idx&lt; <ref refid="classDerivReconstructionCoeffs_1a671ef693985ace13f5b11ee21b5a7d9c" kindref="member">GridEdgePerp2</ref> &gt;</type>
+        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::IdxEdgePerp2 =  Idx&lt;GridEdgePerp2&gt;</definition>
         <argsstring></argsstring>
         <name>IdxEdgePerp2</name>
         <qualifiedname>DerivReconstructionCoeffs::IdxEdgePerp2</qualifiedname>
         <briefdescription>
-<para>An index of <ref refid="classDerivReconstructionCoeffs_1ad8cd99be915ca1cb5e79cc560a79b166" kindref="member">GridEdgePerp2</ref>. </para>
+<para>An index of <ref refid="classDerivReconstructionCoeffs_1a671ef693985ace13f5b11ee21b5a7d9c" kindref="member">GridEdgePerp2</ref>. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="86" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="86" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="97" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="97" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1a2ab62a16b7cbf78885ada95d93813b20" prot="protected" static="no">
+      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1ac99c9fd6deb35ffe4d8f35c9f4bb4d98" prot="protected" static="no">
         <type>BSplinesPerp1Type</type>
-        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::BSplinesPerp1 =  BSplinesPerp1Type</definition>
+        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::BSplinesPerp1 =  BSplinesPerp1Type</definition>
         <argsstring></argsstring>
         <name>BSplinesPerp1</name>
         <qualifiedname>DerivReconstructionCoeffs::BSplinesPerp1</qualifiedname>
@@ -131,11 +135,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="89" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="89" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="100" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="100" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1a44743fee783a25ef9e18ba7000ad7663" prot="protected" static="no">
+      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1a7f97d41e00ae74567ce526e1c605428b" prot="protected" static="no">
         <type>BSplinesPerp2Type</type>
-        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::BSplinesPerp2 =  BSplinesPerp2Type</definition>
+        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::BSplinesPerp2 =  BSplinesPerp2Type</definition>
         <argsstring></argsstring>
         <name>BSplinesPerp2</name>
         <qualifiedname>DerivReconstructionCoeffs::BSplinesPerp2</qualifiedname>
@@ -146,11 +150,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="91" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="91" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="102" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="102" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1a8fe749a0c0fed2ad7999833af7bc8125" prot="protected" static="no">
-        <type>ddc::knot_discrete_dimension_t&lt; <ref refid="classDerivReconstructionCoeffs_1a2ab62a16b7cbf78885ada95d93813b20" kindref="member">BSplinesPerp1</ref> &gt;</type>
-        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::GridBreakPt1 =  ddc::knot_discrete_dimension_t&lt;BSplinesPerp1&gt;</definition>
+      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1a79781c748d600842d4bf061c35928c87" prot="protected" static="no">
+        <type>ddc::knot_discrete_dimension_t&lt; <ref refid="classDerivReconstructionCoeffs_1ac99c9fd6deb35ffe4d8f35c9f4bb4d98" kindref="member">BSplinesPerp1</ref> &gt;</type>
+        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::GridBreakPt1 =  ddc::knot_discrete_dimension_t&lt;BSplinesPerp1&gt;</definition>
         <argsstring></argsstring>
         <name>GridBreakPt1</name>
         <qualifiedname>DerivReconstructionCoeffs::GridBreakPt1</qualifiedname>
@@ -161,11 +165,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="94" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="94" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="105" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="105" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1ae04ff28af0d37dd6884f1214234bf42c" prot="protected" static="no">
-        <type>ddc::knot_discrete_dimension_t&lt; <ref refid="classDerivReconstructionCoeffs_1a44743fee783a25ef9e18ba7000ad7663" kindref="member">BSplinesPerp2</ref> &gt;</type>
-        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::GridBreakPt2 =  ddc::knot_discrete_dimension_t&lt;BSplinesPerp2&gt;</definition>
+      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1a9234f1250d0d7d0174d0f44783724c76" prot="protected" static="no">
+        <type>ddc::knot_discrete_dimension_t&lt; <ref refid="classDerivReconstructionCoeffs_1a7f97d41e00ae74567ce526e1c605428b" kindref="member">BSplinesPerp2</ref> &gt;</type>
+        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::GridBreakPt2 =  ddc::knot_discrete_dimension_t&lt;BSplinesPerp2&gt;</definition>
         <argsstring></argsstring>
         <name>GridBreakPt2</name>
         <qualifiedname>DerivReconstructionCoeffs::GridBreakPt2</qualifiedname>
@@ -176,13 +180,45 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="96" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="96" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="107" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="107" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1a752551051c540adbc6542229ca987c49" prot="public" static="no">
+        <type>ExecSpace</type>
+        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::exec_space =  ExecSpace</definition>
+        <argsstring></argsstring>
+        <name>exec_space</name>
+        <qualifiedname>DerivReconstructionCoeffs::exec_space</qualifiedname>
+        <briefdescription>
+<para>Execution space. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="111" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="111" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classDerivReconstructionCoeffs_1a6a7e516b4ceee5bddf3b02645e1f0e45" prot="public" static="no">
+        <type>typename ExecSpace::memory_space</type>
+        <definition>using DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::memory_space =  typename ExecSpace::memory_space</definition>
+        <argsstring></argsstring>
+        <name>memory_space</name>
+        <qualifiedname>DerivReconstructionCoeffs::memory_space</qualifiedname>
+        <briefdescription>
+<para>Memory space. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="114" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="114" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-attrib">
-      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a0473b569f896664a0247200e389e91d6" prot="protected" static="no" mutable="no">
+      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a21514aa8c14aa65103691e7823ed54ec" prot="protected" static="no" mutable="no">
         <type>const bool</type>
-        <definition>const bool DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::m_is_cell_bound_1_with_extra_interpol_pt</definition>
+        <definition>const bool DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::m_is_cell_bound_1_with_extra_interpol_pt</definition>
         <argsstring></argsstring>
         <name>m_is_cell_bound_1_with_extra_interpol_pt</name>
         <qualifiedname>DerivReconstructionCoeffs::m_is_cell_bound_1_with_extra_interpol_pt</qualifiedname>
@@ -193,11 +229,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="100" column="16" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="100" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="118" column="16" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="118" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a34bd3cf46355bbfdd44b1b0c10e7cb54" prot="protected" static="no" mutable="no">
+      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a5edca02b547131a6eb4158a926e4ed86" prot="protected" static="no" mutable="no">
         <type>const bool</type>
-        <definition>const bool DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::m_is_cell_bound_2_with_extra_interpol_pt</definition>
+        <definition>const bool DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::m_is_cell_bound_2_with_extra_interpol_pt</definition>
         <argsstring></argsstring>
         <name>m_is_cell_bound_2_with_extra_interpol_pt</name>
         <qualifiedname>DerivReconstructionCoeffs::m_is_cell_bound_2_with_extra_interpol_pt</qualifiedname>
@@ -208,11 +244,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="102" column="16" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="102" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="120" column="16" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="120" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a6cd5d4d40ab3941fb9bd0255e2210e09" prot="protected" static="no" mutable="no">
-        <type><ref refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" kindref="member">IdxRange1DPerp_1</ref> const</type>
-        <definition>IdxRange1DPerp_1 const DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::m_idx_range_perp_1</definition>
+      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a92ffc78b0c24284f8ce1bda892b83349" prot="protected" static="no" mutable="no">
+        <type><ref refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" kindref="member">IdxRange1DPerp_1</ref> const</type>
+        <definition>IdxRange1DPerp_1 const DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::m_idx_range_perp_1</definition>
         <argsstring></argsstring>
         <name>m_idx_range_perp_1</name>
         <qualifiedname>DerivReconstructionCoeffs::m_idx_range_perp_1</qualifiedname>
@@ -223,11 +259,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="105" column="28" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="105" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="123" column="28" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="123" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1acbe097804372a470e384fe577918b135" prot="protected" static="no" mutable="no">
-        <type><ref refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" kindref="member">IdxRange1DPerp_2</ref> const</type>
-        <definition>IdxRange1DPerp_2 const DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::m_idx_range_perp_2</definition>
+      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1ad0fba9f06378a504ee205977c49b7408" prot="protected" static="no" mutable="no">
+        <type><ref refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" kindref="member">IdxRange1DPerp_2</ref> const</type>
+        <definition>IdxRange1DPerp_2 const DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::m_idx_range_perp_2</definition>
         <argsstring></argsstring>
         <name>m_idx_range_perp_2</name>
         <qualifiedname>DerivReconstructionCoeffs::m_idx_range_perp_2</qualifiedname>
@@ -238,11 +274,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="107" column="28" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="107" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="125" column="28" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="125" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a6ce944391a5962b25d36627570da8767" prot="protected" static="no" mutable="no">
+      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1ac077b709e4cae0a9e2c52e22a360b7e5" prot="protected" static="no" mutable="no">
         <type>double</type>
-        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::m_coeff_deriv_patch_1</definition>
+        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::m_coeff_deriv_patch_1</definition>
         <argsstring></argsstring>
         <name>m_coeff_deriv_patch_1</name>
         <qualifiedname>DerivReconstructionCoeffs::m_coeff_deriv_patch_1</qualifiedname>
@@ -253,11 +289,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="122" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="122" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="140" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="140" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1ab59f97d0d2152e84a2fdbcbeeb9984fb" prot="protected" static="no" mutable="no">
+      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a8fc616bf6824ed57dcd60a294f379121" prot="protected" static="no" mutable="no">
         <type>double</type>
-        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::m_coeff_deriv_patch_2</definition>
+        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::m_coeff_deriv_patch_2</definition>
         <argsstring></argsstring>
         <name>m_coeff_deriv_patch_2</name>
         <qualifiedname>DerivReconstructionCoeffs::m_coeff_deriv_patch_2</qualifiedname>
@@ -268,11 +304,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="124" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="124" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="142" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="142" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1adae1f3c68e143dc193f2e2556baed582" prot="protected" static="no" mutable="no">
-        <type>host_t&lt; DFieldMem&lt; <ref refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" kindref="member">IdxRange1DPerp_1</ref> &gt; &gt;</type>
-        <definition>host_t&lt;DFieldMem&lt;IdxRange1DPerp_1&gt; &gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::m_weights_patch_1_alloc</definition>
+      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1ac586838e67fc04cfd72ac66ab63e0b64" prot="protected" static="no" mutable="no">
+        <type>DFieldMem&lt; <ref refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" kindref="member">IdxRange1DPerp_1</ref>, <ref refid="classDerivReconstructionCoeffs_1a6a7e516b4ceee5bddf3b02645e1f0e45" kindref="member">memory_space</ref> &gt;</type>
+        <definition>DFieldMem&lt;IdxRange1DPerp_1, memory_space&gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::m_weights_patch_1_alloc</definition>
         <argsstring></argsstring>
         <name>m_weights_patch_1_alloc</name>
         <qualifiedname>DerivReconstructionCoeffs::m_weights_patch_1_alloc</qualifiedname>
@@ -283,11 +319,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="127" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="127" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="145" column="15" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="145" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a06d16e790b0e0992aceb1397da96918a" prot="protected" static="no" mutable="no">
-        <type>host_t&lt; DFieldMem&lt; <ref refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" kindref="member">IdxRange1DPerp_2</ref> &gt; &gt;</type>
-        <definition>host_t&lt;DFieldMem&lt;IdxRange1DPerp_2&gt; &gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::m_weights_patch_2_alloc</definition>
+      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a3ab6a2997b575cc9b5f14be9640a0a70" prot="protected" static="no" mutable="no">
+        <type>DFieldMem&lt; <ref refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" kindref="member">IdxRange1DPerp_2</ref>, <ref refid="classDerivReconstructionCoeffs_1a6a7e516b4ceee5bddf3b02645e1f0e45" kindref="member">memory_space</ref> &gt;</type>
+        <definition>DFieldMem&lt;IdxRange1DPerp_2, memory_space&gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::m_weights_patch_2_alloc</definition>
         <argsstring></argsstring>
         <name>m_weights_patch_2_alloc</name>
         <qualifiedname>DerivReconstructionCoeffs::m_weights_patch_2_alloc</qualifiedname>
@@ -298,11 +334,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="129" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="129" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="147" column="15" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="147" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a9d7673eb28e038836898114061254348" prot="protected" static="no" mutable="no">
-        <type>host_t&lt; DField&lt; <ref refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" kindref="member">IdxRange1DPerp_1</ref> &gt; &gt;</type>
-        <definition>host_t&lt;DField&lt;IdxRange1DPerp_1&gt; &gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::m_weights_patch_1</definition>
+      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1ad4a3329e91ca693ee457ffa7d2f73683" prot="protected" static="no" mutable="no">
+        <type>DField&lt; <ref refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" kindref="member">IdxRange1DPerp_1</ref>, <ref refid="classDerivReconstructionCoeffs_1a6a7e516b4ceee5bddf3b02645e1f0e45" kindref="member">memory_space</ref> &gt;</type>
+        <definition>DField&lt;IdxRange1DPerp_1, memory_space&gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::m_weights_patch_1</definition>
         <argsstring></argsstring>
         <name>m_weights_patch_1</name>
         <qualifiedname>DerivReconstructionCoeffs::m_weights_patch_1</qualifiedname>
@@ -313,11 +349,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="132" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="132" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="150" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="150" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a0b1224d8d5954a2563bd0a7b65e2cdbf" prot="protected" static="no" mutable="no">
-        <type>host_t&lt; DField&lt; <ref refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" kindref="member">IdxRange1DPerp_2</ref> &gt; &gt;</type>
-        <definition>host_t&lt;DField&lt;IdxRange1DPerp_2&gt; &gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::m_weights_patch_2</definition>
+      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1abb41e3022970b2c0121190634c775db3" prot="protected" static="no" mutable="no">
+        <type>DField&lt; <ref refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" kindref="member">IdxRange1DPerp_2</ref>, <ref refid="classDerivReconstructionCoeffs_1a6a7e516b4ceee5bddf3b02645e1f0e45" kindref="member">memory_space</ref> &gt;</type>
+        <definition>DField&lt;IdxRange1DPerp_2, memory_space&gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::m_weights_patch_2</definition>
         <argsstring></argsstring>
         <name>m_weights_patch_2</name>
         <qualifiedname>DerivReconstructionCoeffs::m_weights_patch_2</qualifiedname>
@@ -328,13 +364,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="134" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="134" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="152" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="152" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-static-attrib">
-      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1aa139b29b77ec43767a4355a630339c44" prot="protected" static="yes" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a7a2b0d28a0b426ff20afbaffbedccde4" prot="protected" static="yes" constexpr="yes" mutable="no">
         <type>Extremity constexpr</type>
-        <definition>Extremity constexpr DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::s_extremity_1</definition>
+        <definition>Extremity constexpr DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::s_extremity_1</definition>
         <argsstring></argsstring>
         <name>s_extremity_1</name>
         <qualifiedname>DerivReconstructionCoeffs::s_extremity_1</qualifiedname>
@@ -346,11 +382,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="110" column="32" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="110" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="128" column="32" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="128" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a88a28c61c5ad8f1810e6a249f82cbba6" prot="protected" static="yes" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1ad3a54815fccc48bc8149477925b9fe51" prot="protected" static="yes" constexpr="yes" mutable="no">
         <type>Extremity constexpr</type>
-        <definition>Extremity constexpr DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::s_extremity_2</definition>
+        <definition>Extremity constexpr DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::s_extremity_2</definition>
         <argsstring></argsstring>
         <name>s_extremity_2</name>
         <qualifiedname>DerivReconstructionCoeffs::s_extremity_2</qualifiedname>
@@ -362,11 +398,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="112" column="32" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="112" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="130" column="32" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="130" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a210b158f448973e199c9a992af4201bf" prot="protected" static="yes" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a5382fd226332a04c10a4e7235e1165d6" prot="protected" static="yes" constexpr="yes" mutable="no">
         <type>std::size_t</type>
-        <definition>std::size_t DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::n</definition>
+        <definition>std::size_t DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::n</definition>
         <argsstring></argsstring>
         <name>n</name>
         <qualifiedname>DerivReconstructionCoeffs::n</qualifiedname>
@@ -378,11 +414,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="115" column="34" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="115" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="133" column="34" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="133" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a89f6c2bc565135b33198230fc4da1b35" prot="protected" static="yes" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1addd0e4584819a682e1ed7e14c98d8805" prot="protected" static="yes" constexpr="yes" mutable="no">
         <type>std::size_t</type>
-        <definition>std::size_t DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::n_minus_1</definition>
+        <definition>std::size_t DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::n_minus_1</definition>
         <argsstring></argsstring>
         <name>n_minus_1</name>
         <qualifiedname>DerivReconstructionCoeffs::n_minus_1</qualifiedname>
@@ -394,11 +430,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="117" column="34" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="117" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="135" column="34" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="135" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1ad069aa6a3a46c5ca5979cc1d80d75c1f" prot="protected" static="yes" constexpr="yes" mutable="no">
+      <memberdef kind="variable" id="classDerivReconstructionCoeffs_1a549d76c4f0855681f159dca88254a862" prot="protected" static="yes" constexpr="yes" mutable="no">
         <type>std::size_t</type>
-        <definition>std::size_t DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::n_minus_2</definition>
+        <definition>std::size_t DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::n_minus_2</definition>
         <argsstring></argsstring>
         <name>n_minus_2</name>
         <qualifiedname>DerivReconstructionCoeffs::n_minus_2</qualifiedname>
@@ -410,22 +446,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="119" column="34" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="119" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="137" column="34" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="137" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a70c422f5f745126ea3f2b43beb0eb788" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a4bc1d4f7dd7752e4ac81bdf047d6cf6a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
-        <definition>DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::DerivReconstructionCoeffs</definition>
+        <definition>DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::DerivReconstructionCoeffs</definition>
         <argsstring>(IdxRange1DPerp_1 const &amp;idx_range_1d_1, IdxRange1DPerp_2 const &amp;idx_range_1d_2, ddc::SplineBuilderClosure const &amp;Closure1=ddc::SplineBuilderClosure::HERMITE, ddc::SplineBuilderClosure const &amp;Closure2=ddc::SplineBuilderClosure::HERMITE)</argsstring>
         <name>DerivReconstructionCoeffs</name>
         <qualifiedname>DerivReconstructionCoeffs::DerivReconstructionCoeffs</qualifiedname>
         <param>
-          <type><ref refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" kindref="member">IdxRange1DPerp_1</ref> const &amp;</type>
+          <type><ref refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" kindref="member">IdxRange1DPerp_1</ref> const &amp;</type>
           <declname>idx_range_1d_1</declname>
         </param>
         <param>
-          <type><ref refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" kindref="member">IdxRange1DPerp_2</ref> const &amp;</type>
+          <type><ref refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" kindref="member">IdxRange1DPerp_2</ref> const &amp;</type>
           <declname>idx_range_1d_2</declname>
         </param>
         <param>
@@ -481,9 +517,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="166" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="166" bodyend="230"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="184" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="184" bodyend="248"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1ab9c25a800909d8ba88c0af003ac42266" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a548e07d016e0f7ed62fbe0ba37d61fa7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class IdxRangeA</type>
@@ -493,7 +529,7 @@
           </param>
         </templateparamlist>
         <type></type>
-        <definition>DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::DerivReconstructionCoeffs</definition>
+        <definition>DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::DerivReconstructionCoeffs</definition>
         <argsstring>(IdxRangeA const &amp;idx_range_a, IdxRangeB const &amp;idx_range_b, ddc::SplineBuilderClosure const &amp;Closure1=ddc::SplineBuilderClosure::HERMITE, ddc::SplineBuilderClosure const &amp;Closure2=ddc::SplineBuilderClosure::HERMITE)</argsstring>
         <name>DerivReconstructionCoeffs</name>
         <qualifiedname>DerivReconstructionCoeffs::DerivReconstructionCoeffs</qualifiedname>
@@ -556,20 +592,20 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="244" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="244" bodyend="257"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="262" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="262" bodyend="275"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1abd3ffab7ab39dc56208e565250d6cf13" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1adf754afb6cac1111cbba66252166b955" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type></type>
-        <definition>DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::DerivReconstructionCoeffs</definition>
+        <definition>DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::DerivReconstructionCoeffs</definition>
         <argsstring>(IdxRange1DPerp_1 const &amp;idx_range_1d_1, IdxRange1DPerp_2 const &amp;idx_range_1d_2, std::size_t const number_chosen_cells)</argsstring>
         <name>DerivReconstructionCoeffs</name>
         <qualifiedname>DerivReconstructionCoeffs::DerivReconstructionCoeffs</qualifiedname>
         <param>
-          <type><ref refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" kindref="member">IdxRange1DPerp_1</ref> const &amp;</type>
+          <type><ref refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" kindref="member">IdxRange1DPerp_1</ref> const &amp;</type>
           <declname>idx_range_1d_1</declname>
         </param>
         <param>
-          <type><ref refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" kindref="member">IdxRange1DPerp_2</ref> const &amp;</type>
+          <type><ref refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" kindref="member">IdxRange1DPerp_2</ref> const &amp;</type>
           <declname>idx_range_1d_2</declname>
         </param>
         <param>
@@ -611,9 +647,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="272" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="272" bodyend="290"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="290" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="290" bodyend="308"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a9bebca5f3882aa228cd2ed304ed34cb9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a23094d5e321c7ae9ad6d3f3ad89af28b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class IdxRangeA</type>
@@ -623,7 +659,7 @@
           </param>
         </templateparamlist>
         <type></type>
-        <definition>DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::DerivReconstructionCoeffs</definition>
+        <definition>DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::DerivReconstructionCoeffs</definition>
         <argsstring>(IdxRangeA const &amp;idx_range_a, IdxRangeB const &amp;idx_range_b, std::size_t const number_chosen_cells)</argsstring>
         <name>DerivReconstructionCoeffs</name>
         <qualifiedname>DerivReconstructionCoeffs::DerivReconstructionCoeffs</qualifiedname>
@@ -639,7 +675,7 @@
           <type>std::size_t const</type>
           <declname>number_chosen_cells</declname>
         </param>
-    <requiresclause>(!std:: is_same_v&lt; <ref refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" kindref="member">IdxRange1DPerp_1</ref>, <ref refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" kindref="member">IdxRange1DPerp_2</ref>&gt;)    </requiresclause>
+    <requiresclause>(!std:: is_same_v&lt; <ref refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" kindref="member">IdxRange1DPerp_1</ref>, <ref refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" kindref="member">IdxRange1DPerp_2</ref>&gt;)    </requiresclause>
         <briefdescription>
 <para>Instantiate <ref refid="classDerivReconstructionCoeffs" kindref="compound">DerivReconstructionCoeffs</ref>. See <ref refid="classDerivReconstructionCoeffs_1InterfaceDerivCoeffsInstantiator" kindref="member">InterfaceDerivCoeffsInstantiator</ref>. This constructor calculates an approximation of the formula. </para>
         </briefdescription>
@@ -675,11 +711,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="304" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="304" bodyend="318"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="322" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="322" bodyend="336"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a347028801163ac2cc78449abc21028b0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a130e37775881c3f9c58c8cc4594d5f70" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>double</type>
-        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::get_coeff_deriv_patch_1</definition>
+        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::get_coeff_deriv_patch_1</definition>
         <argsstring>() const</argsstring>
         <name>get_coeff_deriv_patch_1</name>
         <qualifiedname>DerivReconstructionCoeffs::get_coeff_deriv_patch_1</qualifiedname>
@@ -693,11 +729,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="324" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="324" bodyend="327"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="342" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="342" bodyend="345"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1aac4181a5765b26e8348f75ac8bb3eb26" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a4aa62d540654d69f914d14457947a342" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>double</type>
-        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::get_coeff_deriv_patch_2</definition>
+        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::get_coeff_deriv_patch_2</definition>
         <argsstring>() const</argsstring>
         <name>get_coeff_deriv_patch_2</name>
         <qualifiedname>DerivReconstructionCoeffs::get_coeff_deriv_patch_2</qualifiedname>
@@ -711,9 +747,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="333" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="333" bodyend="336"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="351" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="351" bodyend="354"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1ad73c73e016410038fb7a4263809f9840" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1ae24e3cc8e99bd2f123055e6ebe389bea" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class Layout1</type>
@@ -723,16 +759,16 @@
           </param>
         </templateparamlist>
         <type>double</type>
-        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::get_approx_deriv</definition>
-        <argsstring>(DConstField&lt; IdxRange1DPerp_1, Kokkos::HostSpace, Layout1 &gt; const &amp;function_1, DConstField&lt; IdxRange1DPerp_2, Kokkos::HostSpace, Layout2 &gt; const &amp;function_2) const</argsstring>
+        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::get_approx_deriv</definition>
+        <argsstring>(DConstField&lt; IdxRange1DPerp_1, memory_space, Layout1 &gt; const &amp;function_1, DConstField&lt; IdxRange1DPerp_2, memory_space, Layout2 &gt; const &amp;function_2) const</argsstring>
         <name>get_approx_deriv</name>
         <qualifiedname>DerivReconstructionCoeffs::get_approx_deriv</qualifiedname>
         <param>
-          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" kindref="member">IdxRange1DPerp_1</ref>, Kokkos::HostSpace, Layout1 &gt; const &amp;</type>
+          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" kindref="member">IdxRange1DPerp_1</ref>, <ref refid="classDerivReconstructionCoeffs_1a6a7e516b4ceee5bddf3b02645e1f0e45" kindref="member">memory_space</ref>, Layout1 &gt; const &amp;</type>
           <declname>function_1</declname>
         </param>
         <param>
-          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" kindref="member">IdxRange1DPerp_2</ref>, Kokkos::HostSpace, Layout2 &gt; const &amp;</type>
+          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" kindref="member">IdxRange1DPerp_2</ref>, <ref refid="classDerivReconstructionCoeffs_1a6a7e516b4ceee5bddf3b02645e1f0e45" kindref="member">memory_space</ref>, Layout2 &gt; const &amp;</type>
           <declname>function_2</declname>
         </param>
         <briefdescription>
@@ -765,9 +801,9 @@ Remark: for the approximation case, the cells were selected by the given index r
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="362" column="19" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="362" bodyend="367"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="380" column="19" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="380" bodyend="385"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a52a488987af9fef8c426e44e49fa384f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a2cf8c411900c723bbca12b46a9a33dff" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class Layout1</type>
@@ -777,19 +813,19 @@ Remark: for the approximation case, the cells were selected by the given index r
           </param>
         </templateparamlist>
         <type>double</type>
-        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::get_approx_deriv</definition>
-        <argsstring>(DConstField&lt; IdxRange1DPerp_2, Kokkos::HostSpace, Layout2 &gt; const &amp;function_2, DConstField&lt; IdxRange1DPerp_1, Kokkos::HostSpace, Layout1 &gt; const &amp;function_1) const</argsstring>
+        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::get_approx_deriv</definition>
+        <argsstring>(DConstField&lt; IdxRange1DPerp_2, memory_space, Layout2 &gt; const &amp;function_2, DConstField&lt; IdxRange1DPerp_1, memory_space, Layout1 &gt; const &amp;function_1) const</argsstring>
         <name>get_approx_deriv</name>
         <qualifiedname>DerivReconstructionCoeffs::get_approx_deriv</qualifiedname>
         <param>
-          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" kindref="member">IdxRange1DPerp_2</ref>, Kokkos::HostSpace, Layout2 &gt; const &amp;</type>
+          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" kindref="member">IdxRange1DPerp_2</ref>, <ref refid="classDerivReconstructionCoeffs_1a6a7e516b4ceee5bddf3b02645e1f0e45" kindref="member">memory_space</ref>, Layout2 &gt; const &amp;</type>
           <declname>function_2</declname>
         </param>
         <param>
-          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" kindref="member">IdxRange1DPerp_1</ref>, Kokkos::HostSpace, Layout1 &gt; const &amp;</type>
+          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" kindref="member">IdxRange1DPerp_1</ref>, <ref refid="classDerivReconstructionCoeffs_1a6a7e516b4ceee5bddf3b02645e1f0e45" kindref="member">memory_space</ref>, Layout1 &gt; const &amp;</type>
           <declname>function_1</declname>
         </param>
-    <requiresclause>(!std::is_same_v&lt;<ref refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" kindref="member">IdxRange1DPerp_2</ref>, <ref refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" kindref="member">IdxRange1DPerp_1</ref>&gt;)    </requiresclause>
+    <requiresclause>(!std::is_same_v&lt;<ref refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" kindref="member">IdxRange1DPerp_2</ref>, <ref refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" kindref="member">IdxRange1DPerp_1</ref>&gt;)    </requiresclause>
         <briefdescription>
 <para>Get the linear combination of the function values (c). See <ref refid="classDerivReconstructionCoeffs_1get_approx_deriv" kindref="member">get_approx_deriv</ref>. </para>
         </briefdescription>
@@ -817,9 +853,9 @@ Remark: for the approximation case, the cells were selected by the given index r
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="377" column="19" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="377" bodyend="383"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="395" column="19" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="395" bodyend="401"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1ad4614ad3d65630291c9b41a350bae252" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a1c18135dda34057eb95a3e0456079c9c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class Layout1</type>
@@ -829,16 +865,16 @@ Remark: for the approximation case, the cells were selected by the given index r
           </param>
         </templateparamlist>
         <type>double</type>
-        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::get_approx_cross_deriv</definition>
-        <argsstring>(DConstField&lt; IdxRange1DPerp_1, Kokkos::HostSpace, Layout1 &gt; const &amp;derivs_1, DConstField&lt; IdxRange1DPerp_2, Kokkos::HostSpace, Layout2 &gt; const &amp;derivs_2, int const sign_deriv_2) const</argsstring>
+        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::get_approx_cross_deriv</definition>
+        <argsstring>(DConstField&lt; IdxRange1DPerp_1, memory_space, Layout1 &gt; const &amp;derivs_1, DConstField&lt; IdxRange1DPerp_2, memory_space, Layout2 &gt; const &amp;derivs_2, int const sign_deriv_2) const</argsstring>
         <name>get_approx_cross_deriv</name>
         <qualifiedname>DerivReconstructionCoeffs::get_approx_cross_deriv</qualifiedname>
         <param>
-          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" kindref="member">IdxRange1DPerp_1</ref>, Kokkos::HostSpace, Layout1 &gt; const &amp;</type>
+          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" kindref="member">IdxRange1DPerp_1</ref>, <ref refid="classDerivReconstructionCoeffs_1a6a7e516b4ceee5bddf3b02645e1f0e45" kindref="member">memory_space</ref>, Layout1 &gt; const &amp;</type>
           <declname>derivs_1</declname>
         </param>
         <param>
-          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" kindref="member">IdxRange1DPerp_2</ref>, Kokkos::HostSpace, Layout2 &gt; const &amp;</type>
+          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" kindref="member">IdxRange1DPerp_2</ref>, <ref refid="classDerivReconstructionCoeffs_1a6a7e516b4ceee5bddf3b02645e1f0e45" kindref="member">memory_space</ref>, Layout2 &gt; const &amp;</type>
           <declname>derivs_2</declname>
         </param>
         <param>
@@ -882,11 +918,9 @@ Remark: for the approximation case, the cells were selected by the given index r
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="405" column="19" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="405" bodyend="411"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="423" column="19" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="423" bodyend="429"/>
       </memberdef>
-    </sectiondef>
-    <sectiondef kind="protected-func">
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a94daca67972f743ac86dba2a1e26236d" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a02b31e1d0daea27d887871bad000f17a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class Layout1</type>
@@ -896,16 +930,16 @@ Remark: for the approximation case, the cells were selected by the given index r
           </param>
         </templateparamlist>
         <type>double</type>
-        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::get_approx_with_change_of_sign</definition>
-        <argsstring>(DConstField&lt; IdxRange1DPerp_1, Kokkos::HostSpace, Layout1 &gt; const &amp;function_1, DConstField&lt; IdxRange1DPerp_2, Kokkos::HostSpace, Layout2 &gt; const &amp;function_2, int const sign_function_2) const</argsstring>
+        <definition>double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::get_approx_with_change_of_sign</definition>
+        <argsstring>(DConstField&lt; IdxRange1DPerp_1, memory_space, Layout1 &gt; const &amp;function_1, DConstField&lt; IdxRange1DPerp_2, memory_space, Layout2 &gt; const &amp;function_2, int const sign_function_2) const</argsstring>
         <name>get_approx_with_change_of_sign</name>
         <qualifiedname>DerivReconstructionCoeffs::get_approx_with_change_of_sign</qualifiedname>
         <param>
-          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" kindref="member">IdxRange1DPerp_1</ref>, Kokkos::HostSpace, Layout1 &gt; const &amp;</type>
+          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" kindref="member">IdxRange1DPerp_1</ref>, <ref refid="classDerivReconstructionCoeffs_1a6a7e516b4ceee5bddf3b02645e1f0e45" kindref="member">memory_space</ref>, Layout1 &gt; const &amp;</type>
           <declname>function_1</declname>
         </param>
         <param>
-          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" kindref="member">IdxRange1DPerp_2</ref>, Kokkos::HostSpace, Layout2 &gt; const &amp;</type>
+          <type>DConstField&lt; <ref refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" kindref="member">IdxRange1DPerp_2</ref>, <ref refid="classDerivReconstructionCoeffs_1a6a7e516b4ceee5bddf3b02645e1f0e45" kindref="member">memory_space</ref>, Layout2 &gt; const &amp;</type>
           <declname>function_2</declname>
         </param>
         <param>
@@ -947,9 +981,11 @@ Remark: for the approximation case, the cells were selected by the given index r
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="424" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="424" bodyend="450"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="442" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="442" bodyend="491"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a782c687d6b10882fc148426831495892" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a09ad6a96a32f24600f178bb29f2fe7dd" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename BSplinesPerp</type>
@@ -962,7 +998,7 @@ Remark: for the approximation case, the cells were selected by the given index r
           </param>
         </templateparamlist>
         <type>void</type>
-        <definition>void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::check_break_points_are_interpolation_points</definition>
+        <definition>void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::check_break_points_are_interpolation_points</definition>
         <argsstring>(bool const is_cell_bound_with_extra_interpol_pt, IdxRange&lt; EdgePerpGrid &gt; const &amp;idx_range_perp, Extremity const extremity) const</argsstring>
         <name>check_break_points_are_interpolation_points</name>
         <qualifiedname>DerivReconstructionCoeffs::check_break_points_are_interpolation_points</qualifiedname>
@@ -1011,9 +1047,9 @@ Remark: for the approximation case, the cells were selected by the given index r
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="462" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="462" bodyend="485"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="504" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="504" bodyend="527"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a625c02984662993d85942c2c332a5dc8" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1acdc948bc70688211728e2c65a306a9ac" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename BSplinesPerp</type>
@@ -1026,7 +1062,7 @@ Remark: for the approximation case, the cells were selected by the given index r
           </param>
         </templateparamlist>
         <type>void</type>
-        <definition>void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::check_additional_interpolation_points_location</definition>
+        <definition>void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::check_additional_interpolation_points_location</definition>
         <argsstring>(IdxRange&lt; EdgePerpGrid &gt; const &amp;idx_range_perp, Extremity const extremity)</argsstring>
         <name>check_additional_interpolation_points_location</name>
         <qualifiedname>DerivReconstructionCoeffs::check_additional_interpolation_points_location</qualifiedname>
@@ -1063,24 +1099,24 @@ Remark: for the approximation case, the cells were selected by the given index r
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="495" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="495" bodyend="530"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="537" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="537" bodyend="572"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a6b5e96e29caff274deb59bfef6fe76f6" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1ace399bf55a2bdc88e97b0f920cfd100d" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
-        <definition>void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::set_coefficients_non_uniform_case</definition>
+        <definition>void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::set_coefficients_non_uniform_case</definition>
         <argsstring>()</argsstring>
         <name>set_coefficients_non_uniform_case</name>
         <qualifiedname>DerivReconstructionCoeffs::set_coefficients_non_uniform_case</qualifiedname>
         <briefdescription>
-<para>Compute the coefficients a, b and the weights omega applying the recursive formula. </para>
+<para>Compute the coefficients a, b and the weights omega applying the recursive formula. The computation is made on host. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="539" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="539" bodyend="751"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="581" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="581" bodyend="797"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1af377b9adef54e9e3cdb8aace5a61f68d" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1aeb578f6b55edf45ed762349f3bad66f1" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>bool</type>
@@ -1092,7 +1128,7 @@ Remark: for the approximation case, the cells were selected by the given index r
           </param>
         </templateparamlist>
         <type>void</type>
-        <definition>void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::recursion</definition>
+        <definition>void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::recursion</definition>
         <argsstring>(int const n_cells, Idx1D const interface_idx, std::array&lt; double, 3 &gt; &amp;coeff_deriv_patch, std::array&lt; double, 3 &gt; &amp;coeff_deriv_other_patch, std::array&lt; host_t&lt; DField&lt; IdxRange1DPerp_1 &gt; &gt;, 3 &gt; &amp;weights_patch1, std::array&lt; host_t&lt; DField&lt; IdxRange1DPerp_2 &gt; &gt;, 3 &gt; &amp;weights_patch2)</argsstring>
         <name>recursion</name>
         <qualifiedname>DerivReconstructionCoeffs::recursion</qualifiedname>
@@ -1113,11 +1149,11 @@ Remark: for the approximation case, the cells were selected by the given index r
           <declname>coeff_deriv_other_patch</declname>
         </param>
         <param>
-          <type>std::array&lt; host_t&lt; DField&lt; <ref refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" kindref="member">IdxRange1DPerp_1</ref> &gt; &gt;, 3 &gt; &amp;</type>
+          <type>std::array&lt; host_t&lt; DField&lt; <ref refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" kindref="member">IdxRange1DPerp_1</ref> &gt; &gt;, 3 &gt; &amp;</type>
           <declname>weights_patch1</declname>
         </param>
         <param>
-          <type>std::array&lt; host_t&lt; DField&lt; <ref refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" kindref="member">IdxRange1DPerp_2</ref> &gt; &gt;, 3 &gt; &amp;</type>
+          <type>std::array&lt; host_t&lt; DField&lt; <ref refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" kindref="member">IdxRange1DPerp_2</ref> &gt; &gt;, 3 &gt; &amp;</type>
           <declname>weights_patch2</declname>
         </param>
         <briefdescription>
@@ -1178,9 +1214,9 @@ The following parameters are array with three elements corresponding to the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="770" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="770" bodyend="846"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="816" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="816" bodyend="892"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a808a5732d09b2ee406d8072b3dd1607f" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1af847008be94341c083c0966e8e95faac" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>bool</type>
@@ -1192,7 +1228,7 @@ The following parameters are array with three elements corresponding to the valu
           </param>
         </templateparamlist>
         <type>void</type>
-        <definition>void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::correction_boundary</definition>
+        <definition>void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::correction_boundary</definition>
         <argsstring>(int const n_points, Idx1D const interface_idx, std::array&lt; double, 3 &gt; &amp;coeff_deriv_patch, std::array&lt; double, 3 &gt; &amp;coeff_deriv_other_patch, std::array&lt; host_t&lt; DField&lt; IdxRange1DPerp_1 &gt; &gt;, 3 &gt; &amp;weights_patch1, std::array&lt; host_t&lt; DField&lt; IdxRange1DPerp_2 &gt; &gt;, 3 &gt; &amp;weights_patch2)</argsstring>
         <name>correction_boundary</name>
         <qualifiedname>DerivReconstructionCoeffs::correction_boundary</qualifiedname>
@@ -1213,11 +1249,11 @@ The following parameters are array with three elements corresponding to the valu
           <declname>coeff_deriv_other_patch</declname>
         </param>
         <param>
-          <type>std::array&lt; host_t&lt; DField&lt; <ref refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" kindref="member">IdxRange1DPerp_1</ref> &gt; &gt;, 3 &gt; &amp;</type>
+          <type>std::array&lt; host_t&lt; DField&lt; <ref refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" kindref="member">IdxRange1DPerp_1</ref> &gt; &gt;, 3 &gt; &amp;</type>
           <declname>weights_patch1</declname>
         </param>
         <param>
-          <type>std::array&lt; host_t&lt; DField&lt; <ref refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" kindref="member">IdxRange1DPerp_2</ref> &gt; &gt;, 3 &gt; &amp;</type>
+          <type>std::array&lt; host_t&lt; DField&lt; <ref refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" kindref="member">IdxRange1DPerp_2</ref> &gt; &gt;, 3 &gt; &amp;</type>
           <declname>weights_patch2</declname>
         </param>
         <briefdescription>
@@ -1278,11 +1314,11 @@ The following parameters are array with three elements corresponding to the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="865" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="865" bodyend="990"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="911" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="911" bodyend="1036"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a5756c1025be09d770b451f1f832ebc9c" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a37523256646a48476bbf06ebafd8a134" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
-        <definition>void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::set_coefficients_uniform_per_patch_case</definition>
+        <definition>void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::set_coefficients_uniform_per_patch_case</definition>
         <argsstring>()</argsstring>
         <name>set_coefficients_uniform_per_patch_case</name>
         <qualifiedname>DerivReconstructionCoeffs::set_coefficients_uniform_per_patch_case</qualifiedname>
@@ -1293,9 +1329,9 @@ The following parameters are array with three elements corresponding to the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1000" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1000" bodyend="1048"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1046" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1046" bodyend="1111"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a933c65a003ee79e647db580d162c391d" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a7e1ec5516599788c1c62d259ec233bdf" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>bool</type>
@@ -1307,7 +1343,7 @@ The following parameters are array with three elements corresponding to the valu
           </param>
         </templateparamlist>
         <type>std::tuple&lt; double, double &gt;</type>
-        <definition>std::tuple&lt; double, double &gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::get_cell_lengths</definition>
+        <definition>std::tuple&lt; double, double &gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::get_cell_lengths</definition>
         <argsstring>(Idx1D const &amp;idx) const</argsstring>
         <name>get_cell_lengths</name>
         <qualifiedname>DerivReconstructionCoeffs::get_cell_lengths</qualifiedname>
@@ -1322,11 +1358,11 @@ The following parameters are array with three elements corresponding to the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1095" column="16" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1095" bodyend="1164"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1158" column="16" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1158" bodyend="1227"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1ab3df11f9ab08e639af636933a70bb3e2" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1aafaed964288602aff572ec3c65120ebc" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::array&lt; double, 3 &gt;</type>
-        <definition>std::array&lt; double, 3 &gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::get_gammas</definition>
+        <definition>std::array&lt; double, 3 &gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::get_gammas</definition>
         <argsstring>(double const cell_length_left, double const cell_length_right) const</argsstring>
         <name>get_gammas</name>
         <qualifiedname>DerivReconstructionCoeffs::get_gammas</qualifiedname>
@@ -1345,66 +1381,18 @@ The following parameters are array with three elements corresponding to the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1168" column="16" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1168" bodyend="1180"/>
-      </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a73bad45001ff309d39ba7ac4e616dedf" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>class Grid1D</type>
-          </param>
-        </templateparamlist>
-        <type>KOKKOS_INLINE_FUNCTION Idx&lt; Grid1D &gt;</type>
-        <definition>KOKKOS_INLINE_FUNCTION Idx&lt; Grid1D &gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::get_extremity_idx</definition>
-        <argsstring>(Extremity const extremity, IdxRange&lt; Grid1D &gt; const &amp;idx_range) const</argsstring>
-        <name>get_extremity_idx</name>
-        <qualifiedname>DerivReconstructionCoeffs::get_extremity_idx</qualifiedname>
-        <param>
-          <type>Extremity const</type>
-          <declname>extremity</declname>
-        </param>
-        <param>
-          <type>IdxRange&lt; Grid1D &gt; const &amp;</type>
-          <declname>idx_range</declname>
-        </param>
-        <briefdescription>
-<para>Get the index at the given extremity of an index range. </para>
-        </briefdescription>
-        <detaileddescription>
-<para><parameterlist kind="param"><parameteritem>
-<parameternamelist>
-<parametername>extremity</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The extremity (FRONT or BACK). </para>
-</parameterdescription>
-</parameteritem>
-<parameteritem>
-<parameternamelist>
-<parametername>idx_range</parametername>
-</parameternamelist>
-<parameterdescription>
-<para>The index range. </para>
-</parameterdescription>
-</parameteritem>
-</parameterlist>
-<simplesect kind="return"><para>The first index if extremity is FRONT, the last index otherwise. </para>
-</simplesect>
-</para>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1203" column="32" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1203" bodyend="1208"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1231" column="16" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1231" bodyend="1243"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="protected-static-func">
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a55dd497107eb65b6ba3dd84ea3afa492" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1ad2ea81efe45394d2502e99c33b8a3c59" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class EdgePerpGrid</type>
           </param>
         </templateparamlist>
         <type>void</type>
-        <definition>static void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::set_local_uniform_weights</definition>
+        <definition>static void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::set_local_uniform_weights</definition>
         <argsstring>(host_t&lt; DField&lt; IdxRange&lt; EdgePerpGrid &gt; &gt; &gt; weights, double factor, double un_other_patch, Idx&lt; EdgePerpGrid &gt; idx_interface)</argsstring>
         <name>set_local_uniform_weights</name>
         <qualifiedname>DerivReconstructionCoeffs::set_local_uniform_weights</qualifiedname>
@@ -1465,11 +1453,11 @@ The following parameters are array with three elements corresponding to the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1059" column="17" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1059" bodyend="1089"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1122" column="17" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1122" bodyend="1152"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a860007cca0676980cd84f31a2cd97cc9" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1ab303b6655270abadfb4eb3cba2f3d97c" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>double</type>
-        <definition>static double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::get_alpha</definition>
+        <definition>static double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::get_alpha</definition>
         <argsstring>(double const cell_length_left, double const cell_length_right)</argsstring>
         <name>get_alpha</name>
         <qualifiedname>DerivReconstructionCoeffs::get_alpha</qualifiedname>
@@ -1488,11 +1476,11 @@ The following parameters are array with three elements corresponding to the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1183" column="19" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1183" bodyend="1186"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1246" column="19" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1246" bodyend="1249"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a8c2288a3d24baf8ec729068968589c09" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a136c483e02f49d4e3292e70d39f1ca78" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>double</type>
-        <definition>static double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::get_beta</definition>
+        <definition>static double DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::get_beta</definition>
         <argsstring>(double const cell_length_left, double const cell_length_right)</argsstring>
         <name>get_beta</name>
         <qualifiedname>DerivReconstructionCoeffs::get_beta</qualifiedname>
@@ -1511,11 +1499,59 @@ The following parameters are array with three elements corresponding to the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1189" column="19" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1189" bodyend="1192"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1252" column="19" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1252" bodyend="1255"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a117bacc2a473b087401cf2e702ef18c7" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1aa067ba37ece283725916af505de5b00f" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class Grid1D</type>
+          </param>
+        </templateparamlist>
+        <type>KOKKOS_INLINE_FUNCTION Idx&lt; Grid1D &gt;</type>
+        <definition>static KOKKOS_INLINE_FUNCTION Idx&lt; Grid1D &gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::get_extremity_idx</definition>
+        <argsstring>(Extremity const extremity, IdxRange&lt; Grid1D &gt; const &amp;idx_range)</argsstring>
+        <name>get_extremity_idx</name>
+        <qualifiedname>DerivReconstructionCoeffs::get_extremity_idx</qualifiedname>
+        <param>
+          <type>Extremity const</type>
+          <declname>extremity</declname>
+        </param>
+        <param>
+          <type>IdxRange&lt; Grid1D &gt; const &amp;</type>
+          <declname>idx_range</declname>
+        </param>
+        <briefdescription>
+<para>Get the index at the given extremity of an index range. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>extremity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The extremity (FRONT or BACK). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>idx_range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The index range. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The first index if extremity is FRONT, the last index otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1266" column="39" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1266" bodyend="1271"/>
+      </memberdef>
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a15ccf1d972e93b4f1b770200ba4e5497" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
-        <definition>static void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::cycle_buffers</definition>
+        <definition>static void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::cycle_buffers</definition>
         <argsstring>(std::array&lt; double, 3 &gt; &amp;buffer)</argsstring>
         <name>cycle_buffers</name>
         <qualifiedname>DerivReconstructionCoeffs::cycle_buffers</qualifiedname>
@@ -1541,9 +1577,9 @@ The following parameters are array with three elements corresponding to the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1218" column="17" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1218" bodyend="1225"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1281" column="17" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1281" bodyend="1288"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a3d207e8b856fd0cdf353da6cadc625d2" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1ad74f2070c0fc345da9a0ac5b62867b44" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class IdxRangeType</type>
@@ -1553,7 +1589,7 @@ The following parameters are array with three elements corresponding to the valu
           </param>
         </templateparamlist>
         <type>void</type>
-        <definition>static void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::cycle_buffers</definition>
+        <definition>static void DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::cycle_buffers</definition>
         <argsstring>(std::array&lt; DField&lt; IdxRangeType, MemorySpace &gt;, 3 &gt; &amp;buffer)</argsstring>
         <name>cycle_buffers</name>
         <qualifiedname>DerivReconstructionCoeffs::cycle_buffers</qualifiedname>
@@ -1579,16 +1615,16 @@ The following parameters are array with three elements corresponding to the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1236" column="17" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1236" bodyend="1246"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1299" column="17" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1299" bodyend="1309"/>
       </memberdef>
-      <memberdef kind="function" id="classDerivReconstructionCoeffs_1a457e8c29025079182a1ada6c8b00b53c" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classDerivReconstructionCoeffs_1acee9113815259235416f6172c5f83848" prot="protected" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class IdxRangeType</type>
           </param>
         </templateparamlist>
         <type>std::array&lt; DField&lt; IdxRangeType, Kokkos::HostSpace &gt;, 3 &gt;</type>
-        <definition>static std::array&lt; DField&lt; IdxRangeType, Kokkos::HostSpace &gt;, 3 &gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2 &gt;::build_array</definition>
+        <definition>static std::array&lt; DField&lt; IdxRangeType, Kokkos::HostSpace &gt;, 3 &gt; DerivReconstructionCoeffs&lt; EdgePerpGrid1Type, EdgePerpGrid2Type, BSplinesPerp1Type, BSplinesPerp2Type, extremity_1, extremity_2, ExecSpace &gt;::build_array</definition>
         <argsstring>(int input_position, DField&lt; IdxRangeType, Kokkos::HostSpace &gt; persistent_memory, DField&lt; IdxRangeType, Kokkos::HostSpace &gt; buffer_1, DField&lt; IdxRangeType, Kokkos::HostSpace &gt; buffer_2)</argsstring>
         <name>build_array</name>
         <qualifiedname>DerivReconstructionCoeffs::build_array</qualifiedname>
@@ -1649,13 +1685,14 @@ The following parameters are array with three elements corresponding to the valu
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1257" column="23" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1257" bodyend="1270"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="1320" column="23" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="1320" bodyend="1333"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
 <para>Compute the coefficients a, b and c of the interface derivative reconstruction method. </para>
     </briefdescription>
     <detaileddescription>
+<para>This operator works without providing an interface, but directly with the edges and associated extremities. It computes the derivative coefficients as if there was an interface between a Patch1 and a Patch2, defined by the given edges and extremities. The computation is as follows:</para>
 <para>For a given <ref refid="structInterface" kindref="compound">Interface</ref>, this operator computes the coefficients a, b and c of the following relation between the interface derivative and the derivatives at the other boundaries of the two patches: <formula id="320">$ s&apos;(X_I) = c + a s&apos;(X_{I+1}) + b s&apos;(X_{I+1})$</formula>,</para>
 <para>with<itemizedlist>
 <listitem><para>s&apos;(X_I) the derivative at the <ref refid="structInterface" kindref="compound">Interface</ref> of the two local splines on the patches.</para>
@@ -1676,11 +1713,60 @@ The following parameters are array with three elements corresponding to the valu
 <para>All the formulae and more details are given in the README.md.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
-<parametername>InterfaceType</parametername>
+<parametername>EdgePerpGrid1Type</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The interface between two patches where we want to compute the derivatives. <linebreak/>
-</para>
+<para><ref refid="structEdge" kindref="compound">Edge</ref> perpendicular to the interface on &quot;Patch1&quot;. <linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>EdgePerpGrid2Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para><ref refid="structEdge" kindref="compound">Edge</ref> perpendicular to the interface on &quot;Patch2&quot;. <linebreak/>
+ </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>BSplinesPerp1Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>B-splines type on the perpendicular dimension to the interface on &quot;Patch1&quot;. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>BSplinesPerp2Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>B-splines type on the perpendicular dimension to the interface on &quot;Patch2&quot;. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>extremity_1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Extremity connected to the interface on &quot;Patch1&quot;. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>extremity_2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Extremity connected to the interface on &quot;Patch2&quot;. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ExecSpace</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Execution space.</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -1688,58 +1774,60 @@ The following parameters are array with three elements corresponding to the valu
 </simplesect>
 </para>
     </detaileddescription>
-    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="70" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="71" bodyend="1271"/>
+    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" line="81" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/interface_derivatives/deriv_reconstruction_coeffs.hpp" bodystart="82" bodyend="1334"/>
     <listofallmembers>
-      <member refid="classDerivReconstructionCoeffs_1a2ab62a16b7cbf78885ada95d93813b20" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>BSplinesPerp1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a44743fee783a25ef9e18ba7000ad7663" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>BSplinesPerp2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a457e8c29025079182a1ada6c8b00b53c" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>build_array</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a625c02984662993d85942c2c332a5dc8" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>check_additional_interpolation_points_location</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a782c687d6b10882fc148426831495892" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>check_break_points_are_interpolation_points</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a808a5732d09b2ee406d8072b3dd1607f" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>correction_boundary</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a117bacc2a473b087401cf2e702ef18c7" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>cycle_buffers</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a3d207e8b856fd0cdf353da6cadc625d2" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>cycle_buffers</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a70c422f5f745126ea3f2b43beb0eb788" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>DerivReconstructionCoeffs</name></member>
-      <member refid="classDerivReconstructionCoeffs_1ab9c25a800909d8ba88c0af003ac42266" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>DerivReconstructionCoeffs</name></member>
-      <member refid="classDerivReconstructionCoeffs_1abd3ffab7ab39dc56208e565250d6cf13" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>DerivReconstructionCoeffs</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a9bebca5f3882aa228cd2ed304ed34cb9" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>DerivReconstructionCoeffs</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a860007cca0676980cd84f31a2cd97cc9" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_alpha</name></member>
-      <member refid="classDerivReconstructionCoeffs_1ad4614ad3d65630291c9b41a350bae252" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_approx_cross_deriv</name></member>
-      <member refid="classDerivReconstructionCoeffs_1ad73c73e016410038fb7a4263809f9840" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_approx_deriv</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a52a488987af9fef8c426e44e49fa384f" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_approx_deriv</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a94daca67972f743ac86dba2a1e26236d" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_approx_with_change_of_sign</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a8c2288a3d24baf8ec729068968589c09" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_beta</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a933c65a003ee79e647db580d162c391d" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_cell_lengths</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a347028801163ac2cc78449abc21028b0" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_coeff_deriv_patch_1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1aac4181a5765b26e8348f75ac8bb3eb26" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_coeff_deriv_patch_2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a73bad45001ff309d39ba7ac4e616dedf" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_extremity_idx</name></member>
-      <member refid="classDerivReconstructionCoeffs_1ab3df11f9ab08e639af636933a70bb3e2" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_gammas</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a8fe749a0c0fed2ad7999833af7bc8125" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>GridBreakPt1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1ae04ff28af0d37dd6884f1214234bf42c" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>GridBreakPt2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a4c34fc4e6be079835c1ee6e264daebbc" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>GridEdgePerp1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1ad8cd99be915ca1cb5e79cc560a79b166" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>GridEdgePerp2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a0e7b4af709d2a2784246528565187aed" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>IdxEdgePerp1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a27de88232a335fb74b152f1a803d6dc1" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>IdxEdgePerp2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>IdxRange1DPerp_1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>IdxRange1DPerp_2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a6ce944391a5962b25d36627570da8767" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_coeff_deriv_patch_1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1ab59f97d0d2152e84a2fdbcbeeb9984fb" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_coeff_deriv_patch_2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a6cd5d4d40ab3941fb9bd0255e2210e09" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_idx_range_perp_1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1acbe097804372a470e384fe577918b135" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_idx_range_perp_2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a0473b569f896664a0247200e389e91d6" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_is_cell_bound_1_with_extra_interpol_pt</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a34bd3cf46355bbfdd44b1b0c10e7cb54" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_is_cell_bound_2_with_extra_interpol_pt</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a9d7673eb28e038836898114061254348" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_weights_patch_1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1adae1f3c68e143dc193f2e2556baed582" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_weights_patch_1_alloc</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a0b1224d8d5954a2563bd0a7b65e2cdbf" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_weights_patch_2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a06d16e790b0e0992aceb1397da96918a" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_weights_patch_2_alloc</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a210b158f448973e199c9a992af4201bf" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>n</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a89f6c2bc565135b33198230fc4da1b35" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>n_minus_1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1ad069aa6a3a46c5ca5979cc1d80d75c1f" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>n_minus_2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1af377b9adef54e9e3cdb8aace5a61f68d" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>recursion</name></member>
-      <member refid="classDerivReconstructionCoeffs_1aa139b29b77ec43767a4355a630339c44" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>s_extremity_1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a88a28c61c5ad8f1810e6a249f82cbba6" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>s_extremity_2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a6b5e96e29caff274deb59bfef6fe76f6" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>set_coefficients_non_uniform_case</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a5756c1025be09d770b451f1f832ebc9c" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>set_coefficients_uniform_per_patch_case</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a55dd497107eb65b6ba3dd84ea3afa492" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>set_local_uniform_weights</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ac99c9fd6deb35ffe4d8f35c9f4bb4d98" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>BSplinesPerp1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a7f97d41e00ae74567ce526e1c605428b" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>BSplinesPerp2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1acee9113815259235416f6172c5f83848" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>build_array</name></member>
+      <member refid="classDerivReconstructionCoeffs_1acdc948bc70688211728e2c65a306a9ac" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>check_additional_interpolation_points_location</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a09ad6a96a32f24600f178bb29f2fe7dd" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>check_break_points_are_interpolation_points</name></member>
+      <member refid="classDerivReconstructionCoeffs_1af847008be94341c083c0966e8e95faac" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>correction_boundary</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a15ccf1d972e93b4f1b770200ba4e5497" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>cycle_buffers</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ad74f2070c0fc345da9a0ac5b62867b44" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>cycle_buffers</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a4bc1d4f7dd7752e4ac81bdf047d6cf6a" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>DerivReconstructionCoeffs</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a548e07d016e0f7ed62fbe0ba37d61fa7" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>DerivReconstructionCoeffs</name></member>
+      <member refid="classDerivReconstructionCoeffs_1adf754afb6cac1111cbba66252166b955" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>DerivReconstructionCoeffs</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a23094d5e321c7ae9ad6d3f3ad89af28b" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>DerivReconstructionCoeffs</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a752551051c540adbc6542229ca987c49" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>exec_space</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ab303b6655270abadfb4eb3cba2f3d97c" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_alpha</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a1c18135dda34057eb95a3e0456079c9c" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_approx_cross_deriv</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ae24e3cc8e99bd2f123055e6ebe389bea" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_approx_deriv</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a2cf8c411900c723bbca12b46a9a33dff" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_approx_deriv</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a02b31e1d0daea27d887871bad000f17a" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_approx_with_change_of_sign</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a136c483e02f49d4e3292e70d39f1ca78" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_beta</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a7e1ec5516599788c1c62d259ec233bdf" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_cell_lengths</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a130e37775881c3f9c58c8cc4594d5f70" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_coeff_deriv_patch_1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a4aa62d540654d69f914d14457947a342" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_coeff_deriv_patch_2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1aa067ba37ece283725916af505de5b00f" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_extremity_idx</name></member>
+      <member refid="classDerivReconstructionCoeffs_1aafaed964288602aff572ec3c65120ebc" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>get_gammas</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a79781c748d600842d4bf061c35928c87" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>GridBreakPt1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a9234f1250d0d7d0174d0f44783724c76" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>GridBreakPt2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ac6d1ec2a3633bddc432165262091e61f" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>GridEdgePerp1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a671ef693985ace13f5b11ee21b5a7d9c" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>GridEdgePerp2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a908b7f1a283a1fc5312db0f1bdfdc8ad" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>IdxEdgePerp1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1adfd0f081587ca65ab48797c82a6f3a2d" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>IdxEdgePerp2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>IdxRange1DPerp_1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>IdxRange1DPerp_2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ac077b709e4cae0a9e2c52e22a360b7e5" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_coeff_deriv_patch_1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a8fc616bf6824ed57dcd60a294f379121" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_coeff_deriv_patch_2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a92ffc78b0c24284f8ce1bda892b83349" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_idx_range_perp_1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ad0fba9f06378a504ee205977c49b7408" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_idx_range_perp_2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a21514aa8c14aa65103691e7823ed54ec" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_is_cell_bound_1_with_extra_interpol_pt</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a5edca02b547131a6eb4158a926e4ed86" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_is_cell_bound_2_with_extra_interpol_pt</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ad4a3329e91ca693ee457ffa7d2f73683" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_weights_patch_1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ac586838e67fc04cfd72ac66ab63e0b64" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_weights_patch_1_alloc</name></member>
+      <member refid="classDerivReconstructionCoeffs_1abb41e3022970b2c0121190634c775db3" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_weights_patch_2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a3ab6a2997b575cc9b5f14be9640a0a70" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>m_weights_patch_2_alloc</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a6a7e516b4ceee5bddf3b02645e1f0e45" prot="public" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>memory_space</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a5382fd226332a04c10a4e7235e1165d6" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>n</name></member>
+      <member refid="classDerivReconstructionCoeffs_1addd0e4584819a682e1ed7e14c98d8805" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>n_minus_1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a549d76c4f0855681f159dca88254a862" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>n_minus_2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1aeb578f6b55edf45ed762349f3bad66f1" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>recursion</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a7a2b0d28a0b426ff20afbaffbedccde4" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>s_extremity_1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ad3a54815fccc48bc8149477925b9fe51" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>s_extremity_2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ace399bf55a2bdc88e97b0f920cfd100d" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>set_coefficients_non_uniform_case</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a37523256646a48476bbf06ebafd8a134" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>set_coefficients_uniform_per_patch_case</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ad2ea81efe45394d2502e99c33b8a3c59" prot="protected" virt="non-virtual"><scope>DerivReconstructionCoeffs</scope><name>set_local_uniform_weights</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

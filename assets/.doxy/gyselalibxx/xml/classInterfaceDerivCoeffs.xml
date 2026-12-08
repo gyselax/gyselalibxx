@@ -2,17 +2,21 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classInterfaceDerivCoeffs" kind="class" language="C++" prot="public">
     <compoundname>InterfaceDerivCoeffs</compoundname>
-    <basecompoundref refid="classDerivReconstructionCoeffs" prot="public" virt="non-virtual">DerivReconstructionCoeffs&lt; InterfaceType::Edge1::perpendicular_grid, InterfaceType::Edge2::perpendicular_grid, find_grid_t&lt; InterfaceType::Edge1::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge1::associated_patch::BSplines1, InterfaceType::Edge1::associated_patch::BSplines2 &gt; &gt;, find_grid_t&lt; InterfaceType::Edge2::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge2::associated_patch::BSplines1, InterfaceType::Edge2::associated_patch::BSplines2 &gt; &gt;, InterfaceType::Edge1::extremity, InterfaceType::Edge2::extremity &gt;</basecompoundref>
+    <basecompoundref refid="classDerivReconstructionCoeffs" prot="public" virt="non-virtual">DerivReconstructionCoeffs&lt; InterfaceType::Edge1::perpendicular_grid, InterfaceType::Edge2::perpendicular_grid, find_grid_t&lt; InterfaceType::Edge1::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge1::associated_patch::BSplines1, InterfaceType::Edge1::associated_patch::BSplines2 &gt; &gt;, find_grid_t&lt; InterfaceType::Edge2::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge2::associated_patch::BSplines1, InterfaceType::Edge2::associated_patch::BSplines2 &gt; &gt;, InterfaceType::Edge1::extremity, InterfaceType::Edge2::extremity, typename Kokkos::DefaultExecutionSpace &gt;</basecompoundref>
     <includes refid="interface__derivative__coefficients_8hpp" local="no">interface_derivative_coefficients.hpp</includes>
     <templateparamlist>
       <param>
         <type>class InterfaceType</type>
       </param>
+      <param>
+        <type>class ExecSpace</type>
+        <defval>typename Kokkos::DefaultExecutionSpace</defval>
+      </param>
     </templateparamlist>
     <sectiondef kind="private-type">
-      <memberdef kind="typedef" id="classInterfaceDerivCoeffs_1a2c119bf439186353470225f27af127f1" prot="private" static="no">
-        <type><ref refid="classDerivReconstructionCoeffs" kindref="compound">DerivReconstructionCoeffs</ref>&lt; typename InterfaceType::Edge1::perpendicular_grid, typename InterfaceType::Edge2::perpendicular_grid, find_grid_t&lt; typename InterfaceType::Edge1::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; typename InterfaceType::Edge1::associated_patch::BSplines1, typename InterfaceType::Edge1::associated_patch::BSplines2 &gt; &gt;, find_grid_t&lt; typename InterfaceType::Edge2::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; typename InterfaceType::Edge2::associated_patch::BSplines1, typename InterfaceType::Edge2::associated_patch::BSplines2 &gt; &gt;, InterfaceType::Edge1::extremity, InterfaceType::Edge2::extremity &gt;</type>
-        <definition>using InterfaceDerivCoeffs&lt; InterfaceType &gt;::base_type =  DerivReconstructionCoeffs&lt;
+      <memberdef kind="typedef" id="classInterfaceDerivCoeffs_1a081746251354eaac3ed34210b62944a4" prot="private" static="no">
+        <type><ref refid="classDerivReconstructionCoeffs" kindref="compound">DerivReconstructionCoeffs</ref>&lt; typename InterfaceType::Edge1::perpendicular_grid, typename InterfaceType::Edge2::perpendicular_grid, find_grid_t&lt; typename InterfaceType::Edge1::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; typename InterfaceType::Edge1::associated_patch::BSplines1, typename InterfaceType::Edge1::associated_patch::BSplines2 &gt; &gt;, find_grid_t&lt; typename InterfaceType::Edge2::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; typename InterfaceType::Edge2::associated_patch::BSplines1, typename InterfaceType::Edge2::associated_patch::BSplines2 &gt; &gt;, InterfaceType::Edge1::extremity, InterfaceType::Edge2::extremity, ExecSpace &gt;</type>
+        <definition>using InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;::base_type =  DerivReconstructionCoeffs&lt;
             typename InterfaceType::Edge1::perpendicular_grid,
             typename InterfaceType::Edge2::perpendicular_grid,
             find_grid_t&lt;
@@ -26,7 +30,8 @@
                             typename InterfaceType::Edge2::associated_patch::BSplines1,
                             typename InterfaceType::Edge2::associated_patch::BSplines2&gt;&gt;,
             InterfaceType::Edge1::extremity,
-            InterfaceType::Edge2::extremity&gt;</definition>
+            InterfaceType::Edge2::extremity,
+            ExecSpace&gt;</definition>
         <argsstring></argsstring>
         <name>base_type</name>
         <qualifiedname>InterfaceDerivCoeffs::base_type</qualifiedname>
@@ -36,11 +41,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="40" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="40" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="42" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="42" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classInterfaceDerivCoeffs_1a09ab28344ad5f0e7751add630d9f799a" prot="private" static="no">
+      <memberdef kind="typedef" id="classInterfaceDerivCoeffs_1ae93022c8102fbeceec5ca34bf011c237" prot="private" static="no">
         <type>typename InterfaceType::Edge1::associated_patch</type>
-        <definition>using InterfaceDerivCoeffs&lt; InterfaceType &gt;::Patch1 =  typename InterfaceType::Edge1::associated_patch</definition>
+        <definition>using InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;::Patch1 =  typename InterfaceType::Edge1::associated_patch</definition>
         <argsstring></argsstring>
         <name>Patch1</name>
         <qualifiedname>InterfaceDerivCoeffs::Patch1</qualifiedname>
@@ -50,11 +55,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="56" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="56" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="59" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="59" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classInterfaceDerivCoeffs_1a43330f146f3f2d3b1fa059092510eccc" prot="private" static="no">
+      <memberdef kind="typedef" id="classInterfaceDerivCoeffs_1aa0abd9a326ccffa288ac4b6818a5f4c6" prot="private" static="no">
         <type>typename InterfaceType::Edge2::associated_patch</type>
-        <definition>using InterfaceDerivCoeffs&lt; InterfaceType &gt;::Patch2 =  typename InterfaceType::Edge2::associated_patch</definition>
+        <definition>using InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;::Patch2 =  typename InterfaceType::Edge2::associated_patch</definition>
         <argsstring></argsstring>
         <name>Patch2</name>
         <qualifiedname>InterfaceDerivCoeffs::Patch2</qualifiedname>
@@ -64,11 +69,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="57" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="57" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="60" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="60" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classInterfaceDerivCoeffs_1a4c984d45663527ddccc2f60acf473283" prot="private" static="no">
-        <type>typename <ref refid="classDerivReconstructionCoeffs_1aae97b7b33fa0127149a24450cba412a6" kindref="member">base_type::IdxRange1DPerp_1</ref></type>
-        <definition>using InterfaceDerivCoeffs&lt; InterfaceType &gt;::IdxRange1DPerp_1 =  typename base_type::IdxRange1DPerp_1</definition>
+      <memberdef kind="typedef" id="classInterfaceDerivCoeffs_1a513cdb649d9325263812b7895ffff291" prot="private" static="no">
+        <type>typename <ref refid="classDerivReconstructionCoeffs_1af37ece3538c28c6b487dd3d4417f9d03" kindref="member">base_type::IdxRange1DPerp_1</ref></type>
+        <definition>using InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;::IdxRange1DPerp_1 =  typename base_type::IdxRange1DPerp_1</definition>
         <argsstring></argsstring>
         <name>IdxRange1DPerp_1</name>
         <qualifiedname>InterfaceDerivCoeffs::IdxRange1DPerp_1</qualifiedname>
@@ -78,11 +83,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="59" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="59" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="62" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="62" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="classInterfaceDerivCoeffs_1ab8d75a46d6be335a3f64679086e699f9" prot="private" static="no">
-        <type>typename <ref refid="classDerivReconstructionCoeffs_1a14b2301eb09918bfadcc27fdee796593" kindref="member">base_type::IdxRange1DPerp_2</ref></type>
-        <definition>using InterfaceDerivCoeffs&lt; InterfaceType &gt;::IdxRange1DPerp_2 =  typename base_type::IdxRange1DPerp_2</definition>
+      <memberdef kind="typedef" id="classInterfaceDerivCoeffs_1afb8ff0f13c7d5c2cddc6c20050c15376" prot="private" static="no">
+        <type>typename <ref refid="classDerivReconstructionCoeffs_1af92362745e325c39e5c0bc92c782f9fe" kindref="member">base_type::IdxRange1DPerp_2</ref></type>
+        <definition>using InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;::IdxRange1DPerp_2 =  typename base_type::IdxRange1DPerp_2</definition>
         <argsstring></argsstring>
         <name>IdxRange1DPerp_2</name>
         <qualifiedname>InterfaceDerivCoeffs::IdxRange1DPerp_2</qualifiedname>
@@ -92,13 +97,43 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="60" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="60" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="63" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="63" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-type">
-      <memberdef kind="typedef" id="classInterfaceDerivCoeffs_1a61d1ec3aee1fcc9b526b832ba9536f1b" prot="public" static="no">
+      <memberdef kind="typedef" id="classInterfaceDerivCoeffs_1ad58b90999fe45ba5926858e71657450a" prot="public" static="no">
+        <type>ExecSpace</type>
+        <definition>using InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;::exec_space =  ExecSpace</definition>
+        <argsstring></argsstring>
+        <name>exec_space</name>
+        <qualifiedname>InterfaceDerivCoeffs::exec_space</qualifiedname>
+        <briefdescription>
+<para>Execution space. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="67" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classInterfaceDerivCoeffs_1a612bf518d7a4e83e225f1e0818c471a9" prot="public" static="no">
+        <type>typename ExecSpace::memory_space</type>
+        <definition>using InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;::memory_space =  typename ExecSpace::memory_space</definition>
+        <argsstring></argsstring>
+        <name>memory_space</name>
+        <qualifiedname>InterfaceDerivCoeffs::memory_space</qualifiedname>
+        <briefdescription>
+<para>Memory space. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="70" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classInterfaceDerivCoeffs_1ad2f1b3532d87fe1dba86eed6cf2c0407" prot="public" static="no">
         <type>InterfaceType</type>
-        <definition>using InterfaceDerivCoeffs&lt; InterfaceType &gt;::associated_interface =  InterfaceType</definition>
+        <definition>using InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;::associated_interface =  InterfaceType</definition>
         <argsstring></argsstring>
         <name>associated_interface</name>
         <qualifiedname>InterfaceDerivCoeffs::associated_interface</qualifiedname>
@@ -109,18 +144,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="64" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="64" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="73" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="73" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="classInterfaceDerivCoeffs_1a02d631de1d089369b37a8aebf2b1b344" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classInterfaceDerivCoeffs_1aa27228bedf9c8868c54cead783f52dc3" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class <ref refid="structPatch" kindref="compound">Patch</ref></type>
           </param>
         </templateparamlist>
         <type>double</type>
-        <definition>double InterfaceDerivCoeffs&lt; InterfaceType &gt;::get_coeff_deriv_on_patch</definition>
+        <definition>double InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;::get_coeff_deriv_on_patch</definition>
         <argsstring>() const</argsstring>
         <name>get_coeff_deriv_on_patch</name>
         <qualifiedname>InterfaceDerivCoeffs::get_coeff_deriv_on_patch</qualifiedname>
@@ -135,9 +170,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="74" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="74" bodyend="85"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="83" column="12" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="83" bodyend="94"/>
       </memberdef>
-      <memberdef kind="function" id="classInterfaceDerivCoeffs_1a17072fb17cfd3827842f56654213f682" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classInterfaceDerivCoeffs_1a5aa0e539040aa80d9352f39615099d42" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class Layout1</type>
@@ -147,16 +182,16 @@
           </param>
         </templateparamlist>
         <type>double</type>
-        <definition>double InterfaceDerivCoeffs&lt; InterfaceType &gt;::get_approx_cross_deriv</definition>
-        <argsstring>(DConstField&lt; IdxRange1DPerp_1, Kokkos::HostSpace, Layout1 &gt; const &amp;derivs_1, DConstField&lt; IdxRange1DPerp_2, Kokkos::HostSpace, Layout2 &gt; const &amp;derivs_2) const</argsstring>
+        <definition>double InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;::get_approx_cross_deriv</definition>
+        <argsstring>(DConstField&lt; IdxRange1DPerp_1, memory_space, Layout1 &gt; const &amp;derivs_1, DConstField&lt; IdxRange1DPerp_2, memory_space, Layout2 &gt; const &amp;derivs_2) const</argsstring>
         <name>get_approx_cross_deriv</name>
         <qualifiedname>InterfaceDerivCoeffs::get_approx_cross_deriv</qualifiedname>
         <param>
-          <type>DConstField&lt; IdxRange1DPerp_1, Kokkos::HostSpace, Layout1 &gt; const &amp;</type>
+          <type>DConstField&lt; IdxRange1DPerp_1, <ref refid="classInterfaceDerivCoeffs_1a612bf518d7a4e83e225f1e0818c471a9" kindref="member">memory_space</ref>, Layout1 &gt; const &amp;</type>
           <declname>derivs_1</declname>
         </param>
         <param>
-          <type>DConstField&lt; IdxRange1DPerp_2, Kokkos::HostSpace, Layout2 &gt; const &amp;</type>
+          <type>DConstField&lt; IdxRange1DPerp_2, <ref refid="classInterfaceDerivCoeffs_1a612bf518d7a4e83e225f1e0818c471a9" kindref="member">memory_space</ref>, Layout2 &gt; const &amp;</type>
           <declname>derivs_2</declname>
         </param>
         <briefdescription>
@@ -188,9 +223,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="106" column="19" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="106" bodyend="114"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="115" column="19" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="115" bodyend="123"/>
       </memberdef>
-      <memberdef kind="function" id="classInterfaceDerivCoeffs_1a5cc3be98942f108123cf4ca1cd26c55f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classInterfaceDerivCoeffs_1a725e9cb3e86619e7b8b9714018179c46" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class Layout1</type>
@@ -200,16 +235,16 @@
           </param>
         </templateparamlist>
         <type>double</type>
-        <definition>double InterfaceDerivCoeffs&lt; InterfaceType &gt;::get_approx_cross_deriv</definition>
-        <argsstring>(DConstField&lt; IdxRange1DPerp_2, Kokkos::HostSpace, Layout2 &gt; const &amp;derivs_2, DConstField&lt; IdxRange1DPerp_1, Kokkos::HostSpace, Layout1 &gt; const &amp;derivs_1) const</argsstring>
+        <definition>double InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;::get_approx_cross_deriv</definition>
+        <argsstring>(DConstField&lt; IdxRange1DPerp_2, memory_space, Layout2 &gt; const &amp;derivs_2, DConstField&lt; IdxRange1DPerp_1, memory_space, Layout1 &gt; const &amp;derivs_1) const</argsstring>
         <name>get_approx_cross_deriv</name>
         <qualifiedname>InterfaceDerivCoeffs::get_approx_cross_deriv</qualifiedname>
         <param>
-          <type>DConstField&lt; IdxRange1DPerp_2, Kokkos::HostSpace, Layout2 &gt; const &amp;</type>
+          <type>DConstField&lt; IdxRange1DPerp_2, <ref refid="classInterfaceDerivCoeffs_1a612bf518d7a4e83e225f1e0818c471a9" kindref="member">memory_space</ref>, Layout2 &gt; const &amp;</type>
           <declname>derivs_2</declname>
         </param>
         <param>
-          <type>DConstField&lt; IdxRange1DPerp_1, Kokkos::HostSpace, Layout1 &gt; const &amp;</type>
+          <type>DConstField&lt; IdxRange1DPerp_1, <ref refid="classInterfaceDerivCoeffs_1a612bf518d7a4e83e225f1e0818c471a9" kindref="member">memory_space</ref>, Layout1 &gt; const &amp;</type>
           <declname>derivs_1</declname>
         </param>
     <requiresclause>(!std::is_same_v&lt;IdxRange1DPerp_2, IdxRange1DPerp_1&gt;)    </requiresclause>
@@ -240,7 +275,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="124" column="19" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="124" bodyend="133"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="133" column="19" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="133" bodyend="142"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -256,16 +291,24 @@
 <para>The interface between two patches where we want to compute the derivatives. </para>
 </parameterdescription>
 </parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>ExecSpace</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The execution space. </para>
+</parameterdescription>
+</parameteritem>
 </parameterlist>
 </para>
     </detaileddescription>
     <inheritancegraph>
       <node id="2">
-        <label>DerivReconstructionCoeffs&lt; InterfaceType::Edge1::perpendicular_grid, InterfaceType::Edge2::perpendicular_grid, find_grid_t&lt; InterfaceType::Edge1::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge1::associated_patch::BSplines1, InterfaceType::Edge1::associated_patch::BSplines2 &gt; &gt;, find_grid_t&lt; InterfaceType::Edge2::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge2::associated_patch::BSplines1, InterfaceType::Edge2::associated_patch::BSplines2 &gt; &gt;, InterfaceType::Edge1::extremity, InterfaceType::Edge2::extremity &gt;</label>
+        <label>DerivReconstructionCoeffs&lt; InterfaceType::Edge1::perpendicular_grid, InterfaceType::Edge2::perpendicular_grid, find_grid_t&lt; InterfaceType::Edge1::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge1::associated_patch::BSplines1, InterfaceType::Edge1::associated_patch::BSplines2 &gt; &gt;, find_grid_t&lt; InterfaceType::Edge2::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge2::associated_patch::BSplines1, InterfaceType::Edge2::associated_patch::BSplines2 &gt; &gt;, InterfaceType::Edge1::extremity, InterfaceType::Edge2::extremity, typename Kokkos::DefaultExecutionSpace &gt;</label>
         <link refid="classDerivReconstructionCoeffs"/>
       </node>
       <node id="1">
-        <label>InterfaceDerivCoeffs&lt; InterfaceType &gt;</label>
+        <label>InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;</label>
         <link refid="classInterfaceDerivCoeffs"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
@@ -273,70 +316,72 @@
     </inheritancegraph>
     <collaborationgraph>
       <node id="2">
-        <label>DerivReconstructionCoeffs&lt; InterfaceType::Edge1::perpendicular_grid, InterfaceType::Edge2::perpendicular_grid, find_grid_t&lt; InterfaceType::Edge1::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge1::associated_patch::BSplines1, InterfaceType::Edge1::associated_patch::BSplines2 &gt; &gt;, find_grid_t&lt; InterfaceType::Edge2::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge2::associated_patch::BSplines1, InterfaceType::Edge2::associated_patch::BSplines2 &gt; &gt;, InterfaceType::Edge1::extremity, InterfaceType::Edge2::extremity &gt;</label>
+        <label>DerivReconstructionCoeffs&lt; InterfaceType::Edge1::perpendicular_grid, InterfaceType::Edge2::perpendicular_grid, find_grid_t&lt; InterfaceType::Edge1::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge1::associated_patch::BSplines1, InterfaceType::Edge1::associated_patch::BSplines2 &gt; &gt;, find_grid_t&lt; InterfaceType::Edge2::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge2::associated_patch::BSplines1, InterfaceType::Edge2::associated_patch::BSplines2 &gt; &gt;, InterfaceType::Edge1::extremity, InterfaceType::Edge2::extremity, typename Kokkos::DefaultExecutionSpace &gt;</label>
         <link refid="classDerivReconstructionCoeffs"/>
       </node>
       <node id="1">
-        <label>InterfaceDerivCoeffs&lt; InterfaceType &gt;</label>
+        <label>InterfaceDerivCoeffs&lt; InterfaceType, ExecSpace &gt;</label>
         <link refid="classInterfaceDerivCoeffs"/>
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
     </collaborationgraph>
-    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="23" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="39" bodyend="134"/>
+    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" line="24" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interface_derivatives/interface_derivative_coefficients.hpp" bodystart="41" bodyend="143"/>
     <listofallmembers>
-      <member refid="classInterfaceDerivCoeffs_1a61d1ec3aee1fcc9b526b832ba9536f1b" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>associated_interface</name></member>
-      <member refid="classInterfaceDerivCoeffs_1a2c119bf439186353470225f27af127f1" prot="private" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>base_type</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a2ab62a16b7cbf78885ada95d93813b20" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>BSplinesPerp1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a44743fee783a25ef9e18ba7000ad7663" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>BSplinesPerp2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a457e8c29025079182a1ada6c8b00b53c" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>build_array</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a625c02984662993d85942c2c332a5dc8" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>check_additional_interpolation_points_location</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a782c687d6b10882fc148426831495892" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>check_break_points_are_interpolation_points</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a808a5732d09b2ee406d8072b3dd1607f" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>correction_boundary</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a117bacc2a473b087401cf2e702ef18c7" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>cycle_buffers</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a70c422f5f745126ea3f2b43beb0eb788" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>DerivReconstructionCoeffs</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a860007cca0676980cd84f31a2cd97cc9" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_alpha</name></member>
-      <member refid="classInterfaceDerivCoeffs_1a17072fb17cfd3827842f56654213f682" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_approx_cross_deriv</name></member>
-      <member refid="classInterfaceDerivCoeffs_1a5cc3be98942f108123cf4ca1cd26c55f" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_approx_cross_deriv</name></member>
-      <member refid="classDerivReconstructionCoeffs_1ad4614ad3d65630291c9b41a350bae252" prot="public" virt="non-virtual" ambiguityscope="DerivReconstructionCoeffs&lt; InterfaceType::Edge1::perpendicular_grid, InterfaceType::Edge2::perpendicular_grid, find_grid_t&lt; InterfaceType::Edge1::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge1::associated_patch::BSplines1, InterfaceType::Edge1::associated_patch::BSplines2 &gt; &gt;, find_grid_t&lt; InterfaceType::Edge2::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge2::associated_patch::BSplines1, InterfaceType::Edge2::associated_patch::BSplines2 &gt; &gt;, InterfaceType::Edge1::extremity, InterfaceType::Edge2::extremity &gt;::"><scope>InterfaceDerivCoeffs</scope><name>get_approx_cross_deriv</name></member>
-      <member refid="classDerivReconstructionCoeffs_1ad73c73e016410038fb7a4263809f9840" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_approx_deriv</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a94daca67972f743ac86dba2a1e26236d" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_approx_with_change_of_sign</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a8c2288a3d24baf8ec729068968589c09" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_beta</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a933c65a003ee79e647db580d162c391d" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_cell_lengths</name></member>
-      <member refid="classInterfaceDerivCoeffs_1a02d631de1d089369b37a8aebf2b1b344" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_coeff_deriv_on_patch</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a347028801163ac2cc78449abc21028b0" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_coeff_deriv_patch_1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1aac4181a5765b26e8348f75ac8bb3eb26" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_coeff_deriv_patch_2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a73bad45001ff309d39ba7ac4e616dedf" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_extremity_idx</name></member>
-      <member refid="classDerivReconstructionCoeffs_1ab3df11f9ab08e639af636933a70bb3e2" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_gammas</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a8fe749a0c0fed2ad7999833af7bc8125" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>GridBreakPt1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1ae04ff28af0d37dd6884f1214234bf42c" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>GridBreakPt2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a4c34fc4e6be079835c1ee6e264daebbc" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>GridEdgePerp1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1ad8cd99be915ca1cb5e79cc560a79b166" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>GridEdgePerp2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a0e7b4af709d2a2784246528565187aed" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>IdxEdgePerp1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a27de88232a335fb74b152f1a803d6dc1" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>IdxEdgePerp2</name></member>
-      <member refid="classInterfaceDerivCoeffs_1a4c984d45663527ddccc2f60acf473283" prot="private" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>IdxRange1DPerp_1</name></member>
-      <member refid="classInterfaceDerivCoeffs_1ab8d75a46d6be335a3f64679086e699f9" prot="private" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>IdxRange1DPerp_2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a6ce944391a5962b25d36627570da8767" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_coeff_deriv_patch_1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1ab59f97d0d2152e84a2fdbcbeeb9984fb" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_coeff_deriv_patch_2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a6cd5d4d40ab3941fb9bd0255e2210e09" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_idx_range_perp_1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1acbe097804372a470e384fe577918b135" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_idx_range_perp_2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a0473b569f896664a0247200e389e91d6" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_is_cell_bound_1_with_extra_interpol_pt</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a34bd3cf46355bbfdd44b1b0c10e7cb54" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_is_cell_bound_2_with_extra_interpol_pt</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a9d7673eb28e038836898114061254348" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_weights_patch_1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1adae1f3c68e143dc193f2e2556baed582" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_weights_patch_1_alloc</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a0b1224d8d5954a2563bd0a7b65e2cdbf" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_weights_patch_2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a06d16e790b0e0992aceb1397da96918a" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_weights_patch_2_alloc</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a210b158f448973e199c9a992af4201bf" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>n</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a89f6c2bc565135b33198230fc4da1b35" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>n_minus_1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1ad069aa6a3a46c5ca5979cc1d80d75c1f" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>n_minus_2</name></member>
-      <member refid="classInterfaceDerivCoeffs_1a09ab28344ad5f0e7751add630d9f799a" prot="private" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>Patch1</name></member>
-      <member refid="classInterfaceDerivCoeffs_1a43330f146f3f2d3b1fa059092510eccc" prot="private" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>Patch2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1af377b9adef54e9e3cdb8aace5a61f68d" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>recursion</name></member>
-      <member refid="classDerivReconstructionCoeffs_1aa139b29b77ec43767a4355a630339c44" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>s_extremity_1</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a88a28c61c5ad8f1810e6a249f82cbba6" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>s_extremity_2</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a6b5e96e29caff274deb59bfef6fe76f6" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>set_coefficients_non_uniform_case</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a5756c1025be09d770b451f1f832ebc9c" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>set_coefficients_uniform_per_patch_case</name></member>
-      <member refid="classDerivReconstructionCoeffs_1a55dd497107eb65b6ba3dd84ea3afa492" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>set_local_uniform_weights</name></member>
+      <member refid="classInterfaceDerivCoeffs_1ad2f1b3532d87fe1dba86eed6cf2c0407" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>associated_interface</name></member>
+      <member refid="classInterfaceDerivCoeffs_1a081746251354eaac3ed34210b62944a4" prot="private" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>base_type</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ac99c9fd6deb35ffe4d8f35c9f4bb4d98" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>BSplinesPerp1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a7f97d41e00ae74567ce526e1c605428b" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>BSplinesPerp2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1acee9113815259235416f6172c5f83848" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>build_array</name></member>
+      <member refid="classDerivReconstructionCoeffs_1acdc948bc70688211728e2c65a306a9ac" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>check_additional_interpolation_points_location</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a09ad6a96a32f24600f178bb29f2fe7dd" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>check_break_points_are_interpolation_points</name></member>
+      <member refid="classDerivReconstructionCoeffs_1af847008be94341c083c0966e8e95faac" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>correction_boundary</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a15ccf1d972e93b4f1b770200ba4e5497" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>cycle_buffers</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a4bc1d4f7dd7752e4ac81bdf047d6cf6a" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>DerivReconstructionCoeffs</name></member>
+      <member refid="classInterfaceDerivCoeffs_1ad58b90999fe45ba5926858e71657450a" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>exec_space</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ab303b6655270abadfb4eb3cba2f3d97c" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_alpha</name></member>
+      <member refid="classInterfaceDerivCoeffs_1a5aa0e539040aa80d9352f39615099d42" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_approx_cross_deriv</name></member>
+      <member refid="classInterfaceDerivCoeffs_1a725e9cb3e86619e7b8b9714018179c46" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_approx_cross_deriv</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a1c18135dda34057eb95a3e0456079c9c" prot="public" virt="non-virtual" ambiguityscope="DerivReconstructionCoeffs&lt; InterfaceType::Edge1::perpendicular_grid, InterfaceType::Edge2::perpendicular_grid, find_grid_t&lt; InterfaceType::Edge1::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge1::associated_patch::BSplines1, InterfaceType::Edge1::associated_patch::BSplines2 &gt; &gt;, find_grid_t&lt; InterfaceType::Edge2::perpendicular_grid::continuous_dimension_type, ddc::TypeSeq&lt; InterfaceType::Edge2::associated_patch::BSplines1, InterfaceType::Edge2::associated_patch::BSplines2 &gt; &gt;, InterfaceType::Edge1::extremity, InterfaceType::Edge2::extremity, typename Kokkos::DefaultExecutionSpace &gt;::"><scope>InterfaceDerivCoeffs</scope><name>get_approx_cross_deriv</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ae24e3cc8e99bd2f123055e6ebe389bea" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_approx_deriv</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a02b31e1d0daea27d887871bad000f17a" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_approx_with_change_of_sign</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a136c483e02f49d4e3292e70d39f1ca78" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_beta</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a7e1ec5516599788c1c62d259ec233bdf" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_cell_lengths</name></member>
+      <member refid="classInterfaceDerivCoeffs_1aa27228bedf9c8868c54cead783f52dc3" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_coeff_deriv_on_patch</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a130e37775881c3f9c58c8cc4594d5f70" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_coeff_deriv_patch_1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a4aa62d540654d69f914d14457947a342" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_coeff_deriv_patch_2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1aa067ba37ece283725916af505de5b00f" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_extremity_idx</name></member>
+      <member refid="classDerivReconstructionCoeffs_1aafaed964288602aff572ec3c65120ebc" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>get_gammas</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a79781c748d600842d4bf061c35928c87" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>GridBreakPt1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a9234f1250d0d7d0174d0f44783724c76" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>GridBreakPt2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ac6d1ec2a3633bddc432165262091e61f" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>GridEdgePerp1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a671ef693985ace13f5b11ee21b5a7d9c" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>GridEdgePerp2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a908b7f1a283a1fc5312db0f1bdfdc8ad" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>IdxEdgePerp1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1adfd0f081587ca65ab48797c82a6f3a2d" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>IdxEdgePerp2</name></member>
+      <member refid="classInterfaceDerivCoeffs_1a513cdb649d9325263812b7895ffff291" prot="private" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>IdxRange1DPerp_1</name></member>
+      <member refid="classInterfaceDerivCoeffs_1afb8ff0f13c7d5c2cddc6c20050c15376" prot="private" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>IdxRange1DPerp_2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ac077b709e4cae0a9e2c52e22a360b7e5" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_coeff_deriv_patch_1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a8fc616bf6824ed57dcd60a294f379121" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_coeff_deriv_patch_2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a92ffc78b0c24284f8ce1bda892b83349" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_idx_range_perp_1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ad0fba9f06378a504ee205977c49b7408" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_idx_range_perp_2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a21514aa8c14aa65103691e7823ed54ec" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_is_cell_bound_1_with_extra_interpol_pt</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a5edca02b547131a6eb4158a926e4ed86" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_is_cell_bound_2_with_extra_interpol_pt</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ad4a3329e91ca693ee457ffa7d2f73683" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_weights_patch_1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ac586838e67fc04cfd72ac66ab63e0b64" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_weights_patch_1_alloc</name></member>
+      <member refid="classDerivReconstructionCoeffs_1abb41e3022970b2c0121190634c775db3" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_weights_patch_2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a3ab6a2997b575cc9b5f14be9640a0a70" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>m_weights_patch_2_alloc</name></member>
+      <member refid="classInterfaceDerivCoeffs_1a612bf518d7a4e83e225f1e0818c471a9" prot="public" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>memory_space</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a5382fd226332a04c10a4e7235e1165d6" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>n</name></member>
+      <member refid="classDerivReconstructionCoeffs_1addd0e4584819a682e1ed7e14c98d8805" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>n_minus_1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a549d76c4f0855681f159dca88254a862" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>n_minus_2</name></member>
+      <member refid="classInterfaceDerivCoeffs_1ae93022c8102fbeceec5ca34bf011c237" prot="private" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>Patch1</name></member>
+      <member refid="classInterfaceDerivCoeffs_1aa0abd9a326ccffa288ac4b6818a5f4c6" prot="private" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>Patch2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1aeb578f6b55edf45ed762349f3bad66f1" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>recursion</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a7a2b0d28a0b426ff20afbaffbedccde4" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>s_extremity_1</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ad3a54815fccc48bc8149477925b9fe51" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>s_extremity_2</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ace399bf55a2bdc88e97b0f920cfd100d" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>set_coefficients_non_uniform_case</name></member>
+      <member refid="classDerivReconstructionCoeffs_1a37523256646a48476bbf06ebafd8a134" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>set_coefficients_uniform_per_patch_case</name></member>
+      <member refid="classDerivReconstructionCoeffs_1ad2ea81efe45394d2502e99c33b8a3c59" prot="protected" virt="non-virtual"><scope>InterfaceDerivCoeffs</scope><name>set_local_uniform_weights</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

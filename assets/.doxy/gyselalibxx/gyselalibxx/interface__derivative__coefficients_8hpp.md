@@ -33,7 +33,7 @@
 
 | Type | Name |
 | ---: | :--- |
-| class | [**InterfaceDerivCoeffs**](classInterfaceDerivCoeffs.md) &lt;class InterfaceType&gt;<br>_Compute the coefficients a, b and c of the interface derivative reconstruction method for a given_ [_**Interface**_](structInterface.md) _between two patches._ |
+| class | [**InterfaceDerivCoeffs**](classInterfaceDerivCoeffs.md) &lt;class InterfaceType, class ExecSpace&gt;<br>_Compute the coefficients a, b and c of the interface derivative reconstruction method for a given_ [_**Interface**_](structInterface.md) _between two patches._ |
 
 
 
