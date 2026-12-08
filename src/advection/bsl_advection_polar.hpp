@@ -20,8 +20,16 @@
 
 namespace bsl_advection_polar {
 
+/**
+ * @brief Value of the UnifyCentrePtPatches template parameter of BslAdvectionPolar
+ * which requests that the values at the centre point be unified on a single patch geometry.
+ */
 using UnifyCentrePtTrue = ddc::TypeSeq<ddc::TypeSeq<>>;
 
+/**
+ * @brief Value of the UnifyCentrePtPatches template parameter of BslAdvectionPolar
+ * which requests that the values at the centre point are left unchanged.
+ */
 using UnifyCentrePtFalse = ddc::TypeSeq<>;
 
 } // namespace bsl_advection_polar
@@ -69,9 +77,12 @@ using UnifyCentrePtFalse = ddc::TypeSeq<>;
  * @tparam FootFinder The operator which computes the feet of the characteristics.
  * @tparam LogicalToPhysicalMapping The mapping from the logical domain to the physical domain.
  * @tparam Interpolator2D The interpolation used to interpolate the function at the feet.
- * @tparam UnifyCentrePt True if the values at the centre point (r = 0) must be unified
- *          after the advection (see unify_value_at_centre_pt). This is not yet supported for
- *          multipatch interpolations.
+ * @tparam UnifyCentrePtPatches A TypeSeq of the patches on which the values at the centre
+ *          point (r = 0) are unified after the advection.
+ *          The values on all these patches are set to the value found at the first point of
+ *          the first patch in the TypeSeq. If the TypeSeq is empty then the values are not
+ *          unified. Such an empty TypeSeq is provided by bsl_advection_polar::UnifyCentrePtFalse.
+ *          In the single patch case use bsl_advection_polar::UnifyCentrePtTrue to activate the central unification.
  *
  * @see IPolarFootFinder
  */
