@@ -243,6 +243,8 @@
       <node id="38">
         <label>multipatch_field.hpp</label>
         <link refid="multipatch__field_8hpp_source"/>
+        <childnode refid="12" relation="include">
+        </childnode>
         <childnode refid="39" relation="include">
         </childnode>
         <childnode refid="41" relation="include">

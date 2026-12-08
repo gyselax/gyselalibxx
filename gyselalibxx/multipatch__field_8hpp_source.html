@@ -587,6 +587,8 @@
 <pre><code class="language-C++">// SPDX-License-Identifier: MIT
 
 #pragma once
+#include &lt;utility&gt;
+
 #include "derivative_field.hpp"
 #include "multipatch_type.hpp"
 #include "patch.hpp"
@@ -693,6 +695,21 @@ public:
     KOKKOS_FUNCTION view_type get_const_field() const
     {
         return view_type(::get_const_field(get&lt;Patches&gt;())...);
+    }
+
+    template &lt;class... QueryDDims&gt;
+    KOKKOS_FUNCTION auto operator[](Idx&lt;QueryDDims...&gt; const&amp; slice_spec) const
+    {
+        static_assert(
+                ((ddc::type_seq_contains_v&lt;
+                        ddc::TypeSeq&lt;QueryDDims...&gt;,
+                        ddc::to_type_seq_t&lt;typename InternalTypes::discrete_domain_type&gt;&gt;)&amp;&amp;...),
+                "The dimensions of the slice index must be found in the index range of the field "
+                "on every patch.");
+        using SliceType = MultipatchField&lt;
+                PatchOrdering,
+                ddc::TypeSeq&lt;decltype(std::declval&lt;InternalTypes const&amp;&gt;()[slice_spec])...&gt;&gt;;
+        return SliceType(get&lt;Patches&gt;()[slice_spec]...);
     }
 
     template &lt;class QueryTag&gt;
