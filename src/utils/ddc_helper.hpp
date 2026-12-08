@@ -5,6 +5,7 @@
 #include <array>
 #include <cassert>
 #include <cmath>
+#include <type_traits>
 #include <utility>
 
 #include <ddc/ddc.hpp>
@@ -310,6 +311,34 @@ KOKKOS_INLINE_FUNCTION std::size_t get_linear_index_from_idx(
             linear_idx = linear_idx * extents[i] + offsets[i];
         }
         return linear_idx;
+    }
+}
+
+/**
+ * @brief Get the value of an element of a Field from the CPU.
+ *
+ * If the Field is stored in a memory space which is not accessible from the host
+ * (e.g. on GPU) then the element is copied to the host. Only the requested element
+ * is copied. This function should not be called in a loop; it is designed for
+ * occasional access (e.g. to read a single value for diagnostics or tests).
+ *
+ * @param field The field containing the element.
+ * @param idx The index of the element in the field.
+ *
+ * @return A copy of the element on the host.
+ */
+template <class ElementType, class... Dims, class Layout, class MemorySpace>
+ElementType get_value_on_host(
+        ConstField<ElementType, IdxRange<Dims...>, MemorySpace, Layout> field,
+        std::type_identity_t<Idx<Dims...>> const& idx)
+{
+    assert(field.domain().contains(idx));
+    if constexpr (Kokkos::SpaceAccessibility<Kokkos::HostSpace, MemorySpace>::accessible) {
+        return field(idx);
+    } else {
+        ElementType value;
+        Kokkos::deep_copy(value, field[idx].allocation_kokkos_view());
+        return value;
     }
 }
 } // namespace ddcHelper

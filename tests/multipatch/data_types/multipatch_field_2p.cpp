@@ -15,6 +15,7 @@
 #include "2patches_2d_non_periodic_uniform.hpp"
 #include "ddc_alias_inline_functions.hpp"
 #include "ddc_aliases.hpp"
+#include "ddc_helper.hpp"
 #include "multipatch_field.hpp"
 #include "multipatch_field_mem.hpp"
 #include "multipatch_type.hpp"
@@ -173,11 +174,16 @@ TEST_F(MultiPatchField2Patches, ZeroOnFirstPatchOneOnSecond)
     Field2 field2_from_multipatch = global_field.get<Patch2>();
 
     // Assert
-    auto field1_from_multipatch_host = ddc::create_mirror_and_copy(field1_from_multipatch);
-    auto field2_from_multipatch_host = ddc::create_mirror_and_copy(field2_from_multipatch);
-
-    EXPECT_NEAR(field1_from_multipatch_host(Patch1::Idx12(4, 5)), 0.0, 1e-14);
-    EXPECT_NEAR(field2_from_multipatch_host(Patch2::Idx12(7, 2)), 1.0, 1e-14);
+    EXPECT_NEAR(
+            ddcHelper::
+                    get_value_on_host(get_const_field(field1_from_multipatch), Patch1::Idx12(4, 5)),
+            0.0,
+            1e-14);
+    EXPECT_NEAR(
+            ddcHelper::
+                    get_value_on_host(get_const_field(field2_from_multipatch), Patch2::Idx12(7, 2)),
+            1.0,
+            1e-14);
 }
 
 /**
