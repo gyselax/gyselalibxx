@@ -941,7 +941,7 @@ private:
  * @brief Specialisation of InterpolationEvaluatorTraits for InterpolationEvaluator2DCollection.
  *
  * The index ranges are MultipatchType objects containing an index range on each patch and
- * the field types (EvaluationField, CoeffField and CoordEvaluationField) are MultipatchField
+ * the field types (FieldMemEvaluation, CoeffField and FieldMemCoordEvaluation) are MultipatchField
  * objects containing a field on each patch. This allows
  * InterpolationEvaluator2DCollection to be used as a concepts::InterpolationEvaluator.
  *
@@ -1025,11 +1025,11 @@ public:
 
     /// @brief The MultipatchField type where the evaluated values of each patch are saved.
     template <class MultipatchIdxRangeType>
-    using EvaluationField = MultipatchField<data_type, MultipatchIdxRangeType, memory_space>;
+    using FieldMemEvaluation = MultipatchFieldMem<data_type, MultipatchIdxRangeType, memory_space>;
 
     /// @brief The MultipatchField type containing the interpolation coefficients of each patch.
     template <class MultipatchIdxRangeType>
-    using CoeffField = MultipatchConstField<
+    using FieldMemCoeff = MultipatchFieldMem<
             data_type,
             batched_coeff_idx_range_type<MultipatchIdxRangeType>,
             memory_space>;
@@ -1037,6 +1037,6 @@ public:
     /// @brief The MultipatchField type containing the coordinates where the interpolation is
     /// evaluated on each patch.
     template <class MultipatchIdxRangeType>
-    using CoordEvaluationField
-            = MultipatchConstField<coord_type, MultipatchIdxRangeType, memory_space>;
+    using FieldMemCoordEvaluation
+            = MultipatchFieldMem<coord_type, MultipatchIdxRangeType, memory_space>;
 };
