@@ -474,23 +474,37 @@ protected:
     }
 
 public:
+    /**
+     * @brief Assign a value to a Field on device from host. 
+     * This function is public because it calls KOKKOS_LAMBDA.
+     * @param[out] field Field on device.
+     * @param[in] idx Index where to assign the value.
+     * @param[in] value Value to assign.
+     */
     template <class FieldType, class IdxType>
-    void assign_on_device(FieldType function_and_derivs, IdxType idx, double value)
+    void assign_on_device(FieldType field, IdxType idx, double value)
     {
         Kokkos::parallel_for(
                 "assign_on_device",
                 Kokkos::RangePolicy<exec_space>(0, 1),
-                KOKKOS_LAMBDA(const int) { function_and_derivs(idx) = value; });
+                KOKKOS_LAMBDA(const int) { field(idx) = value; });
     }
 
+    /**
+     * @brief Get a value from a Field on device from host. 
+     * This function is public because it calls KOKKOS_LAMBDA.
+     * @param[out] field Field on device.
+     * @param[in] idx Index where to get the value.
+     * @return Value at the index.
+     */
     template <class FieldType, class IdxType>
-    double get_from_device(FieldType function_and_derivs, IdxType idx)
+    double get_from_device(FieldType field, IdxType idx)
     {
         double value = 0;
         Kokkos::parallel_reduce(
                 "get_from_device",
                 Kokkos::RangePolicy<exec_space>(0, 1),
-                KOKKOS_LAMBDA(const int, double& val) { val = function_and_derivs(idx); },
+                KOKKOS_LAMBDA(const int, double& val) { val = field(idx); },
                 value);
         return value;
     }
