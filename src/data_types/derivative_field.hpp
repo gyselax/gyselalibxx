@@ -113,6 +113,10 @@ private:
             Field<ElementType, IdxRange<DDims...>, MemorySpace, LayoutStridedPolicy>,
             IdxRange<DDims...>>;
 
+    // Allow DerivFields on other memory spaces/layouts to access the internal chunks (e.g. for deepcopy).
+    template <class, class, class, class>
+    friend class DerivField;
+
 public:
     /// @brief The type of the elements in the chunks.
     using element_type = typename base_type::element_type;

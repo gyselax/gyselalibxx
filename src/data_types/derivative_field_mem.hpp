@@ -589,3 +589,29 @@ struct OnMemorySpace<NewMemorySpace, DerivFieldMem<ElementType, SupportType, NDe
     using type = DerivFieldMem<ElementType, SupportType, NDerivs, NewMemorySpace>;
 };
 } // namespace detail
+
+namespace ddcHelper {
+
+/// @brief Create a copy on host of a DerivField.
+/// @tparam NDerivs The parameter NDerivs needed for DerivFieldMem.
+template <
+        int NDerivs = 1,
+        class ElementType,
+        class SupportType,
+        class MemorySpace,
+        class LayoutStridedPolicy>
+auto create_deriv_mirror_and_copy(
+        DerivField<ElementType, SupportType, MemorySpace, LayoutStridedPolicy> deriv_field)
+{
+    using DerivFieldType = DerivField<ElementType, SupportType, MemorySpace, LayoutStridedPolicy>;
+    assert(deriv_field.derivative_idx_range().size()
+           == std::pow(NDerivs, ddc::type_seq_size_v<typename DerivFieldType::deriv_tags>));
+
+    typename DerivFieldType::physical_idx_range_type const idx_range = deriv_field.idx_range();
+    host_t<DerivFieldMem<std::remove_const_t<ElementType>, SupportType, NDerivs>>
+            deriv_field_host_alloc(idx_range);
+    ddcHelper::deepcopy(get_field(deriv_field_host_alloc), deriv_field);
+    return deriv_field_host_alloc;
+}
+
+} // namespace ddcHelper

@@ -39,11 +39,16 @@
   * 
   * @tparam Connectivity A MultipatchConnectivity class describing all the patch connections.
   * @tparam Grid1D A given direction.
+  * @tparam ExecSpace The execution space. 
   */
-template <class Connectivity, class Grid1D>
-class InterfacesDerivativeCalculator : public DerivativeCalculatorCommon<Connectivity, Grid1D>
+template <
+        class Connectivity,
+        class Grid1D,
+        class ExecSpace = typename Kokkos::DefaultExecutionSpace>
+class InterfacesDerivativeCalculator
+    : public DerivativeCalculatorCommon<Connectivity, Grid1D, ExecSpace>
 {
-    using base_type = DerivativeCalculatorCommon<Connectivity, Grid1D>;
+    using base_type = DerivativeCalculatorCommon<Connectivity, Grid1D, ExecSpace>;
 
 private:
     template <std::size_t I>
@@ -67,6 +72,12 @@ private:
     using deriv_par2 = typename base_type::template deriv_par2<I>;
 
 public:
+    /// @brief Execution space.
+    using exec_space = typename base_type::exec_space;
+
+    /// @brief Memory space.
+    using memory_space = typename base_type::memory_space;
+
     /// @brief First patch of the collection of patches in the direction of the given Grid1D.
     using typename base_type::patch_first;
 
@@ -88,7 +99,7 @@ public:
 
 private:
     using base_type::m_idx_ranges;
-    using typename base_type::MultipatchDerivField_host;
+    using typename base_type::MPDDerivField;
     using typename base_type::MultipatchIdxRange;
 
 public:
@@ -128,7 +139,7 @@ public:
     template <class IdxDeriv, class IdxPar>
     void operator()(
             IdxDeriv const& deriv_order,
-            MultipatchDerivField_host functions_and_derivs,
+            MPDDerivField functions_and_derivs,
             IdxPar const& idx_par)
     {
         // Check the input types.
@@ -164,7 +175,7 @@ public:
      * @warning The global mesh is supposed to be conforming. 
      */
     template <class IdxDeriv>
-    void operator()(IdxDeriv const& deriv_order, MultipatchDerivField_host functions_and_derivs)
+    void operator()(IdxDeriv const& deriv_order, MPDDerivField functions_and_derivs)
     {
         static_assert(
                 (std::is_same_v<IdxDeriv, idx_deriv_perp>)
@@ -196,12 +207,18 @@ public:
         }
     }
 
-private:
-    /// @brief Once the interface derivatives computed, fill in the correct derivative fields.
+public:
+    /**
+     * @brief Fill in the correct derivative fields with the reconstructed derivatives. 
+     * This function is public because it calls a KOKKOS_LAMBDA.
+     * @param[in] deriv_order The order of the derivative that is reconstructed. 
+     * @param[in,out] functions_and_derivs Multi-patch field with derivatives to update.
+     * @param[in] idx_to_slice Index on GridPar1D to select one mesh line along which the derivatives are computed. 
+     */
     template <typename IdxDerivs, class GridPar1D, std::size_t... I>
     void update_derivatives(
             IdxDerivs const& deriv_order,
-            MultipatchDerivField_host functions_and_derivs,
+            MPDDerivField functions_and_derivs,
             Idx<GridPar1D> const& idx_to_slice,
             std::integer_sequence<std::size_t, I...>)
     {
@@ -220,12 +237,17 @@ private:
          ...);
     }
 
-
-    /// @brief Associate the Ith derivative values to the correct first derivative or cross-derivative.
+    /**
+     * @brief Associate the Ith derivative values to the correct first derivative or cross-derivative.
+     * This function is public because it calls a KOKKOS_LAMBDA.
+     * @param[in] deriv_order The order of the derivative that is reconstructed. 
+     * @param[in,out] functions_and_derivs Multi-patch field with derivatives to update.
+     * @param[in,out] value_previous_idx_to_slice Value of the index to select the mesh line. 
+     */
     template <std::size_t I, typename IdxDerivs>
     void update_derivatives_at_interface(
             IdxDerivs const& deriv_order,
-            MultipatchDerivField_host functions_and_derivs,
+            MPDDerivField functions_and_derivs,
             int& value_previous_idx_to_slice)
     {
         constexpr bool is_first_deriv = std::is_same_v<IdxDerivs, idx_deriv_perp>;
@@ -247,32 +269,46 @@ private:
 
         std::array<const int, 2> signs = get_signs<I, is_first_deriv>();
 
-        // Update the derivatives or cross-derivatives.
         Idx<typename base_type::template deriv_perp1<I>> i_dperp1(1);
         Idx<typename base_type::template deriv_perp2<I>> i_dperp2(1);
+
+        DerivField<double, IdxRangeDerivOnPatch<patch1<I>>, memory_space> function_and_derivs_1
+                = functions_and_derivs.template get<patch1<I>>();
+        DerivField<double, IdxRangeDerivOnPatch<patch2<I>>, memory_space> function_and_derivs_2
+                = functions_and_derivs.template get<patch2<I>>();
+
+        const double reconstructed_derivative_1 = reconstructed_deriv * signs[0];
+        const double reconstructed_derivative_2 = reconstructed_deriv * signs[1];
+
+        // Update the derivatives or cross-derivatives.
         if constexpr (is_first_deriv) {
             typename base_type::template idx_deriv_perp1<I>
                     idx_deriv1(i_dperp1, idx_perp_1, idx_to_slice_1);
             typename base_type::template idx_deriv_perp2<I>
                     idx_deriv2(i_dperp2, idx_perp_2, idx_to_slice_2);
 
-            functions_and_derivs.template get<patch1<I>>()(idx_deriv1)
-                    = reconstructed_deriv * signs[0];
-            functions_and_derivs.template get<patch2<I>>()(idx_deriv2)
-                    = reconstructed_deriv * signs[1];
+            Kokkos::deep_copy(
+                    function_and_derivs_1[idx_deriv1].allocation_kokkos_view(),
+                    reconstructed_derivative_1);
+            Kokkos::deep_copy(
+                    function_and_derivs_2[idx_deriv2].allocation_kokkos_view(),
+                    reconstructed_derivative_2);
         } else {
             typename base_type::template idx_cross_deriv1<I>
                     idx_deriv1(i_dperp1, Idx<deriv_par1<I>>(1), idx_perp_1, idx_to_slice_1);
             typename base_type::template idx_cross_deriv2<I>
                     idx_deriv2(i_dperp2, Idx<deriv_par2<I>>(1), idx_perp_2, idx_to_slice_2);
 
-            functions_and_derivs.template get<patch1<I>>()(idx_deriv1)
-                    = reconstructed_deriv * signs[0];
-            functions_and_derivs.template get<patch2<I>>()(idx_deriv2)
-                    = reconstructed_deriv * signs[1];
+            Kokkos::deep_copy(
+                    function_and_derivs_1[idx_deriv1].allocation_kokkos_view(),
+                    reconstructed_derivative_1);
+            Kokkos::deep_copy(
+                    function_and_derivs_2[idx_deriv2].allocation_kokkos_view(),
+                    reconstructed_derivative_2);
         }
     }
 
+private:
     /**
      * @brief Get the signs of the correction on the derivatives. 
      * The sign of the computed interface derivative can be wrong in the case

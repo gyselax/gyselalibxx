@@ -97,8 +97,8 @@ using MultipatchIdxRange = MultipatchTypeFromSeq<IdxRangeOnPatch, PatchOrdering>
 using MultipatchIdxRangeBS = MultipatchTypeFromSeq<IdxRangeBSOnPatch, PatchOrdering>;
 using MultipatchIdxRangeDeriv = MultipatchTypeFromSeq<IdxRangeDerivOnPatch, PatchOrdering>;
 
-using MPDerivFieldMem = MultipatchDDerivFieldMem<MultipatchIdxRangeDeriv, 1, Kokkos::HostSpace>;
-using MPDerivField = MultipatchDDerivField<MultipatchIdxRangeDeriv, Kokkos::HostSpace>;
+using MPDerivFieldMem = MultipatchDDerivFieldMem<MultipatchIdxRangeDeriv, 1>;
+using MPDerivField = MultipatchDDerivField<MultipatchIdxRangeDeriv>;
 
 // Operators on the equivalent global spline.
 using GlobalSplineInterpolator = SplineInterpolator<
@@ -116,11 +116,11 @@ using GlobalSplineEvaluator = typename GlobalSplineInterpolator::EvaluatorType;
 template <bool is_approximation, class Connectivity, class Grid1D, ddc::SplineBuilderClosure SBC>
 using InterfacesDerivativeCalculatorType = std::conditional_t<
         is_approximation,
-        InterfacesDerivativeCalculator<Connectivity, Grid1D>,
-        InterfacesExactDerivativeCalculator<Connectivity, Grid1D, SBC, SBC>>;
+        InterfacesDerivativeCalculator<Connectivity, Grid1D, DeviceExecSpace>,
+        InterfacesExactDerivativeCalculator<Connectivity, Grid1D, SBC, SBC, DeviceExecSpace>>;
 
 template <bool is_approximation, class InterfaceType, class IdxRange1, class IdxRange2>
-InterfaceDerivCoeffs<InterfaceType, Kokkos::DefaultHostExecutionSpace> build_interface(
+InterfaceDerivCoeffs<InterfaceType> build_interface(
         IdxRange1 idx_range_1,
         IdxRange2 idx_range_2,
         std::size_t nb_chosen_cells,
@@ -128,13 +128,9 @@ InterfaceDerivCoeffs<InterfaceType, Kokkos::DefaultHostExecutionSpace> build_int
         ddc::SplineBuilderClosure BC2)
 {
     if constexpr (is_approximation) {
-        return InterfaceDerivCoeffs<
-                InterfaceType,
-                Kokkos::DefaultHostExecutionSpace>(idx_range_1, idx_range_2, nb_chosen_cells);
+        return InterfaceDerivCoeffs<InterfaceType>(idx_range_1, idx_range_2, nb_chosen_cells);
     } else {
-        return InterfaceDerivCoeffs<
-                InterfaceType,
-                Kokkos::DefaultHostExecutionSpace>(idx_range_1, idx_range_2, BC1, BC2);
+        return InterfaceDerivCoeffs<InterfaceType>(idx_range_1, idx_range_2, BC1, BC2);
     }
 }
 

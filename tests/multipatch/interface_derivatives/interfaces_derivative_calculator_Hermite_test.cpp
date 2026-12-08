@@ -100,6 +100,7 @@ using DerivXg = ddc::Deriv<Xg>;
 using DerivYg = ddc::Deriv<Yg>;
 
 using HostExecSpace = Kokkos::DefaultHostExecutionSpace;
+using DeviceExecSpace = Kokkos::DefaultExecutionSpace;
 
 // Interpolation points type for the patches.
 template <std::size_t PatchIdx>
@@ -601,9 +602,9 @@ TYPED_TEST(InterfacesDerivativeCalculatorHermiteFixture, CheckForHermiteBc)
 
     // Instantiate the derivatives calculators ---------------------------------------------------
     // InterfaceDerivCoeffs for interfaces along y (periodic).
-    InterfaceDerivCoeffs<Interface_1_2, Kokkos::DefaultHostExecutionSpace> const
+    InterfaceDerivCoeffs<Interface_1_2> const
             deriv_coeffs_1_2(this->idx_range_xy1, this->idx_range_xy2);
-    InterfaceDerivCoeffs<Interface_2_3, Kokkos::DefaultHostExecutionSpace> const
+    InterfaceDerivCoeffs<Interface_2_3> const
             deriv_coeffs_2_3(this->idx_range_xy2, this->idx_range_xy3);
 
     // Collect the index ranges ------------------------------------------------------------------
@@ -617,10 +618,8 @@ TYPED_TEST(InterfacesDerivativeCalculatorHermiteFixture, CheckForHermiteBc)
 
     // Instantiate DerivField ====================================================================
     using MultipatchIdxRangeDeriv = MultipatchType<IdxRangeDerivOnPatch, Patch1, Patch2, Patch3>;
-    MultipatchDDerivFieldMem<MultipatchIdxRangeDeriv, 1, Kokkos::HostSpace>
-            functions_and_derivs_alloc(idx_ranges);
-    MultipatchDDerivField<MultipatchIdxRangeDeriv, Kokkos::HostSpace> functions_and_derivs(
-            functions_and_derivs_alloc);
+    MultipatchDDerivFieldMem<MultipatchIdxRangeDeriv, 1> functions_and_derivs_alloc(idx_ranges);
+    MultipatchDDerivField<MultipatchIdxRangeDeriv> functions_and_derivs(functions_and_derivs_alloc);
 
     // Instantiate the global function.
     host_t<DerivFieldMem<double, IdxRange<DerivXg, GridXg, DerivYg, GridYg>, 1>>
@@ -706,10 +705,18 @@ TYPED_TEST(InterfacesDerivativeCalculatorHermiteFixture, CheckForHermiteBc)
     GlobalSplineEvaluator evaluator_g(bc_xmin_g, bc_xmax_g, bc_ymin_g, bc_ymax_g);
 
     // ------ initialise the boundary first derivatives from the global spline
+    auto function_and_derivs_1_host_alloc
+            = ddcHelper::create_deriv_mirror_and_copy(functions_and_derivs.template get<Patch1>());
+    auto function_and_derivs_2_host_alloc
+            = ddcHelper::create_deriv_mirror_and_copy(functions_and_derivs.template get<Patch2>());
+    auto function_and_derivs_3_host_alloc
+            = ddcHelper::create_deriv_mirror_and_copy(functions_and_derivs.template get<Patch3>());
+
+
     // Left X bound ---
     initialise_derivatives<Patch1>(
             this->idx_range_xg.front(),
-            functions_and_derivs.template get<Patch1>(),
+            get_field(function_and_derivs_1_host_alloc),
             evaluator_g,
             const_function_g_coef,
             this->coord_transform_1);
@@ -717,19 +724,19 @@ TYPED_TEST(InterfacesDerivativeCalculatorHermiteFixture, CheckForHermiteBc)
     // lower Y bound ---
     initialise_derivatives<Patch1>(
             this->idx_range_yg.front(),
-            functions_and_derivs.template get<Patch1>(),
+            get_field(function_and_derivs_1_host_alloc),
             evaluator_g,
             const_function_g_coef,
             this->coord_transform_1);
     initialise_derivatives<Patch2>(
             this->idx_range_yg.front(),
-            functions_and_derivs.template get<Patch2>(),
+            get_field(function_and_derivs_2_host_alloc),
             evaluator_g,
             const_function_g_coef,
             this->coord_transform_2);
     initialise_derivatives<Patch3>(
             this->idx_range_yg.front(),
-            functions_and_derivs.template get<Patch3>(),
+            get_field(function_and_derivs_3_host_alloc),
             evaluator_g,
             const_function_g_coef,
             this->coord_transform_3);
@@ -737,7 +744,7 @@ TYPED_TEST(InterfacesDerivativeCalculatorHermiteFixture, CheckForHermiteBc)
     // Right X bound ---
     initialise_derivatives<Patch3>(
             this->idx_range_xg.back(),
-            functions_and_derivs.template get<Patch3>(),
+            get_field(function_and_derivs_3_host_alloc),
             evaluator_g,
             const_function_g_coef,
             this->coord_transform_3);
@@ -745,22 +752,32 @@ TYPED_TEST(InterfacesDerivativeCalculatorHermiteFixture, CheckForHermiteBc)
     // upper Y bound ---
     initialise_derivatives<Patch1>(
             this->idx_range_yg.back(),
-            functions_and_derivs.template get<Patch1>(),
+            get_field(function_and_derivs_1_host_alloc),
             evaluator_g,
             const_function_g_coef,
             this->coord_transform_1);
     initialise_derivatives<Patch2>(
             this->idx_range_yg.back(),
-            functions_and_derivs.template get<Patch2>(),
+            get_field(function_and_derivs_2_host_alloc),
             evaluator_g,
             const_function_g_coef,
             this->coord_transform_2);
     initialise_derivatives<Patch3>(
             this->idx_range_yg.back(),
-            functions_and_derivs.template get<Patch3>(),
+            get_field(function_and_derivs_3_host_alloc),
             evaluator_g,
             const_function_g_coef,
             this->coord_transform_3);
+
+    ddcHelper::deepcopy(
+            functions_and_derivs.template get<Patch1>(),
+            get_field(function_and_derivs_1_host_alloc));
+    ddcHelper::deepcopy(
+            functions_and_derivs.template get<Patch2>(),
+            get_field(function_and_derivs_2_host_alloc));
+    ddcHelper::deepcopy(
+            functions_and_derivs.template get<Patch3>(),
+            get_field(function_and_derivs_3_host_alloc));
 
     // ------ initialise the cross-derivatives from the global spline
     initialise_all_cross_derivatives(
