@@ -141,8 +141,8 @@ private:
     using DerivativeCalculatorSeq = multipatch_spline_builder_details::
             derivative_calculator_seq_t<DerivApprox, Connectivity, DerivList>;
 
-    using DerivativeCalculatorCollection
-            = to_tuple_t<type_seq_transform_t<std::add_lvalue_reference_t, DerivativeCalculatorSeq>>;
+    using DerivativeCalculatorCollection = to_tuple_t<
+            type_seq_transform_t<std::add_lvalue_reference_t, DerivativeCalculatorSeq>>;
 
     template <class DerivativeCalculators>
     using DerivGridDirection = typename DerivativeCalculators::grid_direction;
