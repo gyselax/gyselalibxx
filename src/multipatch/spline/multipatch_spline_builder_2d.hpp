@@ -179,7 +179,7 @@ public:
 
 private:
     /// @brief Number of steps in the algorithm (i.e. of given derivative indices).
-    static constexpr std::size_t size = type_seq_size_v<DerivList>;
+    static constexpr std::size_t size = ddc::type_seq_size_v<DerivList>;
 
     /// @brief 1D grid indicating the direction to follow at the step IOpth.
     template <std::size_t IOp>
