@@ -61,8 +61,7 @@ struct GridBatch
 };
 
 template <class Patch>
-using IdxRangeBatchedOnPatch
-        = IdxRange<GridBatch, typename Patch::Grid1, typename Patch::Grid2>;
+using IdxRangeBatchedOnPatch = IdxRange<GridBatch, typename Patch::Grid1, typename Patch::Grid2>;
 
 using MultipatchIdxRangeBatched = MultipatchType<IdxRangeBatchedOnPatch, Patch1, Patch2>;
 

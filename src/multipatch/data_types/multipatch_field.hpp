@@ -210,8 +210,8 @@ public:
     {
         static_assert(
                 ((ddc::type_seq_contains_v<
-                         ddc::TypeSeq<QueryDDims...>,
-                         ddc::to_type_seq_t<typename InternalTypes::discrete_domain_type>>)&&...),
+                        ddc::TypeSeq<QueryDDims...>,
+                        ddc::to_type_seq_t<typename InternalTypes::discrete_domain_type>>)&&...),
                 "The dimensions of the slice index must be found in the index range of the field "
                 "on every patch.");
         using SliceType = MultipatchField<
