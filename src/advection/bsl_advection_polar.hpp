@@ -260,7 +260,7 @@ public:
                     coefs);
             if constexpr (!std::is_same_v<UnifyCentrePtPatches, ddc::TypeSeq<>>) {
                 using IdxBatched = typename IdxRangeBatched::discrete_element_type;
-                IdxBatched front_idx = get_index_range(allfdistribu).front();
+                IdxBatched front_idx = get_idx_range(allfdistribu).front();
                 Idx<GridR<IdxRangeBatched>> r0_idx(front_idx);
                 if (std::fabs(ddc::coordinate(r0_idx)) < 1e-15) {
                     DataType centre_value = get_value_on_host(allfdistribu, front_idx);
