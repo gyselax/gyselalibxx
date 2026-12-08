@@ -21,7 +21,7 @@
 #include "ddc_alias_inline_functions.hpp"
 #include "ddc_aliases.hpp"
 #include "i_interpolation_builder.hpp"
-#include "multipatch_field.hpp"
+#include "multipatch_field_mem.hpp"
 #include "multipatch_type.hpp"
 #include "spline_builder_deriv_field_2d.hpp"
 #include "types.hpp"
@@ -371,6 +371,52 @@ private:
             get_builder<Patch>()(coeffs, get_const_field(function_and_deriv.get_values_field()));
         }
     };
+};
+
+template <class... Patches, class... Builders>
+struct InterpolationBuilderTraits<
+        InterpolationBuilder2DCollection<ddc::TypeSeq<Patches...>, ddc::TypeSeq<Builders...>>>
+{
+private:
+    using Builder
+            = InterpolationBuilder2DCollection<ddc::TypeSeq<Patches...>, ddc::TypeSeq<Builders...>>;
+    using memory_space = typename Builder::memory_space;
+
+public:
+    using data_type = typename Builder::data_type;
+
+    using interpolation_idx_range_type = typename Builder::interpolation_idx_range_type;
+
+    using coeff_idx_range_type = typename Builder::coeff_idx_range_type;
+
+    static constexpr std::size_t rank()
+    {
+        return Builder::rank();
+    }
+
+    template <class MultipatchIdxRangeBatched>
+    using batched_basis_idx_range_type =
+            typename Builder::template batched_basis_idx_range_type<MultipatchIdxRangeBatched>;
+
+    template <class MultipatchIdxRangeBatched>
+    using batched_derivs_idx_range_type =
+            typename Builder::template batched_derivs_idx_range_type<MultipatchIdxRangeBatched>;
+
+    template <class MultipatchIdxRangeType>
+    using FieldMemInterpolation
+            = MultipatchFieldMem<data_type, MultipatchIdxRangeType, memory_space>;
+
+    template <class MultipatchIdxRangeType>
+    using FieldMemCoeff = MultipatchFieldMem<
+            data_type,
+            batched_basis_idx_range_type<MultipatchIdxRangeType>,
+            memory_space>;
+
+    template <class MultipatchIdxRangeType>
+    using FieldMemDerivInterpolation = MultipatchFieldMem<
+            data_type,
+            batched_derivs_idx_range_type<MultipatchIdxRangeType>,
+            memory_space>;
 };
 ```
 

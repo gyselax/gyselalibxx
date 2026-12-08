@@ -9,7 +9,7 @@
     <includes refid="ddc__helper_8hpp" local="yes">ddc_helper.hpp</includes>
     <includes refid="deriv__details_8hpp" local="yes">deriv_details.hpp</includes>
     <includes refid="i__interpolation__evaluator_8hpp" local="yes">i_interpolation_evaluator.hpp</includes>
-    <includes refid="multipatch__field_8hpp" local="yes">multipatch_field.hpp</includes>
+    <includes refid="multipatch__field__mem_8hpp" local="yes">multipatch_field_mem.hpp</includes>
     <includes refid="multipatch__type_8hpp" local="yes">multipatch_type.hpp</includes>
     <includes refid="spline__interpolation_8hpp" local="yes">spline_interpolation.hpp</includes>
     <includes refid="types_8hpp" local="yes">types.hpp</includes>
@@ -17,22 +17,22 @@
     <includes refid="view_8hpp" local="yes">view.hpp</includes>
     <includedby refid="multipatch__interpolation__2d_8hpp" local="yes">/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/multipatch_interpolation_2d.hpp</includedby>
     <incdepgraph>
-      <node id="43">
+      <node id="44">
         <label>coord_transformation_tools.hpp</label>
         <link refid="coord__transformation__tools_8hpp_source"/>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="44" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="26" relation="include">
+        <childnode refid="27" relation="include">
         </childnode>
-        <childnode refid="29" relation="include">
+        <childnode refid="30" relation="include">
         </childnode>
-        <childnode refid="45" relation="include">
+        <childnode refid="46" relation="include">
         </childnode>
       </node>
       <node id="11">
@@ -43,7 +43,7 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="15">
+      <node id="17">
         <label>derivative_field.hpp</label>
         <link refid="derivative__field_8hpp_source"/>
         <childnode refid="7" relation="include">
@@ -54,10 +54,10 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="17" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
       </node>
-      <node id="17">
+      <node id="18">
         <label>derivative_field_common.hpp</label>
         <link refid="derivative__field__common_8hpp_source"/>
         <childnode refid="9" relation="include">
@@ -70,10 +70,10 @@
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
       </node>
-      <node id="22">
+      <node id="15">
         <label>derivative_field_mem.hpp</label>
         <link refid="derivative__field__mem_8hpp_source"/>
         <childnode refid="7" relation="include">
@@ -82,34 +82,34 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="15" relation="include">
-        </childnode>
         <childnode refid="17" relation="include">
         </childnode>
-      </node>
-      <node id="47">
-        <label>indexed_tensor.hpp</label>
-        <link refid="indexed__tensor_8hpp"/>
-        <childnode refid="26" relation="include">
-        </childnode>
-        <childnode refid="28" relation="include">
-        </childnode>
-        <childnode refid="29" relation="include">
+        <childnode refid="18" relation="include">
         </childnode>
       </node>
       <node id="48">
+        <label>indexed_tensor.hpp</label>
+        <link refid="indexed__tensor_8hpp"/>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="49">
         <label>static_tensors.hpp</label>
         <link refid="static__tensors_8hpp_source"/>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="27" relation="include">
+        <childnode refid="28" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="29" relation="include">
+        <childnode refid="30" relation="include">
         </childnode>
       </node>
-      <node id="26">
+      <node id="27">
         <label>tensor.hpp</label>
         <link refid="tensor_8hpp_source"/>
         <childnode refid="9" relation="include">
@@ -120,14 +120,14 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="27" relation="include">
-        </childnode>
         <childnode refid="28" relation="include">
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
       </node>
-      <node id="27">
+      <node id="28">
         <label>tensor_common.hpp</label>
         <link refid="tensor__common_8hpp_source"/>
         <childnode refid="9" relation="include">
@@ -138,20 +138,20 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="28" relation="include">
-        </childnode>
         <childnode refid="29" relation="include">
         </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
       </node>
-      <node id="28">
+      <node id="29">
         <label>tensor_index_tools.hpp</label>
         <link refid="tensor__index__tools_8hpp_source"/>
-        <childnode refid="18" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="29" relation="include">
+        <childnode refid="30" relation="include">
         </childnode>
       </node>
-      <node id="23">
+      <node id="24">
         <label>vector_field.hpp</label>
         <link refid="vector__field_8hpp_source"/>
         <childnode refid="16" relation="include">
@@ -162,22 +162,22 @@
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="24" relation="include">
+        <childnode refid="25" relation="include">
         </childnode>
-        <childnode refid="29" relation="include">
+        <childnode refid="30" relation="include">
         </childnode>
       </node>
-      <node id="25">
+      <node id="26">
         <label>vector_field_common.hpp</label>
         <link refid="vector__field__common_8hpp_source"/>
         <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="26" relation="include">
+        <childnode refid="27" relation="include">
         </childnode>
       </node>
-      <node id="24">
+      <node id="25">
         <label>vector_field_mem.hpp</label>
         <link refid="vector__field__mem_8hpp_source"/>
         <childnode refid="7" relation="include">
@@ -188,55 +188,57 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
-        <childnode refid="25" relation="include">
+        <childnode refid="26" relation="include">
         </childnode>
-        <childnode refid="29" relation="include">
+        <childnode refid="30" relation="include">
         </childnode>
       </node>
-      <node id="29">
+      <node id="30">
         <label>vector_index_tools.hpp</label>
         <link refid="vector__index__tools_8hpp_source"/>
         <childnode refid="7" relation="include">
         </childnode>
       </node>
-      <node id="32">
+      <node id="33">
         <label>constant_identity_interpolation_extrapolation_rule.hpp</label>
         <link refid="constant__identity__interpolation__extrapolation__rule_8hpp_source"/>
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="31">
+      <node id="32">
         <label>extrapolation_rule_choice.hpp</label>
         <link refid="extrapolation__rule__choice_8hpp_source"/>
-        <childnode refid="32" relation="include">
-        </childnode>
         <childnode refid="33" relation="include">
         </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
       </node>
-      <node id="33">
+      <node id="34">
         <label>i_interpolation.hpp</label>
         <link refid="i__interpolation_8hpp_source"/>
         <childnode refid="4" relation="include">
         </childnode>
-        <childnode refid="32" relation="include">
-        </childnode>
-        <childnode refid="34" relation="include">
+        <childnode refid="33" relation="include">
         </childnode>
         <childnode refid="35" relation="include">
         </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
         <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="37" relation="include">
+        <childnode refid="38" relation="include">
         </childnode>
-        <childnode refid="49" relation="include">
+        <childnode refid="50" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
         </childnode>
       </node>
-      <node id="35">
+      <node id="36">
         <label>i_interpolation_builder.hpp</label>
         <link refid="i__interpolation__builder_8hpp_source"/>
-        <childnode refid="36" relation="include">
+        <childnode refid="37" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
@@ -253,39 +255,39 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="37">
+      <node id="38">
         <label>lagrange_basis_non_uniform.hpp</label>
         <link refid="lagrange__basis__non__uniform_8hpp_source"/>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="38" relation="include">
+        <childnode refid="39" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="39" relation="include">
+        <childnode refid="40" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="40" relation="include">
+        <childnode refid="41" relation="include">
         </childnode>
-        <childnode refid="45" relation="include">
+        <childnode refid="46" relation="include">
         </childnode>
       </node>
-      <node id="49">
+      <node id="50">
         <label>lagrange_basis_uniform.hpp</label>
         <link refid="lagrange__basis__uniform_8hpp_source"/>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="38" relation="include">
+        <childnode refid="39" relation="include">
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="45" relation="include">
+        <childnode refid="46" relation="include">
         </childnode>
       </node>
-      <node id="30">
+      <node id="31">
         <label>spline_interpolation.hpp</label>
         <link refid="spline__interpolation_8hpp_source"/>
         <childnode refid="3" relation="include">
@@ -294,48 +296,48 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="31" relation="include">
+        <childnode refid="32" relation="include">
         </childnode>
       </node>
-      <node id="40">
+      <node id="41">
         <label>math_tools.hpp</label>
         <link refid="math__tools_8hpp_source"/>
-        <childnode refid="41" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
-        <childnode refid="42" relation="include">
-        </childnode>
         <childnode refid="43" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
         <childnode refid="48" relation="include">
         </childnode>
-        <childnode refid="26" relation="include">
+        <childnode refid="49" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="52">
+        <label>onion_patch_locator.hpp</label>
+        <link refid="onion__patch__locator_8hpp_source"/>
+        <childnode refid="53" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
         </childnode>
         <childnode refid="23" relation="include">
         </childnode>
       </node>
-      <node id="51">
-        <label>onion_patch_locator.hpp</label>
-        <link refid="onion__patch__locator_8hpp_source"/>
-        <childnode refid="52" relation="include">
-        </childnode>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="43" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="21" relation="include">
-        </childnode>
-      </node>
-      <node id="20">
+      <node id="22">
         <label>patch.hpp</label>
         <link refid="patch_8hpp_source"/>
         <childnode refid="13" relation="include">
@@ -347,39 +349,51 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="50">
+      <node id="51">
         <label>utils_patch_locators.hpp</label>
         <link refid="utils__patch__locators_8hpp_source"/>
-        <childnode refid="51" relation="include">
+        <childnode refid="52" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>multipatch_field.hpp</label>
+        <link refid="multipatch__field_8hpp_source"/>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
         </childnode>
       </node>
       <node id="14">
-        <label>multipatch_field.hpp</label>
-        <link refid="multipatch__field_8hpp_source"/>
+        <label>multipatch_field_mem.hpp</label>
+        <link refid="multipatch__field__mem_8hpp_source"/>
         <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="19" relation="include">
         </childnode>
         <childnode refid="20" relation="include">
         </childnode>
-        <childnode refid="23" relation="include">
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
         </childnode>
       </node>
-      <node id="19">
+      <node id="21">
         <label>multipatch_type.hpp</label>
         <link refid="multipatch__type_8hpp_source"/>
         <childnode refid="16" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="20" relation="include">
+        <childnode refid="22" relation="include">
         </childnode>
-        <childnode refid="18" relation="include">
+        <childnode refid="19" relation="include">
         </childnode>
-        <childnode refid="21" relation="include">
+        <childnode refid="23" relation="include">
         </childnode>
       </node>
-      <node id="21">
+      <node id="23">
         <label>types.hpp</label>
         <link refid="types_8hpp_source"/>
         <childnode refid="4" relation="include">
@@ -388,15 +402,15 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
         <childnode refid="15" relation="include">
-        </childnode>
-        <childnode refid="22" relation="include">
-        </childnode>
-        <childnode refid="23" relation="include">
         </childnode>
         <childnode refid="24" relation="include">
         </childnode>
-        <childnode refid="29" relation="include">
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
         </childnode>
       </node>
       <node id="1">
@@ -418,15 +432,15 @@
         </childnode>
         <childnode refid="14" relation="include">
         </childnode>
-        <childnode refid="19" relation="include">
-        </childnode>
-        <childnode refid="30" relation="include">
-        </childnode>
         <childnode refid="21" relation="include">
         </childnode>
-        <childnode refid="50" relation="include">
+        <childnode refid="31" relation="include">
         </childnode>
-        <childnode refid="45" relation="include">
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="51" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
         </childnode>
       </node>
       <node id="16">
@@ -467,30 +481,30 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="34">
+      <node id="35">
         <label>geometry_descriptors.hpp</label>
         <link refid="geometry__descriptors_8hpp_source"/>
       </node>
-      <node id="18">
+      <node id="19">
         <label>type_seq_tools.hpp</label>
         <link refid="type__seq__tools_8hpp_source"/>
       </node>
-      <node id="45">
+      <node id="46">
         <label>view.hpp</label>
         <link refid="view_8hpp_source"/>
         <childnode refid="9" relation="include">
         </childnode>
-        <childnode refid="46" relation="include">
+        <childnode refid="47" relation="include">
         </childnode>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="42" relation="include">
+        <childnode refid="43" relation="include">
         </childnode>
       </node>
-      <node id="42">
+      <node id="43">
         <label>Kokkos_Core.hpp</label>
       </node>
-      <node id="41">
+      <node id="42">
         <label>algorithm</label>
       </node>
       <node id="9">
@@ -502,10 +516,10 @@
       <node id="10">
         <label>cmath</label>
       </node>
-      <node id="44">
+      <node id="45">
         <label>concepts</label>
       </node>
-      <node id="38">
+      <node id="39">
         <label>cstddef</label>
       </node>
       <node id="7">
@@ -514,16 +528,16 @@
       <node id="4">
         <label>ddc/kernels/splines.hpp</label>
       </node>
-      <node id="36">
+      <node id="37">
         <label>optional</label>
       </node>
-      <node id="46">
+      <node id="47">
         <label>ostream</label>
       </node>
       <node id="6">
         <label>source_location</label>
       </node>
-      <node id="52">
+      <node id="53">
         <label>stdexcept</label>
       </node>
       <node id="13">
@@ -532,7 +546,7 @@
       <node id="3">
         <label>utility</label>
       </node>
-      <node id="39">
+      <node id="40">
         <label>vector</label>
       </node>
     </incdepgraph>
@@ -562,6 +576,7 @@
     </invincdepgraph>
     <innerclass refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106" prot="public">InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt;</innerclass>
     <innerclass refid="structInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tc70659a7308b3bd18c954bafb2537ce4" prot="public">InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt;::GridCoordProvider</innerclass>
+    <innerclass refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa" prot="public">InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</innerclass>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
@@ -579,7 +594,7 @@
 <codeline lineno="10"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;ddc_helper.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="11"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;deriv_details.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="12"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;i_interpolation_evaluator.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;multipatch_field.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;multipatch_field_mem.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="14"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;multipatch_type.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="15"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;spline_interpolation.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="16"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;types.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
@@ -1231,6 +1246,83 @@
 <codeline lineno="936"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>order_zero&lt;DerivDims...&gt;();</highlight></codeline>
 <codeline lineno="937"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="938"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="939"><highlight class="normal"></highlight></codeline>
+<codeline lineno="953"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal">...<sp/>Patches,<sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal">...<sp/>Evaluators,<sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">PatchLocator,<sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="namespaceExtrapolationRule" kindref="compound">ExtrapolationRule</ref>&gt;</highlight></codeline>
+<codeline lineno="954" refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structInterpolationEvaluatorTraits" kindref="compound">InterpolationEvaluatorTraits</ref>&lt;<ref refid="classInterpolationEvaluator2DCollection" kindref="compound">InterpolationEvaluator2DCollection</ref>&lt;</highlight></codeline>
+<codeline lineno="955"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::TypeSeq&lt;Patches...&gt;,</highlight></codeline>
+<codeline lineno="956"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::TypeSeq&lt;Evaluators...&gt;,</highlight></codeline>
+<codeline lineno="957"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PatchLocator,</highlight></codeline>
+<codeline lineno="958"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespaceExtrapolationRule" kindref="compound">ExtrapolationRule</ref>&gt;&gt;</highlight></codeline>
+<codeline lineno="959"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="960"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="961"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Evaluator<sp/>=<sp/><ref refid="classInterpolationEvaluator2DCollection" kindref="compound">InterpolationEvaluator2DCollection</ref>&lt;</highlight></codeline>
+<codeline lineno="962"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::TypeSeq&lt;Patches...&gt;,</highlight></codeline>
+<codeline lineno="963"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::TypeSeq&lt;Evaluators...&gt;,</highlight></codeline>
+<codeline lineno="964"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PatchLocator,</highlight></codeline>
+<codeline lineno="965"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespaceExtrapolationRule" kindref="compound">ExtrapolationRule</ref>&gt;;</highlight></codeline>
+<codeline lineno="966"><highlight class="normal"></highlight></codeline>
+<codeline lineno="967"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">PatchOrdering<sp/>=<sp/>ddc::TypeSeq&lt;Patches...&gt;;</highlight></codeline>
+<codeline lineno="968"><highlight class="normal"></highlight></codeline>
+<codeline lineno="969"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">FirstEvaluator<sp/>=<sp/>ddc::type_seq_element_t&lt;0,<sp/>ddc::TypeSeq&lt;Evaluators...&gt;&gt;;</highlight></codeline>
+<codeline lineno="970"><highlight class="normal"></highlight></codeline>
+<codeline lineno="971"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">memory_space<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1af404d13bb8ae36d524ee200797e8dbdf" kindref="member">Evaluator::memory_space</ref>;</highlight></codeline>
+<codeline lineno="972"><highlight class="normal"></highlight></codeline>
+<codeline lineno="973"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="975" refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a7b957b3e0ef9675139223c50548e3ce0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a7b957b3e0ef9675139223c50548e3ce0" kindref="member">data_type</ref><sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1a04f325092ebfedfb1f066df6a58b76f5" kindref="member">Evaluator::data_type</ref>;</highlight></codeline>
+<codeline lineno="976"><highlight class="normal"></highlight></codeline>
+<codeline lineno="978" refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a8c26f1a23ff6f9722d5d4064a2f25b10" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a8c26f1a23ff6f9722d5d4064a2f25b10" kindref="member">evaluation_idx_range_type</ref><sp/>=<sp/>detail::MultipatchType&lt;</highlight></codeline>
+<codeline lineno="979"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PatchOrdering,</highlight></codeline>
+<codeline lineno="980"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::TypeSeq&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structInterpolationEvaluatorTraits" kindref="compound">InterpolationEvaluatorTraits</ref>&lt;</highlight></codeline>
+<codeline lineno="981"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Evaluators&gt;<ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a8c26f1a23ff6f9722d5d4064a2f25b10" kindref="member">::evaluation_idx_range_type</ref>...&gt;&gt;;</highlight></codeline>
+<codeline lineno="982"><highlight class="normal"></highlight></codeline>
+<codeline lineno="984" refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a035c82acc969bc97ddd1c3fb08e9f001" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a035c82acc969bc97ddd1c3fb08e9f001" kindref="member">coord_type</ref><sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1a338469ecb991a5012069142508edfacb" kindref="member">Evaluator::coord_type</ref>;</highlight></codeline>
+<codeline lineno="985"><highlight class="normal"></highlight></codeline>
+<codeline lineno="988" refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a604153c0c1dacb678d0ddd6bb43b7723" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a604153c0c1dacb678d0ddd6bb43b7723" kindref="member">deriv_idx_type</ref><sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structInterpolationEvaluatorTraits_1af06cfe3980c9b970b6f3b082a20454d4" kindref="member">InterpolationEvaluatorTraits&lt;FirstEvaluator&gt;::deriv_idx_type</ref>;</highlight></codeline>
+<codeline lineno="989"><highlight class="normal"></highlight></codeline>
+<codeline lineno="991" refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a43bae4972c80454250b94ff72237709c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a43bae4972c80454250b94ff72237709c" kindref="member">coeff_idx_range_type</ref><sp/>=<sp/>detail::MultipatchType&lt;</highlight></codeline>
+<codeline lineno="992"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PatchOrdering,</highlight></codeline>
+<codeline lineno="993"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::TypeSeq&lt;</highlight></codeline>
+<codeline lineno="994"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structInterpolationEvaluatorTraits_1ac0e86356f0ceab4e17761687d2cb6e46" kindref="member">InterpolationEvaluatorTraits&lt;Evaluators&gt;::coeff_idx_range_type</ref>...&gt;&gt;;</highlight></codeline>
+<codeline lineno="995"><highlight class="normal"></highlight></codeline>
+<codeline lineno="997" refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a06dabcc62f5d363fce1da2ad1d2b7b23" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a06dabcc62f5d363fce1da2ad1d2b7b23" kindref="member">basis_idx_range_type</ref><sp/>=<sp/>detail::MultipatchType&lt;</highlight></codeline>
+<codeline lineno="998"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PatchOrdering,</highlight></codeline>
+<codeline lineno="999"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::TypeSeq&lt;</highlight></codeline>
+<codeline lineno="1000"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structInterpolationEvaluatorTraits_1a64708fd581aa010b627d2af00814d54b" kindref="member">InterpolationEvaluatorTraits&lt;Evaluators&gt;::basis_idx_range_type</ref>...&gt;&gt;;</highlight></codeline>
+<codeline lineno="1001"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1003" refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a838710aa5c145bfbb1b550d4e079b6bf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>std::size_t<sp/><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a838710aa5c145bfbb1b550d4e079b6bf" kindref="member">rank</ref>()</highlight></codeline>
+<codeline lineno="1004"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="1005"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1a52ac084ee0326842a23eb7141fc86efe" kindref="member">Evaluator::rank</ref>();</highlight></codeline>
+<codeline lineno="1006"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="1007"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1009"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>MultipatchIdxRangeBatched&gt;</highlight></codeline>
+<codeline lineno="1010" refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a36c4204e01ef911afdd74cda8b5e3782" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a36c4204e01ef911afdd74cda8b5e3782" kindref="member">batched_evaluation_idx_range_type</ref><sp/>=<sp/>detail::MultipatchType&lt;</highlight></codeline>
+<codeline lineno="1011"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PatchOrdering,</highlight></codeline>
+<codeline lineno="1012"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::TypeSeq&lt;typename<sp/>InterpolationEvaluatorTraits&lt;Evaluators&gt;::</highlight></codeline>
+<codeline lineno="1013"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>template<sp/><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a36c4204e01ef911afdd74cda8b5e3782" kindref="member">batched_evaluation_idx_range_type</ref>&lt;</highlight></codeline>
+<codeline lineno="1014"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>MultipatchIdxRangeBatched::template<sp/>TypeOnPatch&lt;</highlight></codeline>
+<codeline lineno="1015"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Patches&gt;&gt;...&gt;&gt;;</highlight></codeline>
+<codeline lineno="1016"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1018"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>MultipatchIdxRangeBatched&gt;</highlight></codeline>
+<codeline lineno="1019" refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a3725fea6d1bfe95b212c438ebce3afb2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a3725fea6d1bfe95b212c438ebce3afb2" kindref="member">batched_coeff_idx_range_type</ref><sp/>=<sp/>detail::MultipatchType&lt;</highlight></codeline>
+<codeline lineno="1020"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PatchOrdering,</highlight></codeline>
+<codeline lineno="1021"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::TypeSeq&lt;typename<sp/>InterpolationEvaluatorTraits&lt;Evaluators&gt;::</highlight></codeline>
+<codeline lineno="1022"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>template<sp/><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a3725fea6d1bfe95b212c438ebce3afb2" kindref="member">batched_coeff_idx_range_type</ref>&lt;</highlight></codeline>
+<codeline lineno="1023"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>MultipatchIdxRangeBatched::template<sp/>TypeOnPatch&lt;</highlight></codeline>
+<codeline lineno="1024"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Patches&gt;&gt;...&gt;&gt;;</highlight></codeline>
+<codeline lineno="1025"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1027"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>MultipatchIdxRangeType&gt;</highlight></codeline>
+<codeline lineno="1028" refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a5c952982ee5040769a32381062cf7dac" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a5c952982ee5040769a32381062cf7dac" kindref="member">FieldMemEvaluation</ref><sp/>=<sp/>MultipatchFieldMem&lt;data_type,<sp/>MultipatchIdxRangeType,<sp/>memory_space&gt;;</highlight></codeline>
+<codeline lineno="1029"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1031"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>MultipatchIdxRangeType&gt;</highlight></codeline>
+<codeline lineno="1032" refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a7a82ae7af5a66d56d523fa838802ab13" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a7a82ae7af5a66d56d523fa838802ab13" kindref="member">FieldMemCoeff</ref><sp/>=<sp/>MultipatchFieldMem&lt;</highlight></codeline>
+<codeline lineno="1033"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a7b957b3e0ef9675139223c50548e3ce0" kindref="member">data_type</ref>,</highlight></codeline>
+<codeline lineno="1034"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a3725fea6d1bfe95b212c438ebce3afb2" kindref="member">batched_coeff_idx_range_type&lt;MultipatchIdxRangeType&gt;</ref>,</highlight></codeline>
+<codeline lineno="1035"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memory_space&gt;;</highlight></codeline>
+<codeline lineno="1036"><highlight class="normal"></highlight></codeline>
+<codeline lineno="1039"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>MultipatchIdxRangeType&gt;</highlight></codeline>
+<codeline lineno="1040" refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a18274d76b650fafaee750777da0c575b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a18274d76b650fafaee750777da0c575b" kindref="member">FieldMemCoordEvaluation</ref></highlight></codeline>
+<codeline lineno="1041"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>MultipatchFieldMem&lt;coord_type,<sp/>MultipatchIdxRangeType,<sp/>memory_space&gt;;</highlight></codeline>
+<codeline lineno="1042"><highlight class="normal">};</highlight></codeline>
     </programlisting>
     <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp"/>
   </compounddef>

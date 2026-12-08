@@ -1,0 +1,377 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa" kind="struct" language="C++" prot="public">
+    <compoundname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</compoundname>
+    <includes refid="interpolation__evaluator__2d__collection_8hpp" local="no">interpolation_evaluator_2d_collection.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>class...</type>
+        <declname>Patches</declname>
+        <defname>Patches</defname>
+      </param>
+      <param>
+        <type>class...</type>
+        <declname>Evaluators</declname>
+        <defname>Evaluators</defname>
+      </param>
+      <param>
+        <type>class PatchLocator</type>
+      </param>
+      <param>
+        <type>class <ref refid="namespaceExtrapolationRule" kindref="compound">ExtrapolationRule</ref></type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1af4209d5fda4071db6a501e301ad9593e" prot="private" static="no">
+        <type><ref refid="classInterpolationEvaluator2DCollection" kindref="compound">InterpolationEvaluator2DCollection</ref>&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, <ref refid="namespaceExtrapolationRule" kindref="compound">ExtrapolationRule</ref> &gt;</type>
+        <definition>using InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::Evaluator =  InterpolationEvaluator2DCollection&lt;
+            ddc::TypeSeq&lt;Patches...&gt;,
+            ddc::TypeSeq&lt;Evaluators...&gt;,
+            PatchLocator,
+            ExtrapolationRule&gt;</definition>
+        <argsstring></argsstring>
+        <name>Evaluator</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::Evaluator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="961" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="961" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1ad728622fcee3b3cb470beff189ab451b" prot="private" static="no">
+        <type>ddc::TypeSeq&lt; Patches... &gt;</type>
+        <definition>using InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::PatchOrdering =  ddc::TypeSeq&lt;Patches...&gt;</definition>
+        <argsstring></argsstring>
+        <name>PatchOrdering</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::PatchOrdering</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="967" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="967" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1ad0e4a0eea02f9aa5aa7e2a79ef13bca2" prot="private" static="no">
+        <type>ddc::type_seq_element_t&lt; 0, ddc::TypeSeq&lt; Evaluators... &gt; &gt;</type>
+        <definition>using InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::FirstEvaluator =  ddc::type_seq_element_t&lt;0, ddc::TypeSeq&lt;Evaluators...&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>FirstEvaluator</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::FirstEvaluator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="969" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="969" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1ab001695eb77c7ae63a76a620056eecd0" prot="private" static="no">
+        <type>typename <ref refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1af404d13bb8ae36d524ee200797e8dbdf" kindref="member">Evaluator::memory_space</ref></type>
+        <definition>using InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::memory_space =  typename Evaluator::memory_space</definition>
+        <argsstring></argsstring>
+        <name>memory_space</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::memory_space</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="971" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="971" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a7b957b3e0ef9675139223c50548e3ce0" prot="public" static="no">
+        <type>typename <ref refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1a04f325092ebfedfb1f066df6a58b76f5" kindref="member">Evaluator::data_type</ref></type>
+        <definition>using InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::data_type =  typename Evaluator::data_type</definition>
+        <argsstring></argsstring>
+        <name>data_type</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::data_type</qualifiedname>
+        <briefdescription>
+<para>The data type that the data is saved on. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="975" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="975" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a8c26f1a23ff6f9722d5d4064a2f25b10" prot="public" static="no">
+        <type>detail::MultipatchType&lt; PatchOrdering, ddc::TypeSeq&lt; typename <ref refid="structInterpolationEvaluatorTraits" kindref="compound">InterpolationEvaluatorTraits</ref>&lt; Evaluators &gt;::evaluation_idx_range_type... &gt; &gt;</type>
+        <definition>using InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::evaluation_idx_range_type =  detail::MultipatchType&lt;
+            PatchOrdering,
+            ddc::TypeSeq&lt;typename InterpolationEvaluatorTraits&lt;
+                    Evaluators&gt;::evaluation_idx_range_type...&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>evaluation_idx_range_type</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::evaluation_idx_range_type</qualifiedname>
+        <briefdescription>
+<para>The MultipatchType of the index ranges of the evaluation meshes. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="978" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="978" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a035c82acc969bc97ddd1c3fb08e9f001" prot="public" static="no">
+        <type>typename <ref refid="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106_1a338469ecb991a5012069142508edfacb" kindref="member">Evaluator::coord_type</ref></type>
+        <definition>using InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::coord_type =  typename Evaluator::coord_type</definition>
+        <argsstring></argsstring>
+        <name>coord_type</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::coord_type</qualifiedname>
+        <briefdescription>
+<para>The 2D coordinate type corresponding to the evaluation meshes (identical on all patches). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="984" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="984" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a604153c0c1dacb678d0ddd6bb43b7723" prot="public" static="no">
+        <type>typename <ref refid="structInterpolationEvaluatorTraits" kindref="compound">InterpolationEvaluatorTraits</ref>&lt; FirstEvaluator &gt;::deriv_idx_type</type>
+        <definition>using InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::deriv_idx_type =  typename InterpolationEvaluatorTraits&lt;FirstEvaluator&gt;::deriv_idx_type</definition>
+        <argsstring></argsstring>
+        <name>deriv_idx_type</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::deriv_idx_type</qualifiedname>
+        <briefdescription>
+<para>The type of the index describing the order of the derivatives in each dimension (identical on all patches). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="988" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="988" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a43bae4972c80454250b94ff72237709c" prot="public" static="no">
+        <type>detail::MultipatchType&lt; PatchOrdering, ddc::TypeSeq&lt; typename <ref refid="structInterpolationEvaluatorTraits" kindref="compound">InterpolationEvaluatorTraits</ref>&lt; Evaluators &gt;::coeff_idx_range_type... &gt; &gt;</type>
+        <definition>using InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::coeff_idx_range_type =  detail::MultipatchType&lt;
+            PatchOrdering,
+            ddc::TypeSeq&lt;
+                    typename InterpolationEvaluatorTraits&lt;Evaluators&gt;::coeff_idx_range_type...&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>coeff_idx_range_type</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::coeff_idx_range_type</qualifiedname>
+        <briefdescription>
+<para>The MultipatchType of the index ranges on which the interpolation coefficients are defined. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="991" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="991" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a06dabcc62f5d363fce1da2ad1d2b7b23" prot="public" static="no">
+        <type>detail::MultipatchType&lt; PatchOrdering, ddc::TypeSeq&lt; typename <ref refid="structInterpolationEvaluatorTraits" kindref="compound">InterpolationEvaluatorTraits</ref>&lt; Evaluators &gt;::basis_idx_range_type... &gt; &gt;</type>
+        <definition>using InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::basis_idx_range_type =  detail::MultipatchType&lt;
+            PatchOrdering,
+            ddc::TypeSeq&lt;
+                    typename InterpolationEvaluatorTraits&lt;Evaluators&gt;::basis_idx_range_type...&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>basis_idx_range_type</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::basis_idx_range_type</qualifiedname>
+        <briefdescription>
+<para>The MultipatchType of the index ranges of the bases used to define the interpolations. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="997" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="997" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a36c4204e01ef911afdd74cda8b5e3782" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class MultipatchIdxRangeBatched</type>
+          </param>
+        </templateparamlist>
+        <type>detail::MultipatchType&lt; PatchOrdering, ddc::TypeSeq&lt; typename <ref refid="structInterpolationEvaluatorTraits" kindref="compound">InterpolationEvaluatorTraits</ref>&lt; Evaluators &gt;:: template <ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a36c4204e01ef911afdd74cda8b5e3782" kindref="member">batched_evaluation_idx_range_type</ref>&lt; typename MultipatchIdxRangeBatched::template TypeOnPatch&lt; Patches &gt; &gt;... &gt; &gt;</type>
+        <definition>using InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::batched_evaluation_idx_range_type =  detail::MultipatchType&lt;
+            PatchOrdering,
+            ddc::TypeSeq&lt;typename InterpolationEvaluatorTraits&lt;Evaluators&gt;::
+                                 template batched_evaluation_idx_range_type&lt;
+                                         typename MultipatchIdxRangeBatched::template TypeOnPatch&lt;
+                                                 Patches&gt;&gt;...&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>batched_evaluation_idx_range_type</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::batched_evaluation_idx_range_type</qualifiedname>
+        <briefdescription>
+<para>Multi-patch batched index range for the evaluation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="1010" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="1010" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a3725fea6d1bfe95b212c438ebce3afb2" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class MultipatchIdxRangeBatched</type>
+          </param>
+        </templateparamlist>
+        <type>detail::MultipatchType&lt; PatchOrdering, ddc::TypeSeq&lt; typename <ref refid="structInterpolationEvaluatorTraits" kindref="compound">InterpolationEvaluatorTraits</ref>&lt; Evaluators &gt;:: template <ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a3725fea6d1bfe95b212c438ebce3afb2" kindref="member">batched_coeff_idx_range_type</ref>&lt; typename MultipatchIdxRangeBatched::template TypeOnPatch&lt; Patches &gt; &gt;... &gt; &gt;</type>
+        <definition>using InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::batched_coeff_idx_range_type =  detail::MultipatchType&lt;
+            PatchOrdering,
+            ddc::TypeSeq&lt;typename InterpolationEvaluatorTraits&lt;Evaluators&gt;::
+                                 template batched_coeff_idx_range_type&lt;
+                                         typename MultipatchIdxRangeBatched::template TypeOnPatch&lt;
+                                                 Patches&gt;&gt;...&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>batched_coeff_idx_range_type</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::batched_coeff_idx_range_type</qualifiedname>
+        <briefdescription>
+<para>Multi-patch batched domain with the evaluation grids replaced by the coefficient grids. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="1019" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="1019" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a5c952982ee5040769a32381062cf7dac" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class MultipatchIdxRangeType</type>
+          </param>
+        </templateparamlist>
+        <type>MultipatchFieldMem&lt; <ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a7b957b3e0ef9675139223c50548e3ce0" kindref="member">data_type</ref>, MultipatchIdxRangeType, memory_space &gt;</type>
+        <definition>using InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::FieldMemEvaluation =  MultipatchFieldMem&lt;data_type, MultipatchIdxRangeType, memory_space&gt;</definition>
+        <argsstring></argsstring>
+        <name>FieldMemEvaluation</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::FieldMemEvaluation</qualifiedname>
+        <briefdescription>
+<para>The MultipatchField type where the evaluated values of each patch are saved. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="1028" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="1028" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a7a82ae7af5a66d56d523fa838802ab13" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class MultipatchIdxRangeType</type>
+          </param>
+        </templateparamlist>
+        <type>MultipatchFieldMem&lt; <ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a7b957b3e0ef9675139223c50548e3ce0" kindref="member">data_type</ref>, <ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a3725fea6d1bfe95b212c438ebce3afb2" kindref="member">batched_coeff_idx_range_type</ref>&lt; MultipatchIdxRangeType &gt;, memory_space &gt;</type>
+        <definition>using InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::FieldMemCoeff =  MultipatchFieldMem&lt;
+            data_type,
+            batched_coeff_idx_range_type&lt;MultipatchIdxRangeType&gt;,
+            memory_space&gt;</definition>
+        <argsstring></argsstring>
+        <name>FieldMemCoeff</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::FieldMemCoeff</qualifiedname>
+        <briefdescription>
+<para>The MultipatchField type containing the interpolation coefficients of each patch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="1032" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="1032" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a18274d76b650fafaee750777da0c575b" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class MultipatchIdxRangeType</type>
+          </param>
+        </templateparamlist>
+        <type>MultipatchFieldMem&lt; <ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a035c82acc969bc97ddd1c3fb08e9f001" kindref="member">coord_type</ref>, MultipatchIdxRangeType, memory_space &gt;</type>
+        <definition>using InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::FieldMemCoordEvaluation =  MultipatchFieldMem&lt;coord_type, MultipatchIdxRangeType, memory_space&gt;</definition>
+        <argsstring></argsstring>
+        <name>FieldMemCoordEvaluation</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::FieldMemCoordEvaluation</qualifiedname>
+        <briefdescription>
+<para>The MultipatchField type containing the coordinates where the interpolation is evaluated on each patch. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="1040" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="1040" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a838710aa5c145bfbb1b550d4e079b6bf" prot="public" static="yes" constexpr="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>static constexpr std::size_t InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::rank</definition>
+        <argsstring>()</argsstring>
+        <name>rank</name>
+        <qualifiedname>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;::rank</qualifiedname>
+        <briefdescription>
+<para>The number of interpolation dimensions. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="1003" column="34" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="1003" bodyend="1006"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Specialisation of <ref refid="structInterpolationEvaluatorTraits" kindref="compound">InterpolationEvaluatorTraits</ref> for <ref refid="classInterpolationEvaluator2DCollection" kindref="compound">InterpolationEvaluator2DCollection</ref>. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The index ranges are MultipatchType objects containing an index range on each patch and the field types (<ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a5c952982ee5040769a32381062cf7dac" kindref="member">FieldMemEvaluation</ref>, CoeffField and <ref refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a18274d76b650fafaee750777da0c575b" kindref="member">FieldMemCoordEvaluation</ref>) are MultipatchField objects containing a field on each patch. This allows <ref refid="classInterpolationEvaluator2DCollection" kindref="compound">InterpolationEvaluator2DCollection</ref> to be used as a <ref refid="conceptconcepts_1_1InterpolationEvaluator" kindref="compound">concepts::InterpolationEvaluator</ref>.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Patches</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The patches. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Evaluators</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The 2D interpolation evaluators on each patch, in the same order as the patches. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>PatchLocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A operator that finds the patch where a given coordinate is physically located. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername><ref refid="namespaceExtrapolationRule" kindref="compound">ExtrapolationRule</ref></parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The extrapolation rule type for outside of the global domain. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" line="954" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_evaluator_2d_collection.hpp" bodystart="959" bodyend="1042"/>
+    <listofallmembers>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a06dabcc62f5d363fce1da2ad1d2b7b23" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>basis_idx_range_type</name></member>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a3725fea6d1bfe95b212c438ebce3afb2" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>batched_coeff_idx_range_type</name></member>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a36c4204e01ef911afdd74cda8b5e3782" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>batched_evaluation_idx_range_type</name></member>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a43bae4972c80454250b94ff72237709c" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>coeff_idx_range_type</name></member>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a035c82acc969bc97ddd1c3fb08e9f001" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>coord_type</name></member>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a7b957b3e0ef9675139223c50548e3ce0" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>data_type</name></member>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a604153c0c1dacb678d0ddd6bb43b7723" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>deriv_idx_type</name></member>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a8c26f1a23ff6f9722d5d4064a2f25b10" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>evaluation_idx_range_type</name></member>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1af4209d5fda4071db6a501e301ad9593e" prot="private" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>Evaluator</name></member>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a7a82ae7af5a66d56d523fa838802ab13" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>FieldMemCoeff</name></member>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a18274d76b650fafaee750777da0c575b" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>FieldMemCoordEvaluation</name></member>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a5c952982ee5040769a32381062cf7dac" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>FieldMemEvaluation</name></member>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1ad0e4a0eea02f9aa5aa7e2a79ef13bca2" prot="private" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>FirstEvaluator</name></member>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1ab001695eb77c7ae63a76a620056eecd0" prot="private" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>memory_space</name></member>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1ad728622fcee3b3cb470beff189ab451b" prot="private" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>PatchOrdering</name></member>
+      <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a838710aa5c145bfbb1b550d4e079b6bf" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</scope><name>rank</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

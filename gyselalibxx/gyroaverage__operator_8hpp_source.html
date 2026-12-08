@@ -598,6 +598,10 @@ template &lt;
         class IdxRangeBatch = IdxRange&lt;&gt;&gt;
 class GyroAverageOperator
 {
+    static_assert(
+            !is_multipatch_interpolation_v&lt;InterpolatorType&gt;,
+            "GyroAverageOperator does not support multipatch interpolations.");
+
     using InterpSpaceBuilderType = typename InterpolatorType::BuilderType;
     using InterpSpaceEvaluatorType = typename InterpolatorType::EvaluatorType;
     using ExecutionSpace = typename InterpSpaceBuilderType::exec_space;

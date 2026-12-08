@@ -34,6 +34,9 @@ _Specialisation of_ [_**InterpolationBuilderTraits**_](structInterpolationBuilde
 
 | Type | Name |
 | ---: | :--- |
+| typedef FieldMem&lt; [**data\_type**](structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb.md#typedef-data_type), [**batched\_basis\_idx\_range\_type**](structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb.md#typedef-batched_basis_idx_range_type)&lt; IdxRangeType &gt;, MemorySpace &gt; | [**FieldMemCoeff**](#typedef-fieldmemcoeff)  <br>_The type of the field where the interpolation coefficients are saved._  |
+| typedef FieldMem&lt; [**data\_type**](structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb.md#typedef-data_type), [**batched\_derivs\_idx\_range\_type**](structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb.md#typedef-batched_derivs_idx_range_type)&lt; IdxRangeType &gt;, MemorySpace &gt; | [**FieldMemDerivInterpolation**](#typedef-fieldmemderivinterpolation)  <br>_The type of the field containing the derivatives at a boundary of the interpolation mesh._  |
+| typedef FieldMem&lt; [**data\_type**](structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb.md#typedef-data_type), IdxRangeType, MemorySpace &gt; | [**FieldMemInterpolation**](#typedef-fieldmeminterpolation)  <br>_The type of the field containing the values to be interpolated._  |
 | typedef typename Builder::template batched\_spline\_domain\_type&lt; IdxRangeBatchedInterpolation &gt; | [**batched\_basis\_idx\_range\_type**](#typedef-batched_basis_idx_range_type)  <br>_Batched domain with InterpolationDDim replaced by BSplines._  |
 | typedef typename Builder::template batched\_derivs\_domain\_type&lt; IdxRangeBatchedInterpolation &gt; | [**batched\_derivs\_idx\_range\_type**](#typedef-batched_derivs_idx_range_type)  <br>_Batched domain with InterpolationDDim replaced by deriv\_type._  |
 | typedef IdxRange&lt; typename Builder::bsplines\_type1, typename Builder::bsplines\_type2 &gt; | [**coeff\_idx\_range\_type**](#typedef-coeff_idx_range_type)  <br>_The discrete dimension for the B-spline coefficients._  |
@@ -104,6 +107,48 @@ Mapping: interpolation\_discrete\_dimension\_type -&gt; interpolation\_grid\_typ
     
 ## Public Types Documentation
 
+
+
+
+### typedef FieldMemCoeff 
+
+_The type of the field where the interpolation coefficients are saved._ 
+```C++
+using InterpolationBuilderTraits< ddc::SplineBuilder2D< ExecSpace, MemorySpace, BSpline1, BSpline2, InterpolationDDim1, InterpolationDDim2, BcLower1, BcUpper1, BcLower2, BcUpper2, Solver > >::FieldMemCoeff =  FieldMem<data_type, batched_basis_idx_range_type<IdxRangeType>, MemorySpace>;
+```
+
+
+
+
+<hr>
+
+
+
+### typedef FieldMemDerivInterpolation 
+
+_The type of the field containing the derivatives at a boundary of the interpolation mesh._ 
+```C++
+using InterpolationBuilderTraits< ddc::SplineBuilder2D< ExecSpace, MemorySpace, BSpline1, BSpline2, InterpolationDDim1, InterpolationDDim2, BcLower1, BcUpper1, BcLower2, BcUpper2, Solver > >::FieldMemDerivInterpolation =  FieldMem<data_type, batched_derivs_idx_range_type<IdxRangeType>, MemorySpace>;
+```
+
+
+
+
+<hr>
+
+
+
+### typedef FieldMemInterpolation 
+
+_The type of the field containing the values to be interpolated._ 
+```C++
+using InterpolationBuilderTraits< ddc::SplineBuilder2D< ExecSpace, MemorySpace, BSpline1, BSpline2, InterpolationDDim1, InterpolationDDim2, BcLower1, BcUpper1, BcLower2, BcUpper2, Solver > >::FieldMemInterpolation =  FieldMem<data_type, IdxRangeType, MemorySpace>;
+```
+
+
+
+
+<hr>
 
 
 

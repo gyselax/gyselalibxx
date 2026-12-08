@@ -8,6 +8,22 @@
         <type>class Builder</type>
       </param>
     </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="structInterpolationBuilderTraits_1a22cc324171e8aa34ddc888701f5bd4d0" prot="private" static="no">
+        <type>typename Builder::memory_space</type>
+        <definition>using InterpolationBuilderTraits&lt; Builder &gt;::memory_space =  typename Builder::memory_space</definition>
+        <argsstring></argsstring>
+        <name>memory_space</name>
+        <qualifiedname>InterpolationBuilderTraits::memory_space</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="44" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="public-type">
       <memberdef kind="typedef" id="structInterpolationBuilderTraits_1a1cfb37f788c7cf72aba5f9cac0929d90" prot="public" static="no">
         <type>typename Builder::data_type</type>
@@ -22,7 +38,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="36" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="36" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="48" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="48" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structInterpolationBuilderTraits_1a28f0e9c3a2146db9ea37f936330d19e5" prot="public" static="no">
         <type>typename Builder::interpolation_idx_range_type</type>
@@ -37,7 +53,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="39" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="39" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="51" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="51" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structInterpolationBuilderTraits_1af3333eb7bf31870254a4b741da8f4389" prot="public" static="no">
         <type>typename Builder::coeff_idx_range_type</type>
@@ -52,7 +68,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="42" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="42" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="54" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="54" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structInterpolationBuilderTraits_1a2ca4eac98f4c2bea4cf9e8b06f46c0eb" prot="public" static="no">
         <templateparamlist>
@@ -73,7 +89,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="52" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="52" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="64" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="64" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structInterpolationBuilderTraits_1af6b4905dafa77d437b6465374049d83f" prot="public" static="no">
         <templateparamlist>
@@ -94,7 +110,67 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="57" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="57" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="69" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationBuilderTraits_1a27b3111c68178605a2f531e487dee6db" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class IdxRangeType</type>
+          </param>
+        </templateparamlist>
+        <type>FieldMem&lt; <ref refid="structInterpolationBuilderTraits_1a1cfb37f788c7cf72aba5f9cac0929d90" kindref="member">data_type</ref>, IdxRangeType, memory_space &gt;</type>
+        <definition>using InterpolationBuilderTraits&lt; Builder &gt;::FieldMemInterpolation =  FieldMem&lt;data_type, IdxRangeType, memory_space&gt;</definition>
+        <argsstring></argsstring>
+        <name>FieldMemInterpolation</name>
+        <qualifiedname>InterpolationBuilderTraits::FieldMemInterpolation</qualifiedname>
+        <briefdescription>
+<para>The type of the field containing the values to be interpolated. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="74" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationBuilderTraits_1a162bab257fd4583ad12035fa76ee43d3" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class IdxRangeType</type>
+          </param>
+        </templateparamlist>
+        <type>FieldMem&lt; <ref refid="structInterpolationBuilderTraits_1a1cfb37f788c7cf72aba5f9cac0929d90" kindref="member">data_type</ref>, <ref refid="structInterpolationBuilderTraits_1a2ca4eac98f4c2bea4cf9e8b06f46c0eb" kindref="member">batched_basis_idx_range_type</ref>&lt; IdxRangeType &gt;, memory_space &gt;</type>
+        <definition>using InterpolationBuilderTraits&lt; Builder &gt;::FieldMemCoeff =  FieldMem&lt;data_type, batched_basis_idx_range_type&lt;IdxRangeType&gt;, memory_space&gt;</definition>
+        <argsstring></argsstring>
+        <name>FieldMemCoeff</name>
+        <qualifiedname>InterpolationBuilderTraits::FieldMemCoeff</qualifiedname>
+        <briefdescription>
+<para>The type of the field where the interpolation coefficients are saved. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="78" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationBuilderTraits_1aa59230524ca01f86bdf31e897bb5f67f" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class IdxRangeType</type>
+          </param>
+        </templateparamlist>
+        <type>FieldMem&lt; <ref refid="structInterpolationBuilderTraits_1a1cfb37f788c7cf72aba5f9cac0929d90" kindref="member">data_type</ref>, <ref refid="structInterpolationBuilderTraits_1af6b4905dafa77d437b6465374049d83f" kindref="member">batched_derivs_idx_range_type</ref>&lt; IdxRangeType &gt;, memory_space &gt;</type>
+        <definition>using InterpolationBuilderTraits&lt; Builder &gt;::FieldMemDerivInterpolation =  FieldMem&lt;data_type, batched_derivs_idx_range_type&lt;IdxRangeType&gt;, memory_space&gt;</definition>
+        <argsstring></argsstring>
+        <name>FieldMemDerivInterpolation</name>
+        <qualifiedname>InterpolationBuilderTraits::FieldMemDerivInterpolation</qualifiedname>
+        <briefdescription>
+<para>The type of the field containing the derivatives at a boundary of the interpolation mesh. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="82" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="82" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -111,7 +187,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="45" column="34" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="45" bodyend="48"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="57" column="34" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="57" bodyend="60"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -127,8 +203,12 @@
 </listitem><listitem><para><ref refid="structInterpolationBuilderTraits_1abac68ee97aea6d2e8fa58d645c68bf70" kindref="member">rank()</ref> Type calculators:</para>
 </listitem><listitem><para><ref refid="structInterpolationBuilderTraits_1a2ca4eac98f4c2bea4cf9e8b06f46c0eb" kindref="member">batched_basis_idx_range_type</ref></para>
 </listitem><listitem><para><ref refid="structInterpolationBuilderTraits_1af6b4905dafa77d437b6465374049d83f" kindref="member">batched_derivs_idx_range_type</ref> (1D builders only; not required by the concept)</para>
+</listitem><listitem><para><ref refid="structInterpolationBuilderTraits_1a27b3111c68178605a2f531e487dee6db" kindref="member">FieldMemInterpolation&lt;IdxRangeType&gt;</ref></para>
+</listitem><listitem><para><ref refid="structInterpolationBuilderTraits_1a162bab257fd4583ad12035fa76ee43d3" kindref="member">FieldMemCoeff&lt;IdxRangeType&gt;</ref></para>
+</listitem><listitem><para><ref refid="structInterpolationBuilderTraits_1aa59230524ca01f86bdf31e897bb5f67f" kindref="member">FieldMemDerivInterpolation&lt;IdxRangeType&gt;</ref> (1D builders only; not required by the concept)</para>
 </listitem></itemizedlist>
 </para>
+<para>The field type calculators give the types of the fields passed to the builder (e.g. Field for a builder on a single index range, MultipatchField for a builder acting on several patches). Their template parameter IdxRangeType is the (possibly batched) index range on which the interpolation values are defined.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>Builder</parametername>
@@ -140,13 +220,17 @@
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="33" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="34" bodyend="59"/>
+    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="41" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" bodystart="42" bodyend="85"/>
     <listofallmembers>
       <member refid="structInterpolationBuilderTraits_1a2ca4eac98f4c2bea4cf9e8b06f46c0eb" prot="public" virt="non-virtual"><scope>InterpolationBuilderTraits</scope><name>batched_basis_idx_range_type</name></member>
       <member refid="structInterpolationBuilderTraits_1af6b4905dafa77d437b6465374049d83f" prot="public" virt="non-virtual"><scope>InterpolationBuilderTraits</scope><name>batched_derivs_idx_range_type</name></member>
       <member refid="structInterpolationBuilderTraits_1af3333eb7bf31870254a4b741da8f4389" prot="public" virt="non-virtual"><scope>InterpolationBuilderTraits</scope><name>coeff_idx_range_type</name></member>
       <member refid="structInterpolationBuilderTraits_1a1cfb37f788c7cf72aba5f9cac0929d90" prot="public" virt="non-virtual"><scope>InterpolationBuilderTraits</scope><name>data_type</name></member>
+      <member refid="structInterpolationBuilderTraits_1a162bab257fd4583ad12035fa76ee43d3" prot="public" virt="non-virtual"><scope>InterpolationBuilderTraits</scope><name>FieldMemCoeff</name></member>
+      <member refid="structInterpolationBuilderTraits_1aa59230524ca01f86bdf31e897bb5f67f" prot="public" virt="non-virtual"><scope>InterpolationBuilderTraits</scope><name>FieldMemDerivInterpolation</name></member>
+      <member refid="structInterpolationBuilderTraits_1a27b3111c68178605a2f531e487dee6db" prot="public" virt="non-virtual"><scope>InterpolationBuilderTraits</scope><name>FieldMemInterpolation</name></member>
       <member refid="structInterpolationBuilderTraits_1a28f0e9c3a2146db9ea37f936330d19e5" prot="public" virt="non-virtual"><scope>InterpolationBuilderTraits</scope><name>interpolation_idx_range_type</name></member>
+      <member refid="structInterpolationBuilderTraits_1a22cc324171e8aa34ddc888701f5bd4d0" prot="private" virt="non-virtual"><scope>InterpolationBuilderTraits</scope><name>memory_space</name></member>
       <member refid="structInterpolationBuilderTraits_1abac68ee97aea6d2e8fa58d645c68bf70" prot="public" virt="non-virtual"><scope>InterpolationBuilderTraits</scope><name>rank</name></member>
     </listofallmembers>
   </compounddef>

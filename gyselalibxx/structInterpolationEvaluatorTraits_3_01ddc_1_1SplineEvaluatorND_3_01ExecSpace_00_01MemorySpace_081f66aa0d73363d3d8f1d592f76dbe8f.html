@@ -598,6 +598,18 @@
 </thead>
 <tbody>
 <tr>
+<td style="text-align: right;">typedef FieldMem&lt; <a href="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f.html#typedef-data_type"><strong>data_type</strong></a>, <a href="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f.html#typedef-batched_coeff_idx_range_type"><strong>batched_coeff_idx_range_type</strong></a>&lt; IdxRangeType &gt;, MemorySpace &gt;</td>
+<td style="text-align: left;"><a href="#typedef-fieldmemcoeff"><strong>FieldMemCoeff</strong></a>  <br><em>The type of the field containing the spline coefficients.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef FieldMem&lt; <a href="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f.html#typedef-coord_type"><strong>coord_type</strong></a>, IdxRangeType, MemorySpace &gt;</td>
+<td style="text-align: left;"><a href="#typedef-fieldmemcoordevaluation"><strong>FieldMemCoordEvaluation</strong></a>  <br><em>The type of the field containing the coordinates where the splines are evaluated.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef FieldMem&lt; <a href="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f.html#typedef-data_type"><strong>data_type</strong></a>, IdxRangeType, MemorySpace &gt;</td>
+<td style="text-align: left;"><a href="#typedef-fieldmemevaluation"><strong>FieldMemEvaluation</strong></a>  <br><em>The type of the field where the evaluated values are saved.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">typedef IdxRange&lt; BSplines... &gt;</td>
 <td style="text-align: left;"><a href="#typedef-basis_idx_range_type"><strong>basis_idx_range_type</strong></a>  <br><em>The type of the ND index range of the B-splines used to define the interpolation.</em></td>
 </tr>
@@ -620,6 +632,10 @@
 <tr>
 <td style="text-align: right;">typedef double</td>
 <td style="text-align: left;"><a href="#typedef-data_type"><strong>data_type</strong></a>  <br><em>The data type that the data is saved on.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef Idx&lt; ddc::Deriv&lt; typename EvaluationDDim::continuous_dimension_type &gt;... &gt;</td>
+<td style="text-align: left;"><a href="#typedef-deriv_idx_type"><strong>deriv_idx_type</strong></a>  <br><em>The type of the index describing the order of the derivatives in each dimension.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">typedef decltype(make_evaluation_idx_range_type( std::make_index_sequence&lt; sizeof...(BSplines)&gt;()))</td>
@@ -646,6 +662,24 @@
 <p>ddc::SplineEvaluatorND uses different alias names from the InterpolationEvaluator convention. This specialisation provides the mapping so that ddc::SplineEvaluatorND can be used directly as an InterpolationEvaluator.</p>
 <p>Mapping: evaluation_domain_type&lt;0, ...&gt; -&gt; <a href="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f.html#typedef-evaluation_idx_range_type"><strong>evaluation_idx_range_type</strong></a> spline_domain_type&lt;0, ...&gt; -&gt; <a href="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f.html#typedef-coeff_idx_range_type"><strong>coeff_idx_range_type</strong></a> batched_spline_domain_type&lt;D&gt; -&gt; <a href="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f.html#typedef-batched_coeff_idx_range_type"><strong>batched_coeff_idx_range_type&lt;D&gt;</strong></a> </p>
 <h2 id="public-types-documentation">Public Types Documentation</h2>
+<h3 id="typedef-fieldmemcoeff">typedef FieldMemCoeff</h3>
+<p><em>The type of the field containing the spline coefficients.</em> </p>
+<pre><code class="language-C++">using InterpolationEvaluatorTraits&lt; ddc::SplineEvaluatorND&lt; ExecSpace, MemorySpace, ddc::TypeSeq&lt; BSplines... &gt;, ddc::TypeSeq&lt; EvaluationDDim... &gt;, ddc::TypeSeq&lt; ExtrapolationRule... &gt; &gt; &gt;::FieldMemCoeff =  FieldMem&lt;data_type, batched_coeff_idx_range_type&lt;IdxRangeType&gt;, MemorySpace&gt;;
+</code></pre>
+<hr>
+
+<h3 id="typedef-fieldmemcoordevaluation">typedef FieldMemCoordEvaluation</h3>
+<p><em>The type of the field containing the coordinates where the splines are evaluated.</em> </p>
+<pre><code class="language-C++">using InterpolationEvaluatorTraits&lt; ddc::SplineEvaluatorND&lt; ExecSpace, MemorySpace, ddc::TypeSeq&lt; BSplines... &gt;, ddc::TypeSeq&lt; EvaluationDDim... &gt;, ddc::TypeSeq&lt; ExtrapolationRule... &gt; &gt; &gt;::FieldMemCoordEvaluation =  FieldMem&lt;coord_type, IdxRangeType, MemorySpace&gt;;
+</code></pre>
+<hr>
+
+<h3 id="typedef-fieldmemevaluation">typedef FieldMemEvaluation</h3>
+<p><em>The type of the field where the evaluated values are saved.</em> </p>
+<pre><code class="language-C++">using InterpolationEvaluatorTraits&lt; ddc::SplineEvaluatorND&lt; ExecSpace, MemorySpace, ddc::TypeSeq&lt; BSplines... &gt;, ddc::TypeSeq&lt; EvaluationDDim... &gt;, ddc::TypeSeq&lt; ExtrapolationRule... &gt; &gt; &gt;::FieldMemEvaluation =  FieldMem&lt;data_type, IdxRangeType, MemorySpace&gt;;
+</code></pre>
+<hr>
+
 <h3 id="typedef-basis_idx_range_type">typedef basis_idx_range_type</h3>
 <p><em>The type of the ND index range of the B-splines used to define the interpolation.</em> </p>
 <pre><code class="language-C++">using InterpolationEvaluatorTraits&lt; ddc::SplineEvaluatorND&lt; ExecSpace, MemorySpace, ddc::TypeSeq&lt; BSplines... &gt;, ddc::TypeSeq&lt; EvaluationDDim... &gt;, ddc::TypeSeq&lt; ExtrapolationRule... &gt; &gt; &gt;::basis_idx_range_type =  IdxRange&lt;BSplines...&gt;;
@@ -682,6 +716,12 @@
 <h3 id="typedef-data_type">typedef data_type</h3>
 <p><em>The data type that the data is saved on.</em> </p>
 <pre><code class="language-C++">using InterpolationEvaluatorTraits&lt; ddc::SplineEvaluatorND&lt; ExecSpace, MemorySpace, ddc::TypeSeq&lt; BSplines... &gt;, ddc::TypeSeq&lt; EvaluationDDim... &gt;, ddc::TypeSeq&lt; ExtrapolationRule... &gt; &gt; &gt;::data_type =  double;
+</code></pre>
+<hr>
+
+<h3 id="typedef-deriv_idx_type">typedef deriv_idx_type</h3>
+<p><em>The type of the index describing the order of the derivatives in each dimension.</em> </p>
+<pre><code class="language-C++">using InterpolationEvaluatorTraits&lt; ddc::SplineEvaluatorND&lt; ExecSpace, MemorySpace, ddc::TypeSeq&lt; BSplines... &gt;, ddc::TypeSeq&lt; EvaluationDDim... &gt;, ddc::TypeSeq&lt; ExtrapolationRule... &gt; &gt; &gt;::deriv_idx_type =  Idx&lt;ddc::Deriv&lt;typename EvaluationDDim::continuous_dimension_type&gt;...&gt;;
 </code></pre>
 <hr>
 

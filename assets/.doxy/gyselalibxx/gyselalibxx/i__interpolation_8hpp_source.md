@@ -18,6 +18,7 @@
 #include "i_interpolation_evaluator.hpp"
 #include "lagrange_basis_non_uniform.hpp"
 #include "lagrange_basis_uniform.hpp"
+#include "multipatch_type.hpp"
 #include "type_seq_tools.hpp"
 
 namespace concepts {
@@ -48,6 +49,11 @@ template <typename T>
 concept Interpolation1D = Interpolation<T> && InterpolationBuilder1D<typename T::BuilderType>;
 
 } // namespace concepts
+
+template <concepts::Interpolation Interp>
+constexpr bool is_multipatch_interpolation_v
+        = is_multipatch_idx_range_v<typename InterpolationBuilderTraits<
+                typename Interp::BuilderType>::interpolation_idx_range_type>;
 
 template <class Basis>
 constexpr bool is_lagrange_basis_v

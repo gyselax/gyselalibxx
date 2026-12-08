@@ -596,7 +596,7 @@
 #include "ddc_helper.hpp"
 #include "deriv_details.hpp"
 #include "i_interpolation_evaluator.hpp"
-#include "multipatch_field.hpp"
+#include "multipatch_field_mem.hpp"
 #include "multipatch_type.hpp"
 #include "spline_interpolation.hpp"
 #include "types.hpp"
@@ -1247,6 +1247,83 @@ private:
     {
         return order_zero&lt;DerivDims...&gt;();
     }
+};
+
+template &lt;class... Patches, class... Evaluators, class PatchLocator, class ExtrapolationRule&gt;
+struct InterpolationEvaluatorTraits&lt;InterpolationEvaluator2DCollection&lt;
+        ddc::TypeSeq&lt;Patches...&gt;,
+        ddc::TypeSeq&lt;Evaluators...&gt;,
+        PatchLocator,
+        ExtrapolationRule&gt;&gt;
+{
+private:
+    using Evaluator = InterpolationEvaluator2DCollection&lt;
+            ddc::TypeSeq&lt;Patches...&gt;,
+            ddc::TypeSeq&lt;Evaluators...&gt;,
+            PatchLocator,
+            ExtrapolationRule&gt;;
+
+    using PatchOrdering = ddc::TypeSeq&lt;Patches...&gt;;
+
+    using FirstEvaluator = ddc::type_seq_element_t&lt;0, ddc::TypeSeq&lt;Evaluators...&gt;&gt;;
+
+    using memory_space = typename Evaluator::memory_space;
+
+public:
+    using data_type = typename Evaluator::data_type;
+
+    using evaluation_idx_range_type = detail::MultipatchType&lt;
+            PatchOrdering,
+            ddc::TypeSeq&lt;typename InterpolationEvaluatorTraits&lt;
+                    Evaluators&gt;::evaluation_idx_range_type...&gt;&gt;;
+
+    using coord_type = typename Evaluator::coord_type;
+
+    using deriv_idx_type = typename InterpolationEvaluatorTraits&lt;FirstEvaluator&gt;::deriv_idx_type;
+
+    using coeff_idx_range_type = detail::MultipatchType&lt;
+            PatchOrdering,
+            ddc::TypeSeq&lt;
+                    typename InterpolationEvaluatorTraits&lt;Evaluators&gt;::coeff_idx_range_type...&gt;&gt;;
+
+    using basis_idx_range_type = detail::MultipatchType&lt;
+            PatchOrdering,
+            ddc::TypeSeq&lt;
+                    typename InterpolationEvaluatorTraits&lt;Evaluators&gt;::basis_idx_range_type...&gt;&gt;;
+
+    static constexpr std::size_t rank()
+    {
+        return Evaluator::rank();
+    }
+
+    template &lt;class MultipatchIdxRangeBatched&gt;
+    using batched_evaluation_idx_range_type = detail::MultipatchType&lt;
+            PatchOrdering,
+            ddc::TypeSeq&lt;typename InterpolationEvaluatorTraits&lt;Evaluators&gt;::
+                                 template batched_evaluation_idx_range_type&lt;
+                                         typename MultipatchIdxRangeBatched::template TypeOnPatch&lt;
+                                                 Patches&gt;&gt;...&gt;&gt;;
+
+    template &lt;class MultipatchIdxRangeBatched&gt;
+    using batched_coeff_idx_range_type = detail::MultipatchType&lt;
+            PatchOrdering,
+            ddc::TypeSeq&lt;typename InterpolationEvaluatorTraits&lt;Evaluators&gt;::
+                                 template batched_coeff_idx_range_type&lt;
+                                         typename MultipatchIdxRangeBatched::template TypeOnPatch&lt;
+                                                 Patches&gt;&gt;...&gt;&gt;;
+
+    template &lt;class MultipatchIdxRangeType&gt;
+    using FieldMemEvaluation = MultipatchFieldMem&lt;data_type, MultipatchIdxRangeType, memory_space&gt;;
+
+    template &lt;class MultipatchIdxRangeType&gt;
+    using FieldMemCoeff = MultipatchFieldMem&lt;
+            data_type,
+            batched_coeff_idx_range_type&lt;MultipatchIdxRangeType&gt;,
+            memory_space&gt;;
+
+    template &lt;class MultipatchIdxRangeType&gt;
+    using FieldMemCoordEvaluation
+            = MultipatchFieldMem&lt;coord_type, MultipatchIdxRangeType, memory_space&gt;;
 };
 </code></pre></div>
               

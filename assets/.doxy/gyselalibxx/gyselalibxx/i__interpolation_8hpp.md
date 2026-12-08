@@ -17,6 +17,7 @@
 * `#include "i_interpolation_evaluator.hpp"`
 * `#include "lagrange_basis_non_uniform.hpp"`
 * `#include "lagrange_basis_uniform.hpp"`
+* `#include "multipatch_type.hpp"`
 * `#include "type_seq_tools.hpp"`
 
 
@@ -57,6 +58,7 @@
 | Type | Name |
 | ---: | :--- |
 |  bool | [**is\_lagrange\_basis\_v**](#variable-is_lagrange_basis_v)   = `is\_uniform\_lagrange\_basis\_v&lt;Basis&gt; \|\| is\_non\_uniform\_lagrange\_basis\_v&lt;Basis&gt;`<br>_A type trait that is true when Basis is a Lagrange basis type._  |
+|  bool | [**is\_multipatch\_interpolation\_v**](#variable-is_multipatch_interpolation_v)   = `/* multi line expression */`<br>_A type trait that is true when Interp is an interpolation acting on several index ranges at once (e.g. a MultipatchInterpolation2D) rather than on a single index range._  |
 |  bool | [**is\_spline\_basis\_v**](#variable-is_spline_basis_v)   = `ddc::is\_uniform\_bsplines\_v&lt;Basis&gt; \|\| ddc::is\_non\_uniform\_bsplines\_v&lt;Basis&gt;`<br>_A type trait that is true when Basis is a B-spline basis type._  |
 
 
@@ -125,6 +127,34 @@ Evaluates to true for both [**UniformLagrangeBasis**](classUniformLagrangeBasis.
 
 
 * `Basis` The basis type to test. 
+
+
+
+
+        
+
+<hr>
+
+
+
+### variable is\_multipatch\_interpolation\_v 
+
+_A type trait that is true when Interp is an interpolation acting on several index ranges at once (e.g. a MultipatchInterpolation2D) rather than on a single index range._ 
+```C++
+bool is_multipatch_interpolation_v;
+```
+
+
+
+This is detected from the interpolation index range of the builder, which is not a ddc discrete domain for such interpolations (e.g. it is a MultipatchType). It can be used to prevent such interpolations from being passed to operators which only support a single index range.
+
+
+
+
+**Template parameters:**
+
+
+* `Interp` The interpolation type to test (see concepts::Interpolation). 
 
 
 

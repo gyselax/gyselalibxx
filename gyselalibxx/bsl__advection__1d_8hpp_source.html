@@ -612,6 +612,10 @@ template &lt;
 class BslAdvection1D
 {
     static_assert(is_timestepper_builder_v&lt;TimeStepperBuilder&gt;);
+    static_assert(
+            !is_multipatch_interpolation_v&lt;
+                    FunctionInterpolator&gt; &amp;&amp; !is_multipatch_interpolation_v&lt;AdvectionFieldInterpolator&gt;,
+            "BslAdvection1D does not support multipatch interpolations.");
     static_assert(std::is_floating_point_v&lt;DataType&gt;);
 
 public:

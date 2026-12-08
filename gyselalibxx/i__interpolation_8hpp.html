@@ -592,6 +592,7 @@
 <li><code>#include "i_interpolation_evaluator.hpp"</code></li>
 <li><code>#include "lagrange_basis_non_uniform.hpp"</code></li>
 <li><code>#include "lagrange_basis_uniform.hpp"</code></li>
+<li><code>#include "multipatch_type.hpp"</code></li>
 <li><code>#include "type_seq_tools.hpp"</code></li>
 </ul>
 <h2 id="namespaces">Namespaces</h2>
@@ -651,6 +652,10 @@
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#variable-is_multipatch_interpolation_v"><strong>is_multipatch_interpolation_v</strong></a>   = <code>/* multi line expression */</code><br><em>A type trait that is true when Interp is an interpolation acting on several index ranges at once (e.g. a MultipatchInterpolation2D) rather than on a single index range.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">bool</td>
 <td style="text-align: left;"><a href="#variable-is_spline_basis_v"><strong>is_spline_basis_v</strong></a>   = <code>ddc::is\_uniform\_bsplines\_v&amp;lt;Basis&amp;gt; \|\| ddc::is\_non\_uniform\_bsplines\_v&amp;lt;Basis&amp;gt;</code><br><em>A type trait that is true when Basis is a B-spline basis type.</em></td>
 </tr>
 </tbody>
@@ -664,6 +669,17 @@
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>Basis</code> The basis type to test. </li>
+</ul>
+<hr>
+
+<h3 id="variable-is_multipatch_interpolation_v">variable is_multipatch_interpolation_v</h3>
+<p><em>A type trait that is true when Interp is an interpolation acting on several index ranges at once (e.g. a MultipatchInterpolation2D) rather than on a single index range.</em> </p>
+<pre><code class="language-C++">bool is_multipatch_interpolation_v;
+</code></pre>
+<p>This is detected from the interpolation index range of the builder, which is not a ddc discrete domain for such interpolations (e.g. it is a MultipatchType). It can be used to prevent such interpolations from being passed to operators which only support a single index range.</p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>Interp</code> The interpolation type to test (see concepts::Interpolation). </li>
 </ul>
 <hr>
 

@@ -615,6 +615,9 @@ struct InterpolationEvaluatorTraits
     using coord_type
             = ddc::coordinate_of_t&lt;typename evaluation_idx_range_type::discrete_element_type&gt;;
 
+    using deriv_idx_type = typename detail::ToDerivIdx&lt;
+            typename evaluation_idx_range_type::discrete_element_type&gt;::type;
+
     using coeff_idx_range_type = typename Evaluator::coeff_idx_range_type;
 
     using basis_idx_range_type = typename Evaluator::basis_idx_range_type;
@@ -632,6 +635,19 @@ struct InterpolationEvaluatorTraits
     template &lt;class D&gt;
     using batched_coeff_idx_range_type =
             typename Evaluator::template batched_coeff_idx_range_type&lt;D&gt;;
+
+    template &lt;class IdxRangeType&gt;
+    using FieldMemEvaluation = FieldMem&lt;data_type, IdxRangeType, typename Evaluator::memory_space&gt;;
+
+    template &lt;class IdxRangeType&gt;
+    using FieldMemCoeff = FieldMem&lt;
+            data_type,
+            batched_coeff_idx_range_type&lt;IdxRangeType&gt;,
+            typename Evaluator::memory_space&gt;;
+
+    template &lt;class IdxRangeType&gt;
+    using FieldMemCoordEvaluation
+            = FieldMem&lt;coord_type, IdxRangeType, typename Evaluator::memory_space&gt;;
 };
 
 template &lt;
@@ -671,6 +687,8 @@ public:
 
     using coord_type = Coord&lt;typename EvaluationDDim::continuous_dimension_type...&gt;;
 
+    using deriv_idx_type = Idx&lt;ddc::Deriv&lt;typename EvaluationDDim::continuous_dimension_type&gt;...&gt;;
+
     using coeff_idx_range_type
             = decltype(make_coeff_idx_range_type(std::make_index_sequence&lt;sizeof...(BSplines)&gt;()));
 
@@ -689,6 +707,16 @@ public:
     template &lt;class BatchedInterpolationIdxRange&gt;
     using batched_coeff_idx_range_type =
             typename Evaluator::template batched_spline_domain_type&lt;BatchedInterpolationIdxRange&gt;;
+
+    template &lt;class IdxRangeType&gt;
+    using FieldMemEvaluation = FieldMem&lt;data_type, IdxRangeType, MemorySpace&gt;;
+
+    template &lt;class IdxRangeType&gt;
+    using FieldMemCoeff
+            = FieldMem&lt;data_type, batched_coeff_idx_range_type&lt;IdxRangeType&gt;, MemorySpace&gt;;
+
+    template &lt;class IdxRangeType&gt;
+    using FieldMemCoordEvaluation = FieldMem&lt;coord_type, IdxRangeType, MemorySpace&gt;;
 };
 
 
@@ -702,6 +730,7 @@ concept InterpolationEvaluator = requires
     typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::data_type;
     typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::evaluation_idx_range_type;
     typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::coord_type;
+    typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::deriv_idx_type;
     typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::coeff_idx_range_type;
     typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::basis_idx_range_type;
 }
@@ -713,21 +742,16 @@ concept InterpolationEvaluator = requires
 }
 &amp;&amp;requires(
         Evaluator const&amp; e,
-        Field&lt;typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::data_type,
-              typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::evaluation_idx_range_type,
-              typename Evaluator::memory_space&gt; eval,
-        ConstField&lt;
-                typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::data_type,
-                typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::
-                        template batched_coeff_idx_range_type&lt;typename InterpolationEvaluatorTraits&lt;
-                                Evaluator&gt;::evaluation_idx_range_type&gt;,
-                typename Evaluator::memory_space&gt; coeffs,
-        ConstField&lt;
-                typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::coord_type,
-                typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::evaluation_idx_range_type,
-                typename Evaluator::memory_space&gt; coords,
-        typename detail::ToDerivIdx&lt;typename InterpolationEvaluatorTraits&lt;
-                Evaluator&gt;::evaluation_idx_range_type::discrete_element_type&gt;::type deriv_order)
+        typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::template FieldMemEvaluation&lt;
+                typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::evaluation_idx_range_type&gt;::
+                span_type eval,
+        typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::template FieldMemCoeff&lt;
+                typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::evaluation_idx_range_type&gt;::
+                view_type coeffs,
+        typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::template FieldMemCoordEvaluation&lt;
+                typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::evaluation_idx_range_type&gt;::
+                view_type coords,
+        typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::deriv_idx_type deriv_order)
 {
     {e(eval, coeffs)};
     {e(eval, coords, coeffs)};
@@ -736,15 +760,11 @@ concept InterpolationEvaluator = requires
 }
 &amp;&amp;requires(
         Evaluator const&amp; e,
-        ConstField&lt;
-                typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::data_type,
-                typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::
-                        template batched_coeff_idx_range_type&lt;typename InterpolationEvaluatorTraits&lt;
-                                Evaluator&gt;::evaluation_idx_range_type&gt;,
-                typename Evaluator::memory_space&gt; coeffs,
+        typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::template FieldMemCoeff&lt;
+                typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::evaluation_idx_range_type&gt;::
+                view_type coeffs,
         typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::coord_type coord,
-        typename detail::ToDerivIdx&lt;typename InterpolationEvaluatorTraits&lt;
-                Evaluator&gt;::evaluation_idx_range_type::discrete_element_type&gt;::type deriv_order)
+        typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::deriv_idx_type deriv_order)
 {
     {
         e(coord, coeffs)

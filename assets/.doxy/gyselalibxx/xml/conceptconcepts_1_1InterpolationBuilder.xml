@@ -18,14 +18,12 @@ concept <ref refid="conceptconcepts_1_1InterpolationBuilder" kindref="compound">
 }
 &amp;&amp;requires(
         Builder const&amp; b,
-        Field&lt;typename <ref refid="structInterpolationBuilderTraits" kindref="compound">InterpolationBuilderTraits</ref>&lt;Builder&gt;::data_type,
-              typename <ref refid="structInterpolationBuilderTraits" kindref="compound">InterpolationBuilderTraits</ref>&lt;Builder&gt;::template batched_basis_idx_range_type&lt;
-                      typename <ref refid="structInterpolationBuilderTraits" kindref="compound">InterpolationBuilderTraits</ref>&lt;Builder&gt;<ref refid="structInterpolationBuilderTraits" kindref="compound">::interpolation_idx_range_type</ref>&gt;,
-              typename Builder::memory_space&gt; coeffs,
-        ConstField&lt;
-                typename <ref refid="structInterpolationBuilderTraits" kindref="compound">InterpolationBuilderTraits</ref>&lt;Builder&gt;::data_type,
-                typename <ref refid="structInterpolationBuilderTraits" kindref="compound">InterpolationBuilderTraits</ref>&lt;Builder&gt;<ref refid="structInterpolationBuilderTraits" kindref="compound">::interpolation_idx_range_type</ref>,
-                typename Builder::memory_space&gt; vals)
+        typename <ref refid="structInterpolationBuilderTraits" kindref="compound">InterpolationBuilderTraits</ref>&lt;Builder&gt;::template FieldMemCoeff&lt;
+                typename <ref refid="structInterpolationBuilderTraits" kindref="compound">InterpolationBuilderTraits</ref>&lt;Builder&gt;<ref refid="structInterpolationBuilderTraits" kindref="compound">::interpolation_idx_range_type</ref>&gt;::
+                span_type coeffs,
+        typename <ref refid="structInterpolationBuilderTraits" kindref="compound">InterpolationBuilderTraits</ref>&lt;Builder&gt;::template FieldMemInterpolation&lt;
+                typename <ref refid="structInterpolationBuilderTraits" kindref="compound">InterpolationBuilderTraits</ref>&lt;Builder&gt;<ref refid="structInterpolationBuilderTraits" kindref="compound">::interpolation_idx_range_type</ref>&gt;::
+                view_type vals)
 {
     {b(coeffs, vals)};
 }    </initializer>
@@ -36,10 +34,10 @@ concept <ref refid="conceptconcepts_1_1InterpolationBuilder" kindref="compound">
 <para>An interpolation builder is a callable that takes function values on an interpolation mesh and computes the coefficients of an interpolation representation (e.g. spline or Lagrange) of that function. The builder may operate over one or more interpolation dimensions simultaneously (N ≥ 1).</para>
 <para>Type information is accessed through <ref refid="structInterpolationBuilderTraits" kindref="compound">InterpolationBuilderTraits&lt;Builder&gt;</ref>, which has a primary template delegating to Builder&apos;s own aliases and can be specialised for external builders (e.g. ddc::SplineBuilder).</para>
 <para>The callable requirement is verified using <ref refid="structInterpolationBuilderTraits" kindref="compound">interpolation_idx_range_type</ref> as the representative non-batched domain:<itemizedlist>
-<listitem><para>b(coeffs, vals) — build interpolation coefficients from function values. </para>
+<listitem><para>b(coeffs, vals) — build interpolation coefficients from function values. The types of coeffs and vals are found using the field type calculators of the traits (FieldMemCoeff and FieldMemInterpolation). </para>
 </listitem></itemizedlist>
 </para>
     </detaileddescription>
-    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="353" column="1"/>
+    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_builder.hpp" line="423" column="1"/>
   </compounddef>
 </doxygen>

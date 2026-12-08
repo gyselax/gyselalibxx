@@ -614,6 +614,9 @@ template &lt;
 class PolarFootFinder
 {
     static_assert(
+            !is_multipatch_interpolation_v&lt;RThetaAdvectionInterpolator&gt;,
+            "PolarFootFinder does not support multipatch interpolations.");
+    static_assert(
             FFSpace != FootFindingSpace::PHYSICAL
                     || is_analytical_mapping_v&lt;LogicalToPhysicalMapping&gt;,
             "It is not possible to find the foot of the characteristic in Physical space as there "

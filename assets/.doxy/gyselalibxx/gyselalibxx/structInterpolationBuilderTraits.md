@@ -34,6 +34,9 @@ _A traits struct for accessing type aliases of an interpolation builder._ [More.
 
 | Type | Name |
 | ---: | :--- |
+| typedef FieldMem&lt; [**data\_type**](structInterpolationBuilderTraits.md#typedef-data_type), [**batched\_basis\_idx\_range\_type**](structInterpolationBuilderTraits.md#typedef-batched_basis_idx_range_type)&lt; IdxRangeType &gt;, memory\_space &gt; | [**FieldMemCoeff**](#typedef-fieldmemcoeff)  <br>_The type of the field where the interpolation coefficients are saved._  |
+| typedef FieldMem&lt; [**data\_type**](structInterpolationBuilderTraits.md#typedef-data_type), [**batched\_derivs\_idx\_range\_type**](structInterpolationBuilderTraits.md#typedef-batched_derivs_idx_range_type)&lt; IdxRangeType &gt;, memory\_space &gt; | [**FieldMemDerivInterpolation**](#typedef-fieldmemderivinterpolation)  <br>_The type of the field containing the derivatives at a boundary of the interpolation mesh._  |
+| typedef FieldMem&lt; [**data\_type**](structInterpolationBuilderTraits.md#typedef-data_type), IdxRangeType, memory\_space &gt; | [**FieldMemInterpolation**](#typedef-fieldmeminterpolation)  <br>_The type of the field containing the values to be interpolated._  |
 | typedef typename Builder::template [**batched\_basis\_idx\_range\_type**](structInterpolationBuilderTraits.md#typedef-batched_basis_idx_range_type)&lt; IdxRangeBatchedInterpolation &gt; | [**batched\_basis\_idx\_range\_type**](#typedef-batched_basis_idx_range_type)  <br>_Batched domain with the interpolation grid(s) replaced by the basis grid(s)._  |
 | typedef typename Builder::template [**batched\_derivs\_idx\_range\_type**](structInterpolationBuilderTraits.md#typedef-batched_derivs_idx_range_type)&lt; IdxRangeBatchedInterpolation &gt; | [**batched\_derivs\_idx\_range\_type**](#typedef-batched_derivs_idx_range_type)  <br>_Batched domain with the interpolation grid replaced by the deriv type._  |
 | typedef typename Builder::coeff\_idx\_range\_type | [**coeff\_idx\_range\_type**](#typedef-coeff_idx_range_type)  <br>_The index range for the interpolation coefficients._  |
@@ -108,8 +111,14 @@ Defines: Type aliases:
 * [**rank()**](structInterpolationBuilderTraits.md#function-rank) Type calculators:
 * [**batched\_basis\_idx\_range\_type**](structInterpolationBuilderTraits.md#typedef-batched_basis_idx_range_type)
 * [**batched\_derivs\_idx\_range\_type**](structInterpolationBuilderTraits.md#typedef-batched_derivs_idx_range_type) (1D builders only; not required by the concept)
+* [**FieldMemInterpolation&lt;IdxRangeType&gt;**](structInterpolationBuilderTraits.md#typedef-fieldmeminterpolation)
+* [**FieldMemCoeff&lt;IdxRangeType&gt;**](structInterpolationBuilderTraits.md#typedef-fieldmemcoeff)
+* [**FieldMemDerivInterpolation&lt;IdxRangeType&gt;**](structInterpolationBuilderTraits.md#typedef-fieldmemderivinterpolation) (1D builders only; not required by the concept)
 
 
+
+
+The field type calculators give the types of the fields passed to the builder (e.g. Field for a builder on a single index range, MultipatchField for a builder acting on several patches). Their template parameter IdxRangeType is the (possibly batched) index range on which the interpolation values are defined.
 
 
 
@@ -125,6 +134,48 @@ Defines: Type aliases:
     
 ## Public Types Documentation
 
+
+
+
+### typedef FieldMemCoeff 
+
+_The type of the field where the interpolation coefficients are saved._ 
+```C++
+using InterpolationBuilderTraits< Builder >::FieldMemCoeff =  FieldMem<data_type, batched_basis_idx_range_type<IdxRangeType>, memory_space>;
+```
+
+
+
+
+<hr>
+
+
+
+### typedef FieldMemDerivInterpolation 
+
+_The type of the field containing the derivatives at a boundary of the interpolation mesh._ 
+```C++
+using InterpolationBuilderTraits< Builder >::FieldMemDerivInterpolation =  FieldMem<data_type, batched_derivs_idx_range_type<IdxRangeType>, memory_space>;
+```
+
+
+
+
+<hr>
+
+
+
+### typedef FieldMemInterpolation 
+
+_The type of the field containing the values to be interpolated._ 
+```C++
+using InterpolationBuilderTraits< Builder >::FieldMemInterpolation =  FieldMem<data_type, IdxRangeType, memory_space>;
+```
+
+
+
+
+<hr>
 
 
 

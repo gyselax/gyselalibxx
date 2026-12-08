@@ -598,6 +598,10 @@
 template &lt;class X, class Y, concepts::Interpolation Interpolator&gt;
 class DiscretePoloidalCSSplineMappingBuilder
 {
+    static_assert(
+            !is_multipatch_interpolation_v&lt;Interpolator&gt;,
+            "DiscretePoloidalCSSplineMappingBuilder does not support multipatch interpolations.");
+
     using SplineBuilder = Interpolator::BuilderType;
     using SplineEvaluator = Interpolator::EvaluatorType;
 
@@ -711,6 +715,11 @@ public:
 template &lt;class X, class Y, concepts::Interpolation Interpolator, int ncells_r, int ncells_theta&gt;
 class RefinedDiscretePoloidalCSSplineMappingBuilder
 {
+    static_assert(
+            !is_multipatch_interpolation_v&lt;Interpolator&gt;,
+            "RefinedDiscretePoloidalCSSplineMappingBuilder does not support multipatch "
+            "interpolations.");
+
     using SplineBuilder = typename Interpolator::BuilderType;
     using SplineEvaluator = typename Interpolator::EvaluatorType;
 

@@ -22,7 +22,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="60" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="60" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="69" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="69" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_1a886b49ae248245afc8d0c1f82ad41203" prot="public" static="no">
         <type>typename Evaluator::evaluation_idx_range_type</type>
@@ -37,7 +37,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="63" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="63" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="72" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="72" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_1a3fff06256e205182c99cbbf83efe4a3c" prot="public" static="no">
         <type>ddc::coordinate_of_t&lt; typename evaluation_idx_range_type::discrete_element_type &gt;</type>
@@ -52,7 +52,23 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="66" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="66" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="75" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_1af06cfe3980c9b970b6f3b082a20454d4" prot="public" static="no">
+        <type>typename detail::ToDerivIdx&lt; typename evaluation_idx_range_type::discrete_element_type &gt;::type</type>
+        <definition>using InterpolationEvaluatorTraits&lt; Evaluator &gt;::deriv_idx_type =  typename detail::ToDerivIdx&lt;
+            typename evaluation_idx_range_type::discrete_element_type&gt;::type</definition>
+        <argsstring></argsstring>
+        <name>deriv_idx_type</name>
+        <qualifiedname>InterpolationEvaluatorTraits::deriv_idx_type</qualifiedname>
+        <briefdescription>
+<para>The type of the index describing the order of the derivatives in each dimension. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="78" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="78" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_1ac0e86356f0ceab4e17761687d2cb6e46" prot="public" static="no">
         <type>typename Evaluator::coeff_idx_range_type</type>
@@ -67,7 +83,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="69" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="69" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="82" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="82" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_1a64708fd581aa010b627d2af00814d54b" prot="public" static="no">
         <type>typename Evaluator::basis_idx_range_type</type>
@@ -82,7 +98,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="73" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="73" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="86" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="86" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_1a3dd93e0bf8981af2b756f9a3345f7e49" prot="public" static="no">
         <templateparamlist>
@@ -104,7 +120,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="83" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="83" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="96" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="96" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_1ac04f1188b487802b581d0eaaf2d0ad91" prot="public" static="no">
         <templateparamlist>
@@ -125,7 +141,70 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="89" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="89" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="102" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="102" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_1aac60d1ceef8c61e099ba75c68549e81b" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class IdxRangeType</type>
+          </param>
+        </templateparamlist>
+        <type>FieldMem&lt; <ref refid="structInterpolationEvaluatorTraits_1a05e385b598cc80bbb05e348df7e5dbc6" kindref="member">data_type</ref>, IdxRangeType, typename Evaluator::memory_space &gt;</type>
+        <definition>using InterpolationEvaluatorTraits&lt; Evaluator &gt;::FieldMemEvaluation =  FieldMem&lt;data_type, IdxRangeType, typename Evaluator::memory_space&gt;</definition>
+        <argsstring></argsstring>
+        <name>FieldMemEvaluation</name>
+        <qualifiedname>InterpolationEvaluatorTraits::FieldMemEvaluation</qualifiedname>
+        <briefdescription>
+<para>The type of the field where the evaluated values are saved. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="107" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_1a0adb64601841439fd3a917b7803e509c" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class IdxRangeType</type>
+          </param>
+        </templateparamlist>
+        <type>FieldMem&lt; <ref refid="structInterpolationEvaluatorTraits_1a05e385b598cc80bbb05e348df7e5dbc6" kindref="member">data_type</ref>, <ref refid="structInterpolationEvaluatorTraits_1ac04f1188b487802b581d0eaaf2d0ad91" kindref="member">batched_coeff_idx_range_type</ref>&lt; IdxRangeType &gt;, typename Evaluator::memory_space &gt;</type>
+        <definition>using InterpolationEvaluatorTraits&lt; Evaluator &gt;::FieldMemCoeff =  FieldMem&lt;
+            data_type,
+            batched_coeff_idx_range_type&lt;IdxRangeType&gt;,
+            typename Evaluator::memory_space&gt;</definition>
+        <argsstring></argsstring>
+        <name>FieldMemCoeff</name>
+        <qualifiedname>InterpolationEvaluatorTraits::FieldMemCoeff</qualifiedname>
+        <briefdescription>
+<para>The type of the field containing the interpolation coefficients. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="111" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="111" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structInterpolationEvaluatorTraits_1a38f945fceef9040484fbd059a6b58428" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class IdxRangeType</type>
+          </param>
+        </templateparamlist>
+        <type>FieldMem&lt; <ref refid="structInterpolationEvaluatorTraits_1a3fff06256e205182c99cbbf83efe4a3c" kindref="member">coord_type</ref>, IdxRangeType, typename Evaluator::memory_space &gt;</type>
+        <definition>using InterpolationEvaluatorTraits&lt; Evaluator &gt;::FieldMemCoordEvaluation =  FieldMem&lt;coord_type, IdxRangeType, typename Evaluator::memory_space&gt;</definition>
+        <argsstring></argsstring>
+        <name>FieldMemCoordEvaluation</name>
+        <qualifiedname>InterpolationEvaluatorTraits::FieldMemCoordEvaluation</qualifiedname>
+        <briefdescription>
+<para>The type of the field containing the coordinates where the interpolation is evaluated. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="118" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="118" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-static-func">
@@ -142,7 +221,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="76" column="34" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="76" bodyend="79"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="89" column="34" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="89" bodyend="92"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -156,12 +235,17 @@
 </listitem><listitem><para><ref refid="structInterpolationEvaluatorTraits_1a886b49ae248245afc8d0c1f82ad41203" kindref="member">evaluation_idx_range_type</ref></para>
 </listitem><listitem><para><ref refid="structInterpolationEvaluatorTraits_1a3fff06256e205182c99cbbf83efe4a3c" kindref="member">coord_type</ref></para>
 </listitem><listitem><para><ref refid="structInterpolationEvaluatorTraits_1ac0e86356f0ceab4e17761687d2cb6e46" kindref="member">coeff_idx_range_type</ref></para>
-</listitem><listitem><para><ref refid="structInterpolationEvaluatorTraits_1a64708fd581aa010b627d2af00814d54b" kindref="member">basis_idx_range_type</ref> Static functions</para>
+</listitem><listitem><para><ref refid="structInterpolationEvaluatorTraits_1a64708fd581aa010b627d2af00814d54b" kindref="member">basis_idx_range_type</ref></para>
+</listitem><listitem><para><ref refid="structInterpolationEvaluatorTraits_1af06cfe3980c9b970b6f3b082a20454d4" kindref="member">deriv_idx_type</ref> Static functions</para>
 </listitem><listitem><para><ref refid="structInterpolationEvaluatorTraits_1a33d1de468afb4e5a7de4fc5e8e90b9d4" kindref="member">rank()</ref> Type calculators</para>
 </listitem><listitem><para><ref refid="structInterpolationEvaluatorTraits_1a3dd93e0bf8981af2b756f9a3345f7e49" kindref="member">batched_evaluation_idx_range_type</ref></para>
 </listitem><listitem><para><ref refid="structInterpolationEvaluatorTraits_1ac04f1188b487802b581d0eaaf2d0ad91" kindref="member">batched_coeff_idx_range_type</ref></para>
+</listitem><listitem><para><ref refid="structInterpolationEvaluatorTraits_1aac60d1ceef8c61e099ba75c68549e81b" kindref="member">FieldMemEvaluation&lt;IdxRangeType&gt;</ref></para>
+</listitem><listitem><para><ref refid="structInterpolationEvaluatorTraits_1a0adb64601841439fd3a917b7803e509c" kindref="member">FieldMemCoeff&lt;IdxRangeType&gt;</ref></para>
+</listitem><listitem><para><ref refid="structInterpolationEvaluatorTraits_1a38f945fceef9040484fbd059a6b58428" kindref="member">FieldMemCoordEvaluation&lt;IdxRangeType&gt;</ref></para>
 </listitem></itemizedlist>
 </para>
+<para>The field type calculators give the types of the fields passed to the evaluator (e.g. Field for an evaluator on a single index range, MultipatchField for an evaluator acting on several patches). Their template parameter IdxRangeType is the (possibly batched) index range on which the evaluation is carried out.</para>
 <para><parameterlist kind="templateparam"><parameteritem>
 <parameternamelist>
 <parametername>Evaluator</parametername>
@@ -173,7 +257,7 @@
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="57" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="58" bodyend="92"/>
+    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" line="66" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp" bodystart="67" bodyend="121"/>
     <listofallmembers>
       <member refid="structInterpolationEvaluatorTraits_1a64708fd581aa010b627d2af00814d54b" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits</scope><name>basis_idx_range_type</name></member>
       <member refid="structInterpolationEvaluatorTraits_1ac04f1188b487802b581d0eaaf2d0ad91" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits</scope><name>batched_coeff_idx_range_type</name></member>
@@ -181,7 +265,11 @@
       <member refid="structInterpolationEvaluatorTraits_1ac0e86356f0ceab4e17761687d2cb6e46" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits</scope><name>coeff_idx_range_type</name></member>
       <member refid="structInterpolationEvaluatorTraits_1a3fff06256e205182c99cbbf83efe4a3c" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits</scope><name>coord_type</name></member>
       <member refid="structInterpolationEvaluatorTraits_1a05e385b598cc80bbb05e348df7e5dbc6" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits</scope><name>data_type</name></member>
+      <member refid="structInterpolationEvaluatorTraits_1af06cfe3980c9b970b6f3b082a20454d4" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits</scope><name>deriv_idx_type</name></member>
       <member refid="structInterpolationEvaluatorTraits_1a886b49ae248245afc8d0c1f82ad41203" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits</scope><name>evaluation_idx_range_type</name></member>
+      <member refid="structInterpolationEvaluatorTraits_1a0adb64601841439fd3a917b7803e509c" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits</scope><name>FieldMemCoeff</name></member>
+      <member refid="structInterpolationEvaluatorTraits_1a38f945fceef9040484fbd059a6b58428" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits</scope><name>FieldMemCoordEvaluation</name></member>
+      <member refid="structInterpolationEvaluatorTraits_1aac60d1ceef8c61e099ba75c68549e81b" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits</scope><name>FieldMemEvaluation</name></member>
       <member refid="structInterpolationEvaluatorTraits_1a33d1de468afb4e5a7de4fc5e8e90b9d4" prot="public" virt="non-virtual"><scope>InterpolationEvaluatorTraits</scope><name>rank</name></member>
     </listofallmembers>
   </compounddef>

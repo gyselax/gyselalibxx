@@ -41,7 +41,7 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="44">
+      <node id="45">
         <label>derivative_field.hpp</label>
         <link refid="derivative__field_8hpp_source"/>
         <childnode refid="4" relation="include">
@@ -52,10 +52,10 @@
         </childnode>
         <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="45" relation="include">
+        <childnode refid="46" relation="include">
         </childnode>
       </node>
-      <node id="45">
+      <node id="46">
         <label>derivative_field_common.hpp</label>
         <link refid="derivative__field__common_8hpp_source"/>
         <childnode refid="16" relation="include">
@@ -71,7 +71,7 @@
         <childnode refid="29" relation="include">
         </childnode>
       </node>
-      <node id="49">
+      <node id="47">
         <label>derivative_field_mem.hpp</label>
         <link refid="derivative__field__mem_8hpp_source"/>
         <childnode refid="4" relation="include">
@@ -80,9 +80,9 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="44" relation="include">
-        </childnode>
         <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
         </childnode>
       </node>
       <node id="33">
@@ -203,7 +203,7 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="53">
+      <node id="54">
         <label>extrapolation_rule_choice.hpp</label>
         <link refid="extrapolation__rule__choice_8hpp_source"/>
         <childnode refid="9" relation="include">
@@ -227,6 +227,8 @@
         <childnode refid="15" relation="include">
         </childnode>
         <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
@@ -283,7 +285,7 @@
         <childnode refid="31" relation="include">
         </childnode>
       </node>
-      <node id="52">
+      <node id="53">
         <label>spline_interpolation.hpp</label>
         <link refid="spline__interpolation_8hpp_source"/>
         <childnode refid="14" relation="include">
@@ -292,7 +294,7 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="53" relation="include">
+        <childnode refid="54" relation="include">
         </childnode>
       </node>
       <node id="19">
@@ -317,10 +319,10 @@
         <childnode refid="35" relation="include">
         </childnode>
       </node>
-      <node id="55">
+      <node id="56">
         <label>onion_patch_locator.hpp</label>
         <link refid="onion__patch__locator_8hpp_source"/>
-        <childnode refid="56" relation="include">
+        <childnode refid="57" relation="include">
         </childnode>
         <childnode refid="4" relation="include">
         </childnode>
@@ -328,12 +330,12 @@
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="46" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
-        <childnode refid="48" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
       </node>
-      <node id="47">
+      <node id="43">
         <label>patch.hpp</label>
         <link refid="patch_8hpp_source"/>
         <childnode refid="3" relation="include">
@@ -345,39 +347,51 @@
         <childnode refid="5" relation="include">
         </childnode>
       </node>
-      <node id="54">
+      <node id="55">
         <label>utils_patch_locators.hpp</label>
         <link refid="utils__patch__locators_8hpp_source"/>
-        <childnode refid="55" relation="include">
+        <childnode refid="56" relation="include">
         </childnode>
       </node>
-      <node id="43">
+      <node id="50">
         <label>multipatch_field.hpp</label>
         <link refid="multipatch__field_8hpp_source"/>
-        <childnode refid="44" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
-        <childnode refid="46" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="43" relation="include">
         </childnode>
         <childnode refid="35" relation="include">
         </childnode>
       </node>
-      <node id="46">
+      <node id="49">
+        <label>multipatch_field_mem.hpp</label>
+        <link refid="multipatch__field__mem_8hpp_source"/>
+        <childnode refid="47" relation="include">
+        </childnode>
+        <childnode refid="50" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+      </node>
+      <node id="42">
         <label>multipatch_type.hpp</label>
         <link refid="multipatch__type_8hpp_source"/>
         <childnode refid="36" relation="include">
         </childnode>
         <childnode refid="5" relation="include">
         </childnode>
-        <childnode refid="47" relation="include">
+        <childnode refid="43" relation="include">
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
-        <childnode refid="48" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
       </node>
-      <node id="48">
+      <node id="44">
         <label>types.hpp</label>
         <link refid="types_8hpp_source"/>
         <childnode refid="7" relation="include">
@@ -386,9 +400,9 @@
         </childnode>
         <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="44" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
-        <childnode refid="49" relation="include">
+        <childnode refid="47" relation="include">
         </childnode>
         <childnode refid="35" relation="include">
         </childnode>
@@ -397,7 +411,7 @@
         <childnode refid="30" relation="include">
         </childnode>
       </node>
-      <node id="42">
+      <node id="48">
         <label>interpolation_builder_2d_collection.hpp</label>
         <link refid="interpolation__builder__2d__collection_8hpp_source"/>
         <childnode refid="12" relation="include">
@@ -416,16 +430,16 @@
         </childnode>
         <childnode refid="11" relation="include">
         </childnode>
-        <childnode refid="43" relation="include">
+        <childnode refid="49" relation="include">
         </childnode>
-        <childnode refid="46" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
-        <childnode refid="50" relation="include">
+        <childnode refid="51" relation="include">
         </childnode>
-        <childnode refid="48" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
       </node>
-      <node id="51">
+      <node id="52">
         <label>interpolation_evaluator_2d_collection.hpp</label>
         <link refid="interpolation__evaluator__2d__collection_8hpp_source"/>
         <childnode refid="26" relation="include">
@@ -442,15 +456,15 @@
         </childnode>
         <childnode refid="13" relation="include">
         </childnode>
-        <childnode refid="43" relation="include">
+        <childnode refid="49" relation="include">
         </childnode>
-        <childnode refid="46" relation="include">
+        <childnode refid="42" relation="include">
         </childnode>
-        <childnode refid="52" relation="include">
+        <childnode refid="53" relation="include">
         </childnode>
-        <childnode refid="48" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
-        <childnode refid="54" relation="include">
+        <childnode refid="55" relation="include">
         </childnode>
         <childnode refid="31" relation="include">
         </childnode>
@@ -468,15 +482,15 @@
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>
+        <childnode refid="48" relation="include">
+        </childnode>
+        <childnode refid="52" relation="include">
+        </childnode>
         <childnode refid="42" relation="include">
-        </childnode>
-        <childnode refid="51" relation="include">
-        </childnode>
-        <childnode refid="46" relation="include">
         </childnode>
         <childnode refid="29" relation="include">
         </childnode>
-        <childnode refid="48" relation="include">
+        <childnode refid="44" relation="include">
         </childnode>
       </node>
       <node id="36">
@@ -521,7 +535,7 @@
         <label>geometry_descriptors.hpp</label>
         <link refid="geometry__descriptors_8hpp_source"/>
       </node>
-      <node id="50">
+      <node id="51">
         <label>spline_builder_deriv_field_2d.hpp</label>
         <link refid="spline__builder__deriv__field__2d_8hpp_source"/>
         <childnode refid="4" relation="include">
@@ -534,9 +548,9 @@
         </childnode>
         <childnode refid="37" relation="include">
         </childnode>
-        <childnode refid="44" relation="include">
+        <childnode refid="45" relation="include">
         </childnode>
-        <childnode refid="49" relation="include">
+        <childnode refid="47" relation="include">
         </childnode>
       </node>
       <node id="29">
@@ -591,7 +605,7 @@
       <node id="6">
         <label>source_location</label>
       </node>
-      <node id="56">
+      <node id="57">
         <label>stdexcept</label>
       </node>
       <node id="2">

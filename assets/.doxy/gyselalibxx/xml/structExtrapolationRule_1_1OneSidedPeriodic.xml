@@ -28,7 +28,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation.hpp" line="106" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation.hpp" bodystart="106" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation.hpp" line="123" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation.hpp" bodystart="123" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -37,7 +37,7 @@
     <detaileddescription>
 <para>The value at a point outside the domain is taken as the value at the equivalent point inside the domain. </para>
     </detaileddescription>
-    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation.hpp" line="102" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation.hpp" bodystart="103" bodyend="107"/>
+    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation.hpp" line="119" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation.hpp" bodystart="120" bodyend="124"/>
     <listofallmembers>
       <member refid="structExtrapolationRule_1_1OneSidedPeriodic_1ab4c5ffc7a9dba42c70adf9c3143a4b08" prot="public" virt="non-virtual"><scope>ExtrapolationRule::OneSidedPeriodic</scope><name>type</name></member>
     </listofallmembers>

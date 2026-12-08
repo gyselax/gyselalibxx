@@ -19,6 +19,10 @@
 template <class Builder>
 struct InterpolationBuilderTraits
 {
+private:
+    using memory_space = typename Builder::memory_space;
+
+public:
     using data_type = typename Builder::data_type;
 
     using interpolation_idx_range_type = typename Builder::interpolation_idx_range_type;
@@ -37,6 +41,17 @@ struct InterpolationBuilderTraits
     template <class IdxRangeBatchedInterpolation>
     using batched_derivs_idx_range_type =
             typename Builder::template batched_derivs_idx_range_type<IdxRangeBatchedInterpolation>;
+
+    template <class IdxRangeType>
+    using FieldMemInterpolation = FieldMem<data_type, IdxRangeType, memory_space>;
+
+    template <class IdxRangeType>
+    using FieldMemCoeff
+            = FieldMem<data_type, batched_basis_idx_range_type<IdxRangeType>, memory_space>;
+
+    template <class IdxRangeType>
+    using FieldMemDerivInterpolation
+            = FieldMem<data_type, batched_derivs_idx_range_type<IdxRangeType>, memory_space>;
 };
 
 template <
@@ -87,6 +102,17 @@ public:
     template <class IdxRangeBatchedInterpolation>
     using batched_derivs_idx_range_type =
             typename Builder::template batched_derivs_domain_type<IdxRangeBatchedInterpolation>;
+
+    template <class IdxRangeType>
+    using FieldMemInterpolation = FieldMem<data_type, IdxRangeType, MemorySpace>;
+
+    template <class IdxRangeType>
+    using FieldMemCoeff
+            = FieldMem<data_type, batched_basis_idx_range_type<IdxRangeType>, MemorySpace>;
+
+    template <class IdxRangeType>
+    using FieldMemDerivInterpolation
+            = FieldMem<data_type, batched_derivs_idx_range_type<IdxRangeType>, MemorySpace>;
 };
 
 template <
@@ -150,6 +176,17 @@ public:
     template <class IdxRangeBatchedInterpolation>
     using batched_derivs_idx_range_type =
             typename Builder::template batched_derivs_domain_type<IdxRangeBatchedInterpolation>;
+
+    template <class IdxRangeType>
+    using FieldMemInterpolation = FieldMem<data_type, IdxRangeType, MemorySpace>;
+
+    template <class IdxRangeType>
+    using FieldMemCoeff
+            = FieldMem<data_type, batched_basis_idx_range_type<IdxRangeType>, MemorySpace>;
+
+    template <class IdxRangeType>
+    using FieldMemDerivInterpolation
+            = FieldMem<data_type, batched_derivs_idx_range_type<IdxRangeType>, MemorySpace>;
 };
 
 template <
@@ -227,6 +264,17 @@ public:
     template <class IdxRangeBatchedInterpolation>
     using batched_derivs_idx_range_type =
             typename Builder::template batched_derivs_domain_type<IdxRangeBatchedInterpolation>;
+
+    template <class IdxRangeType>
+    using FieldMemInterpolation = FieldMem<data_type, IdxRangeType, MemorySpace>;
+
+    template <class IdxRangeType>
+    using FieldMemCoeff
+            = FieldMem<data_type, batched_basis_idx_range_type<IdxRangeType>, MemorySpace>;
+
+    template <class IdxRangeType>
+    using FieldMemDerivInterpolation
+            = FieldMem<data_type, batched_derivs_idx_range_type<IdxRangeType>, MemorySpace>;
 };
 
 template <class Builder, class IdxRangeBatchedInterpolation>
@@ -253,14 +301,12 @@ concept InterpolationBuilder = requires
 }
 &&requires(
         Builder const& b,
-        Field<typename InterpolationBuilderTraits<Builder>::data_type,
-              typename InterpolationBuilderTraits<Builder>::template batched_basis_idx_range_type<
-                      typename InterpolationBuilderTraits<Builder>::interpolation_idx_range_type>,
-              typename Builder::memory_space> coeffs,
-        ConstField<
-                typename InterpolationBuilderTraits<Builder>::data_type,
-                typename InterpolationBuilderTraits<Builder>::interpolation_idx_range_type,
-                typename Builder::memory_space> vals)
+        typename InterpolationBuilderTraits<Builder>::template FieldMemCoeff<
+                typename InterpolationBuilderTraits<Builder>::interpolation_idx_range_type>::
+                span_type coeffs,
+        typename InterpolationBuilderTraits<Builder>::template FieldMemInterpolation<
+                typename InterpolationBuilderTraits<Builder>::interpolation_idx_range_type>::
+                view_type vals)
 {
     {b(coeffs, vals)};
 };
@@ -271,24 +317,17 @@ concept InterpolationBuilder1D
           && requires(
                   Builder const& b,
                   typename InterpolationBuilderTraits<Builder>::interpolation_idx_range_type domain,
-                  Field<typename InterpolationBuilderTraits<Builder>::data_type,
-                        typename InterpolationBuilderTraits<Builder>::
-                                template batched_basis_idx_range_type<
-                                        typename InterpolationBuilderTraits<
-                                                Builder>::interpolation_idx_range_type>,
-                        typename Builder::memory_space> coeffs,
-                  ConstField<
-                          typename InterpolationBuilderTraits<Builder>::data_type,
+                  typename InterpolationBuilderTraits<Builder>::template FieldMemCoeff<
                           typename InterpolationBuilderTraits<
-                                  Builder>::interpolation_idx_range_type,
-                          typename Builder::memory_space> vals,
-                  std::optional<ConstField<
-                          typename InterpolationBuilderTraits<Builder>::data_type,
-                          typename InterpolationBuilderTraits<Builder>::
-                                  template batched_derivs_idx_range_type<
-                                          typename InterpolationBuilderTraits<
-                                                  Builder>::interpolation_idx_range_type>,
-                          typename Builder::memory_space>> derivs)
+                                  Builder>::interpolation_idx_range_type>::span_type coeffs,
+                  typename InterpolationBuilderTraits<Builder>::template FieldMemInterpolation<
+                          typename InterpolationBuilderTraits<
+                                  Builder>::interpolation_idx_range_type>::view_type vals,
+                  std::optional<typename InterpolationBuilderTraits<Builder>::
+                                        template FieldMemDerivInterpolation<
+                                                typename InterpolationBuilderTraits<Builder>::
+                                                        interpolation_idx_range_type>::view_type>
+                          derivs)
 {
     {b(coeffs, vals, derivs, derivs)};
     {

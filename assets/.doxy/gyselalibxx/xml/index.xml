@@ -2045,40 +2045,69 @@
     <member refid="classInterpolationBuilderCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1TypeSeq_3_01Builders_8_8_8_01_4_01_4_1a82f37d65fcf57bde3e49c7769f53fb60" kind="function"><name>batched_basis_idx_range</name></member>
   </compound>
   <compound refid="structInterpolationBuilderTraits" kind="struct"><name>InterpolationBuilderTraits</name>
+    <member refid="structInterpolationBuilderTraits_1a22cc324171e8aa34ddc888701f5bd4d0" kind="typedef"><name>memory_space</name></member>
     <member refid="structInterpolationBuilderTraits_1a1cfb37f788c7cf72aba5f9cac0929d90" kind="typedef"><name>data_type</name></member>
     <member refid="structInterpolationBuilderTraits_1a28f0e9c3a2146db9ea37f936330d19e5" kind="typedef"><name>interpolation_idx_range_type</name></member>
     <member refid="structInterpolationBuilderTraits_1af3333eb7bf31870254a4b741da8f4389" kind="typedef"><name>coeff_idx_range_type</name></member>
     <member refid="structInterpolationBuilderTraits_1a2ca4eac98f4c2bea4cf9e8b06f46c0eb" kind="typedef"><name>batched_basis_idx_range_type</name></member>
     <member refid="structInterpolationBuilderTraits_1af6b4905dafa77d437b6465374049d83f" kind="typedef"><name>batched_derivs_idx_range_type</name></member>
+    <member refid="structInterpolationBuilderTraits_1a27b3111c68178605a2f531e487dee6db" kind="typedef"><name>FieldMemInterpolation</name></member>
+    <member refid="structInterpolationBuilderTraits_1a162bab257fd4583ad12035fa76ee43d3" kind="typedef"><name>FieldMemCoeff</name></member>
+    <member refid="structInterpolationBuilderTraits_1aa59230524ca01f86bdf31e897bb5f67f" kind="typedef"><name>FieldMemDerivInterpolation</name></member>
     <member refid="structInterpolationBuilderTraits_1abac68ee97aea6d2e8fa58d645c68bf70" kind="function"><name>rank</name></member>
   </compound>
   <compound refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb" kind="struct"><name>InterpolationBuilderTraits&lt; ddc::SplineBuilder2D&lt; ExecSpace, MemorySpace, BSpline1, BSpline2, InterpolationDDim1, InterpolationDDim2, BcLower1, BcUpper1, BcLower2, BcUpper2, Solver &gt; &gt;</name>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb_1a5f1c28911bf1e8cf72a999b4e1288e25" kind="typedef"><name>Builder</name></member>
+    <member refid="structInterpolationBuilderTraits_1a22cc324171e8aa34ddc888701f5bd4d0" kind="typedef"><name>memory_space</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb_1ad5a1f638305d47d1a7cda38b9649e900" kind="typedef"><name>data_type</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb_1ac4684318714b04b58f53dbf7d6971ce0" kind="typedef"><name>interpolation_idx_range_type</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb_1a80859e0c1ad9accf28969769b198f78b" kind="typedef"><name>coeff_idx_range_type</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb_1a10cf4bdf86a06820b64b69747f525497" kind="typedef"><name>batched_basis_idx_range_type</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb_1a4775b7309c1b4959a99fd8290ac15a60" kind="typedef"><name>batched_derivs_idx_range_type</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb_1a29c2becfcc778b1ae3ef5267745cec26" kind="typedef"><name>FieldMemInterpolation</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb_1ab46b66e329f78093fdb98438a781235c" kind="typedef"><name>FieldMemCoeff</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb_1ae2d60f0a7c388823cf3339ff41136f82" kind="typedef"><name>FieldMemDerivInterpolation</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder2D_3_01ExecSpace_00_01MemorySpace_00_01139ee644a269160eaf45f5fb9131cecb_1afa9d86f239bcf39c7624c2620ed167c5" kind="function"><name>rank</name></member>
   </compound>
   <compound refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder3D_3_01ExecSpace_00_01MemorySpace_00_014f639d4751dd5d28919213bbbf9871e3" kind="struct"><name>InterpolationBuilderTraits&lt; ddc::SplineBuilder3D&lt; ExecSpace, MemorySpace, BSpline1, BSpline2, BSpline3, InterpolationDDim1, InterpolationDDim2, InterpolationDDim3, BcLower1, BcUpper1, BcLower2, BcUpper2, BcLower3, BcUpper3, Solver &gt; &gt;</name>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder3D_3_01ExecSpace_00_01MemorySpace_00_014f639d4751dd5d28919213bbbf9871e3_1acfecb6dd8d3b9014f1598f1a2e64ea21" kind="typedef"><name>Builder</name></member>
+    <member refid="structInterpolationBuilderTraits_1a22cc324171e8aa34ddc888701f5bd4d0" kind="typedef"><name>memory_space</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder3D_3_01ExecSpace_00_01MemorySpace_00_014f639d4751dd5d28919213bbbf9871e3_1a9407bedd68859d6d00da5f6b97040c5f" kind="typedef"><name>data_type</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder3D_3_01ExecSpace_00_01MemorySpace_00_014f639d4751dd5d28919213bbbf9871e3_1a0d003f59fbd745980dddec48174ba46e" kind="typedef"><name>interpolation_idx_range_type</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder3D_3_01ExecSpace_00_01MemorySpace_00_014f639d4751dd5d28919213bbbf9871e3_1aad0943981d6a6e46b7b90457b7cd1738" kind="typedef"><name>coeff_idx_range_type</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder3D_3_01ExecSpace_00_01MemorySpace_00_014f639d4751dd5d28919213bbbf9871e3_1a470205d3b3ef3b64cab85ef0e824a2e2" kind="typedef"><name>batched_basis_idx_range_type</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder3D_3_01ExecSpace_00_01MemorySpace_00_014f639d4751dd5d28919213bbbf9871e3_1ab580b015099f25cd822d5974f36a5ecc" kind="typedef"><name>batched_derivs_idx_range_type</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder3D_3_01ExecSpace_00_01MemorySpace_00_014f639d4751dd5d28919213bbbf9871e3_1a859e259d586afd42554ebc058194f136" kind="typedef"><name>FieldMemInterpolation</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder3D_3_01ExecSpace_00_01MemorySpace_00_014f639d4751dd5d28919213bbbf9871e3_1abfc0512ae0bc8c22c075918a3c136513" kind="typedef"><name>FieldMemCoeff</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder3D_3_01ExecSpace_00_01MemorySpace_00_014f639d4751dd5d28919213bbbf9871e3_1a63488237a56f01da0710b5117a858cbe" kind="typedef"><name>FieldMemDerivInterpolation</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder3D_3_01ExecSpace_00_01MemorySpace_00_014f639d4751dd5d28919213bbbf9871e3_1a1ae5a46a76e8a8ecd67dc6d036ef71cb" kind="function"><name>rank</name></member>
   </compound>
   <compound refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder_3_01ExecSpace_00_01MemorySpace_00_01BS04e46d553625cfb48b00fa941a11f2b1" kind="struct"><name>InterpolationBuilderTraits&lt; ddc::SplineBuilder&lt; ExecSpace, MemorySpace, BSplines, InterpolationDDim, SBCLower, SBCUpper, Solver &gt; &gt;</name>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder_3_01ExecSpace_00_01MemorySpace_00_01BS04e46d553625cfb48b00fa941a11f2b1_1a471ec09151922d0810c18e92bee2dee2" kind="typedef"><name>Builder</name></member>
+    <member refid="structInterpolationBuilderTraits_1a22cc324171e8aa34ddc888701f5bd4d0" kind="typedef"><name>memory_space</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder_3_01ExecSpace_00_01MemorySpace_00_01BS04e46d553625cfb48b00fa941a11f2b1_1a69cf90fa298d4998b7b56aaa5af531f9" kind="typedef"><name>data_type</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder_3_01ExecSpace_00_01MemorySpace_00_01BS04e46d553625cfb48b00fa941a11f2b1_1a82f9ffb60590240aae9d968c5aeb4135" kind="typedef"><name>interpolation_grid_type</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder_3_01ExecSpace_00_01MemorySpace_00_01BS04e46d553625cfb48b00fa941a11f2b1_1a9e1fa566cfb7889340f785e5c9a0d988" kind="typedef"><name>interpolation_idx_range_type</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder_3_01ExecSpace_00_01MemorySpace_00_01BS04e46d553625cfb48b00fa941a11f2b1_1a4fd808e8dfa92e7d41ba53fba958af29" kind="typedef"><name>coeff_idx_range_type</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder_3_01ExecSpace_00_01MemorySpace_00_01BS04e46d553625cfb48b00fa941a11f2b1_1a96eede38228114d9150a75f89a64a00a" kind="typedef"><name>batched_basis_idx_range_type</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder_3_01ExecSpace_00_01MemorySpace_00_01BS04e46d553625cfb48b00fa941a11f2b1_1a0bafc1098419383e5da45db1cf115104" kind="typedef"><name>batched_derivs_idx_range_type</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder_3_01ExecSpace_00_01MemorySpace_00_01BS04e46d553625cfb48b00fa941a11f2b1_1a3faaf93b8c6533484c7c6e5197d1657d" kind="typedef"><name>FieldMemInterpolation</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder_3_01ExecSpace_00_01MemorySpace_00_01BS04e46d553625cfb48b00fa941a11f2b1_1aed2cd8f6aae6e360dd4bc97b6c2bb2e4" kind="typedef"><name>FieldMemCoeff</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder_3_01ExecSpace_00_01MemorySpace_00_01BS04e46d553625cfb48b00fa941a11f2b1_1ac280b956b56b9355e226320004be66dd" kind="typedef"><name>FieldMemDerivInterpolation</name></member>
     <member refid="structInterpolationBuilderTraits_3_01ddc_1_1SplineBuilder_3_01ExecSpace_00_01MemorySpace_00_01BS04e46d553625cfb48b00fa941a11f2b1_1ad2ee75b45b05d0a12e3d119ba5d0e04b" kind="function"><name>rank</name></member>
+  </compound>
+  <compound refid="structInterpolationBuilderTraits_3_01InterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Pat07d497f4f95ba72517b2f5c144de3102" kind="struct"><name>InterpolationBuilderTraits&lt; InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt; &gt;</name>
+    <member refid="structInterpolationBuilderTraits_3_01InterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Pat07d497f4f95ba72517b2f5c144de3102_1ac82527289aaff9c0c25eaaa5f9cc404e" kind="typedef"><name>Builder</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01InterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Pat07d497f4f95ba72517b2f5c144de3102_1a60e0024e62ac7b29097da23cc43c69d2" kind="typedef"><name>memory_space</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01InterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Pat07d497f4f95ba72517b2f5c144de3102_1a742fb55f41be7550cfa64dc13a290c77" kind="typedef"><name>data_type</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01InterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Pat07d497f4f95ba72517b2f5c144de3102_1a793260bc675f51d1d33433fc2f3750aa" kind="typedef"><name>interpolation_idx_range_type</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01InterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Pat07d497f4f95ba72517b2f5c144de3102_1a1831a36ed03f53f2141bc5a0e100246d" kind="typedef"><name>coeff_idx_range_type</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01InterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Pat07d497f4f95ba72517b2f5c144de3102_1a4fb42cbe1112d4bce9a65e44e9845eeb" kind="typedef"><name>batched_basis_idx_range_type</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01InterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Pat07d497f4f95ba72517b2f5c144de3102_1a7cc10919847dad0f25e20d5dd212a9b4" kind="typedef"><name>batched_derivs_idx_range_type</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01InterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Pat07d497f4f95ba72517b2f5c144de3102_1a653a2870caa568f4c1452b6ad3a495d2" kind="typedef"><name>FieldMemInterpolation</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01InterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Pat07d497f4f95ba72517b2f5c144de3102_1a98297ac862c3d16c919bf0fec3e54523" kind="typedef"><name>FieldMemCoeff</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01InterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Pat07d497f4f95ba72517b2f5c144de3102_1abcfeecd31f436cb998a988147345e206" kind="typedef"><name>FieldMemDerivInterpolation</name></member>
+    <member refid="structInterpolationBuilderTraits_3_01InterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Pat07d497f4f95ba72517b2f5c144de3102_1a4da6896b28baabe069110ab512c5e80d" kind="function"><name>rank</name></member>
   </compound>
   <compound refid="classInterpolationEvaluator2DCollection" kind="class"><name>InterpolationEvaluator2DCollection</name>
   </compound>
@@ -2147,10 +2176,14 @@
     <member refid="structInterpolationEvaluatorTraits_1a05e385b598cc80bbb05e348df7e5dbc6" kind="typedef"><name>data_type</name></member>
     <member refid="structInterpolationEvaluatorTraits_1a886b49ae248245afc8d0c1f82ad41203" kind="typedef"><name>evaluation_idx_range_type</name></member>
     <member refid="structInterpolationEvaluatorTraits_1a3fff06256e205182c99cbbf83efe4a3c" kind="typedef"><name>coord_type</name></member>
+    <member refid="structInterpolationEvaluatorTraits_1af06cfe3980c9b970b6f3b082a20454d4" kind="typedef"><name>deriv_idx_type</name></member>
     <member refid="structInterpolationEvaluatorTraits_1ac0e86356f0ceab4e17761687d2cb6e46" kind="typedef"><name>coeff_idx_range_type</name></member>
     <member refid="structInterpolationEvaluatorTraits_1a64708fd581aa010b627d2af00814d54b" kind="typedef"><name>basis_idx_range_type</name></member>
     <member refid="structInterpolationEvaluatorTraits_1a3dd93e0bf8981af2b756f9a3345f7e49" kind="typedef"><name>batched_evaluation_idx_range_type</name></member>
     <member refid="structInterpolationEvaluatorTraits_1ac04f1188b487802b581d0eaaf2d0ad91" kind="typedef"><name>batched_coeff_idx_range_type</name></member>
+    <member refid="structInterpolationEvaluatorTraits_1aac60d1ceef8c61e099ba75c68549e81b" kind="typedef"><name>FieldMemEvaluation</name></member>
+    <member refid="structInterpolationEvaluatorTraits_1a0adb64601841439fd3a917b7803e509c" kind="typedef"><name>FieldMemCoeff</name></member>
+    <member refid="structInterpolationEvaluatorTraits_1a38f945fceef9040484fbd059a6b58428" kind="typedef"><name>FieldMemCoordEvaluation</name></member>
     <member refid="structInterpolationEvaluatorTraits_1a33d1de468afb4e5a7de4fc5e8e90b9d4" kind="function"><name>rank</name></member>
   </compound>
   <compound refid="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f" kind="struct"><name>InterpolationEvaluatorTraits&lt; ddc::SplineEvaluatorND&lt; ExecSpace, MemorySpace, ddc::TypeSeq&lt; BSplines... &gt;, ddc::TypeSeq&lt; EvaluationDDim... &gt;, ddc::TypeSeq&lt; ExtrapolationRule... &gt; &gt; &gt;</name>
@@ -2158,13 +2191,35 @@
     <member refid="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f_1ad9d376138accb642b612aea47643561e" kind="typedef"><name>data_type</name></member>
     <member refid="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f_1a91e9037c581b6ea685e59a9dfa3d41d2" kind="typedef"><name>evaluation_idx_range_type</name></member>
     <member refid="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f_1adf062cd9fd06edb7fffc23cb6f2ebb54" kind="typedef"><name>coord_type</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f_1a6154df003270bff1f20b6928a9fa268a" kind="typedef"><name>deriv_idx_type</name></member>
     <member refid="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f_1aeaa6c4e4a6a53450e64835e0aabe337d" kind="typedef"><name>coeff_idx_range_type</name></member>
     <member refid="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f_1a8317a16554f80b56b8d924db7a4cbe04" kind="typedef"><name>basis_idx_range_type</name></member>
     <member refid="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f_1a3cceec31c9df551f034634ac26179ff3" kind="typedef"><name>batched_evaluation_idx_range_type</name></member>
     <member refid="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f_1a5dfa155ed1a2ab75239c0e68012f6494" kind="typedef"><name>batched_coeff_idx_range_type</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f_1a5b7107f1417e4c09bc31ae968e423457" kind="typedef"><name>FieldMemEvaluation</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f_1ab801965206e1aed2a7bf1a1f5bbcadb5" kind="typedef"><name>FieldMemCoeff</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f_1ae01ff412efd5c6bd484b3ab7a28fb4d4" kind="typedef"><name>FieldMemCoordEvaluation</name></member>
     <member refid="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f_1aafa819a9d87a2513f219e54dc1a81559" kind="function"><name>make_evaluation_idx_range_type</name></member>
     <member refid="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f_1a1850b89570334f7ec7ecf011fd9df9e6" kind="function"><name>make_coeff_idx_range_type</name></member>
     <member refid="structInterpolationEvaluatorTraits_3_01ddc_1_1SplineEvaluatorND_3_01ExecSpace_00_01MemorySpace_081f66aa0d73363d3d8f1d592f76dbe8f_1a08247b5636ed21e622ab1809c3bda114" kind="function"><name>rank</name></member>
+  </compound>
+  <compound refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa" kind="struct"><name>InterpolationEvaluatorTraits&lt; InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt; &gt;</name>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1af4209d5fda4071db6a501e301ad9593e" kind="typedef"><name>Evaluator</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1ad728622fcee3b3cb470beff189ab451b" kind="typedef"><name>PatchOrdering</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1ad0e4a0eea02f9aa5aa7e2a79ef13bca2" kind="typedef"><name>FirstEvaluator</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1ab001695eb77c7ae63a76a620056eecd0" kind="typedef"><name>memory_space</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a7b957b3e0ef9675139223c50548e3ce0" kind="typedef"><name>data_type</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a8c26f1a23ff6f9722d5d4064a2f25b10" kind="typedef"><name>evaluation_idx_range_type</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a035c82acc969bc97ddd1c3fb08e9f001" kind="typedef"><name>coord_type</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a604153c0c1dacb678d0ddd6bb43b7723" kind="typedef"><name>deriv_idx_type</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a43bae4972c80454250b94ff72237709c" kind="typedef"><name>coeff_idx_range_type</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a06dabcc62f5d363fce1da2ad1d2b7b23" kind="typedef"><name>basis_idx_range_type</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a36c4204e01ef911afdd74cda8b5e3782" kind="typedef"><name>batched_evaluation_idx_range_type</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a3725fea6d1bfe95b212c438ebce3afb2" kind="typedef"><name>batched_coeff_idx_range_type</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a5c952982ee5040769a32381062cf7dac" kind="typedef"><name>FieldMemEvaluation</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a7a82ae7af5a66d56d523fa838802ab13" kind="typedef"><name>FieldMemCoeff</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a18274d76b650fafaee750777da0c575b" kind="typedef"><name>FieldMemCoordEvaluation</name></member>
+    <member refid="structInterpolationEvaluatorTraits_3_01InterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_0c93194e41ee8aa7e40540631da9b9eaa_1a838710aa5c145bfbb1b550d4e079b6bf" kind="function"><name>rank</name></member>
   </compound>
   <compound refid="classInverseJacobianMatrix" kind="class"><name>InverseJacobianMatrix</name>
     <member refid="classInverseJacobianMatrix_1a7988d90c0e9ad18cff9a1e635943428b" kind="typedef"><name>ValidArgIndices</name></member>
@@ -4832,6 +4887,7 @@
     <member refid="extrapolation__rule__choice_8hpp_1a0c993c8f16dbe77cbf88ce8d84d8756c" kind="function"><name>get_extrapolation</name></member>
   </compound>
   <compound refid="i__interpolation_8hpp" kind="file"><name>i_interpolation.hpp</name>
+    <member refid="i__interpolation_8hpp_1a37b6954b86405c9511c9c7174e9225db" kind="variable"><name>is_multipatch_interpolation_v</name></member>
     <member refid="i__interpolation_8hpp_1adf428c74a6d15b30756e98a48efc01fe" kind="variable"><name>is_lagrange_basis_v</name></member>
     <member refid="i__interpolation_8hpp_1a0e8d6b32dd36dd4f6bc5b7f4834d6473" kind="variable"><name>is_spline_basis_v</name></member>
   </compound>
