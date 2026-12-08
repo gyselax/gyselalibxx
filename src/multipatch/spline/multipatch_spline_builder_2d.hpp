@@ -127,33 +127,8 @@ template <
         class Connectivity,
         ddc::concepts::type_seq DerivList = ddc::TypeSeq<>,
         DerivApproxType DerivApprox = DerivApproxType::APPROXIMATION>
-class MultipatchSplineBuilder2D;
-
-/**
- * @brief A class to set all the needed interface derivatives and 
- * to call all the builders of all the patches once.
- *
- * @tparam Connectivity A MultipatchConnectivity object describing the interfaces between patches.
- * @tparam DirectionDerivs Sorted DerivPerp and/or CrossDeriv.
- *                      Their order acts as an indication on the algorithm to follow to compute all the derivatives. 
- */
-template <
-        class SplineBuilderCollection,
-        class Connectivity,
-        class... DirectionDerivs,
-        DerivApproxType DerivApprox>
-class MultipatchSplineBuilder2D<
-        LocalBuilder,
-        Connectivity,
-        ddc::TypeSeq<DirectionDerivs...>,
-        DerivApprox>
+class MultipatchSplineBuilder2D
 {
-    static_assert(
-            (ddc::type_seq_contains_v<
-                     ddc::TypeSeq<typename DirectionDerivs::grid_direction>,
-                     grid_calculator_seq> && ...),
-            "No derivative calculator found for one of the DirectionDeriv grid_direction.");
-
 public:
     /// @brief Non ordered sequence of patches.
     using PatchOrdering = typename Connectivity::all_patches;
@@ -203,19 +178,12 @@ public:
                     MultipatchIdxRangeBatched>;
 
 private:
-    /// @brief Sorted list of DerivPerp and/or CrossDeriv.
-    using direction_deriv_list = ddc::TypeSeq<DirectionDerivs...>;
-
-    /// @brief Type sequence of DerivPerp and/or CrossDeriv.
-    using direction_deriv_seq = ddc::TypeSeq<DirectionDerivs...>;
-
     /// @brief Number of steps in the algorithm (i.e. of given derivative indices).
-    static constexpr std::size_t size = sizeof...(DirectionDerivs);
+    static constexpr std::size_t size = type_seq_size_v<DerivList>;
 
     /// @brief 1D grid indicating the direction to follow at the step IOpth.
     template <std::size_t IOp>
-    using grid_direction =
-            typename ddc::type_seq_element_t<IOp, direction_deriv_seq>::grid_direction;
+    using grid_direction = typename ddc::type_seq_element_t<IOp, DerivList>::grid_direction;
 
     /// @brief Derivative calculator to use at the step IOpth.
     template <std::size_t IOp>
@@ -225,9 +193,8 @@ private:
 
     /// @brief Derivative index to apply at the step IOpth.
     template <std::size_t IOp>
-    using index_type =
-            typename ddc::type_seq_element_t<IOp, direction_deriv_seq>::template idx_deriv<
-                    derivative_calculator_type<IOp>>;
+    using index_type = typename ddc::type_seq_element_t<IOp, DerivList>::template idx_deriv<
+            derivative_calculator_type<IOp>>;
 
     /// The type of the batched interpolation coefficients.
     template <class MultipatchValues>
