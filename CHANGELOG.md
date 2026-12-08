@@ -83,6 +83,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `InterpolationField`, `CoeffField` and `DerivInterpolationField` type calculators to `InterpolationBuilderTraits`, and `EvaluationField`, `CoeffField` and `CoordEvaluationField` type calculators and a `deriv_idx_type` alias to `InterpolationEvaluatorTraits`.
 - Specialise `InterpolationBuilderTraits` and `InterpolationEvaluatorTraits` for `InterpolationBuilder2DCollection` and `InterpolationEvaluator2DCollection` so `MultipatchInterpolation2D` satisfies `concepts::Interpolation`.
 - Add `is_multipatch_interpolation_v` and use it to raise a compile-time error when a multipatch interpolation is passed to an operator which does not support it.
+- Add a helper function `get_value_on_host` to get an element of a GPU field on CPU.
 
 ### Fixed
 
