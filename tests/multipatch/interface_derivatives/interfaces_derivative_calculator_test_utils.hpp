@@ -7,13 +7,13 @@
 #include <gtest/gtest.h>
 
 #include "coord_transformation_tools.hpp"
+#include "derivative_field_mem.hpp"
 #include "for_each_patch.hpp"
 #include "i_interpolation_builder.hpp"
 #include "multipatch_field.hpp"
 #include "spline_builder_deriv_field_2d.hpp"
 #include "spline_interpolation.hpp"
 #include "types.hpp"
-
 
 /*
     This file defined useful operators for the test on the InterfaceExactDerivativeMatrix.
@@ -48,25 +48,38 @@ void initialise_2D_function(DField<IdxRange<GridXg, GridYg>, Kokkos::HostSpace, 
 }
 
 /// @brief Initialise the function with f(x,y) = cos(2/3*pi*x)sin(y).
-template <class Xg, class Yg, class Grid1, class Grid2, class Layout, class CoordTransformType>
+template <
+        class Xg,
+        class Yg,
+        class Grid1,
+        class Grid2,
+        class ExecSpace,
+        class Layout,
+        class CoordTransformType>
 void initialise_2D_function(
-        DField<IdxRange<Grid1, Grid2>, Kokkos::HostSpace, Layout> function,
+        DField<IdxRange<Grid1, Grid2>, typename ExecSpace::memory_space, Layout> function,
         CoordTransformType const& coord_transform)
 {
     inverse_mapping_t<typename CoordTransformType::XYTransform> coord_transform_l_to_g_2d
             = coord_transform.coord_transform.get_inverse_mapping();
-    ddc::host_for_each(get_idx_range(function), [&](Idx<Grid1, Grid2> idx) {
-        // Get the coordinate on the equivalent global mesh.
-        Coord<Xg, Yg> equiv_global_coord(coord_transform_l_to_g_2d(ddc::coordinate(idx)));
-        double const xg = ddc::get<Xg>(equiv_global_coord);
-        double const yg = ddc::get<Yg>(equiv_global_coord);
-        function(idx) = Kokkos::cos(xg * 2. / 3. * M_PI + 0.25) * Kokkos::sin(yg);
-    });
+    const std::source_location location = std::source_location::current();
+    ddc::parallel_for_each(
+            location.function_name(),
+            ExecSpace(),
+            get_idx_range(function),
+            KOKKOS_LAMBDA(Idx<Grid1, Grid2> idx) {
+                // Get the coordinate on the equivalent global mesh.
+                Coord<Xg, Yg> equiv_global_coord(coord_transform_l_to_g_2d(ddc::coordinate(idx)));
+                double const xg = ddc::get<Xg>(equiv_global_coord);
+                double const yg = ddc::get<Yg>(equiv_global_coord);
+                function(idx) = Kokkos::cos(xg * 2. / 3. * M_PI + 0.25) * Kokkos::sin(yg);
+            });
 }
 
 template <
         class Xg,
         class Yg,
+        class ExecSpace = Kokkos::DefaultExecutionSpace,
         class... Patches,
         class TypeSeqInternalTypes,
         class... CoordTransformType>
@@ -78,7 +91,7 @@ void initialise_all_functions(
     static_assert(sizeof...(Patches) == sizeof...(CoordTransformType));
     using PatchSeq = ddc::TypeSeq<Patches...>;
     for_each_patch(PatchSeq(), [&]<class Patch>() {
-        initialise_2D_function<Xg, Yg, typename Patch::Grid1, typename Patch::Grid2>(
+        initialise_2D_function<Xg, Yg, typename Patch::Grid1, typename Patch::Grid2, ExecSpace>(
                 functions_and_derivs.template get<Patch>().get_values_field(),
                 std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms));
     });
@@ -227,23 +240,29 @@ void initialise_all_cross_derivatives(
         using GridX = typename Patch::Grid1;
         using GridY = typename Patch::Grid2;
         Idx<ddc::Deriv<typename Patch::Dim1>, ddc::Deriv<typename Patch::Dim2>> idx_dx_dy(1, 1);
-        DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs
-                = functions_and_derivs.template get<Patch>();
-        IdxRange<GridX, GridY> idx_range(get_idx_range(function_and_derivs));
+
+        auto function_and_derivs_host_alloc = ddcHelper::create_deriv_mirror_and_copy(
+                functions_and_derivs.template get<Patch>());
+
+        IdxRange<GridX, GridY> idx_range(get_idx_range(function_and_derivs_host_alloc));
         Idx<GridX> idx_xmin(idx_range.front());
         Idx<GridX> idx_xmax(idx_range.back());
         Idx<GridY> idx_ymin(idx_range.front());
         Idx<GridY> idx_ymax(idx_range.back());
         std::
-                tie(function_and_derivs(idx_dx_dy, idx_xmin, idx_ymin),
-                    function_and_derivs(idx_dx_dy, idx_xmax, idx_ymin),
-                    function_and_derivs(idx_dx_dy, idx_xmin, idx_ymax),
-                    function_and_derivs(idx_dx_dy, idx_xmax, idx_ymax))
+                tie(function_and_derivs_host_alloc(idx_dx_dy, idx_xmin, idx_ymin),
+                    function_and_derivs_host_alloc(idx_dx_dy, idx_xmax, idx_ymin),
+                    function_and_derivs_host_alloc(idx_dx_dy, idx_xmin, idx_ymax),
+                    function_and_derivs_host_alloc(idx_dx_dy, idx_xmax, idx_ymax))
                 = get_cross_derivatives<Patch>(
                         idx_range,
                         evaluator_g,
                         const_function_g_coef,
                         std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms));
+                        
+        ddcHelper::deepcopy(
+                functions_and_derivs.template get<Patch>(),
+                get_field(function_and_derivs_host_alloc));
     });
 }
 
@@ -351,8 +370,11 @@ void check_all_x_derivatives(
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
     for_each_patch(PatchSeq(), [&]<class Patch>() {
+        auto function_and_derivs_host_alloc = ddcHelper::create_deriv_mirror_and_copy(
+                functions_and_derivs.template get<Patch>());
+
         check_derivatives<typename Patch::Dim1, true, true, Patch>(
-                functions_and_derivs.template get<Patch>(),
+                get_field(function_and_derivs_host_alloc),
                 evaluator_g,
                 function_g_coef,
                 std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms),
@@ -383,39 +405,20 @@ void check_all_y_derivatives(
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
     for_each_patch(PatchSeq(), [&]<class Patch>() {
+        auto function_and_derivs_host_alloc = ddcHelper::create_deriv_mirror_and_copy(
+                functions_and_derivs.template get<Patch>());
+
         check_derivatives<
                 typename Patch::Dim2,
                 !ddc::in_tags_v<Patch, PatchSeqMin>,
                 !ddc::in_tags_v<Patch, PatchSeqMax>,
                 Patch>(
-                functions_and_derivs.template get<Patch>(),
+                get_field(function_and_derivs_host_alloc),
                 evaluator_g,
                 function_g_coef,
                 std::get<ddc::type_seq_rank_v<Patch, PatchSeq>>(coord_transforms),
                 TOL);
     });
-}
-
-
-/** 
- * @brief Check agreement between the computed cross-derivatives and the global cross-derivatives at 
- * the interfaces for a given patch.
- */
-template <
-        class Patch,
-        class PatchSeqMin,
-        class PatchSeqMax,
-        class CoordTransformType,
-        class SplineXYgEvaluator,
-        class BSplinesXg = typename SplineXYgEvaluator::template bsplines_type<0>,
-        class BSplinesYg = typename SplineXYgEvaluator::template bsplines_type<1>>
-void check_xy_derivatives(
-        DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs,
-        SplineXYgEvaluator const& evaluator_g,
-        host_t<DConstField<IdxRange<BSplinesXg, BSplinesYg>>> const& function_g_coef,
-        CoordTransformType const& coord_transform,
-        double const TOL = 5e-13)
-{
 }
 
 /** 
@@ -441,12 +444,13 @@ void check_all_xy_derivatives(
 {
     using PatchSeq = ddc::TypeSeq<Patches...>;
     for_each_patch(PatchSeq(), [&]<class Patch>() {
-        DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs
-                = functions_and_derivs.template get<Patch>();
+        auto function_and_derivs_host_alloc = ddcHelper::create_deriv_mirror_and_copy(
+                functions_and_derivs.template get<Patch>());
+
         using GridX = typename Patch::Grid1;
         using GridY = typename Patch::Grid2;
         Idx<ddc::Deriv<typename Patch::Dim1>, ddc::Deriv<typename Patch::Dim2>> idx_dx_dy(1, 1);
-        IdxRange<GridX, GridY> idx_range(get_idx_range(function_and_derivs));
+        IdxRange<GridX, GridY> idx_range(get_idx_range(function_and_derivs_host_alloc));
         Idx<GridX> idx_xmin(idx_range.front());
         Idx<GridX> idx_xmax(idx_range.back());
         Idx<GridY> idx_ymin(idx_range.front());
@@ -465,11 +469,11 @@ void check_all_xy_derivatives(
         // we don't need the cross-derivatives for y = ymin. Their value is not checked.
         if constexpr (!ddc::in_tags_v<Patch, PatchSeqMin>) {
             EXPECT_NEAR(
-                    function_and_derivs(idx_dx_dy, idx_xmin, idx_ymin),
+                    function_and_derivs_host_alloc(idx_dx_dy, idx_xmin, idx_ymin),
                     global_deriv_min_min,
                     TOL);
             EXPECT_NEAR(
-                    function_and_derivs(idx_dx_dy, idx_xmax, idx_ymin),
+                    function_and_derivs_host_alloc(idx_dx_dy, idx_xmax, idx_ymin),
                     global_deriv_max_min,
                     TOL);
         }
@@ -477,11 +481,11 @@ void check_all_xy_derivatives(
         // we don't need the cross-derivatives for y = ymax. Their value is not checked.
         if constexpr (!ddc::in_tags_v<Patch, PatchSeqMax>) {
             EXPECT_NEAR(
-                    function_and_derivs(idx_dx_dy, idx_xmin, idx_ymax),
+                    function_and_derivs_host_alloc(idx_dx_dy, idx_xmin, idx_ymax),
                     global_deriv_min_max,
                     TOL);
             EXPECT_NEAR(
-                    function_and_derivs(idx_dx_dy, idx_xmax, idx_ymax),
+                    function_and_derivs_host_alloc(idx_dx_dy, idx_xmax, idx_ymax),
                     global_deriv_max_max,
                     TOL);
         }
@@ -520,8 +524,8 @@ void check_all_spline_representation_agreement(
         using Xg = typename BSplinesXg::continuous_dimension_type;
         using Yg = typename BSplinesYg::continuous_dimension_type;
 
-        DerivField<double, IdxRangeDerivOnPatch<Patch>, Kokkos::HostSpace> function_and_derivs
-                = functions_and_derivs.template get<Patch>();
+        auto function_and_derivs_host_alloc = ddcHelper::create_deriv_mirror_and_copy(
+                functions_and_derivs.template get<Patch>());
 
         using SplineBuilderClosureX = SplineBoundaryClosure::Hermite_Hermite;
 
@@ -536,7 +540,7 @@ void check_all_spline_representation_agreement(
         using SplineBuilderClosureY
                 = SplineBoundaryClosures<SplineBuilderClosureYmin, SplineBuilderClosureYmax>;
 
-        IdxRange<GridX, GridY> idx_range_xy = get_idx_range(function_and_derivs);
+        IdxRange<GridX, GridY> idx_range_xy = get_idx_range(function_and_derivs_host_alloc);
 
         // Build the local spline representation -------------------------------------------------
         SplineInterpolator<
@@ -565,7 +569,7 @@ void check_all_spline_representation_agreement(
                 batched_basis_idx_range(interpolator.get_builder(), idx_range_xy));
         host_t<DField<typename Patch::IdxRangeBS12>> function_coef = get_field(function_coef_alloc);
 
-        apply_builder(function_coef, function_and_derivs);
+        apply_builder(function_coef, get_field(function_and_derivs_host_alloc));
 
         // Define evaluation points at the centre of the cells -----------------------------------
         host_t<FieldMem<Coord<DimX, DimY>, typename Patch::IdxRange12>> eval_points_alloc(

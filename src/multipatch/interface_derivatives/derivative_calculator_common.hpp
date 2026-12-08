@@ -26,8 +26,12 @@
   *
   * @tparam Connectivity A MultipatchConnectivity class describing all the patch connections.
   * @tparam Grid1D A given direction.
+  * @tparam ExecSpace The execution space. 
   */
-template <class Connectivity, class Grid1D>
+template <
+        class Connectivity,
+        class Grid1D,
+        class ExecSpace = typename Kokkos::DefaultExecutionSpace>
 class DerivativeCalculatorCommon
 {
     /*
@@ -35,6 +39,13 @@ class DerivativeCalculatorCommon
          We expect the parameters defined on these interfaces.
     */
     using all_interface_collection = typename Connectivity::interface_collection;
+
+public:
+    /// @brief Execution space.
+    using exec_space = ExecSpace;
+
+    /// @brief Memory space.
+    using memory_space = typename ExecSpace::memory_space;
 
 protected:
     /// @brief Tag for all the sorted interfaces with the correct patch order.
@@ -197,9 +208,7 @@ private:
     template <std::size_t... I>
     struct DerivCoeffsTypes<std::index_sequence<I...>>
     {
-        using type = std::tuple<InterfaceDerivCoeffs<
-                stored_interface<I>,
-                Kokkos::DefaultHostExecutionSpace> const&...>;
+        using type = std::tuple<InterfaceDerivCoeffs<stored_interface<I>, exec_space> const&...>;
     };
 
     /// A tuple of references to the InterfaceDerivCoeffs, sorted in the order of inner_interface_collection.
@@ -215,8 +224,8 @@ private:
             std::index_sequence<I...>,
             std::tuple<DerivCoeffs const&...> unsorted_deriv_coeffs)
     {
-        using deriv_coeffs_type_seq = ddc::TypeSeq<
-                InterfaceDerivCoeffs<stored_interface<I>, Kokkos::DefaultHostExecutionSpace>...>;
+        using deriv_coeffs_type_seq
+                = ddc::TypeSeq<InterfaceDerivCoeffs<stored_interface<I>, exec_space>...>;
         static_assert(
                 sizeof...(DerivCoeffs) == n_inner_interfaces,
                 "Please provide exactly one InterfaceDerivCoeffs for each inner interface in "
@@ -226,9 +235,8 @@ private:
                 "Please only provide InterfaceDerivCoeffs defined on the inner interfaces in "
                 "the given Grid1D direction.");
         return deriv_coeffs_tuple(
-                std::get<InterfaceDerivCoeffs<
-                        stored_interface<I>,
-                        Kokkos::DefaultHostExecutionSpace> const&>(unsorted_deriv_coeffs)...);
+                std::get<InterfaceDerivCoeffs<stored_interface<I>, exec_space> const&>(
+                        unsorted_deriv_coeffs)...);
     }
 
 public:
@@ -261,12 +269,10 @@ public:
     using MultipatchIdxRangeDeriv = MultipatchTypeFromSeq<IdxRangeDerivOnPatch, relevant_patches>;
 
     /// @brief Type containing a DerivField per patch defined on CPU.
-    using MultipatchDerivField_host
-            = MultipatchDDerivField<MultipatchIdxRangeDeriv, Kokkos::HostSpace>;
+    using MPDDerivField = MultipatchDDerivField<MultipatchIdxRangeDeriv, memory_space>;
 
-    /// @brief Type containing a DerivConstField per patch defined on CPU.
-    using MultipatchDerivConstField_host
-            = MultipatchDDerivConstField<MultipatchIdxRangeDeriv, Kokkos::HostSpace>;
+    /// @brief Type containing a DDerivConstField per patch.
+    using MPDDerivConstField = MultipatchDDerivConstField<MultipatchIdxRangeDeriv, memory_space>;
 
 protected:
     /// @brief MultipatchType on IdxRangeOnPatch to collect the index ranges on the patches.
@@ -304,8 +310,7 @@ protected:
      * @return A constant reference to the InterfaceDerivCoeffs.
      */
     template <std::size_t I>
-    InterfaceDerivCoeffs<stored_interface<I>, Kokkos::DefaultHostExecutionSpace> const&
-    get_deriv_coeffs() const
+    InterfaceDerivCoeffs<stored_interface<I>, exec_space> const& get_deriv_coeffs() const
     {
         return std::get<I>(m_deriv_coeffs);
     }
@@ -326,13 +331,13 @@ protected:
     double get_approximated_deriv(
             Idx<grid_par1<I>> const& idx_to_slice_1,
             Idx<grid_par2<I>> const& idx_to_slice_2,
-            MultipatchDerivConstField_host functions_and_derivs) const
+            MPDDerivConstField functions_and_derivs) const
     {
         // Use the function values to compute the first derivatives.
-        DConstField<typename patch1<I>::IdxRange12, Kokkos::HostSpace, Kokkos::layout_stride>
-                function_1 = functions_and_derivs.template get<patch1<I>>().get_values_field();
-        DConstField<typename patch2<I>::IdxRange12, Kokkos::HostSpace, Kokkos::layout_stride>
-                function_2 = functions_and_derivs.template get<patch2<I>>().get_values_field();
+        DConstField<typename patch1<I>::IdxRange12, memory_space, Kokkos::layout_stride> function_1
+                = functions_and_derivs.template get<patch1<I>>().get_values_field();
+        DConstField<typename patch2<I>::IdxRange12, memory_space, Kokkos::layout_stride> function_2
+                = functions_and_derivs.template get<patch2<I>>().get_values_field();
 
         // Compute the coefficient c_I for the interface I.
         double const interface_deriv
@@ -359,7 +364,7 @@ protected:
     double get_approximated_deriv(
             Idx<grid_par1<I>> const& idx_to_slice_1,
             Idx<grid_par2<I>> const& idx_to_slice_2,
-            MultipatchDerivConstField_host functions_and_derivs) const
+            MPDDerivConstField functions_and_derivs) const
     {
         IdxRange<grid_par1<I>> idx_range_par_1(m_idx_ranges.template get<patch1<I>>());
         IdxRange<grid_par2<I>> idx_range_par_2(m_idx_ranges.template get<patch2<I>>());
@@ -375,9 +380,9 @@ protected:
         Idx<deriv_par2<I>, grid_par2<I>>
                 idx_to_slice_deriv_2(Idx<deriv_par2<I>>(1), idx_to_slice_2);
 
-        DConstField<IdxRange<grid_perp1<I>>, Kokkos::HostSpace, Kokkos::layout_stride> derivs_1
+        DConstField<IdxRange<grid_perp1<I>>, memory_space, Kokkos::layout_stride> derivs_1
                 = functions_and_derivs.template get<patch1<I>>()[idx_to_slice_deriv_1];
-        DConstField<IdxRange<grid_perp2<I>>, Kokkos::HostSpace, Kokkos::layout_stride> derivs_2
+        DConstField<IdxRange<grid_perp2<I>>, memory_space, Kokkos::layout_stride> derivs_2
                 = functions_and_derivs.template get<patch2<I>>()[idx_to_slice_deriv_2];
 
         // Compute the coefficient c_I for the interface I.
