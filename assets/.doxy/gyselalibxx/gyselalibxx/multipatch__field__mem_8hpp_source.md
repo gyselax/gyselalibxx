@@ -195,6 +195,16 @@ struct MultipatchVectorFieldMemFromIdxRange<
                     VectorFieldMem<ElementType, IdxRanges, VectorIndexSetType, MemorySpace>...>>;
 };
 
+template <class... Patches, class... InternalTypes, class VectorIndexSetType>
+struct Vectorised<
+        MultipatchFieldMem<ddc::TypeSeq<Patches...>, ddc::TypeSeq<InternalTypes...>>,
+        VectorIndexSetType>
+{
+    using type = MultipatchFieldMem<
+            ddc::TypeSeq<Patches...>,
+            ddc::TypeSeq<vectorised_t<InternalTypes, VectorIndexSetType>...>>;
+};
+
 } // namespace detail
 
 template <

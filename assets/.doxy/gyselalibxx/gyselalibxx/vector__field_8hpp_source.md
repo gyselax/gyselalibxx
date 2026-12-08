@@ -339,6 +339,17 @@ struct OnMemorySpace<
     using type = VectorField<ElementType, SupportType, VectorIndexSetType, NewMemorySpace, Layout>;
 };
 
+template <
+        class ElementType,
+        class SupportType,
+        class MemorySpace,
+        class Layout,
+        class VectorIndexSetType>
+struct Vectorised<Field<ElementType, SupportType, MemorySpace, Layout>, VectorIndexSetType>
+{
+    using type = VectorField<ElementType, SupportType, VectorIndexSetType, MemorySpace, Layout>;
+};
+
 } // namespace detail
 
 namespace ddcHelper {

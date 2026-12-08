@@ -802,7 +802,19 @@ struct OnMemorySpace&lt;
 {
     using type = VectorFieldMem&lt;ElementType, SupportType, VectorIndexSetType, NewMemorySpace&gt;;
 };
+
+template &lt;class FieldType, class VectorIndexSetType&gt;
+struct Vectorised;
+
+template &lt;class ElementType, class SupportType, class MemSpace, class VectorIndexSetType&gt;
+struct Vectorised&lt;FieldMem&lt;ElementType, SupportType, MemSpace&gt;, VectorIndexSetType&gt;
+{
+    using type = VectorFieldMem&lt;ElementType, SupportType, VectorIndexSetType, MemSpace&gt;;
+};
 } // namespace detail
+
+template &lt;class FieldType, class VectorIndexSetType&gt;
+using vectorised_t = typename detail::Vectorised&lt;FieldType, VectorIndexSetType&gt;::type;
 </code></pre></div>
               
             </div>

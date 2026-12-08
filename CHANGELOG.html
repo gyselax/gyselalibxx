@@ -803,6 +803,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Add <code>visit_patch</code> to call a function templated on the patch with the patch-specific index.</li>
 <li>Add <code>parallel_for_each_patch</code> to run a single kernel over the index ranges of all patches. The functor receives an <code>IdxRuntimePatch</code>.</li>
 <li>Add <code>is_multipatch_idx_range_v&lt;T&gt;</code> to check if <code>T</code> is a <code>MultipatchType</code> of index ranges.</li>
+<li>Add <code>vectorised_t</code> to get the vector field type equivalent to a (multipatch) field type.</li>
 </ul>
 <h3 id="fixed">Fixed</h3>
 <ul>

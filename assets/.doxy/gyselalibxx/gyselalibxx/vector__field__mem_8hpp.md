@@ -43,6 +43,7 @@
 | Type | Name |
 | ---: | :--- |
 | typedef [**VectorFieldMem**](classVectorFieldMem.md)&lt; double, IdxRangeType, VectorIndexSetType, MemSpace &gt; | [**DVectorFieldMem**](#typedef-dvectorfieldmem)  <br> |
+| typedef typename detail::Vectorised&lt; FieldType, VectorIndexSetType &gt;::type | [**vectorised\_t**](#typedef-vectorised_t)  <br>_Alias template helper returning the vectorised equivalent of a field type._  |
 
 
 
@@ -111,6 +112,44 @@ using DVectorFieldMem =  VectorFieldMem<double, IdxRangeType, VectorIndexSetType
 
 
 
+
+<hr>
+
+
+
+### typedef vectorised\_t 
+
+_Alias template helper returning the vectorised equivalent of a field type._ 
+```C++
+using vectorised_t =  typename detail::Vectorised<FieldType, VectorIndexSetType>::type;
+```
+
+
+
+The supported mappings are:
+* FieldMem -&gt; [**VectorFieldMem**](classVectorFieldMem.md)
+* Field -&gt; [**VectorField**](classVectorField.md) (including ConstField -&gt; VectorConstField)
+* MultipatchFieldMem -&gt; MultipatchVectorFieldMem
+* MultipatchField -&gt; MultipatchVectorField
+
+
+
+
+The element type, index range, memory space and layout are preserved.
+
+
+
+
+**Template parameters:**
+
+
+* `FieldType` The scalar field type. 
+* `VectorIndexSetType` A VectorIndexSet describing the components of the vector field. 
+
+
+
+
+        
 
 <hr>
 ## Public Attributes Documentation

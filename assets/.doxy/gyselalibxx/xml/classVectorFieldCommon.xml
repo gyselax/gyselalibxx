@@ -4,6 +4,7 @@
     <compoundname>VectorFieldCommon</compoundname>
     <derivedcompoundref refid="classVectorField" prot="public" virt="non-virtual">VectorField&lt; double, IdxRangeType, VectorIndexSetType, MemorySpace, LayoutStridedPolicy &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorField" prot="public" virt="non-virtual">VectorField&lt; ElementType, SupportType, VectorIndexSetType, NewMemorySpace, Layout &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classVectorField" prot="public" virt="non-virtual">VectorField&lt; ElementType, SupportType, VectorIndexSetType, MemorySpace, Layout &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorField" prot="public" virt="non-virtual">VectorField&lt; ElementType, IdxRangeType, VectorIndexSetType, MemSpace, Kokkos::layout_right &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorField" prot="public" virt="non-virtual">VectorField&lt; const ElementType, IdxRangeType, VectorIndexSetType, MemSpace, Kokkos::layout_right &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorField" prot="public" virt="non-virtual">VectorField&lt; double, IdxRangeRTheta, VectorIndexSet&lt; Dim1, Dim2 &gt; &gt;</derivedcompoundref>
@@ -11,6 +12,7 @@
     <derivedcompoundref refid="classVectorField" prot="public" virt="non-virtual">VectorField&lt; ElementType, IdxRangeXY, VectorIndexSet&lt; X, Y &gt; &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorFieldMem" prot="public" virt="non-virtual">VectorFieldMem&lt; double, IdxRangeType, VectorIndexSetType, MemSpace &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorFieldMem" prot="public" virt="non-virtual">VectorFieldMem&lt; ElementType, SupportType, VectorIndexSetType, NewMemorySpace &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classVectorFieldMem" prot="public" virt="non-virtual">VectorFieldMem&lt; ElementType, SupportType, VectorIndexSetType, MemSpace &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorFieldMem" prot="public" virt="non-virtual">VectorFieldMem&lt; double, IdxRangeRTheta, VectorIndexSet&lt; Dim1, Dim2 &gt; &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorFieldMem" prot="public" virt="non-virtual">VectorFieldMem&lt; double, IdxRangeBSRTheta, VectorIndexSet&lt; Dim1, Dim2 &gt; &gt;</derivedcompoundref>
     <derivedcompoundref refid="classVectorFieldMem" prot="public" virt="non-virtual">VectorFieldMem&lt; double, IdxRangeXY, VectorIndexSet&lt; X, Y &gt;, Kokkos::DefaultExecutionSpace::memory_space &gt;</derivedcompoundref>
@@ -28,14 +30,20 @@
     <detaileddescription>
     </detaileddescription>
     <inheritancegraph>
-      <node id="4">
+      <node id="5">
         <label>VectorField&lt; ElementType, IdxRangeType, VectorIndexSetType, MemSpace, Kokkos::layout_right &gt;</label>
         <link refid="classVectorField"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="8">
+      <node id="9">
         <label>VectorField&lt; ElementType, IdxRangeXY, VectorIndexSet&lt; X, Y &gt; &gt;</label>
+        <link refid="classVectorField"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>VectorField&lt; ElementType, SupportType, VectorIndexSetType, MemorySpace, Layout &gt;</label>
         <link refid="classVectorField"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
@@ -46,19 +54,19 @@
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="5">
+      <node id="6">
         <label>VectorField&lt; const ElementType, IdxRangeType, VectorIndexSetType, MemSpace, Kokkos::layout_right &gt;</label>
         <link refid="classVectorField"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="7">
+      <node id="8">
         <label>VectorField&lt; double, IdxRangeBSRTheta, VectorIndexSet&lt; Dim1, Dim2 &gt; &gt;</label>
         <link refid="classVectorField"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="6">
+      <node id="7">
         <label>VectorField&lt; double, IdxRangeRTheta, VectorIndexSet&lt; Dim1, Dim2 &gt; &gt;</label>
         <link refid="classVectorField"/>
         <childnode refid="1" relation="public-inheritance">
@@ -74,37 +82,43 @@
         <label>VectorFieldCommon&lt; FieldType, NDTypeSeq &gt;</label>
         <link refid="classVectorFieldCommon"/>
       </node>
-      <node id="14">
+      <node id="16">
         <label>VectorFieldMem&lt; ElementType, IdxRangeXY, VectorIndexSet&lt; X, Y &gt; &gt;</label>
         <link refid="classVectorFieldMem"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="10">
-        <label>VectorFieldMem&lt; ElementType, SupportType, VectorIndexSetType, NewMemorySpace &gt;</label>
-        <link refid="classVectorFieldMem"/>
-        <childnode refid="1" relation="public-inheritance">
-        </childnode>
-      </node>
       <node id="12">
-        <label>VectorFieldMem&lt; double, IdxRangeBSRTheta, VectorIndexSet&lt; Dim1, Dim2 &gt; &gt;</label>
+        <label>VectorFieldMem&lt; ElementType, SupportType, VectorIndexSetType, MemSpace &gt;</label>
         <link refid="classVectorFieldMem"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
       <node id="11">
-        <label>VectorFieldMem&lt; double, IdxRangeRTheta, VectorIndexSet&lt; Dim1, Dim2 &gt; &gt;</label>
+        <label>VectorFieldMem&lt; ElementType, SupportType, VectorIndexSetType, NewMemorySpace &gt;</label>
         <link refid="classVectorFieldMem"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="9">
-        <label>VectorFieldMem&lt; double, IdxRangeType, VectorIndexSetType, MemSpace &gt;</label>
+      <node id="14">
+        <label>VectorFieldMem&lt; double, IdxRangeBSRTheta, VectorIndexSet&lt; Dim1, Dim2 &gt; &gt;</label>
         <link refid="classVectorFieldMem"/>
         <childnode refid="1" relation="public-inheritance">
         </childnode>
       </node>
       <node id="13">
+        <label>VectorFieldMem&lt; double, IdxRangeRTheta, VectorIndexSet&lt; Dim1, Dim2 &gt; &gt;</label>
+        <link refid="classVectorFieldMem"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>VectorFieldMem&lt; double, IdxRangeType, VectorIndexSetType, MemSpace &gt;</label>
+        <link refid="classVectorFieldMem"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="15">
         <label>VectorFieldMem&lt; double, IdxRangeXY, VectorIndexSet&lt; X, Y &gt;, Kokkos::DefaultExecutionSpace::memory_space &gt;</label>
         <link refid="classVectorFieldMem"/>
         <childnode refid="1" relation="public-inheritance">

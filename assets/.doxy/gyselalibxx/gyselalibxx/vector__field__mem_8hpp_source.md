@@ -226,7 +226,19 @@ struct OnMemorySpace<
 {
     using type = VectorFieldMem<ElementType, SupportType, VectorIndexSetType, NewMemorySpace>;
 };
+
+template <class FieldType, class VectorIndexSetType>
+struct Vectorised;
+
+template <class ElementType, class SupportType, class MemSpace, class VectorIndexSetType>
+struct Vectorised<FieldMem<ElementType, SupportType, MemSpace>, VectorIndexSetType>
+{
+    using type = VectorFieldMem<ElementType, SupportType, VectorIndexSetType, MemSpace>;
+};
 } // namespace detail
+
+template <class FieldType, class VectorIndexSetType>
+using vectorised_t = typename detail::Vectorised<FieldType, VectorIndexSetType>::type;
 ```
 
 

@@ -620,6 +620,10 @@
 <td style="text-align: right;">typedef <a href="classVectorFieldMem.html"><strong>VectorFieldMem</strong></a>&lt; double, IdxRangeType, VectorIndexSetType, MemSpace &gt;</td>
 <td style="text-align: left;"><a href="#typedef-dvectorfieldmem"><strong>DVectorFieldMem</strong></a>  <br></td>
 </tr>
+<tr>
+<td style="text-align: right;">typedef typename detail::Vectorised&lt; FieldType, VectorIndexSetType &gt;::type</td>
+<td style="text-align: left;"><a href="#typedef-vectorised_t"><strong>vectorised_t</strong></a>  <br><em>Alias template helper returning the vectorised equivalent of a field type.</em></td>
+</tr>
 </tbody>
 </table>
 <h2 id="public-attributes">Public Attributes</h2>
@@ -649,6 +653,23 @@
 <h3 id="typedef-dvectorfieldmem">typedef DVectorFieldMem</h3>
 <pre><code class="language-C++">using DVectorFieldMem =  VectorFieldMem&lt;double, IdxRangeType, VectorIndexSetType, MemSpace&gt;;
 </code></pre>
+<hr>
+
+<h3 id="typedef-vectorised_t">typedef vectorised_t</h3>
+<p><em>Alias template helper returning the vectorised equivalent of a field type.</em> </p>
+<pre><code class="language-C++">using vectorised_t =  typename detail::Vectorised&lt;FieldType, VectorIndexSetType&gt;::type;
+</code></pre>
+<p>The supported mappings are:
+* FieldMem -&gt; <a href="classVectorFieldMem.html"><strong>VectorFieldMem</strong></a>
+* Field -&gt; <a href="classVectorField.html"><strong>VectorField</strong></a> (including ConstField -&gt; VectorConstField)
+* MultipatchFieldMem -&gt; MultipatchVectorFieldMem
+* MultipatchField -&gt; MultipatchVectorField</p>
+<p>The element type, index range, memory space and layout are preserved.</p>
+<p><strong>Template parameters:</strong></p>
+<ul>
+<li><code>FieldType</code> The scalar field type. </li>
+<li><code>VectorIndexSetType</code> A VectorIndexSet describing the components of the vector field. </li>
+</ul>
 <hr>
 <h2 id="public-attributes-documentation">Public Attributes Documentation</h2>
 <h3 id="variable-enable_data_access_methods-vectorfieldmem-elementtype-idxrangetype-dimseq-allocator">variable enable_data_access_methods&lt; VectorFieldMem&lt; ElementType, IdxRangeType, DimSeq, Allocator &gt; &gt;</h3>

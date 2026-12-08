@@ -4306,6 +4306,7 @@
   </compound>
   <compound refid="vector__field__mem_8hpp" kind="file"><name>vector_field_mem.hpp</name>
     <member refid="vector__field__mem_8hpp_1a6434bd9f339016bb626fb5b832410f29" kind="typedef"><name>DVectorFieldMem</name></member>
+    <member refid="vector__field__mem_8hpp_1acd91918cea1878e49c51c1f3acb5bb51" kind="typedef"><name>vectorised_t</name></member>
     <member refid="vector__field__mem_8hpp_1ae10e3b63c00390d64f74a2e4f76a6960" kind="variable"><name>enable_vector_field&lt; VectorFieldMem&lt; ElementType, IdxRangeType, DimSeq, MemSpace &gt; &gt;</name></member>
     <member refid="vector__field__mem_8hpp_1a85be5cc6982d35685532d484f957c09d" kind="variable"><name>enable_data_access_methods&lt; VectorFieldMem&lt; ElementType, IdxRangeType, DimSeq, Allocator &gt; &gt;</name></member>
     <member refid="vector__field__mem_8hpp_1a96bfd1c0d9ae4a18aa7f8881d7166b67" kind="variable"><name>enable_mem_type&lt; VectorFieldMem&lt; ElementType, IdxRangeType, DimSeq, Allocator &gt; &gt;</name></member>

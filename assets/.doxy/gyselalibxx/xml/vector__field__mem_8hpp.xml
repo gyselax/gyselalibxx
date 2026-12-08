@@ -1166,6 +1166,54 @@
         </inbodydescription>
         <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field_mem.hpp" line="358" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field_mem.hpp" bodystart="358" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="typedef" id="vector__field__mem_8hpp_1acd91918cea1878e49c51c1f3acb5bb51" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>class FieldType</type>
+          </param>
+          <param>
+            <type>class VectorIndexSetType</type>
+          </param>
+        </templateparamlist>
+        <type>typename detail::Vectorised&lt; FieldType, VectorIndexSetType &gt;::type</type>
+        <definition>using vectorised_t =  typename detail::Vectorised&lt;FieldType, VectorIndexSetType&gt;::type</definition>
+        <argsstring></argsstring>
+        <name>vectorised_t</name>
+        <briefdescription>
+<para>Alias template helper returning the vectorised equivalent of a field type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The supported mappings are:<itemizedlist>
+<listitem><para>FieldMem -&gt; <ref refid="classVectorFieldMem" kindref="compound">VectorFieldMem</ref></para>
+</listitem><listitem><para>Field -&gt; <ref refid="classVectorField" kindref="compound">VectorField</ref> (including ConstField -&gt; VectorConstField)</para>
+</listitem><listitem><para>MultipatchFieldMem -&gt; MultipatchVectorFieldMem</para>
+</listitem><listitem><para>MultipatchField -&gt; MultipatchVectorField</para>
+</listitem></itemizedlist>
+</para>
+<para>The element type, index range, memory space and layout are preserved.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>FieldType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The scalar field type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>VectorIndexSetType</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A VectorIndexSet describing the components of the vector field. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field_mem.hpp" line="423" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field_mem.hpp" bodystart="423" bodyend="-1"/>
+      </memberdef>
     </sectiondef>
     <sectiondef kind="var">
       <memberdef kind="variable" id="vector__field__mem_8hpp_1ae10e3b63c00390d64f74a2e4f76a6960" prot="public" static="no" constexpr="yes" mutable="no">
@@ -1476,7 +1524,19 @@
 <codeline lineno="380"><highlight class="normal">{</highlight></codeline>
 <codeline lineno="381"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">type<sp/>=<sp/>VectorFieldMem&lt;ElementType,<sp/>SupportType,<sp/>VectorIndexSetType,<sp/>NewMemorySpace&gt;;</highlight></codeline>
 <codeline lineno="382"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="383"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>detail</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="383"><highlight class="normal"></highlight></codeline>
+<codeline lineno="391"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>FieldType,<sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>VectorIndexSetType&gt;</highlight></codeline>
+<codeline lineno="392"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">Vectorised;</highlight></codeline>
+<codeline lineno="393"><highlight class="normal"></highlight></codeline>
+<codeline lineno="401"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>ElementType,<sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>SupportType,<sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>MemSpace,<sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>VectorIndexSetType&gt;</highlight></codeline>
+<codeline lineno="402"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">Vectorised&lt;FieldMem&lt;ElementType,<sp/>SupportType,<sp/>MemSpace&gt;,<sp/>VectorIndexSetType&gt;</highlight></codeline>
+<codeline lineno="403"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="404"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">type<sp/>=<sp/>VectorFieldMem&lt;ElementType,<sp/>SupportType,<sp/>VectorIndexSetType,<sp/>MemSpace&gt;;</highlight></codeline>
+<codeline lineno="405"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="406"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>detail</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="407"><highlight class="normal"></highlight></codeline>
+<codeline lineno="422"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>FieldType,<sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>VectorIndexSetType&gt;</highlight></codeline>
+<codeline lineno="423"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">vectorised_t<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>detail::Vectorised&lt;FieldType,<sp/>VectorIndexSetType&gt;::type;</highlight></codeline>
     </programlisting>
     <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field_mem.hpp"/>
   </compounddef>

@@ -250,6 +250,16 @@ struct MultipatchVectorFieldFromIdxRange<
                     LayoutStridedPolicy>...>>;
 };
 
+template <class... Patches, class... InternalTypes, class VectorIndexSetType>
+struct Vectorised<
+        MultipatchField<ddc::TypeSeq<Patches...>, ddc::TypeSeq<InternalTypes...>>,
+        VectorIndexSetType>
+{
+    using type = MultipatchField<
+            ddc::TypeSeq<Patches...>,
+            ddc::TypeSeq<vectorised_t<InternalTypes, VectorIndexSetType>...>>;
+};
+
 } // namespace detail
 
 template <
