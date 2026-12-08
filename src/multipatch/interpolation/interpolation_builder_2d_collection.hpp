@@ -177,7 +177,10 @@ private:
             typename Traits<Patch>::template batched_basis_idx_range_type<BatchedIdxRange>;
 
     /// A structure to bind a MultipatchType to a per-patch index range transformation.
-    template <template <class Patch, class IdxRangeType> class OnPatch, class MultipatchIdxRangeBatched>
+    template <
+            template <class Patch, class IdxRangeType>
+            class OnPatch,
+            class MultipatchIdxRangeBatched>
     struct BindMultipatchIdxRange
     {
         /// The transformed index range on a specific patch.
@@ -187,7 +190,10 @@ private:
     };
 
     /// A type alias to apply a per-patch index range transformation on every patch of a MultipatchType.
-    template <template <class Patch, class IdxRangeType> class OnPatch, class MultipatchIdxRangeBatched>
+    template <
+            template <class Patch, class IdxRangeType>
+            class OnPatch,
+            class MultipatchIdxRangeBatched>
     using MultipatchIdxRangeTransform = MultipatchTypeFromSeq<
             BindMultipatchIdxRange<OnPatch, MultipatchIdxRangeBatched>::template type,
             PatchOrdering>;
@@ -386,9 +392,8 @@ public:
      * @param[in] functions_and_derivs MultipatchField of all the DerivFields pointing to the function values
      * and their derivatives.
      */
-    void operator()(
-            MultipatchCoeffsDerivField coeffs,
-            MultipatchDerivField functions_and_derivs) const
+    void operator()(MultipatchCoeffsDerivField coeffs, MultipatchDerivField functions_and_derivs)
+            const
     {
         (apply_builder<Patches>(
                  coeffs.template get<Patches>(),
