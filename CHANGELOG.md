@@ -83,6 +83,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `FieldMemInterpolation`, `FieldMemCoeff` and `FieldMemDerivInterpolation` type calculators to `InterpolationBuilderTraits`, and `FieldMemEvaluation`, `FieldMemCoeff` and `FieldMemCoordEvaluation` type calculators and a `deriv_idx_type` alias to `InterpolationEvaluatorTraits`.
 - Specialise `InterpolationBuilderTraits` and `InterpolationEvaluatorTraits` for `InterpolationBuilder2DCollection` and `InterpolationEvaluator2DCollection` so `MultipatchInterpolation2D` satisfies `concepts::Interpolation`.
 - Add `is_multipatch_interpolation_v` and use it to raise a compile-time error when a multipatch interpolation is passed to an operator which does not support it.
+- Add `MultipatchField::operator[]` to slice the field on every patch (e.g. at a batch index).
+- Allow `BslAdvectionPolar` to be used with a multipatch interpolation and foot finder.
+- Add a template parameter to `BslAdvectionPolar` to choose whether `unify_value_at_centre_pt` is called.
 
 ### Fixed
 
