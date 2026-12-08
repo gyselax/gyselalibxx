@@ -213,8 +213,6 @@ public:
                 = m_idx_range_advected_points.value_or(get_idx_range(allfdistribu));
 
         if constexpr (is_multipatch) {
-            // The foot may be located on a different patch from the mesh point. The evaluator
-            // finds the patch on which the foot is located.
             for_each_patch(typename IdxRangeBatched::PatchOrdering(), [&]<class Patch>() {
                 advect_on_patch(
                         allfdistribu.template get<Patch>(),
