@@ -605,7 +605,7 @@ auto create_deriv_mirror_and_copy(
     using DerivFieldType = DerivField<ElementType, SupportType, MemorySpace, LayoutStridedPolicy>;
     assert(deriv_field.derivative_idx_range().size()
            == std::pow(NDerivs, ddc::type_seq_size_v<typename DerivFieldType::deriv_tags>));
-           
+
     typename DerivFieldType::physical_idx_range_type const idx_range = deriv_field.idx_range();
     host_t<DerivFieldMem<std::remove_const_t<ElementType>, SupportType, NDerivs>>
             deriv_field_host_alloc(idx_range);
