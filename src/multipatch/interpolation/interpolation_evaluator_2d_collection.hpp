@@ -966,10 +966,12 @@ public:
 private:
     // Recursive method to dispatch the coordinates on the right patch ---------------------------
 
-    /// @brief Build a MultipatchField collecting the batch slice of the coefficients of each patch.
-    ///
-    /// The batch dimensions are the same on all the patches, so a single batch index is
-    /// valid for the coefficients of every patch.
+    /**
+     * @brief Build a MultipatchField collecting the batch slice of the coefficients of each patch.
+     *
+     * The batch dimensions are the same on all the patches, so a single batch index is
+     * valid for the coefficients of every patch.
+     */
     template <class IdxBatchType, class... FieldOnPatchType>
     KOKKOS_INLINE_FUNCTION auto batch_slice_coeffs(
             detail::MultipatchField<PatchOrdering, ddc::TypeSeq<FieldOnPatchType...>> const&
