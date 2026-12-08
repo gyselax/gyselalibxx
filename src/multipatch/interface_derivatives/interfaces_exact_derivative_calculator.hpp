@@ -441,31 +441,6 @@ public:
             typename base_type::template idx_deriv_perp2<I>
                     idx_deriv_bound_2(Idx<deriv_perp2<I>>(1), idx_perp_2, idx_to_slice_2);
 
-            // double deriv_bound_1 = 0;
-            // double deriv_bound_2 = 0;
-            // Kokkos::parallel_reduce(
-            //         "get_boundary_derivatives",
-            //         Kokkos::RangePolicy<exec_space>(0, 1),
-            //         KOKKOS_LAMBDA(const int, double& bound_1, double& bound_2) {
-            //             if constexpr (is_first_deriv) {
-            //                 // Select the first derivatives at the other interfaces/bounds.
-            //                 bound_1 += function_and_derivs_1(idx_deriv_bound_1);
-            //                 bound_2 += function_and_derivs_2(idx_deriv_bound_2);
-            //             } else {
-            //                 // Select the cross-derivatives at the other interfaces/bounds.
-            //                 typename base_type::template idx_cross_deriv1<I>
-            //                         idx_cross_deriv_1(Idx<deriv_par1<I>>(1), idx_deriv_bound_1);
-            //                 typename base_type::template idx_cross_deriv2<I>
-            //                         idx_cross_deriv_2(Idx<deriv_par2<I>>(1), idx_deriv_bound_2);
-            //                 bound_1 += function_and_derivs_1(idx_cross_deriv_1);
-            //                 bound_2 += function_and_derivs_2(idx_cross_deriv_2);
-            //             }
-            //         },
-            //         deriv_bound_1,
-            //         deriv_bound_2);
-            // deriv_bound_1 *= sign_1;
-            // deriv_bound_2 *= sign_2;
-
             double deriv_bound_1;
             double deriv_bound_2;
             if constexpr (is_first_deriv) {
@@ -576,25 +551,7 @@ public:
 
         const double interface_derivative_1 = m_interface_derivatives[I] * sign_1;
         const double interface_derivative_2 = m_interface_derivatives[I] * sign_2;
-        // Kokkos::parallel_for(
-        //         "set_interface_derivative",
-        //         Kokkos::RangePolicy<exec_space>(0, 1),
-        //         KOKKOS_LAMBDA(const int) {
-        //             if constexpr (is_first_deriv) {
-        //                 // Update the first derivatives.
-        //                 function_and_derivs_1(idx_interface_deriv_1) = interface_derivative_1;
-        //                 function_and_derivs_2(idx_interface_deriv_2) = interface_derivative_2;
-        //             } else {
-        //                 typename base_type::template idx_cross_deriv1<I>
-        //                         idx_cross_deriv_1(Idx<deriv_par1<I>>(1), idx_interface_deriv_1);
-        //                 typename base_type::template idx_cross_deriv2<I>
-        //                         idx_cross_deriv_2(Idx<deriv_par2<I>>(1), idx_interface_deriv_2);
 
-        //                 // Update the cross-derivative.
-        //                 function_and_derivs_1(idx_cross_deriv_1) = interface_derivative_1;
-        //                 function_and_derivs_2(idx_cross_deriv_2) = interface_derivative_2;
-        //             }
-        //         });
         if constexpr (is_first_deriv) {
             // Update the first derivatives.
             assign_on_device(function_and_derivs_1, idx_interface_deriv_1, interface_derivative_1);

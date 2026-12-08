@@ -292,47 +292,15 @@ public:
 
             assign_on_device(function_and_derivs_1, idx_deriv1, reconstructed_derivative_1);
             assign_on_device(function_and_derivs_2, idx_deriv2, reconstructed_derivative_2);
-            // function_and_derivs_1(idx_deriv1) = reconstructed_derivative_1;
-            // function_and_derivs_2(idx_deriv2) = reconstructed_derivative_2;
         } else {
             typename base_type::template idx_cross_deriv1<I>
                     idx_deriv1(i_dperp1, Idx<deriv_par1<I>>(1), idx_perp_1, idx_to_slice_1);
             typename base_type::template idx_cross_deriv2<I>
                     idx_deriv2(i_dperp2, Idx<deriv_par2<I>>(1), idx_perp_2, idx_to_slice_2);
 
-            // function_and_derivs_1(idx_deriv1) = reconstructed_derivative_1;
-            // function_and_derivs_2(idx_deriv2) = reconstructed_derivative_2;
             assign_on_device(function_and_derivs_1, idx_deriv1, reconstructed_derivative_1);
             assign_on_device(function_and_derivs_2, idx_deriv2, reconstructed_derivative_2);
         }
-        // Kokkos::parallel_for(
-        //         "set_interface_derivative",
-        //         Kokkos::RangePolicy<exec_space>(0, 1),
-        //         KOKKOS_LAMBDA(const int) {
-        //             if constexpr (is_first_deriv) {
-        //                 typename base_type::template idx_deriv_perp1<I>
-        //                         idx_deriv1(i_dperp1, idx_perp_1, idx_to_slice_1);
-        //                 typename base_type::template idx_deriv_perp2<I>
-        //                         idx_deriv2(i_dperp2, idx_perp_2, idx_to_slice_2);
-
-        //                 function_and_derivs_1(idx_deriv1) = reconstructed_derivative_1;
-        //                 function_and_derivs_2(idx_deriv2) = reconstructed_derivative_2;
-        //             } else {
-        //                 typename base_type::template idx_cross_deriv1<I> idx_deriv1(
-        //                         i_dperp1,
-        //                         Idx<deriv_par1<I>>(1),
-        //                         idx_perp_1,
-        //                         idx_to_slice_1);
-        //                 typename base_type::template idx_cross_deriv2<I> idx_deriv2(
-        //                         i_dperp2,
-        //                         Idx<deriv_par2<I>>(1),
-        //                         idx_perp_2,
-        //                         idx_to_slice_2);
-
-        //                 function_and_derivs_1(idx_deriv1) = reconstructed_derivative_1;
-        //                 function_and_derivs_2(idx_deriv2) = reconstructed_derivative_2;
-        //             }
-        //         });
     }
 
 private:
