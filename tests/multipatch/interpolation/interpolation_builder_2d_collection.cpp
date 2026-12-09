@@ -5,6 +5,7 @@
 #include <gtest/gtest.h>
 
 #include "2patches_2d_non_periodic_non_uniform.hpp"
+#include "2patches_2d_onion_shape_non_uniform.hpp"
 #include "ddc_alias_inline_functions.hpp"
 #include "ddc_helper.hpp"
 #include "i_interpolation_builder.hpp"
@@ -261,6 +262,71 @@ public:
 };
 
 } // namespace
+
+
+/// Tools for the test on a 2-patch geometry which is periodic along the second dimension.
+namespace periodic_dim2 {
+using namespace onion_shape_non_uniform_2d_2patches;
+
+template <class P>
+using InterpPointsR = ddc::GrevilleInterpolationPoints<
+        typename P::BSplines1,
+        ddc::SplineBuilderClosure::GREVILLE,
+        ddc::SplineBuilderClosure::GREVILLE>;
+template <class P>
+using InterpPointsTheta = ddc::KnotsAsInterpolationPoints<
+        typename P::BSplines2,
+        ddc::SplineBuilderClosure::PERIODIC,
+        ddc::SplineBuilderClosure::PERIODIC>;
+
+template <class P>
+using Builder = ddc::SplineBuilder2D<
+        Kokkos::DefaultExecutionSpace,
+        Kokkos::DefaultExecutionSpace::memory_space,
+        typename P::BSplines1,
+        typename P::BSplines2,
+        typename P::Grid1,
+        typename P::Grid2,
+        ddc::SplineBuilderClosure::GREVILLE,
+        ddc::SplineBuilderClosure::GREVILLE,
+        ddc::SplineBuilderClosure::PERIODIC,
+        ddc::SplineBuilderClosure::PERIODIC,
+        ddc::SplineSolver::LAPACK>;
+
+/// Initialise the splines and the interpolation grids of patch I.
+template <class P>
+typename P::IdxRange12 init_patch(double rmin, double rmax, std::size_t ncells)
+{
+    ddc::init_discrete_space<typename P::BSplines1>(build_uniform_break_points(
+            Coord<R>(rmin),
+            Coord<R>(rmax),
+            typename P::IdxStep1(ncells)));
+    ddc::init_discrete_space<typename P::BSplines2>(build_uniform_break_points(
+            Coord<Theta>(0.0),
+            Coord<Theta>(2 * M_PI),
+            typename P::IdxStep2(ncells)));
+    ddc::init_discrete_space<typename P::Grid1>(
+            InterpPointsR<P>::template get_sampling<typename P::Grid1>());
+    ddc::init_discrete_space<typename P::Grid2>(
+            InterpPointsTheta<P>::template get_sampling<typename P::Grid2>());
+    return typename P::IdxRange12(
+            InterpPointsR<P>::template get_domain<typename P::Grid1>(),
+            InterpPointsTheta<P>::template get_domain<typename P::Grid2>());
+}
+
+/// Fill f(r, theta) = r^2 + cos(theta) on patch I.
+template <class P>
+void fill_function(DField<typename P::IdxRange12> f)
+{
+    ddc::parallel_for_each(
+            get_idx_range(f),
+            KOKKOS_LAMBDA(typename P::Idx12 idx) {
+                double const r = ddc::coordinate(typename P::Idx1(idx));
+                double const theta = ddc::coordinate(typename P::Idx2(idx));
+                f(idx) = r * r + Kokkos::cos(theta);
+            });
+}
+} // namespace periodic_dim2
 
 
 /*
@@ -936,4 +1002,54 @@ TEST_F(InterpolationBuilder2DCollectionTest, TwoPatches2DNonSplineBuilderWithDer
                     function_coef.get<Patch2>(),
                     get_field(function_2_coef_expected_alloc)),
             1e-15);
+}
+
+
+/*
+    The collection is used with spline builders which are periodic along the second dimension.
+ */
+TEST(InterpolationBuilder2DCollectionPeriodicTest, TwoPatches2DPeriodicDim2)
+{
+    using namespace periodic_dim2;
+    using P1 = typename onion_shape_non_uniform_2d_2patches::Patch1;
+    using P2 = typename onion_shape_non_uniform_2d_2patches::Patch2;
+
+    typename P1::IdxRange12 const idx_range_1 = init_patch<P1>(0.0, 1.0, 8);
+    typename P2::IdxRange12 const idx_range_2 = init_patch<P2>(1.0, 2.0, 10);
+
+    Builder<P1> const builder1(idx_range_1);
+    Builder<P2> const builder2(idx_range_2);
+    InterpolationBuilder2DCollection<
+            ddc::TypeSeq<P1, P2>,
+            ddc::TypeSeq<Builder<P1>, Builder<P2>>> const builder(builder1, builder2);
+
+    DFieldMem<typename P1::IdxRange12> function_1_alloc(idx_range_1);
+    DFieldMem<typename P2::IdxRange12> function_2_alloc(idx_range_2);
+    fill_function<P1>(get_field(function_1_alloc));
+    fill_function<P2>(get_field(function_2_alloc));
+
+    MultipatchDConstField<MultipatchType<IdxRangeOnPatch, P1, P2>>
+            function_values(get_const_field(function_1_alloc), get_const_field(function_2_alloc));
+
+    // Build with the collection
+    MultipatchType<IdxRangeOnPatch, P1, P2> idx_ranges(idx_range_1, idx_range_2);
+    MultipatchDFieldMem<MultipatchType<IdxRangeBSOnPatch, P1, P2>> function_coef_alloc(
+            builder.batched_basis_idx_range(idx_ranges));
+    MultipatchDField<MultipatchType<IdxRangeBSOnPatch, P1, P2>> function_coef(function_coef_alloc);
+    builder(function_coef, function_values);
+
+    // Build one by one
+    DFieldMem<typename P1::IdxRangeBS12> function_1_coef_expected(
+            builder1.batched_spline_domain(idx_range_1));
+    DFieldMem<typename P2::IdxRangeBS12> function_2_coef_expected(
+            builder2.batched_spline_domain(idx_range_2));
+    builder1(get_field(function_1_coef_expected), get_const_field(function_1_alloc));
+    builder2(get_field(function_2_coef_expected), get_const_field(function_2_alloc));
+
+    EXPECT_LE(
+            max_abs_difference(function_coef.get<P1>(), get_field(function_1_coef_expected)),
+            1e-12);
+    EXPECT_LE(
+            max_abs_difference(function_coef.get<P2>(), get_field(function_2_coef_expected)),
+            1e-12);
 }
