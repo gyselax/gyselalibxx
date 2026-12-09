@@ -804,11 +804,13 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Add <code>parallel_for_each_patch</code> to run a single kernel over the index ranges of all patches. The functor receives an <code>IdxRuntimePatch</code>.</li>
 <li>Add <code>is_multipatch_idx_range_v&lt;T&gt;</code> to check if <code>T</code> is a <code>MultipatchType</code> of index ranges.</li>
 <li>Add <code>vectorised_t</code> to get the vector field type equivalent to a (multipatch) field type.</li>
-<li>Add <code>InterpolationField</code>, <code>CoeffField</code> and <code>DerivInterpolationField</code> type calculators to <code>InterpolationBuilderTraits</code>, and <code>EvaluationField</code>, <code>CoeffField</code> and <code>CoordEvaluationField</code> type calculators and a <code>deriv_idx_type</code> alias to <code>InterpolationEvaluatorTraits</code>.</li>
+<li>Add <code>FieldMemInterpolation</code>, <code>FieldMemCoeff</code> and <code>FieldMemDerivInterpolation</code> type calculators to <code>InterpolationBuilderTraits</code>, and <code>FieldMemEvaluation</code>, <code>FieldMemCoeff</code> and <code>FieldMemCoordEvaluation</code> type calculators and a <code>deriv_idx_type</code> alias to <code>InterpolationEvaluatorTraits</code>.</li>
 <li>Specialise <code>InterpolationBuilderTraits</code> and <code>InterpolationEvaluatorTraits</code> for <code>InterpolationBuilder2DCollection</code> and <code>InterpolationEvaluator2DCollection</code> so <code>MultipatchInterpolation2D</code> satisfies <code>concepts::Interpolation</code>.</li>
 <li>Add <code>is_multipatch_interpolation_v</code> and use it to raise a compile-time error when a multipatch interpolation is passed to an operator which does not support it.</li>
 <li>Add <code>MultipatchField::operator[]</code> to slice the field on every patch (e.g. at a batch index).</li>
 <li>Add a helper function <code>get_value_on_host</code> to get an element of a GPU field on CPU.</li>
+<li>Allow <code>BslAdvectionPolar</code> to be used with a multipatch interpolation and foot finder.</li>
+<li>Add a template parameter to <code>BslAdvectionPolar</code> to choose whether <code>unify_value_at_centre_pt</code> is called.</li>
 </ul>
 <h3 id="fixed">Fixed</h3>
 <ul>

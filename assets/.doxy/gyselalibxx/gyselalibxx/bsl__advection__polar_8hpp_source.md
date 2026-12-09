@@ -15,50 +15,39 @@
 
 #include "ddc_alias_inline_functions.hpp"
 #include "ddc_aliases.hpp"
+#include "ddc_helper.hpp"
+#include "for_each_patch.hpp"
 #include "i_interpolation.hpp"
 #include "i_interpolation_builder.hpp"
+#include "i_interpolation_evaluator.hpp"
 #include "indexed_tensor.hpp"
 #include "l_norm_tools.hpp"
 #include "metric_tensor_evaluator.hpp"
+#include "multipatch_field.hpp"
+#include "multipatch_field_mem.hpp"
+#include "multipatch_type.hpp"
 #include "vector_field.hpp"
 #include "vector_field_mem.hpp"
 
+namespace bsl_advection_polar {
+
+using UnifyCentrePtTrue = ddc::TypeSeq<ddc::TypeSeq<>>;
+
+using UnifyCentrePtFalse = ddc::TypeSeq<>;
+
+} // namespace bsl_advection_polar
 
 
-template <class FootFinder, class LogicalToPhysicalMapping, concepts::Interpolation Interpolator2D>
+template <
+        class FootFinder,
+        class LogicalToPhysicalMapping,
+        concepts::Interpolation Interpolator2D,
+        ddc::concepts::type_seq UnifyCentrePtPatches = bsl_advection_polar::UnifyCentrePtTrue>
 class BslAdvectionPolar
 {
-    static_assert(
-            !is_multipatch_interpolation_v<Interpolator2D>,
-            "BslAdvectionPolar does not support multipatch interpolations.");
-
-    using R = typename CoordWithOPoint<
-            typename LogicalToPhysicalMapping::CoordArg>::curvilinear_tag_r;
-    using Theta = typename CoordWithOPoint<
-            typename LogicalToPhysicalMapping::CoordArg>::curvilinear_tag_theta;
-
-    using CoordRTheta = typename LogicalToPhysicalMapping::CoordArg;
-    using CoordXY = typename LogicalToPhysicalMapping::CoordResult;
-
-    using CartesianBasis = ddc::to_type_seq_t<CoordXY>;
-    using CurvilinearBasis = ddc::to_type_seq_t<CoordRTheta>;
+    static constexpr bool is_multipatch = is_multipatch_interpolation_v<Interpolator2D>;
 
     using IdxRangeBatched = typename FootFinder::IdxRangeOperator;
-
-    using GridR = find_grid_t<R, ddc::to_type_seq_t<IdxRangeBatched>>;
-    using GridTheta = find_grid_t<Theta, ddc::to_type_seq_t<IdxRangeBatched>>;
-
-    using IdxRangeRTheta = IdxRange<GridR, GridTheta>;
-    using IdxRangeR = IdxRange<GridR>;
-    using IdxRangeTheta = IdxRange<GridTheta>;
-    using IdxRangeBatch = ddc::remove_dims_of_t<IdxRangeBatched, GridR, GridTheta>;
-
-    using IdxRTheta = typename IdxRangeRTheta::discrete_element_type;
-    using IdxR = Idx<GridR>;
-    using IdxTheta = Idx<GridTheta>;
-    using IdxBatched = typename IdxRangeBatched::discrete_element_type;
-    using IdxBatch = typename IdxRangeBatch::discrete_element_type;
-    using IdxStepR = typename IdxRangeR::discrete_vector_type;
 
     using MemorySpace = typename FootFinder::memory_space;
     using ExecSpace = typename FootFinder::ExecSpace;
@@ -66,34 +55,41 @@ class BslAdvectionPolar
     using Builder2D = typename Interpolator2D::BuilderType;
     using Evaluator2D = typename Interpolator2D::EvaluatorType;
 
-    using IdxRangeCoeffBatchedRTheta = typename InterpolationBuilderTraits<
-            Builder2D>::template batched_basis_idx_range_type<IdxRangeBatched>;
+    using BuilderTraits = InterpolationBuilderTraits<Builder2D>;
+    using EvaluatorTraits = InterpolationEvaluatorTraits<Evaluator2D>;
 
-    using DFieldFDistribu = DField<IdxRangeBatched, MemorySpace>;
+    // All the patches are defined on the same continuous dimensions.
+    using CoordRTheta = typename LogicalToPhysicalMapping::CoordArg;
+    using R = typename CoordWithOPoint<CoordRTheta>::curvilinear_tag_r;
+    using Theta = typename CoordWithOPoint<CoordRTheta>::curvilinear_tag_theta;
 
-    using CFieldMemFeetRTheta = FieldMem<CoordRTheta, IdxRangeBatched, MemorySpace>;
+    using DataType = typename BuilderTraits::data_type;
 
-    using CFieldFeetRTheta = Field<CoordRTheta, IdxRangeBatched, MemorySpace>;
+    // The grids on which the function is defined on a given patch.
+    template <class IdxRangeBatchedOnPatch>
+    using GridR = find_grid_t<R, ddc::to_type_seq_t<IdxRangeBatchedOnPatch>>;
+    template <class IdxRangeBatchedOnPatch>
+    using GridTheta = find_grid_t<Theta, ddc::to_type_seq_t<IdxRangeBatchedOnPatch>>;
 
-    using DVectorFieldMemAdvectionXY
-            = DVectorFieldMem<IdxRangeBatched, CartesianBasis, MemorySpace>;
-    using DVectorFieldAdvectionXY = DVectorField<IdxRangeBatched, CartesianBasis, MemorySpace>;
-    using DVectorConstFieldAdvectionXY
-            = DVectorConstField<IdxRangeBatched, CartesianBasis, MemorySpace>;
+    // The batch dimensions (identical on all patches) of the index range on a given patch.
+    template <class IdxRangeBatchedOnPatch>
+    using IdxRangeBatch = ddc::remove_dims_of_t<
+            IdxRangeBatchedOnPatch,
+            GridR<IdxRangeBatchedOnPatch>,
+            GridTheta<IdxRangeBatchedOnPatch>>;
 
-    using DVectorConstFieldAdvection = DVectorConstField<
-            IdxRangeBatched,
-            VectorIndexSet<typename FootFinder::AdvDim1, typename FootFinder::AdvDim2>,
-            MemorySpace>;
+    using IdxRangeCoeffBatched =
+            typename BuilderTraits::template batched_basis_idx_range_type<IdxRangeBatched>;
 
-    using DVectorFieldMemAdvectionXYOnBatch
-            = DVectorFieldMem<IdxRangeBatch, CartesianBasis, MemorySpace>;
-    using DVectorFieldAdvectionXYOnBatch = DVectorField<IdxRangeBatch, CartesianBasis, MemorySpace>;
+    using DFieldFDistribu =
+            typename EvaluatorTraits::template FieldMemEvaluation<IdxRangeBatched>::span_type;
 
-    using DVectorFieldAdvectionRTheta
-            = DVectorField<IdxRangeBatched, CurvilinearBasis, MemorySpace>;
-    using DVectorConstFieldAdvectionRTheta
-            = DVectorConstField<IdxRangeBatched, CurvilinearBasis, MemorySpace>;
+    using DFieldMemCoeffs = typename EvaluatorTraits::template FieldMemCoeff<IdxRangeBatched>;
+    using DConstFieldCoeffs = DFieldMemCoeffs::view_type;
+
+    using DVectorConstFieldAdvection = vectorised_t<
+            typename BuilderTraits::template FieldMemInterpolation<IdxRangeBatched>::view_type,
+            VectorIndexSet<typename FootFinder::AdvDim1, typename FootFinder::AdvDim2>>;
 
 private:
     Builder2D const& m_builder_2d;
@@ -131,7 +127,7 @@ public:
         Kokkos::Profiling::ScopedRegion region("(GSLX) BslAdvectionPolar");
 
         // Pre-allocate coefficient storage
-        DFieldMem<IdxRangeCoeffBatchedRTheta, MemorySpace> coefs_alloc(
+        DFieldMemCoeffs coefs_alloc(
                 batched_basis_idx_range(m_builder_2d, get_idx_range(allfdistribu)));
 
         // Compute the feet of the characteristics at tn -----------------------------------------
@@ -140,44 +136,107 @@ public:
         typename FootFinder::ElementwiseOperator::GPUCompat find_foot = find_foot_alloc(dt);
 
         // Interpolate the function on the feet of the characteristics. --------------------------
+        // The coefficients are computed on all the patches before any value is overwritten.
         m_builder_2d(get_field(coefs_alloc), get_const_field(allfdistribu));
 
         Evaluator2D const& evaluator_2d_proxy = m_evaluator_2d;
 
-        DConstField<IdxRangeCoeffBatchedRTheta, MemorySpace> coefs = get_const_field(coefs_alloc);
+        DConstFieldCoeffs coefs = get_const_field(coefs_alloc);
 
-        IdxRangeBatched idx_range_advected_points;
-        if (m_idx_range_advected_points) {
-            idx_range_advected_points = *m_idx_range_advected_points;
+        IdxRangeBatched const idx_range_advected_points
+                = m_idx_range_advected_points.value_or(get_idx_range(allfdistribu));
+
+        if constexpr (is_multipatch) {
+            for_each_patch(typename IdxRangeBatched::PatchOrdering(), [&]<class Patch>() {
+                advect_on_patch(
+                        allfdistribu.template get<Patch>(),
+                        idx_range_advected_points.template get<Patch>(),
+                        find_foot,
+                        evaluator_2d_proxy,
+                        coefs);
+            });
+            if constexpr (!std::is_same_v<UnifyCentrePtPatches, ddc::TypeSeq<>>) {
+                static_assert(
+                        !is_multipatch
+                        || ddc::type_seq_contains_v<
+                                UnifyCentrePtPatches,
+                                typename IdxRangeBatched::PatchOrdering>);
+                using PatchRef = ddc::type_seq_element_t<0, UnifyCentrePtPatches>;
+                using IdxRangeBatchedRef = IdxRangeBatched::template TypeOnPatch<PatchRef>;
+                using IdxBatchedRef = typename IdxRangeBatchedRef::discrete_element_type;
+                IdxBatchedRef front_idx = get_index_range(allfdistribu).front();
+                Idx<GridR<IdxRangeBatchedRef>> r0_idx(front_idx);
+                if (std::fabs(ddc::coordinate(r0_idx)) < 1e-15) {
+                    DataType centre_value = ddcHelper::get_value_on_host(
+                            get_const_field(allfdistribu.template get<PatchRef>()),
+                            front_idx);
+                    for_each_patch(UnifyCentrePtPatches(), [&]<class Patch>() {
+                        unify_value_at_centre_pt_on_patch(
+                                allfdistribu.template get<Patch>(),
+                                centre_value);
+                    });
+                }
+            }
         } else {
-            idx_range_advected_points = get_idx_range(allfdistribu);
+            advect_on_patch(
+                    allfdistribu,
+                    idx_range_advected_points,
+                    find_foot,
+                    evaluator_2d_proxy,
+                    coefs);
+            if constexpr (!std::is_same_v<UnifyCentrePtPatches, ddc::TypeSeq<>>) {
+                using IdxBatched = typename IdxRangeBatched::discrete_element_type;
+                IdxBatched front_idx = get_idx_range(allfdistribu).front();
+                Idx<GridR<IdxRangeBatched>> r0_idx(front_idx);
+                if (std::fabs(ddc::coordinate(r0_idx)) < 1e-15) {
+                    DataType centre_value = ddcHelper::
+                            get_value_on_host(get_const_field(allfdistribu), front_idx);
+                    unify_value_at_centre_pt_on_patch(allfdistribu, centre_value);
+                }
+            }
         }
 
+        return allfdistribu;
+    }
+
+
+    template <class IdxRangeBatchedOnPatch, class FindFoot>
+    static void advect_on_patch(
+            DField<IdxRangeBatchedOnPatch, MemorySpace> allfdistribu_on_patch,
+            IdxRangeBatchedOnPatch const& idx_range_advected_points,
+            FindFoot const& find_foot,
+            Evaluator2D const& evaluator,
+            DConstFieldCoeffs coefs)
+    {
+        using IdxBatched = typename IdxRangeBatchedOnPatch::discrete_element_type;
+        using IdxBatch = typename IdxRangeBatch<IdxRangeBatchedOnPatch>::discrete_element_type;
         const std::source_location location = std::source_location::current();
         ddc::parallel_for_each(
                 location.function_name(),
                 ExecSpace(),
                 idx_range_advected_points,
                 KOKKOS_LAMBDA(IdxBatched const idx) {
-                    IdxBatch batch_idx(idx);
-                    allfdistribu(idx) = evaluator_2d_proxy(find_foot(idx), coefs[batch_idx]);
+                    IdxBatch const batch_idx(idx);
+                    allfdistribu_on_patch(idx) = evaluator(find_foot(idx), coefs[batch_idx]);
                 });
-
-        unify_value_at_centre_pt(allfdistribu);
-
-        return allfdistribu;
     }
 
-
-    template <class T>
-    static void unify_value_at_centre_pt(Field<T, IdxRangeBatched, MemorySpace> values)
+    template <class IdxRangeBatchedOnPatch>
+    static void unify_value_at_centre_pt_on_patch(
+            DField<IdxRangeBatchedOnPatch, MemorySpace> values,
+            double centre_value)
     {
-        IdxRangeBatched full_idx_range = get_idx_range(values);
-        IdxRangeBatch const batched_idx_range(full_idx_range);
+        using IdxRangeR = IdxRange<GridR<IdxRangeBatchedOnPatch>>;
+        using IdxRangeTheta = IdxRange<GridTheta<IdxRangeBatchedOnPatch>>;
+        using IdxR = Idx<GridR<IdxRangeBatchedOnPatch>>;
+        using IdxTheta = Idx<GridTheta<IdxRangeBatchedOnPatch>>;
+        using IdxBatch = typename IdxRangeBatch<IdxRangeBatchedOnPatch>::discrete_element_type;
+
+        IdxRangeBatchedOnPatch full_idx_range = get_idx_range(values);
+        IdxRangeBatch<IdxRangeBatched> const batched_idx_range(full_idx_range);
         IdxRangeR const r_idx_range(full_idx_range);
         IdxRangeTheta const theta_idx_range(full_idx_range);
         IdxR r0_idx = r_idx_range.front();
-        IdxTheta theta0_idx = theta_idx_range.front();
         if (std::fabs(ddc::coordinate(r0_idx)) < 1e-15) {
             const std::source_location location = std::source_location::current();
             ddc::parallel_for_each(
@@ -186,7 +245,7 @@ public:
                     batched_idx_range,
                     KOKKOS_LAMBDA(const IdxBatch ib) {
                         for (IdxTheta itheta : theta_idx_range) {
-                            values(ib, r0_idx, itheta) = values(ib, r0_idx, theta0_idx);
+                            values(ib, r0_idx, itheta) = centre_value;
                         }
                     });
         }

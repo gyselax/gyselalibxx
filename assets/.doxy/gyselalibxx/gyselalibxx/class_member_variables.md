@@ -47,6 +47,7 @@
 
 ## i
 
+* **is\_multipatch** ([**BslAdvectionPolar**](classBslAdvectionPolar.md))
 * **internal\_fields** ([**DerivFieldCommon&lt; FieldType, IdxRange&lt; DDims... &gt; &gt;**](classDerivFieldCommon_3_01FieldType_00_01IdxRange_3_01DDims_8_8_8_01_4_01_4.md))
 * **is\_periodic** ([**DerivativeCalculatorCommon**](classDerivativeCalculatorCommon.md))
 * **ipiv** ([**Matrix\_Banded**](classMatrix__Banded.md), [**Matrix\_Dense**](classMatrix__Dense.md))

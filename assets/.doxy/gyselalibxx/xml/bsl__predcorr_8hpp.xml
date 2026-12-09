@@ -29,15 +29,27 @@
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="87" relation="include">
+        </childnode>
         <childnode refid="51" relation="include">
         </childnode>
         <childnode refid="53" relation="include">
         </childnode>
+        <childnode refid="55" relation="include">
+        </childnode>
         <childnode refid="36" relation="include">
         </childnode>
-        <childnode refid="87" relation="include">
+        <childnode refid="88" relation="include">
         </childnode>
         <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="89" relation="include">
+        </childnode>
+        <childnode refid="90" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
         </childnode>
         <childnode refid="38" relation="include">
         </childnode>
@@ -389,20 +401,20 @@
         </childnode>
         <childnode refid="15" relation="include">
         </childnode>
-        <childnode refid="88" relation="include">
+        <childnode refid="91" relation="include">
         </childnode>
-        <childnode refid="87" relation="include">
+        <childnode refid="88" relation="include">
         </childnode>
         <childnode refid="46" relation="include">
         </childnode>
         <childnode refid="66" relation="include">
         </childnode>
-        <childnode refid="89" relation="include">
+        <childnode refid="92" relation="include">
         </childnode>
         <childnode refid="47" relation="include">
         </childnode>
       </node>
-      <node id="88">
+      <node id="91">
         <label>itimesolver.hpp</label>
         <link refid="geometryRTheta_2time__solver_2itimesolver_8hpp_source"/>
         <childnode refid="15" relation="include">
@@ -554,7 +566,7 @@
         <childnode refid="49" relation="include">
         </childnode>
       </node>
-      <node id="87">
+      <node id="88">
         <label>l_norm_tools.hpp</label>
         <link refid="l__norm__tools_8hpp"/>
         <childnode refid="6" relation="include">
@@ -650,7 +662,7 @@
         <childnode refid="12" relation="include">
         </childnode>
       </node>
-      <node id="91">
+      <node id="89">
         <label>multipatch_field.hpp</label>
         <link refid="multipatch__field_8hpp_source"/>
         <childnode refid="11" relation="include">
@@ -664,12 +676,12 @@
         <childnode refid="38" relation="include">
         </childnode>
       </node>
-      <node id="92">
+      <node id="90">
         <label>multipatch_field_mem.hpp</label>
         <link refid="multipatch__field__mem_8hpp_source"/>
         <childnode refid="64" relation="include">
         </childnode>
-        <childnode refid="91" relation="include">
+        <childnode refid="89" relation="include">
         </childnode>
         <childnode refid="59" relation="include">
         </childnode>
@@ -708,6 +720,22 @@
         <childnode refid="40" relation="include">
         </childnode>
         <childnode refid="30" relation="include">
+        </childnode>
+      </node>
+      <node id="87">
+        <label>for_each_patch.hpp</label>
+        <link refid="for__each__patch_8hpp_source"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="59" relation="include">
+        </childnode>
+        <childnode refid="60" relation="include">
         </childnode>
       </node>
       <node id="71">
@@ -884,7 +912,7 @@
         <childnode refid="85" relation="include">
         </childnode>
       </node>
-      <node id="90">
+      <node id="93">
         <label>itimestepper.hpp</label>
         <link refid="itimestepper_8hpp_source"/>
         <childnode refid="17" relation="include">
@@ -895,9 +923,9 @@
         </childnode>
         <childnode refid="12" relation="include">
         </childnode>
-        <childnode refid="91" relation="include">
+        <childnode refid="89" relation="include">
         </childnode>
-        <childnode refid="92" relation="include">
+        <childnode refid="90" relation="include">
         </childnode>
         <childnode refid="26" relation="include">
         </childnode>
@@ -906,7 +934,7 @@
         <childnode refid="40" relation="include">
         </childnode>
       </node>
-      <node id="89">
+      <node id="92">
         <label>rk2.hpp</label>
         <link refid="rk2_8hpp_source"/>
         <childnode refid="17" relation="include">
@@ -919,7 +947,7 @@
         </childnode>
         <childnode refid="16" relation="include">
         </childnode>
-        <childnode refid="90" relation="include">
+        <childnode refid="93" relation="include">
         </childnode>
         <childnode refid="41" relation="include">
         </childnode>

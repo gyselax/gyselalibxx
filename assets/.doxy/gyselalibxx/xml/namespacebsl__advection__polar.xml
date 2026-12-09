@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="namespacebsl__advection__polar" kind="namespace" language="C++">
+    <compoundname>bsl_advection_polar</compoundname>
+    <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="bsl__advection__polar_8hpp_1a509f13144283f3d058f5bdac7e6e5024" prot="public" static="no">
+        <type>ddc::TypeSeq&lt; ddc::TypeSeq&lt;&gt; &gt;</type>
+        <definition>using bsl_advection_polar::UnifyCentrePtTrue =  ddc::TypeSeq&lt;ddc::TypeSeq&lt;&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>UnifyCentrePtTrue</name>
+        <qualifiedname>bsl_advection_polar::UnifyCentrePtTrue</qualifiedname>
+        <briefdescription>
+<para>Value of the UnifyCentrePtPatches template parameter of <ref refid="classBslAdvectionPolar" kindref="compound">BslAdvectionPolar</ref> which requests that the values at the centre point be unified on a single patch geometry. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/advection/bsl_advection_polar.hpp" line="28" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/advection/bsl_advection_polar.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="bsl__advection__polar_8hpp_1ad25e84805168187a0129f11bb58329ba" prot="public" static="no">
+        <type>ddc::TypeSeq&lt;&gt;</type>
+        <definition>using bsl_advection_polar::UnifyCentrePtFalse =  ddc::TypeSeq&lt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>UnifyCentrePtFalse</name>
+        <qualifiedname>bsl_advection_polar::UnifyCentrePtFalse</qualifiedname>
+        <briefdescription>
+<para>Value of the UnifyCentrePtPatches template parameter of <ref refid="classBslAdvectionPolar" kindref="compound">BslAdvectionPolar</ref> which requests that the values at the centre point are left unchanged. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/advection/bsl_advection_polar.hpp" line="34" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/advection/bsl_advection_polar.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/advection/bsl_advection_polar.hpp" line="22" column="1"/>
+  </compounddef>
+</doxygen>

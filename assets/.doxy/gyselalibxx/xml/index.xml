@@ -78,50 +78,36 @@
     <member refid="classBslAdvection1D_1a05b3c22a571dceeba389f4f5b00e4f8b" kind="function"><name>operator()</name></member>
   </compound>
   <compound refid="classBslAdvectionPolar" kind="class"><name>BslAdvectionPolar</name>
-    <member refid="classBslAdvectionPolar_1ad3d7deb2d6ed9f7b9e7eef011d8c30bd" kind="typedef"><name>R</name></member>
-    <member refid="classBslAdvectionPolar_1a75ceb1d074beb1fcedbf4c88def84053" kind="typedef"><name>Theta</name></member>
-    <member refid="classBslAdvectionPolar_1aa68d62c91a13932e457a31e76a72b513" kind="typedef"><name>CoordRTheta</name></member>
-    <member refid="classBslAdvectionPolar_1ab895d3b107f56aa1474eccfd2560d2d8" kind="typedef"><name>CoordXY</name></member>
-    <member refid="classBslAdvectionPolar_1ac24b473049965e54a0686436f9f6f4b0" kind="typedef"><name>CartesianBasis</name></member>
-    <member refid="classBslAdvectionPolar_1ab1582d9b160531fbd97f0c7a99484c25" kind="typedef"><name>CurvilinearBasis</name></member>
-    <member refid="classBslAdvectionPolar_1ac014b2e14734d0458ec4e16ff5c09870" kind="typedef"><name>IdxRangeBatched</name></member>
-    <member refid="classBslAdvectionPolar_1ac6f6c93479c649c45aa863c0c66c9993" kind="typedef"><name>GridR</name></member>
-    <member refid="classBslAdvectionPolar_1ad34c6b5eeeaeec12c9d44bee5b5bc640" kind="typedef"><name>GridTheta</name></member>
-    <member refid="classBslAdvectionPolar_1a723a66e679f00929a2e80c1ab3538b98" kind="typedef"><name>IdxRangeRTheta</name></member>
-    <member refid="classBslAdvectionPolar_1a581275ce679515b748c8334a11c028a1" kind="typedef"><name>IdxRangeR</name></member>
-    <member refid="classBslAdvectionPolar_1ae8b0f981835b36c4db0dd17408deb69f" kind="typedef"><name>IdxRangeTheta</name></member>
-    <member refid="classBslAdvectionPolar_1a71a1d6ab7b646dc356d40c5173ad5ee5" kind="typedef"><name>IdxRangeBatch</name></member>
-    <member refid="classBslAdvectionPolar_1a67725c3f69d7befa2ad8455972bd0e5c" kind="typedef"><name>IdxRTheta</name></member>
-    <member refid="classBslAdvectionPolar_1ad1fbcff043da4f5f486d09ef871d008d" kind="typedef"><name>IdxR</name></member>
-    <member refid="classBslAdvectionPolar_1ac467235f5740b0a838e8452a2b14651f" kind="typedef"><name>IdxTheta</name></member>
-    <member refid="classBslAdvectionPolar_1a2fb0763980ff213ad31e276bcc5b8d1b" kind="typedef"><name>IdxBatched</name></member>
-    <member refid="classBslAdvectionPolar_1adc613cd09d953a9d94b784ab8bcfee66" kind="typedef"><name>IdxBatch</name></member>
-    <member refid="classBslAdvectionPolar_1a19ad76f673eeb7adb107deccd6e81e96" kind="typedef"><name>IdxStepR</name></member>
-    <member refid="classBslAdvectionPolar_1a07a8442a4ec25d3d5c8825e7e1f82caa" kind="typedef"><name>MemorySpace</name></member>
-    <member refid="classBslAdvectionPolar_1a3aeb02aa5a19fb31464e21be8859b89e" kind="typedef"><name>ExecSpace</name></member>
-    <member refid="classBslAdvectionPolar_1ac1d2d3320cd236a593f081d61c3dd009" kind="typedef"><name>Builder2D</name></member>
-    <member refid="classBslAdvectionPolar_1a0c85f2fb69993bc756723bced5744e5b" kind="typedef"><name>Evaluator2D</name></member>
-    <member refid="classBslAdvectionPolar_1aee93f2bc38a4e188709653c66c3db421" kind="typedef"><name>IdxRangeCoeffBatchedRTheta</name></member>
-    <member refid="classBslAdvectionPolar_1aa94e91a323a1ade20d5bfd1ce6d8380d" kind="typedef"><name>DFieldFDistribu</name></member>
-    <member refid="classBslAdvectionPolar_1a6fd94bf681b4d640cd4b323491bc17a3" kind="typedef"><name>CFieldMemFeetRTheta</name></member>
-    <member refid="classBslAdvectionPolar_1a4f66d1a1daea865bad14be89157ea1c4" kind="typedef"><name>CFieldFeetRTheta</name></member>
-    <member refid="classBslAdvectionPolar_1a5dbd4daa984db48b4ca60acefef3f2f7" kind="typedef"><name>DVectorFieldMemAdvectionXY</name></member>
-    <member refid="classBslAdvectionPolar_1a7553ecde410a6bd33240b167c946efcb" kind="typedef"><name>DVectorFieldAdvectionXY</name></member>
-    <member refid="classBslAdvectionPolar_1a8602a2e181dedece1e035ab62cf72841" kind="typedef"><name>DVectorConstFieldAdvectionXY</name></member>
-    <member refid="classBslAdvectionPolar_1ab78450b9b253aee13ffefa10ae7a1e77" kind="typedef"><name>DVectorConstFieldAdvection</name></member>
-    <member refid="classBslAdvectionPolar_1a573ac19589bb5f0d28dede334ce0c0e8" kind="typedef"><name>DVectorFieldMemAdvectionXYOnBatch</name></member>
-    <member refid="classBslAdvectionPolar_1a776a96a79c7132dfb4a2d8507e3f1fd4" kind="typedef"><name>DVectorFieldAdvectionXYOnBatch</name></member>
-    <member refid="classBslAdvectionPolar_1a9926e358302d21fdb236ab2c16007516" kind="typedef"><name>DVectorFieldAdvectionRTheta</name></member>
-    <member refid="classBslAdvectionPolar_1ab156c8b0fbbaa7e3344a60e44c4a3373" kind="typedef"><name>DVectorConstFieldAdvectionRTheta</name></member>
-    <member refid="classBslAdvectionPolar_1acb385afeff3c3943fa9a309dac5da5d1" kind="variable"><name>m_builder_2d</name></member>
-    <member refid="classBslAdvectionPolar_1a19935010102951cc87ff9f14d9f47afb" kind="variable"><name>m_evaluator_2d</name></member>
-    <member refid="classBslAdvectionPolar_1aa0bfb2066abed3a507a9670739e1f628" kind="variable"><name>m_find_feet_method</name></member>
-    <member refid="classBslAdvectionPolar_1a66808b77440210a1b3ee2ac02d6505f1" kind="variable"><name>m_logical_to_physical_mapping</name></member>
-    <member refid="classBslAdvectionPolar_1a36ea258cafd9b4d227c678cedf99ce7c" kind="variable"><name>m_idx_range_advected_points</name></member>
-    <member refid="classBslAdvectionPolar_1aaee149e931d43890dc0375f9e0d36a8b" kind="function"><name>BslAdvectionPolar</name></member>
-    <member refid="classBslAdvectionPolar_1adfa23c3572af749415c6790faabaf714" kind="function"><name>~BslAdvectionPolar</name></member>
-    <member refid="classBslAdvectionPolar_1a062c9e08bd7808da570b4530a5d2b33d" kind="function"><name>operator()</name></member>
-    <member refid="classBslAdvectionPolar_1a4a69101bbd4ec9dc5ec2e1274aaf4b57" kind="function"><name>unify_value_at_centre_pt</name></member>
+    <member refid="classBslAdvectionPolar_1ae1b6f5ede80498f51b163d8f09070d24" kind="typedef"><name>IdxRangeBatched</name></member>
+    <member refid="classBslAdvectionPolar_1abd320a1ef469b3548d1c4c7733a1998e" kind="typedef"><name>MemorySpace</name></member>
+    <member refid="classBslAdvectionPolar_1a30d53f5f58525af323b2878f663bd482" kind="typedef"><name>ExecSpace</name></member>
+    <member refid="classBslAdvectionPolar_1addccc08e483c4dc308de7c059ff129d1" kind="typedef"><name>Builder2D</name></member>
+    <member refid="classBslAdvectionPolar_1a06e1b99e35a1fdfe70dd974259fe21ea" kind="typedef"><name>Evaluator2D</name></member>
+    <member refid="classBslAdvectionPolar_1abc1079ee93334bb3c0f61a2e48c453ae" kind="typedef"><name>BuilderTraits</name></member>
+    <member refid="classBslAdvectionPolar_1afaf0d93c6365449b4b106636f772700b" kind="typedef"><name>EvaluatorTraits</name></member>
+    <member refid="classBslAdvectionPolar_1a79cb1be25f9a87f99b3e50062c51dfc1" kind="typedef"><name>CoordRTheta</name></member>
+    <member refid="classBslAdvectionPolar_1a0a3f86723eb8b900d64ee3c2d60afd52" kind="typedef"><name>R</name></member>
+    <member refid="classBslAdvectionPolar_1a4631d5efb535f03a5d8840c14debb9b9" kind="typedef"><name>Theta</name></member>
+    <member refid="classBslAdvectionPolar_1a518c448a7d2693bfb5fd7d29cbfe6f0f" kind="typedef"><name>DataType</name></member>
+    <member refid="classBslAdvectionPolar_1a92b2b0c498fa81a4206ba312bd10f5e9" kind="typedef"><name>GridR</name></member>
+    <member refid="classBslAdvectionPolar_1a8864bcee66d42d5c0eb0904619c80989" kind="typedef"><name>GridTheta</name></member>
+    <member refid="classBslAdvectionPolar_1ae0ea6bfbd44cc62d08bfde1ac4530ad3" kind="typedef"><name>IdxRangeBatch</name></member>
+    <member refid="classBslAdvectionPolar_1a3f438915f4e3bbb167d923b83cd97f7a" kind="typedef"><name>IdxRangeCoeffBatched</name></member>
+    <member refid="classBslAdvectionPolar_1a71bbc7196952e5457163e3d10829e0d6" kind="typedef"><name>DFieldFDistribu</name></member>
+    <member refid="classBslAdvectionPolar_1acb66ceb0eae55441ddc80d0599409374" kind="typedef"><name>DFieldMemCoeffs</name></member>
+    <member refid="classBslAdvectionPolar_1a2814d96fcae0034816858ad23140d735" kind="typedef"><name>DConstFieldCoeffs</name></member>
+    <member refid="classBslAdvectionPolar_1a1682bb96d7fcc29bcfab9846f5fdf603" kind="typedef"><name>DVectorConstFieldAdvection</name></member>
+    <member refid="classBslAdvectionPolar_1a98789b9063b63b2c45d8bbac4fba6387" kind="variable"><name>is_multipatch</name></member>
+    <member refid="classBslAdvectionPolar_1a6da4623c96550b0c4c18cfa3796dd1df" kind="variable"><name>m_builder_2d</name></member>
+    <member refid="classBslAdvectionPolar_1aea96ab2628cea587a57ad8b0f3ec21f7" kind="variable"><name>m_evaluator_2d</name></member>
+    <member refid="classBslAdvectionPolar_1ac591506b127d51fd440610faf9760d45" kind="variable"><name>m_find_feet_method</name></member>
+    <member refid="classBslAdvectionPolar_1a9e2844bcf9254c5bf03c39979806a9e6" kind="variable"><name>m_logical_to_physical_mapping</name></member>
+    <member refid="classBslAdvectionPolar_1adabfa72438c34bfe4cfdd37bb0c6df73" kind="variable"><name>m_idx_range_advected_points</name></member>
+    <member refid="classBslAdvectionPolar_1aec2e7da51829e84916ed5d7ded90fa0e" kind="function"><name>BslAdvectionPolar</name></member>
+    <member refid="classBslAdvectionPolar_1a2298fd6900151cf970db5e3e66f01886" kind="function"><name>~BslAdvectionPolar</name></member>
+    <member refid="classBslAdvectionPolar_1a08d9b7355001d4bc72e7134b2a9f53dc" kind="function"><name>operator()</name></member>
+    <member refid="classBslAdvectionPolar_1a68086cc310ff3a544fad82d6535a2873" kind="function"><name>advect_on_patch</name></member>
+    <member refid="classBslAdvectionPolar_1a9554d732a281097107567bd247e8d3b7" kind="function"><name>unify_value_at_centre_pt_on_patch</name></member>
   </compound>
   <compound refid="classBslAdvectionSpatial" kind="class"><name>BslAdvectionSpatial</name>
     <member refid="classBslAdvectionSpatial_1a57f1fc7af2bf6dc2936be8124b7bd8ee" kind="typedef"><name>FunctionBuilder</name></member>
@@ -4050,6 +4036,10 @@
   <compound refid="namespace_0d326070111030233364115366221347024251137254265306" kind="namespace"><name>@326070111030233364115366221347024251137254265306</name>
   </compound>
   <compound refid="namespace_0d356066043023202233255072235367015335150241272211" kind="namespace"><name>@356066043023202233255072235367015335150241272211</name>
+  </compound>
+  <compound refid="namespacebsl__advection__polar" kind="namespace"><name>bsl_advection_polar</name>
+    <member refid="bsl__advection__polar_8hpp_1a509f13144283f3d058f5bdac7e6e5024" kind="typedef"><name>UnifyCentrePtTrue</name></member>
+    <member refid="bsl__advection__polar_8hpp_1ad25e84805168187a0129f11bb58329ba" kind="typedef"><name>UnifyCentrePtFalse</name></member>
   </compound>
   <compound refid="namespacebumpontail__equilibrium" kind="namespace"><name>bumpontail_equilibrium</name>
     <member refid="bumpontailequilibrium_8hpp_1a904011943d45927909831ec61a31a6da" kind="function"><name>init_from_input</name></member>

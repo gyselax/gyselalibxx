@@ -13,11 +13,17 @@
 * `#include <Kokkos_Profiling_ScopedRegion.hpp>`
 * `#include "ddc_alias_inline_functions.hpp"`
 * `#include "ddc_aliases.hpp"`
+* `#include "ddc_helper.hpp"`
+* `#include "for_each_patch.hpp"`
 * `#include "i_interpolation.hpp"`
 * `#include "i_interpolation_builder.hpp"`
+* `#include "i_interpolation_evaluator.hpp"`
 * `#include "indexed_tensor.hpp"`
 * `#include "l_norm_tools.hpp"`
 * `#include "metric_tensor_evaluator.hpp"`
+* `#include "multipatch_field.hpp"`
+* `#include "multipatch_field_mem.hpp"`
+* `#include "multipatch_type.hpp"`
 * `#include "vector_field.hpp"`
 * `#include "vector_field_mem.hpp"`
 
@@ -33,13 +39,18 @@
 
 
 
+## Namespaces
+
+| Type | Name |
+| ---: | :--- |
+| namespace | [**bsl\_advection\_polar**](namespacebsl__advection__polar.md) <br> |
 
 
 ## Classes
 
 | Type | Name |
 | ---: | :--- |
-| class | [**BslAdvectionPolar**](classBslAdvectionPolar.md) &lt;class FootFinder, class LogicalToPhysicalMapping, Interpolator2D&gt;<br>_Define an advection operator on 2D_ \((r, \theta)\) _domain._ |
+| class | [**BslAdvectionPolar**](classBslAdvectionPolar.md) &lt;class FootFinder, class LogicalToPhysicalMapping, Interpolator2D, UnifyCentrePtPatches&gt;<br>_Define an advection operator on 2D_ \((r, \theta)\) _domain._ |
 
 
 

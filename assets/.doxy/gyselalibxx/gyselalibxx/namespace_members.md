@@ -135,6 +135,8 @@
 
 ## u
 
+* **UnifyCentrePtFalse** ([**bsl\_advection\_polar**](namespacebsl__advection__polar.md))
+* **UnifyCentrePtTrue** ([**bsl\_advection\_polar**](namespacebsl__advection__polar.md))
 * **unique\_indices\_t** ([**tensor\_tools**](namespacetensor__tools.md))
 
 

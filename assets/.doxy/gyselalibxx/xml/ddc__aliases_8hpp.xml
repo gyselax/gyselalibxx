@@ -1210,6 +1210,8 @@
       <node id="176">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/interpolation/i_interpolation_evaluator.hpp</label>
         <link refid="i__interpolation__evaluator_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
         <childnode refid="46" relation="include">
         </childnode>
         <childnode refid="84" relation="include">
@@ -1570,6 +1572,8 @@
       <node id="90">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp</label>
         <link refid="multipatch__field_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
         <childnode refid="67" relation="include">
         </childnode>
         <childnode refid="91" relation="include">
@@ -1590,6 +1594,8 @@
       <node id="67">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field_mem.hpp</label>
         <link refid="multipatch__field__mem_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
         <childnode refid="68" relation="include">
         </childnode>
         <childnode refid="72" relation="include">
@@ -1600,6 +1606,8 @@
       <node id="83">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_type.hpp</label>
         <link refid="multipatch__type_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
         <childnode refid="84" relation="include">
         </childnode>
         <childnode refid="89" relation="include">
@@ -1722,6 +1730,8 @@
       <node id="97">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/utils/for_each_patch.hpp</label>
         <link refid="for__each__patch_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
       </node>
       <node id="95">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/utils/multipatch_math_tools.hpp</label>
@@ -2341,6 +2351,8 @@
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/utils/ddc_helper.hpp</label>
         <link refid="ddc__helper_8hpp_source"/>
         <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
         </childnode>
         <childnode refid="8" relation="include">
         </childnode>

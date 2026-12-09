@@ -2,7 +2,7 @@
 
 # Class BslAdvectionPolar
 
-**template &lt;class FootFinder, class LogicalToPhysicalMapping, concepts::Interpolation Interpolator2D&gt;**
+**template &lt;class FootFinder, class LogicalToPhysicalMapping, concepts::Interpolation Interpolator2D, ddc::concepts::type\_seq UnifyCentrePtPatches&gt;**
 
 
 
@@ -63,7 +63,8 @@ _Define an advection operator on 2D_ \((r, \theta)\) _domain._[More...](#detaile
 
 | Type | Name |
 | ---: | :--- |
-|  void | [**unify\_value\_at\_centre\_pt**](#function-unify_value_at_centre_pt) (Field&lt; T, IdxRangeBatched, MemorySpace &gt; values) <br>_Replace the value at_ \((r=0, \theta)\) _point by the value at_\((r=0,0)\) _for all_\(\theta\) _._ |
+|  void | [**advect\_on\_patch**](#function-advect_on_patch) (DField&lt; IdxRangeBatchedOnPatch, MemorySpace &gt; allfdistribu\_on\_patch, IdxRangeBatchedOnPatch const & idx\_range\_advected\_points, FindFoot const & find\_foot, Evaluator2D const & evaluator, DConstFieldCoeffs coefs) <br>_Advect the function on the points of one patch._  |
+|  void | [**unify\_value\_at\_centre\_pt\_on\_patch**](#function-unify_value_at_centre_pt_on_patch) (DField&lt; IdxRangeBatchedOnPatch, MemorySpace &gt; values, double centre\_value) <br>_Replace the value at_ \((r=0, \theta)\) _point by the value at_\((r=0,0)\) _for all_\(\theta\) _._ |
 
 
 
@@ -125,6 +126,19 @@ The feet can be advected on different domains (physical domain or pseudo-physica
 
 The interpolation of the function is always done in the logical domain, where the interpolation is defined.
 
+
+The operator can be used on a single patch or on a multipatch geometry. In the multipatch case the interpolation is a multipatch interpolation (e.g. MultipatchInterpolation2D), the foot finder acts on a MultipatchType of index ranges, and all the patches must be defined on the same logical continuous dimensions (e.g. onion geometries). The feet of the characteristics may then be located on a different patch from the mesh point.
+
+
+
+
+**Template parameters:**
+
+
+* `FootFinder` The operator which computes the feet of the characteristics. 
+* `LogicalToPhysicalMapping` The mapping from the logical domain to the physical domain. 
+* `Interpolator2D` The interpolation used to interpolate the function at the feet. 
+* `UnifyCentrePtPatches` A TypeSeq of the patches on which the values at the centre point (r = 0) are unified after the advection. The values on all these patches are set to the value found at the first point of the first patch in the TypeSeq. If the TypeSeq is empty then the values are not unified. Such an empty TypeSeq is provided by bsl\_advection\_polar::UnifyCentrePtFalse. In the single patch case use bsl\_advection\_polar::UnifyCentrePtTrue to activate the central unification.
 
 
 
@@ -224,13 +238,56 @@ BslAdvectionPolar::~BslAdvectionPolar () = default
 
 
 
-### function unify\_value\_at\_centre\_pt 
+### function advect\_on\_patch 
+
+_Advect the function on the points of one patch._ 
+```C++
+template<class IdxRangeBatchedOnPatch, class FindFoot>
+static inline void BslAdvectionPolar::advect_on_patch (
+    DField< IdxRangeBatchedOnPatch, MemorySpace > allfdistribu_on_patch,
+    IdxRangeBatchedOnPatch const & idx_range_advected_points,
+    FindFoot const & find_foot,
+    Evaluator2D const & evaluator,
+    DConstFieldCoeffs coefs
+) 
+```
+
+
+
+The function at each point is replaced by the interpolation of the function at the foot of the characteristic. The foot may be located on another patch. In the single patch case, this function is called once on the whole index range.
+
+
+This function must be public to be used in a Kokkos lambda on GPU.
+
+
+
+
+**Parameters:**
+
+
+* `allfdistribu_on_patch` The values of the function on the patch. 
+* `idx_range_advected_points` The batched index range of the advected points on the patch. 
+* `find_foot` The elementwise operator which computes the foot of the characteristic of each point. 
+* `evaluator` The evaluator of the interpolation. 
+* `coefs` The interpolation coefficients of the function (on all patches). 
+
+
+
+
+        
+
+<hr>
+
+
+
+### function unify\_value\_at\_centre\_pt\_on\_patch 
 
 _Replace the value at_ \((r=0, \theta)\) _point by the value at_\((r=0,0)\) _for all_\(\theta\) _._
 ```C++
-template<class T>
-static inline void BslAdvectionPolar::unify_value_at_centre_pt (
-    Field< T, IdxRangeBatched, MemorySpace > values
+template<class IdxRangeBatchedOnPatch>
+static inline void BslAdvectionPolar::unify_value_at_centre_pt_on_patch (
+    DField< IdxRangeBatchedOnPatch, MemorySpace > values,
+    double centre_value
 ) 
 ```
 
@@ -239,12 +296,16 @@ static inline void BslAdvectionPolar::unify_value_at_centre_pt (
 For polar geometry, to ensure continuity at the centre point, we have to be sure that all the points for \(r = 0\) have the same value. As the computation of the values of a table can induces machine errors, this function is useful to reset the values at the central point at the same value.
 
 
+This function is only available on a single patch.
+
+
 
 
 **Parameters:**
 
 
 * `values` The table of values we want to unify at the central point. 
+* `centre_value` The value at the central point. 
 
 
 

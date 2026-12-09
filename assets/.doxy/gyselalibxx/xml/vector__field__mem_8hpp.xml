@@ -849,6 +849,8 @@
       <node id="88">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp</label>
         <link refid="multipatch__field_8hpp_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
         <childnode refid="89" relation="include">
         </childnode>
         <childnode refid="69" relation="include">
@@ -869,6 +871,8 @@
       <node id="89">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field_mem.hpp</label>
         <link refid="multipatch__field__mem_8hpp_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
         <childnode refid="90" relation="include">
         </childnode>
         <childnode refid="82" relation="include">
@@ -879,6 +883,8 @@
       <node id="101">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_type.hpp</label>
         <link refid="multipatch__type_8hpp_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
         <childnode refid="73" relation="include">
         </childnode>
         <childnode refid="102" relation="include">
@@ -1001,6 +1007,8 @@
       <node id="104">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/utils/for_each_patch.hpp</label>
         <link refid="for__each__patch_8hpp_source"/>
+        <childnode refid="2" relation="include">
+        </childnode>
       </node>
       <node id="52">
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/utils/multipatch_math_tools.hpp</label>

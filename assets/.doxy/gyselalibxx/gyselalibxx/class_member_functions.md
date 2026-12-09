@@ -6,6 +6,7 @@
 ## a
 
 * **AdvectionFieldFinder** ([**AdvectionFieldFinder**](classAdvectionFieldFinder.md))
+* **advect\_on\_patch** ([**BslAdvectionPolar**](classBslAdvectionPolar.md))
 * **alpha** ([**GMGPolarTools::PolarPoissonLikeCoefficients**](classGMGPolarTools_1_1PolarPoissonLikeCoefficients.md))
 * **apply\_builder** ([**InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;**](classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db.md))
 * **apply\_evaluator\_deriv\_field\_impl** ([**InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt;**](classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106.md))
@@ -538,7 +539,7 @@
 
 ## u
 
-* **unify\_value\_at\_centre\_pt** ([**BslAdvectionPolar**](classBslAdvectionPolar.md), [**SplinePolarFootFinder**](classSplinePolarFootFinder.md))
+* **unify\_value\_at\_centre\_pt\_on\_patch** ([**BslAdvectionPolar**](classBslAdvectionPolar.md))
 * **update** ([**CrankNicolson**](classCrankNicolson.md), [**CrankNicolson&lt; FieldMem, DerivFieldMem, ExecSpace &gt;**](classCrankNicolson_3_01FieldMem_00_01DerivFieldMem_00_01ExecSpace_01_4.md), [**Euler**](classEuler.md), [**Euler&lt; FieldMem, DerivFieldMem, ExecSpace &gt;**](classEuler_3_01FieldMem_00_01DerivFieldMem_00_01ExecSpace_01_4.md), [**ITimeStepper**](classITimeStepper.md), [**RK2**](classRK2.md), [**RK2&lt; FieldMem, DerivFieldMem, ExecSpace &gt;**](classRK2_3_01FieldMem_00_01DerivFieldMem_00_01ExecSpace_01_4.md), [**RK3**](classRK3.md), [**RK3&lt; FieldMem, DerivFieldMem, ExecSpace &gt;**](classRK3_3_01FieldMem_00_01DerivFieldMem_00_01ExecSpace_01_4.md), [**RK4**](classRK4.md), [**RK4&lt; FieldMem, DerivFieldMem, ExecSpace &gt;**](classRK4_3_01FieldMem_00_01DerivFieldMem_00_01ExecSpace_01_4.md))
 * **update\_coefficients** ([**GMGPolarPoissonLikeSolver**](classGMGPolarPoissonLikeSolver.md), [**GMGPolarTools::PolarPoissonLikeCoefficients**](classGMGPolarTools_1_1PolarPoissonLikeCoefficients.md), [**IPolarPoissonLikeSolver&lt; IdxRange&lt; ODims... &gt;, IdxRangeFull, MemorySpace, LayoutSpace &gt;**](classIPolarPoissonLikeSolver_3_01IdxRange_3_01ODims_8_8_8_01_4_00_01IdxRangeFull_00_01MemorySpace_00_01LayoutSpace_01_4.md), [**PolarSplineFEMPoissonLikeSolver**](classPolarSplineFEMPoissonLikeSolver.md))
 * **u\_D** ([**GMGPolarTools::HomogeneousDirichletBoundaryConditions**](classGMGPolarTools_1_1HomogeneousDirichletBoundaryConditions.md))
@@ -546,6 +547,7 @@
 * **update\_derivatives** ([**InterfacesDerivativeCalculator**](classInterfacesDerivativeCalculator.md), [**InterfacesExactDerivativeCalculator**](classInterfacesExactDerivativeCalculator.md))
 * **update\_derivatives\_at\_interface** ([**InterfacesDerivativeCalculator**](classInterfacesDerivativeCalculator.md), [**InterfacesExactDerivativeCalculator**](classInterfacesExactDerivativeCalculator.md))
 * **upper\_extrapolation\_rule** ([**LagrangeEvaluator**](classLagrangeEvaluator.md))
+* **unify\_value\_at\_centre\_pt** ([**SplinePolarFootFinder**](classSplinePolarFootFinder.md))
 
 
 ## v
