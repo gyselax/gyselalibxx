@@ -333,7 +333,7 @@ IdxRangeSlice<Dims...> to_strided_idx_range(IdxRange<Dims...> idx_range)
             idx_range.extents(),
             IdxStep<Dims...> {IdxStep<Dims> {1}...});
 }
-  
+
 /**
  * @brief Get the value of an element of a Field from the CPU.
  *
