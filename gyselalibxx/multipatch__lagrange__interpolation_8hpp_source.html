@@ -608,8 +608,8 @@ struct LagrangeInterpolatorOnPatch
             DataType,
             IdxRange&lt;Basis1OnPatch&lt;Patch&gt;, Basis2OnPatch&lt;Patch&gt;&gt;,
             typename Patch::IdxRange12,
-            PatchExtrapolationRules&lt;typename Patch::Dim1&gt;,
-            PatchExtrapolationRules&lt;typename Patch::Dim2&gt;&gt;;
+            PatchExtrapolationRules&lt;Basis1OnPatch&lt;Patch&gt;&gt;,
+            PatchExtrapolationRules&lt;Basis2OnPatch&lt;Patch&gt;&gt;&gt;;
 };
 
 } // namespace detail

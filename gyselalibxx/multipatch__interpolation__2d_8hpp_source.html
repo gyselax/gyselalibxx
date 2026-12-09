@@ -731,9 +731,11 @@ public:
     }
 };
 
-template &lt;class Dim&gt;
-using PatchExtrapolationRules = std::
-        conditional_t&lt;Dim::PERIODIC, ExtrapolationRule::Periodic, ExtrapolationRule::Null_Null&gt;;
+template &lt;class BSplines&gt;
+using PatchExtrapolationRules = std::conditional_t&lt;
+        BSplines::is_periodic(),
+        ExtrapolationRule::Periodic,
+        ExtrapolationRule::Null_Null&gt;;
 
 } // namespace detail
 
