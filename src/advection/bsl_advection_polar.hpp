@@ -249,7 +249,9 @@ public:
                             get_const_field(allfdistribu.template get<PatchRef>()),
                             front_idx);
                     for_each_patch(UnifyCentrePtPatches(), [&]<class Patch>() {
-                        unify_value_at_centre_pt(allfdistribu.template get<Patch>(), centre_value);
+                        unify_value_at_centre_pt_on_patch(
+                                allfdistribu.template get<Patch>(),
+                                centre_value);
                     });
                 }
             }
@@ -267,7 +269,7 @@ public:
                 if (std::fabs(ddc::coordinate(r0_idx)) < 1e-15) {
                     DataType centre_value = ddcHelper::
                             get_value_on_host(get_const_field(allfdistribu), front_idx);
-                    unify_value_at_centre_pt(allfdistribu, centre_value);
+                    unify_value_at_centre_pt_on_patch(allfdistribu, centre_value);
                 }
             }
         }
