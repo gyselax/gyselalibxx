@@ -306,21 +306,37 @@ TEST_F(MultipatchSplineBuilder2DTest, DerivFieldTypeTest)
             CrossDeriv<GridY<2>>,
             CrossDeriv<GridY<3>>>;
 
+    using SplineBuilderCollection = InterpolationBuilder2DCollection<
+            PatchOrdering,
+            ddc::TypeSeq<
+                    LocalSplineBuilder<Patch1>,
+                    LocalSplineBuilder<Patch2>,
+                    LocalSplineBuilder<Patch3>,
+                    LocalSplineBuilder<Patch4>,
+                    LocalSplineBuilder<Patch5>,
+                    LocalSplineBuilder<Patch6>,
+                    LocalSplineBuilder<Patch7>,
+                    LocalSplineBuilder<Patch8>,
+                    LocalSplineBuilder<Patch9>>>;
+
+    SplineBuilderCollection spline_builder_collection(
+            builder1,
+            builder2,
+            builder3,
+            builder4,
+            builder5,
+            builder6,
+            builder7,
+            builder8,
+            builder9);
+
     MultipatchSplineBuilder2D<
-            LocalSplineBuilder,
+            SplineBuilderCollection,
             Connectivity,
             DerivsToCompute,
             DerivApproxType::APPROXIMATION>
             builders(
-                    builder1,
-                    builder2,
-                    builder3,
-                    builder4,
-                    builder5,
-                    builder6,
-                    builder7,
-                    builder8,
-                    builder9,
+                    spline_builder_collection,
                     deriv_calculator_123,
                     deriv_calculator_456,
                     deriv_calculator_789,
@@ -362,16 +378,8 @@ TEST_F(MultipatchSplineBuilder2DTest, DerivFieldTypeTest)
     // -------------------------------------------------------------------------------------------
     // Test if the interface derivative calculator sequence is empty
     // -------------------------------------------------------------------------------------------
-    MultipatchSplineBuilder2D<LocalSplineBuilder, Connectivity> builders_only(
-            builder1,
-            builder2,
-            builder3,
-            builder4,
-            builder5,
-            builder6,
-            builder7,
-            builder8,
-            builder9);
+    MultipatchSplineBuilder2D<SplineBuilderCollection, Connectivity> builders_only(
+            spline_builder_collection);
 
     builders_only(splines, functions_and_derivs);
 

@@ -95,8 +95,11 @@ class InterpolationBuilder2DCollection<ddc::TypeSeq<Patches...>, ddc::TypeSeq<Bu
             ((InterpolationBuilderTraits<Builders>::rank() == 2) && ...),
             "All builders must be 2D builders.");
 
+public:
+    /// @brief The patches used in the InterpolationBuilderCollection.
     using PatchOrdering = ddc::TypeSeq<Patches...>;
 
+private:
     using FirstBuilder = ddc::type_seq_element_t<0, ddc::TypeSeq<Builders...>>;
 
 public:
@@ -204,6 +207,7 @@ private:
     template <class Patch>
     using IdxRangeCoeffOnPatch = typename Traits<Patch>::coeff_idx_range_type;
 
+public:
     /// The type of the batched interpolation coefficients.
     template <class MultipatchValues>
     using MultipatchCoeffs = detail::MultipatchField<
@@ -212,6 +216,7 @@ private:
                     Patches,
                     typename MultipatchValues::template TypeOnPatch<Patches>>...>>;
 
+private:
     /// The type of the batched derivatives along the first dimension.
     template <class MultipatchValues>
     using MultipatchDerivs1 = detail::MultipatchField<
