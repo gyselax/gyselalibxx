@@ -1,10 +1,10 @@
 # Spline on multipatch geometry
 
 This directory defines structures and methods to deal with different splines on every patches.
-The multi-patch patch operators implemented are
+The multipatch patch operators implemented are
 
-- [Multi-patch extrapolation rules](#multipatch-extrapolation-rules) - Definition of extrapolation rules depending on the geometries for `InterpolationEvaluator2DCollection`.
-- [Multi-patch spline builder](#multipatch-extrapolation-rules) - Definition of `MultipatchSplineBuilder2D`.
+- [Multipatch extrapolation rules](#multipatch-extrapolation-rules) - Definition of extrapolation rules depending on the geometries for `InterpolationEvaluator2DCollection`.
+- [Multipatch spline builder](#multipatch-extrapolation-rules) - Definition of `MultipatchSplineBuilder2D`.
 
 The spline builders and evaluators can be applied on every patch using `InterpolationBuilderCollection`, `InterpolationBuilder2DCollection` and `InterpolationEvaluator2DCollection` (see [multipatch interpolation](./../interpolation/README.md)).
 
