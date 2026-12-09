@@ -16,6 +16,7 @@
 ## b
 
 * [**BarycentricToCartesian**](classBarycentricToCartesian.md)
+* [**BindMultipatchIdxRange**](structInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Typ84adf7100b3214865c9cf1181e93b536.md)
 * [**BslAdvection1D**](classBslAdvection1D.md)
 * [**BslAdvectionPolar**](classBslAdvectionPolar.md)
 * [**BslAdvectionSpatial**](classBslAdvectionSpatial.md)
@@ -559,8 +560,6 @@
 
 ## v
 
-* [**ValuesIdxRange**](structInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Typ9d8ab39c8089d4822a2c9490f41e6648.md)
-* [**ValuesIdxRange&lt; FieldType &gt;**](structInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Typd0c266faf25bb6716ab3985d97711716.md)
 * [**vector\_index\_set\_dual**](structtensor__tools_1_1vector__index__set__dual.md)
 ([**tensor\_tools**](namespacetensor__tools.md))
 * [**vector\_index\_set\_dual&lt; VectorIndexSet&lt; Dims... &gt; &gt;**](structtensor__tools_1_1vector__index__set__dual_3_01VectorIndexSet_3_01Dims_8_8_8_01_4_01_4.md)

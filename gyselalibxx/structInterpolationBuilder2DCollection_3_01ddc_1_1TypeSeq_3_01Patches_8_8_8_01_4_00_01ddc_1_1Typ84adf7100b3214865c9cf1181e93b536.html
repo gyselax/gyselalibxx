@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>Struct InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;::ValuesIdxRange - GyselalibX</title>
+    <title>Struct InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;::BindMultipatchIdxRange - GyselalibX</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -13,8 +13,8 @@
     
       <script>
         // Current page data
-        var mkdocs_page_name = "Struct InterpolationBuilder2DCollection\u0026lt; ddc::TypeSeq\u0026lt; Patches... \u0026gt;, ddc::TypeSeq\u0026lt; Builders... \u0026gt; \u0026gt;::ValuesIdxRange";
-        var mkdocs_page_input_path = "gyselalibxx/structInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Typ9d8ab39c8089d4822a2c9490f41e6648.md";
+        var mkdocs_page_name = "Struct InterpolationBuilder2DCollection\u0026lt; ddc::TypeSeq\u0026lt; Patches... \u0026gt;, ddc::TypeSeq\u0026lt; Builders... \u0026gt; \u0026gt;::BindMultipatchIdxRange";
+        var mkdocs_page_input_path = "gyselalibxx/structInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Typ84adf7100b3214865c9cf1181e93b536.md";
         var mkdocs_page_url = null;
       </script>
     
@@ -571,9 +571,9 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="../index.html" class="icon icon-home" aria-label="Docs"></a></li>
-      <li class="breadcrumb-item active">Struct InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;::ValuesIdxRange</li>
+      <li class="breadcrumb-item active">Struct InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;::BindMultipatchIdxRange</li>
     <li class="wy-breadcrumbs-aside">
-          <a href="https://github.com/gyselax/gyselalibxx/edit/main/gyselalibxx/structInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Typ9d8ab39c8089d4822a2c9490f41e6648.md" class="icon icon-github"> Edit on GitHub</a>
+          <a href="https://github.com/gyselax/gyselalibxx/edit/main/gyselalibxx/structInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Typ84adf7100b3214865c9cf1181e93b536.md" class="icon icon-github"> Edit on GitHub</a>
     </li>
   </ul>
   <hr/>
@@ -581,10 +581,10 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <div><h1 id="struct-interpolationbuilder2dcollection-ddctypeseq-patches-ddctypeseq-builders-valuesidxrange">Struct InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;::ValuesIdxRange</h1>
-<p><strong>template &lt;class FieldType&gt;</strong></p>
-<p><a href="annotated.html"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="structInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Typ9d8ab39c8089d4822a2c9490f41e6648.html"><strong>ValuesIdxRange</strong></a></p>
-<p><em>A structure to get the index range of the function values stored in a field.</em> </p>
+                <div><h1 id="struct-interpolationbuilder2dcollection-ddctypeseq-patches-ddctypeseq-builders-bindmultipatchidxrange">Struct InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;::BindMultipatchIdxRange</h1>
+<p><strong>template &lt;template&lt; class <a href="structPatch.html"><strong>Patch</strong></a>, class IdxRangeType &gt; class OnPatch, class MultipatchIdxRangeBatched&gt;</strong></p>
+<p><a href="annotated.html"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="structInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Typ84adf7100b3214865c9cf1181e93b536.html"><strong>BindMultipatchIdxRange</strong></a></p>
+<p><em>A structure to bind a MultipatchType to a per-patch index range transformation.</em> </p>
 <h2 id="public-types">Public Types</h2>
 <table>
 <thead>
@@ -595,14 +595,15 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">typedef typename FieldType::discrete_domain_type</td>
-<td style="text-align: left;"><a href="#typedef-type"><strong>type</strong></a>  <br></td>
+<td style="text-align: right;">typedef OnPatch&lt; <a href="structPatch.html"><strong>Patch</strong></a>, typename MultipatchIdxRangeBatched::template TypeOnPatch&lt; <a href="structPatch.html"><strong>Patch</strong></a> &gt; &gt;</td>
+<td style="text-align: left;"><a href="#typedef-type"><strong>type</strong></a>  <br><em>The transformed index range on a specific patch.</em></td>
 </tr>
 </tbody>
 </table>
 <h2 id="public-types-documentation">Public Types Documentation</h2>
 <h3 id="typedef-type">typedef type</h3>
-<pre><code class="language-C++">using InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;::ValuesIdxRange&lt; FieldType &gt;::type =  typename FieldType::discrete_domain_type;
+<p><em>The transformed index range on a specific patch.</em> </p>
+<pre><code class="language-C++">using InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;::BindMultipatchIdxRange&lt; OnPatch, MultipatchIdxRangeBatched &gt;::type =  OnPatch&lt;Patch, typename MultipatchIdxRangeBatched::template TypeOnPatch&lt;Patch&gt;&gt;;
 </code></pre>
 <hr>
 

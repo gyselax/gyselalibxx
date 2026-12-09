@@ -687,42 +687,17 @@ private:
             "The builders must be provided in the same order as the patches and must "
             "interpolate on the grids (Grid1, Grid2) of their patch.");
 
-    template &lt;class FieldType&gt;
-    struct ValuesIdxRange
-    {
-        using type = typename FieldType::discrete_domain_type;
-    };
+    template &lt;class Patch, class BatchedIdxRange&gt;
+    using batched_derivs1_idx_range_type_on_patch = ddc::replace_dim_of_t&lt;
+            BatchedIdxRange,
+            typename Patch::Grid1,
+            ddc::Deriv&lt;typename Patch::Dim1&gt;&gt;;
 
-    template &lt;class FieldType&gt;
-    requires(is_deriv_field_v&lt;FieldType&gt;) struct ValuesIdxRange&lt;FieldType&gt;
-    {
-        using type = typename FieldType::physical_idx_range_type;
-    };
-
-    template &lt;class Patch, class ValuesType&gt;
-    using CoeffsOnPatch
-            = Field&lt;data_type,
-                    typename Traits&lt;Patch&gt;::template batched_basis_idx_range_type&lt;
-                            typename ValuesIdxRange&lt;ValuesType&gt;::type&gt;,
-                    memory_space&gt;;
-
-    template &lt;class Patch, class ValuesType&gt;
-    using Derivs1OnPatch = ConstField&lt;
-            data_type,
-            ddc::replace_dim_of_t&lt;
-                    typename ValuesType::discrete_domain_type,
-                    typename Patch::Grid1,
-                    ddc::Deriv&lt;typename Patch::Dim1&gt;&gt;,
-            memory_space&gt;;
-
-    template &lt;class Patch, class ValuesType&gt;
-    using Derivs2OnPatch = ConstField&lt;
-            data_type,
-            ddc::replace_dim_of_t&lt;
-                    typename ValuesType::discrete_domain_type,
-                    typename Patch::Grid2,
-                    ddc::Deriv&lt;typename Patch::Dim2&gt;&gt;,
-            memory_space&gt;;
+    template &lt;class Patch, class BatchedIdxRange&gt;
+    using batched_derivs2_idx_range_type_on_patch = ddc::replace_dim_of_t&lt;
+            BatchedIdxRange,
+            typename Patch::Grid2,
+            ddc::Deriv&lt;typename Patch::Dim2&gt;&gt;;
 
     template &lt;class Patch, class BatchedIdxRange&gt;
     using batched_derivs_idx_range_type_on_patch = ddc::replace_dim_of_t&lt;
@@ -734,59 +709,53 @@ private:
             ddc::Deriv&lt;typename Patch::Dim2&gt;&gt;;
 
     template &lt;class Patch&gt;
-    using DerivConstFieldOnPatch
-            = DerivConstField&lt;data_type, IdxRangeDerivOnPatch&lt;Patch&gt;, memory_space&gt;;
-
-    template &lt;class Patch&gt;
     using IdxRangeInterpolationOnPatch = typename Traits&lt;Patch&gt;::interpolation_idx_range_type;
 
     template &lt;class Patch&gt;
     using IdxRangeCoeffOnPatch = typename Traits&lt;Patch&gt;::coeff_idx_range_type;
 
-    template &lt;class MultipatchValues&gt;
-    using MultipatchCoeffs = detail::MultipatchField&lt;
-            PatchOrdering,
-            ddc::TypeSeq&lt;CoeffsOnPatch&lt;
-                    Patches,
-                    typename MultipatchValues::template TypeOnPatch&lt;Patches&gt;&gt;...&gt;&gt;;
+    template &lt;class Patch, class BatchedIdxRange&gt;
+    using batched_basis_idx_range_type_on_patch =
+            typename Traits&lt;Patch&gt;::template batched_basis_idx_range_type&lt;BatchedIdxRange&gt;;
 
-    template &lt;class MultipatchValues&gt;
-    using MultipatchDerivs1 = detail::MultipatchField&lt;
-            PatchOrdering,
-            ddc::TypeSeq&lt;Derivs1OnPatch&lt;
-                    Patches,
-                    typename MultipatchValues::template TypeOnPatch&lt;Patches&gt;&gt;...&gt;&gt;;
+    template &lt;
+            template &lt;class Patch, class IdxRangeType&gt;
+            class OnPatch,
+            class MultipatchIdxRangeBatched&gt;
+    struct BindMultipatchIdxRange
+    {
+        template &lt;class Patch&gt;
+        using type
+                = OnPatch&lt;Patch, typename MultipatchIdxRangeBatched::template TypeOnPatch&lt;Patch&gt;&gt;;
+    };
 
-    template &lt;class MultipatchValues&gt;
-    using MultipatchDerivs2 = detail::MultipatchField&lt;
-            PatchOrdering,
-            ddc::TypeSeq&lt;Derivs2OnPatch&lt;
-                    Patches,
-                    typename MultipatchValues::template TypeOnPatch&lt;Patches&gt;&gt;...&gt;&gt;;
-
-    using MultipatchDerivField = MultipatchDerivConstField&lt;
-            data_type,
-            MultipatchType&lt;IdxRangeDerivOnPatch, Patches...&gt;,
-            memory_space&gt;;
+    template &lt;
+            template &lt;class Patch, class IdxRangeType&gt;
+            class OnPatch,
+            class MultipatchIdxRangeBatched&gt;
+    using MultipatchIdxRangeTransform = MultipatchTypeFromSeq&lt;
+            BindMultipatchIdxRange&lt;OnPatch, MultipatchIdxRangeBatched&gt;::template type,
+            PatchOrdering&gt;;
 
     template &lt;class MultipatchIdxRangeBatched&gt;
-    using MultipatchIdxRangeBatchedBasis = detail::MultipatchType&lt;
-            PatchOrdering,
-            ddc::TypeSeq&lt;typename Traits&lt;Patches&gt;::template batched_basis_idx_range_type&lt;
-                    typename MultipatchIdxRangeBatched::template TypeOnPatch&lt;Patches&gt;&gt;...&gt;&gt;;
+    using MultipatchIdxRangeBatchedBasis = MultipatchIdxRangeTransform&lt;
+            batched_basis_idx_range_type_on_patch,
+            MultipatchIdxRangeBatched&gt;;
 
     template &lt;class MultipatchIdxRangeBatched&gt;
-    using MultipatchIdxRangeBatchedDeriv = detail::MultipatchType&lt;
-            PatchOrdering,
-            ddc::TypeSeq&lt;batched_derivs_idx_range_type_on_patch&lt;
-                    Patches,
-                    typename MultipatchIdxRangeBatched::template TypeOnPatch&lt;Patches&gt;&gt;...&gt;&gt;;
+    using MultipatchIdxRangeBatchedDeriv1 = MultipatchIdxRangeTransform&lt;
+            batched_derivs1_idx_range_type_on_patch,
+            MultipatchIdxRangeBatched&gt;;
 
-    template &lt;class MultipatchValues&gt;
-    using MultipatchDerivs12 = MultipatchConstField&lt;
-            data_type,
-            MultipatchIdxRangeBatchedDeriv&lt;typename MultipatchValues::discrete_domain_type&gt;,
-            memory_space&gt;;
+    template &lt;class MultipatchIdxRangeBatched&gt;
+    using MultipatchIdxRangeBatchedDeriv2 = MultipatchIdxRangeTransform&lt;
+            batched_derivs2_idx_range_type_on_patch,
+            MultipatchIdxRangeBatched&gt;;
+
+    template &lt;class MultipatchIdxRangeBatched&gt;
+    using MultipatchIdxRangeBatchedDeriv = MultipatchIdxRangeTransform&lt;
+            batched_derivs_idx_range_type_on_patch,
+            MultipatchIdxRangeBatched&gt;;
 
     using BuilderTuple = std::tuple&lt;Builders const&amp;...&gt;;
 
@@ -809,6 +778,40 @@ public:
     using batched_derivs_idx_range_type = MultipatchIdxRangeBatchedDeriv&lt;MultipatchIdxRangeBatched&gt;;
 
 private:
+    template &lt;class MultipatchValues&gt;
+    using MultipatchCoeffs = MultipatchField&lt;
+            data_type,
+            MultipatchIdxRangeBatchedBasis&lt;typename MultipatchValues::discrete_domain_type&gt;,
+            memory_space&gt;;
+
+    template &lt;class MultipatchValues&gt;
+    using MultipatchDerivs1 = MultipatchConstField&lt;
+            data_type,
+            MultipatchIdxRangeBatchedDeriv1&lt;typename MultipatchValues::discrete_domain_type&gt;,
+            memory_space&gt;;
+
+    template &lt;class MultipatchValues&gt;
+    using MultipatchDerivs2 = MultipatchConstField&lt;
+            data_type,
+            MultipatchIdxRangeBatchedDeriv2&lt;typename MultipatchValues::discrete_domain_type&gt;,
+            memory_space&gt;;
+
+    template &lt;class MultipatchValues&gt;
+    using MultipatchDerivs12 = MultipatchConstField&lt;
+            data_type,
+            MultipatchIdxRangeBatchedDeriv&lt;typename MultipatchValues::discrete_domain_type&gt;,
+            memory_space&gt;;
+
+    using MultipatchDerivField = MultipatchDerivConstField&lt;
+            data_type,
+            MultipatchType&lt;IdxRangeDerivOnPatch, Patches...&gt;,
+            memory_space&gt;;
+
+    using MultipatchCoeffsDerivField = MultipatchField&lt;
+            data_type,
+            MultipatchIdxRangeBatchedBasis&lt;interpolation_idx_range_type&gt;,
+            memory_space&gt;;
+
     template &lt;class Patch&gt;
     BuilderOnPatch&lt;Patch&gt; const&amp; get_builder() const
     {
@@ -867,9 +870,8 @@ public:
          ...);
     };
 
-    void operator()(
-            MultipatchCoeffs&lt;MultipatchDerivField&gt; coeffs,
-            MultipatchDerivField functions_and_derivs) const
+    void operator()(MultipatchCoeffsDerivField coeffs, MultipatchDerivField functions_and_derivs)
+            const
     {
         (apply_builder&lt;Patches&gt;(
                  coeffs.template get&lt;Patches&gt;(),
@@ -925,8 +927,8 @@ private:
 
     template &lt;class Patch&gt;
     void apply_builder(
-            CoeffsOnPatch&lt;Patch, DerivConstFieldOnPatch&lt;Patch&gt;&gt; coeffs,
-            DerivConstFieldOnPatch&lt;Patch&gt; function_and_deriv) const
+            typename MultipatchCoeffsDerivField::template TypeOnPatch&lt;Patch&gt; coeffs,
+            typename MultipatchDerivField::template TypeOnPatch&lt;Patch&gt; function_and_deriv) const
     {
         using Builder = BuilderOnPatch&lt;Patch&gt;;
         if constexpr (detail::is_ddc_spline_builder_2d_v&lt;Builder&gt;) {

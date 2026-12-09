@@ -68,7 +68,7 @@ _A class to call all the builders of all the patches once._ [More...](#detailed-
 |   | [**InterpolationBuilder2DCollection**](#function-interpolationbuilder2dcollection) (Builders const &... builders) <br>_Instantiate the_ [_**InterpolationBuilder2DCollection**_](classInterpolationBuilder2DCollection.md) _from the builders on each patch._ |
 |  MultipatchIdxRangeBatchedBasis&lt; MultipatchIdxRangeBatched &gt; const | [**batched\_basis\_idx\_range**](#function-batched_basis_idx_range) (MultipatchIdxRangeBatched idx\_ranges) const<br>_Get a MultipatchType collecting the index ranges typed on the whole basis dimensions. These index ranges are adapted to allocate interpolation coefficients on the multi-patch domain._  |
 |  void | [**operator()**](#function-operator) (MultipatchCoeffs&lt; MultipatchValues &gt; coeffs, MultipatchValues const & values, std::optional&lt; MultipatchDerivs1&lt; MultipatchValues &gt; &gt; derivs\_min1=std::nullopt, std::optional&lt; MultipatchDerivs1&lt; MultipatchValues &gt; &gt; derivs\_max1=std::nullopt, std::optional&lt; MultipatchDerivs2&lt; MultipatchValues &gt; &gt; derivs\_min2=std::nullopt, std::optional&lt; MultipatchDerivs2&lt; MultipatchValues &gt; &gt; derivs\_max2=std::nullopt, std::optional&lt; MultipatchDerivs12&lt; MultipatchValues &gt; &gt; cross\_derivs\_min1\_min2=std::nullopt, std::optional&lt; MultipatchDerivs12&lt; MultipatchValues &gt; &gt; cross\_derivs\_max1\_min2=std::nullopt, std::optional&lt; MultipatchDerivs12&lt; MultipatchValues &gt; &gt; cross\_derivs\_min1\_max2=std::nullopt, std::optional&lt; MultipatchDerivs12&lt; MultipatchValues &gt; &gt; cross\_derivs\_max1\_max2=std::nullopt) const<br>_Build the interpolation coefficients of each given function._  |
-|  void | [**operator()**](#function-operator_1) (MultipatchCoeffs&lt; MultipatchDerivField &gt; coeffs, MultipatchDerivField functions\_and\_derivs) const<br>_Build the interpolation coefficients of each given function._  |
+|  void | [**operator()**](#function-operator_1) (MultipatchCoeffsDerivField coeffs, MultipatchDerivField functions\_and\_derivs) const<br>_Build the interpolation coefficients of each given function._  |
 |   | [**~InterpolationBuilder2DCollection**](#function-interpolationbuilder2dcollection) () = default<br> |
 
 
@@ -356,7 +356,7 @@ The derivatives are only used by builders which are ddc::SplineBuilder2D. They a
 _Build the interpolation coefficients of each given function._ 
 ```C++
 inline void InterpolationBuilder2DCollection< ddc::TypeSeq< Patches... >, ddc::TypeSeq< Builders... > >::operator() (
-    MultipatchCoeffs< MultipatchDerivField > coeffs,
+    MultipatchCoeffsDerivField coeffs,
     MultipatchDerivField functions_and_derivs
 ) const
 ```
