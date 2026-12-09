@@ -97,13 +97,6 @@ template <typename ExecSpace>
 using MultipatchSplineRThetaEvaluator =
         typename MultipatchSplineRThetaInterpolation<ExecSpace>::EvaluatorType;
 
-/// @brief A collection of the spline builders of each patch.
-using SplineRThetaBuilderCollection = InterpolationBuilder2DCollection<
-        ddc::TypeSeq<Patch1, Patch2>,
-        ddc::TypeSeq<
-                SplineRThetaBuilder_host<1, DeviceExecSpace>,
-                SplineRThetaBuilder_host<2, DeviceExecSpace>>>;
-
 static_assert(concepts::Interpolation<MultipatchSplineRThetaInterpolation<DeviceExecSpace>>);
 static_assert(concepts::Interpolation<MultipatchSplineRThetaInterpolation<HostExecSpace>>);
 static_assert(is_multipatch_interpolation_v<MultipatchSplineRThetaInterpolation<DeviceExecSpace>>);
