@@ -62,12 +62,6 @@ struct EvaluationCoord<MetricTensorType>
 
 /// The type of the coordinate at which the Jacobian of a mapping is evaluated.
 template <concepts::Mapping Mapping>
-requires
-{
-    typename Mapping::CoordJacobian;
-}
-
-
 struct EvaluationCoord<Mapping>
 {
     /// The type of the coordinate.
