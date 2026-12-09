@@ -245,8 +245,9 @@ public:
                 IdxBatchedRef front_idx = get_index_range(allfdistribu).front();
                 Idx<GridR<IdxRangeBatchedRef>> r0_idx(front_idx);
                 if (std::fabs(ddc::coordinate(r0_idx)) < 1e-15) {
-                    DataType centre_value = ddcHelper::
-                            get_value_on_host(allfdistribu.template get<PatchRef>(), front_idx);
+                    DataType centre_value = ddcHelper::get_value_on_host(
+                            get_const_field(allfdistribu.template get<PatchRef>()),
+                            front_idx);
                     for_each_patch(UnifyCentrePtPatches(), [&]<class Patch>() {
                         unify_value_at_centre_pt(allfdistribu.template get<Patch>(), centre_value);
                     });
@@ -264,7 +265,8 @@ public:
                 IdxBatched front_idx = get_idx_range(allfdistribu).front();
                 Idx<GridR<IdxRangeBatched>> r0_idx(front_idx);
                 if (std::fabs(ddc::coordinate(r0_idx)) < 1e-15) {
-                    DataType centre_value = ddcHelper::get_value_on_host(allfdistribu, front_idx);
+                    DataType centre_value = ddcHelper::
+                            get_value_on_host(get_const_field(allfdistribu), front_idx);
                     unify_value_at_centre_pt(allfdistribu, centre_value);
                 }
             }
