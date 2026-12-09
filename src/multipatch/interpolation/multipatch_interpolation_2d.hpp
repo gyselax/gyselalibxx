@@ -238,8 +238,10 @@ public:
  * @tparam BSplines The b-splines dimension.
  */
 template <class BSplines>
-using PatchExtrapolationRules = std::
-        conditional_t<BSplines::is_periodic(), ExtrapolationRule::Periodic, ExtrapolationRule::Null_Null>;
+using PatchExtrapolationRules = std::conditional_t<
+        BSplines::is_periodic(),
+        ExtrapolationRule::Periodic,
+        ExtrapolationRule::Null_Null>;
 
 } // namespace detail
 
