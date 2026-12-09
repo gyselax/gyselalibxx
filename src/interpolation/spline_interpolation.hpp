@@ -186,13 +186,13 @@ public:
         : m_min_extrapolation(get_extrapolation<
                               MinExtrapolationRule,
                               double,
-                              typename Basis::continuous_dimension_type,
+                              continuous_dimension_type,
                               IdxRange<InterpGrid>,
                               IdxRange<Basis>>(Extremity::FRONT))
         , m_max_extrapolation(get_extrapolation<
                               MaxExtrapolationRule,
                               double,
-                              typename Basis::continuous_dimension_type,
+                              continuous_dimension_type,
                               IdxRange<InterpGrid>,
                               IdxRange<Basis>>(Extremity::BACK))
         , m_builder(label, idx_range)
@@ -224,13 +224,13 @@ public:
         : m_min_extrapolation(get_extrapolation<
                               MinExtrapolationRule,
                               double,
-                              typename Basis::continuous_dimension_type,
+                              continuous_dimension_type,
                               IdxRange<InterpGrid>,
                               IdxRange<Basis>>(Extremity::FRONT))
         , m_max_extrapolation(get_extrapolation<
                               MaxExtrapolationRule,
                               double,
-                              typename Basis::continuous_dimension_type,
+                              continuous_dimension_type,
                               IdxRange<InterpGrid>,
                               IdxRange<Basis>>(Extremity::BACK))
         , m_builder(idx_range)
@@ -481,25 +481,25 @@ public:
         : m_min_extrapolation1(get_extrapolation<
                                MinExtrapolationRule1,
                                double,
-                               typename Basis1::continuous_dimension_type,
+                               continuous_dimension_type1,
                                IdxRange<InterpGrid1, InterpGrid2>,
                                IdxRange<Basis1, Basis2>>(Extremity::FRONT))
         , m_max_extrapolation1(get_extrapolation<
                                MaxExtrapolationRule1,
                                double,
-                               typename Basis1::continuous_dimension_type,
+                               continuous_dimension_type1,
                                IdxRange<InterpGrid1, InterpGrid2>,
                                IdxRange<Basis1, Basis2>>(Extremity::BACK))
         , m_min_extrapolation2(get_extrapolation<
                                MinExtrapolationRule2,
                                double,
-                               typename Basis2::continuous_dimension_type,
+                               continuous_dimension_type2,
                                IdxRange<InterpGrid1, InterpGrid2>,
                                IdxRange<Basis1, Basis2>>(Extremity::FRONT))
         , m_max_extrapolation2(get_extrapolation<
                                MaxExtrapolationRule2,
                                double,
-                               typename Basis2::continuous_dimension_type,
+                               continuous_dimension_type2,
                                IdxRange<InterpGrid1, InterpGrid2>,
                                IdxRange<Basis1, Basis2>>(Extremity::BACK))
         , m_builder(idx_range)
