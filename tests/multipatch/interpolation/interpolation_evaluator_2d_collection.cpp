@@ -104,6 +104,10 @@ using SplineRThetaBuilderCollection = InterpolationBuilder2DCollection<
                 SplineRThetaBuilder_host<1, DeviceExecSpace>,
                 SplineRThetaBuilder_host<2, DeviceExecSpace>>>;
 
+static_assert(concepts::Interpolation<MultipatchSplineRThetaInterpolation<DeviceExecSpace>>);
+static_assert(concepts::Interpolation<MultipatchSplineRThetaInterpolation<HostExecSpace>>);
+static_assert(is_multipatch_interpolation_v<MultipatchSplineRThetaInterpolation<DeviceExecSpace>>);
+
 class InterpolationEvaluator2DCollectionTest : public MultipatchSplineOnionShapeTest
 {
 protected:
@@ -667,6 +671,9 @@ using MultipatchLagrangeInterpolation = MultipatchLagrangeInterpolator2D<
 
 using LagrangeEvaluatorCollection = MultipatchLagrangeInterpolation::EvaluatorType;
 
+static_assert(concepts::Interpolation<MultipatchLagrangeInterpolation>);
+static_assert(is_multipatch_interpolation_v<MultipatchLagrangeInterpolation>);
+
 /**
  * Initialise the (non-uniform) grids of a patch with uniformly spaced points and the
  * Lagrange bases defined on these grids. The second dimension is periodic on [0, 2pi].
@@ -726,17 +733,6 @@ DFieldMem<IdxRangeLagrangeCoeff<Patch>> build_lagrange_coeffs(
             batched_basis_idx_range(builder, idx_range));
     builder(get_field(coeffs_alloc), get_const_field(values_alloc));
     return coeffs_alloc;
-}
-
-/// Create the Lagrange evaluator of a patch.
-template <class Patch>
-LagrangeEvaluatorRTheta<Patch> make_lagrange_evaluator()
-{
-    ddc::NullExtrapolationRule const null_extrap;
-    ddc::PeriodicExtrapolationRule<typename Patch::Dim2> const periodic_extrap;
-    LagrangeEvaluatorR<Patch> const evaluator_r(null_extrap, null_extrap);
-    LagrangeEvaluatorTheta<Patch> const evaluator_theta(periodic_extrap, periodic_extrap);
-    return LagrangeEvaluatorRTheta<Patch>(evaluator_r, evaluator_theta);
 }
 
 /**
