@@ -10,7 +10,7 @@
 #include "ddc_helper.hpp"
 #include "deriv_details.hpp"
 #include "i_interpolation_evaluator.hpp"
-#include "multipatch_field.hpp"
+#include "multipatch_field_mem.hpp"
 #include "multipatch_type.hpp"
 #include "spline_interpolation.hpp"
 #include "types.hpp"
@@ -935,4 +935,108 @@ private:
     {
         return order_zero<DerivDims...>();
     }
+};
+
+/**
+ * @brief Specialisation of InterpolationEvaluatorTraits for InterpolationEvaluator2DCollection.
+ *
+ * The index ranges are MultipatchType objects containing an index range on each patch and
+ * the field types (FieldMemEvaluation, CoeffField and FieldMemCoordEvaluation) are MultipatchField
+ * objects containing a field on each patch. This allows
+ * InterpolationEvaluator2DCollection to be used as a concepts::InterpolationEvaluator.
+ *
+ * @tparam Patches The patches.
+ * @tparam Evaluators The 2D interpolation evaluators on each patch, in the same order as the patches.
+ * @tparam PatchLocator A operator that finds the patch where a given coordinate is physically located.
+ * @tparam ExtrapolationRule The extrapolation rule type for outside of the global domain.
+ */
+template <class... Patches, class... Evaluators, class PatchLocator, class ExtrapolationRule>
+struct InterpolationEvaluatorTraits<InterpolationEvaluator2DCollection<
+        ddc::TypeSeq<Patches...>,
+        ddc::TypeSeq<Evaluators...>,
+        PatchLocator,
+        ExtrapolationRule>>
+{
+private:
+    using Evaluator = InterpolationEvaluator2DCollection<
+            ddc::TypeSeq<Patches...>,
+            ddc::TypeSeq<Evaluators...>,
+            PatchLocator,
+            ExtrapolationRule>;
+
+    using PatchOrdering = ddc::TypeSeq<Patches...>;
+
+    using FirstEvaluator = ddc::type_seq_element_t<0, ddc::TypeSeq<Evaluators...>>;
+
+    using memory_space = typename Evaluator::memory_space;
+
+public:
+    /// @brief The data type that the data is saved on.
+    using data_type = typename Evaluator::data_type;
+
+    /// @brief The MultipatchType of the index ranges of the evaluation meshes.
+    using evaluation_idx_range_type = detail::MultipatchType<
+            PatchOrdering,
+            ddc::TypeSeq<typename InterpolationEvaluatorTraits<
+                    Evaluators>::evaluation_idx_range_type...>>;
+
+    /// @brief The 2D coordinate type corresponding to the evaluation meshes (identical on all patches).
+    using coord_type = typename Evaluator::coord_type;
+
+    /// @brief The type of the index describing the order of the derivatives in each dimension
+    /// (identical on all patches).
+    using deriv_idx_type = typename InterpolationEvaluatorTraits<FirstEvaluator>::deriv_idx_type;
+
+    /// @brief The MultipatchType of the index ranges on which the interpolation coefficients are defined.
+    using coeff_idx_range_type = detail::MultipatchType<
+            PatchOrdering,
+            ddc::TypeSeq<
+                    typename InterpolationEvaluatorTraits<Evaluators>::coeff_idx_range_type...>>;
+
+    /// @brief The MultipatchType of the index ranges of the bases used to define the interpolations.
+    using basis_idx_range_type = detail::MultipatchType<
+            PatchOrdering,
+            ddc::TypeSeq<
+                    typename InterpolationEvaluatorTraits<Evaluators>::basis_idx_range_type...>>;
+
+    /// @brief The number of interpolation dimensions.
+    static constexpr std::size_t rank()
+    {
+        return Evaluator::rank();
+    }
+
+    /// @brief Multi-patch batched index range for the evaluation.
+    template <class MultipatchIdxRangeBatched>
+    using batched_evaluation_idx_range_type = detail::MultipatchType<
+            PatchOrdering,
+            ddc::TypeSeq<typename InterpolationEvaluatorTraits<Evaluators>::
+                                 template batched_evaluation_idx_range_type<
+                                         typename MultipatchIdxRangeBatched::template TypeOnPatch<
+                                                 Patches>>...>>;
+
+    /// @brief Multi-patch batched domain with the evaluation grids replaced by the coefficient grids.
+    template <class MultipatchIdxRangeBatched>
+    using batched_coeff_idx_range_type = detail::MultipatchType<
+            PatchOrdering,
+            ddc::TypeSeq<typename InterpolationEvaluatorTraits<Evaluators>::
+                                 template batched_coeff_idx_range_type<
+                                         typename MultipatchIdxRangeBatched::template TypeOnPatch<
+                                                 Patches>>...>>;
+
+    /// @brief The MultipatchField type where the evaluated values of each patch are saved.
+    template <class MultipatchIdxRangeType>
+    using FieldMemEvaluation = MultipatchFieldMem<data_type, MultipatchIdxRangeType, memory_space>;
+
+    /// @brief The MultipatchField type containing the interpolation coefficients of each patch.
+    template <class MultipatchIdxRangeType>
+    using FieldMemCoeff = MultipatchFieldMem<
+            data_type,
+            batched_coeff_idx_range_type<MultipatchIdxRangeType>,
+            memory_space>;
+
+    /// @brief The MultipatchField type containing the coordinates where the interpolation is
+    /// evaluated on each patch.
+    template <class MultipatchIdxRangeType>
+    using FieldMemCoordEvaluation
+            = MultipatchFieldMem<coord_type, MultipatchIdxRangeType, memory_space>;
 };

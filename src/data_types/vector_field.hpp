@@ -467,6 +467,25 @@ struct OnMemorySpace<
     using type = VectorField<ElementType, SupportType, VectorIndexSetType, NewMemorySpace, Layout>;
 };
 
+/**
+ * @brief Get the `VectorField` equivalent to a `Field` (or a `ConstField`).
+ * @tparam ElementType Type of the elements in the Field.
+ * @tparam SupportType Type of the index range of the Field.
+ * @tparam MemorySpace The memory space of the Field.
+ * @tparam Layout Layout tag (see Kokkos).
+ * @tparam VectorIndexSetType A VectorIndexSet describing the components of the vector field.
+ */
+template <
+        class ElementType,
+        class SupportType,
+        class MemorySpace,
+        class Layout,
+        class VectorIndexSetType>
+struct Vectorised<Field<ElementType, SupportType, MemorySpace, Layout>, VectorIndexSetType>
+{
+    using type = VectorField<ElementType, SupportType, VectorIndexSetType, MemorySpace, Layout>;
+};
+
 } // namespace detail
 
 namespace ddcHelper {

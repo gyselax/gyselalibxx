@@ -78,8 +78,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `IdxRuntimePatch` to describe an index on a patch which is only known at run time.
 - Add `visit_patch` to call a function templated on the patch with the patch-specific index.
 - Add `parallel_for_each_patch` to run a single kernel over the index ranges of all patches. The functor receives an `IdxRuntimePatch`.
+- Add `is_multipatch_idx_range_v<T>` to check if `T` is a `MultipatchType` of index ranges.
+- Add `vectorised_t` to get the vector field type equivalent to a (multipatch) field type.
+- Add `FieldMemInterpolation`, `FieldMemCoeff` and `FieldMemDerivInterpolation` type calculators to `InterpolationBuilderTraits`, and `FieldMemEvaluation`, `FieldMemCoeff` and `FieldMemCoordEvaluation` type calculators and a `deriv_idx_type` alias to `InterpolationEvaluatorTraits`.
+- Specialise `InterpolationBuilderTraits` and `InterpolationEvaluatorTraits` for `InterpolationBuilder2DCollection` and `InterpolationEvaluator2DCollection` so `MultipatchInterpolation2D` satisfies `concepts::Interpolation`.
+- Add `is_multipatch_interpolation_v` and use it to raise a compile-time error when a multipatch interpolation is passed to an operator which does not support it.
+- Add `MultipatchField::operator[]` to slice the field on every patch (e.g. at a batch index).
+- Add a helper function `get_value_on_host` to get an element of a GPU field on CPU.
+- Allow `BslAdvectionPolar` to be used with a multipatch interpolation and foot finder.
+- Add a template parameter to `BslAdvectionPolar` to choose whether `unify_value_at_centre_pt` is called.
 - Add `MultipatchSplineBuilder2D` that computes the interface derivatives and build the splines.
 - Add a `is_deriv_calculator_v<T>` to identify if the `T` computes the interface derivatives.
+- Add a `is_multipatch_deriv_field_v<T>` to identify if the `T` is a `MultipatchDerivField` type.
 
 ### Fixed
 
@@ -132,6 +142,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `InterpolationEvaluator2DCollection` is no longer templated on the values type (the type of the values is deduced in each method).
 - `InterpolationEvaluator2DCollection` accepts any 2D interpolation evaluator (see `concepts::InterpolationEvaluator`) and is now templated on a `ddc::TypeSeq` of the patches, a `ddc::TypeSeq` of the evaluators, the patch locator and the extrapolation rule. The evaluators are passed to the constructor.
 - `InterpolationEvaluator2DCollection` can locate the patch of a coordinate from its logical value instead of round-tripping through the physical domain.
+- `InterfaceDerivCoeffs` is ported to GPU.
 
 ### Deprecated
 

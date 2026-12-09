@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 
 #pragma once
+#include <utility>
+
 #include "derivative_field.hpp"
 #include "multipatch_type.hpp"
 #include "patch.hpp"
@@ -200,6 +202,30 @@ public:
     KOKKOS_FUNCTION view_type get_const_field() const
     {
         return view_type(::get_const_field(get<Patches>())...);
+    }
+
+    /**
+     * @brief Slice the field on every patch at the given index.
+     *
+     * This is typically used to get the field at a given batch index. The dimensions of
+     * the index must be found in the index range of the field on every patch.
+     *
+     * @param slice_spec The index at which the field is sliced on every patch.
+     * @returns A MultipatchField containing the slice of the field on each patch.
+     */
+    template <class... QueryDDims>
+    KOKKOS_FUNCTION auto operator[](Idx<QueryDDims...> const& slice_spec) const
+    {
+        static_assert(
+                ((ddc::type_seq_contains_v<
+                        ddc::TypeSeq<QueryDDims...>,
+                        ddc::to_type_seq_t<typename InternalTypes::discrete_domain_type>>)&&...),
+                "The dimensions of the slice index must be found in the index range of the field "
+                "on every patch.");
+        using SliceType = MultipatchField<
+                PatchOrdering,
+                ddc::TypeSeq<decltype(std::declval<InternalTypes const&>()[slice_spec])...>>;
+        return SliceType(get<Patches>()[slice_spec]...);
     }
 
     /**
@@ -419,6 +445,23 @@ struct MultipatchVectorFieldFromIdxRange<
                     VectorIndexSetType,
                     MemorySpace,
                     LayoutStridedPolicy>...>>;
+};
+
+/**
+ * @brief Get the MultipatchField of vector fields equivalent to a MultipatchField.
+ * @tparam Patches The patches on which the fields are defined.
+ * @tparam InternalTypes The types of the fields stored on each patch.
+ * @tparam VectorIndexSetType A VectorIndexSet describing the components of the vector field.
+ */
+template <class... Patches, class... InternalTypes, class VectorIndexSetType>
+struct Vectorised<
+        MultipatchField<ddc::TypeSeq<Patches...>, ddc::TypeSeq<InternalTypes...>>,
+        VectorIndexSetType>
+{
+    /// The MultipatchField of vector fields.
+    using type = MultipatchField<
+            ddc::TypeSeq<Patches...>,
+            ddc::TypeSeq<vectorised_t<InternalTypes, VectorIndexSetType>...>>;
 };
 
 } // namespace detail

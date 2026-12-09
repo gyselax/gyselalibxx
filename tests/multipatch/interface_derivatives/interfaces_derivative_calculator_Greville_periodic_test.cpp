@@ -70,25 +70,25 @@ TYPED_TEST(InterfacesDerivativeCalculatorGrevillePeriodicTest, CheckForPeriodicA
 {
     // Instantiate the derivatives calculators ---------------------------------------------------
     // InterfaceDerivCoeffs for interfaces along y (periodic).
-    InterfaceDerivCoeffs<Interface_1_2> const
+    InterfaceDerivCoeffs<Interface_1_2, Kokkos::DefaultHostExecutionSpace> const
             deriv_coeffs_1_2(TestFixture::idx_range_xy1, TestFixture::idx_range_xy2);
-    InterfaceDerivCoeffs<Interface_2_3> const
+    InterfaceDerivCoeffs<Interface_2_3, Kokkos::DefaultHostExecutionSpace> const
             deriv_coeffs_2_3(TestFixture::idx_range_xy2, TestFixture::idx_range_xy3);
-    InterfaceDerivCoeffs<Interface_3_1> const
+    InterfaceDerivCoeffs<Interface_3_1, Kokkos::DefaultHostExecutionSpace> const
             deriv_coeffs_3_1(TestFixture::idx_range_xy3, TestFixture::idx_range_xy1);
 
-    InterfaceDerivCoeffs<Interface_4_5> const
+    InterfaceDerivCoeffs<Interface_4_5, Kokkos::DefaultHostExecutionSpace> const
             deriv_coeffs_4_5(TestFixture::idx_range_xy4, TestFixture::idx_range_xy5);
-    InterfaceDerivCoeffs<Interface_5_6> const
+    InterfaceDerivCoeffs<Interface_5_6, Kokkos::DefaultHostExecutionSpace> const
             deriv_coeffs_5_6(TestFixture::idx_range_xy5, TestFixture::idx_range_xy6);
-    InterfaceDerivCoeffs<Interface_6_4> const
+    InterfaceDerivCoeffs<Interface_6_4, Kokkos::DefaultHostExecutionSpace> const
             deriv_coeffs_6_4(TestFixture::idx_range_xy6, TestFixture::idx_range_xy4);
 
-    InterfaceDerivCoeffs<Interface_7_8> const
+    InterfaceDerivCoeffs<Interface_7_8, Kokkos::DefaultHostExecutionSpace> const
             deriv_coeffs_7_8(TestFixture::idx_range_xy7, TestFixture::idx_range_xy8);
-    InterfaceDerivCoeffs<Interface_8_9> const
+    InterfaceDerivCoeffs<Interface_8_9, Kokkos::DefaultHostExecutionSpace> const
             deriv_coeffs_8_9(TestFixture::idx_range_xy8, TestFixture::idx_range_xy9);
-    InterfaceDerivCoeffs<Interface_9_7> const
+    InterfaceDerivCoeffs<Interface_9_7, Kokkos::DefaultHostExecutionSpace> const
             deriv_coeffs_9_7(TestFixture::idx_range_xy9, TestFixture::idx_range_xy7);
 
     // InterfaceDerivCoeffs for interfaces along x.
@@ -97,14 +97,14 @@ TYPED_TEST(InterfacesDerivativeCalculatorGrevillePeriodicTest, CheckForPeriodicA
     constexpr bool is_approximation = TestFixture::is_approximation;
 
     // InterfaceDerivCoeffs for interfaces along x.
-    InterfaceDerivCoeffs<Interface_1_4> const deriv_coeffs_1_4
+    InterfaceDerivCoeffs<Interface_1_4, Kokkos::DefaultHostExecutionSpace> const deriv_coeffs_1_4
             = build_interface<is_approximation, Interface_1_4>(
                     TestFixture::idx_range_xy1,
                     TestFixture::idx_range_xy4,
                     nb_chosen_cells,
                     ddc::SplineBuilderClosure::GREVILLE,
                     ddc::SplineBuilderClosure::HERMITE);
-    InterfaceDerivCoeffs<Interface_4_7> const deriv_coeffs_4_7
+    InterfaceDerivCoeffs<Interface_4_7, Kokkos::DefaultHostExecutionSpace> const deriv_coeffs_4_7
             = build_interface<is_approximation, Interface_4_7>(
                     TestFixture::idx_range_xy4,
                     TestFixture::idx_range_xy7,
@@ -112,14 +112,14 @@ TYPED_TEST(InterfacesDerivativeCalculatorGrevillePeriodicTest, CheckForPeriodicA
                     ddc::SplineBuilderClosure::HERMITE,
                     ddc::SplineBuilderClosure::GREVILLE);
 
-    InterfaceDerivCoeffs<Interface_2_5> const deriv_coeffs_2_5
+    InterfaceDerivCoeffs<Interface_2_5, Kokkos::DefaultHostExecutionSpace> const deriv_coeffs_2_5
             = build_interface<is_approximation, Interface_2_5>(
                     TestFixture::idx_range_xy2,
                     TestFixture::idx_range_xy5,
                     nb_chosen_cells,
                     ddc::SplineBuilderClosure::GREVILLE,
                     ddc::SplineBuilderClosure::HERMITE);
-    InterfaceDerivCoeffs<Interface_5_8> const deriv_coeffs_5_8
+    InterfaceDerivCoeffs<Interface_5_8, Kokkos::DefaultHostExecutionSpace> const deriv_coeffs_5_8
             = build_interface<is_approximation, Interface_5_8>(
                     TestFixture::idx_range_xy5,
                     TestFixture::idx_range_xy8,
@@ -127,14 +127,14 @@ TYPED_TEST(InterfacesDerivativeCalculatorGrevillePeriodicTest, CheckForPeriodicA
                     ddc::SplineBuilderClosure::HERMITE,
                     ddc::SplineBuilderClosure::GREVILLE);
 
-    InterfaceDerivCoeffs<Interface_3_6> const deriv_coeffs_3_6
+    InterfaceDerivCoeffs<Interface_3_6, Kokkos::DefaultHostExecutionSpace> const deriv_coeffs_3_6
             = build_interface<is_approximation, Interface_3_6>(
                     TestFixture::idx_range_xy3,
                     TestFixture::idx_range_xy6,
                     nb_chosen_cells,
                     ddc::SplineBuilderClosure::GREVILLE,
                     ddc::SplineBuilderClosure::HERMITE);
-    InterfaceDerivCoeffs<Interface_6_9> const deriv_coeffs_6_9
+    InterfaceDerivCoeffs<Interface_6_9, Kokkos::DefaultHostExecutionSpace> const deriv_coeffs_6_9
             = build_interface<is_approximation, Interface_6_9>(
                     TestFixture::idx_range_xy6,
                     TestFixture::idx_range_xy9,
