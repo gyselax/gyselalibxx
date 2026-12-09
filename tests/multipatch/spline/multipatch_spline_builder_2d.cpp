@@ -190,41 +190,41 @@ TEST_F(MultipatchSplineBuilder2DTest, DerivFieldTypeTest)
     constexpr std::size_t nb_chosen_cells = 9;
 
     // InterfaceDerivCoeffs for interfaces along y (periodic).
-    InterfaceDerivCoeffs<Interface_1_2> const
+    InterfaceDerivCoeffs<Interface_1_2, HostExecSpace> const
             deriv_coeffs_1_2(idx_range_xy1, idx_range_xy2, nb_chosen_cells);
-    InterfaceDerivCoeffs<Interface_2_3> const
+    InterfaceDerivCoeffs<Interface_2_3, HostExecSpace> const
             deriv_coeffs_2_3(idx_range_xy2, idx_range_xy3, nb_chosen_cells);
-    InterfaceDerivCoeffs<Interface_3_1> const
+    InterfaceDerivCoeffs<Interface_3_1, HostExecSpace> const
             deriv_coeffs_3_1(idx_range_xy3, idx_range_xy1, nb_chosen_cells);
 
-    InterfaceDerivCoeffs<Interface_4_5> const
+    InterfaceDerivCoeffs<Interface_4_5, HostExecSpace> const
             deriv_coeffs_4_5(idx_range_xy4, idx_range_xy5, nb_chosen_cells);
-    InterfaceDerivCoeffs<Interface_5_6> const
+    InterfaceDerivCoeffs<Interface_5_6, HostExecSpace> const
             deriv_coeffs_5_6(idx_range_xy5, idx_range_xy6, nb_chosen_cells);
-    InterfaceDerivCoeffs<Interface_6_4> const
+    InterfaceDerivCoeffs<Interface_6_4, HostExecSpace> const
             deriv_coeffs_6_4(idx_range_xy6, idx_range_xy4, nb_chosen_cells);
 
-    InterfaceDerivCoeffs<Interface_7_8> const
+    InterfaceDerivCoeffs<Interface_7_8, HostExecSpace> const
             deriv_coeffs_7_8(idx_range_xy7, idx_range_xy8, nb_chosen_cells);
-    InterfaceDerivCoeffs<Interface_8_9> const
+    InterfaceDerivCoeffs<Interface_8_9, HostExecSpace> const
             deriv_coeffs_8_9(idx_range_xy8, idx_range_xy9, nb_chosen_cells);
-    InterfaceDerivCoeffs<Interface_9_7> const
+    InterfaceDerivCoeffs<Interface_9_7, HostExecSpace> const
             deriv_coeffs_9_7(idx_range_xy9, idx_range_xy7, nb_chosen_cells);
 
     // InterfaceDerivCoeffs for interfaces along x.
-    InterfaceDerivCoeffs<Interface_1_4> const
+    InterfaceDerivCoeffs<Interface_1_4, HostExecSpace> const
             deriv_coeffs_1_4(idx_range_xy1, idx_range_xy4, nb_chosen_cells);
-    InterfaceDerivCoeffs<Interface_4_7> const
+    InterfaceDerivCoeffs<Interface_4_7, HostExecSpace> const
             deriv_coeffs_4_7(idx_range_xy4, idx_range_xy7, nb_chosen_cells);
 
-    InterfaceDerivCoeffs<Interface_2_5> const
+    InterfaceDerivCoeffs<Interface_2_5, HostExecSpace> const
             deriv_coeffs_2_5(idx_range_xy2, idx_range_xy5, nb_chosen_cells);
-    InterfaceDerivCoeffs<Interface_5_8> const
+    InterfaceDerivCoeffs<Interface_5_8, HostExecSpace> const
             deriv_coeffs_5_8(idx_range_xy5, idx_range_xy8, nb_chosen_cells);
 
-    InterfaceDerivCoeffs<Interface_3_6> const
+    InterfaceDerivCoeffs<Interface_3_6, HostExecSpace> const
             deriv_coeffs_3_6(idx_range_xy3, idx_range_xy6, nb_chosen_cells);
-    InterfaceDerivCoeffs<Interface_6_9> const
+    InterfaceDerivCoeffs<Interface_6_9, HostExecSpace> const
             deriv_coeffs_6_9(idx_range_xy6, idx_range_xy9, nb_chosen_cells);
 
     // Instantiate the derivative calculators ----------------------------------------------------

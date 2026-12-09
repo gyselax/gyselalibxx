@@ -19,7 +19,7 @@ To evaluate at a given coordinate outside the domain, extrapolation rules have b
 
 ## Multipatch spline builders
 
-To construct the multi-patch spline representation of a function using Hermite boundary conditions as closure conditions, we may need to compute the interface derivatives before building the spline. `MultipatchSplineBuilder2D` collects local spline builders in an `InterpolationBuilder2DCollection` and interface derivative calculators (of type `InterfacesDerivativeCalculator` or `InterfacesExactDerivativeCalculator`).
+To construct the multi-patch spline representation of a function using Hermite boundary conditions as closure conditions, we may need to compute the interface derivatives before building the spline. `MultipatchSplineBuilder2D` collects a `InterpolationBuilder2DCollection` and interface derivative calculators (of type `InterfacesDerivativeCalculator` or `InterfacesExactDerivativeCalculator`).
 To instantiate it, we provide `DerivApproxType` and a type sequence of `DerivPerp` or `CrossDeriv`. This sequence defines the sorted steps of the algorithm to compute all the interface derivatives.
 Currently, we are working on conforming multi-patch domains, so the algorithm is simpler: first we compute all the first derivatives, then the needed cross-derivatives. On non-conforming multi-patch domains, this may change if we use `DerivApproxType::EXACT`.
 
@@ -50,9 +50,12 @@ using DerivStep1 = DerivPerp<GridX<1>, ddc::SplineBuilderClosure::HERMITE, ddc::
 using DerivStepN = CrossDeriv<GridY<1>, ddc::SplineBuilderClosure::PERIODIC, ddc::SplineBuilderClosure::PERIODIC>; 
 ```
 
-To instantiate `MultipatchSplineBuilder2D`, we provide a list of local builders or directly an `InterpolationBuilder2DCollection`. The order of the builders follows the order of the patches in `Connectivity::all_patches`. We also provide (not needed if `DerivsToCompute` is empty) a list of derivative calculators. The order follows the order given by `DerivsToCompute` without duplication: e.g. if `GridX<1>` appears in `DerivPerp` and `CrossDeriv`, we do not add a second time the associated derivative calculator to `CrossDeriv<GridX<1>>` to the list.
+To instantiate `MultipatchSplineBuilder2D`, we provide a `InterpolationBuilder2DCollection`. We also provide (not needed if `DerivsToCompute` is empty) a list of derivative calculators. The order follows the order given by `DerivsToCompute` without duplication: e.g. if `GridX<1>` appears in `DerivPerp` and `CrossDeriv`, we do not add a second time the associated derivative calculator to `CrossDeriv<GridX<1>>` to the list.
 
 ```cpp
+// Define a InterpolationBuilder2DCollection. 
+SplineBuilder2DCollection builder_collection (...); 
+
 // Sequence of ordered grid directions to compute the derivatives.
 using DerivsToCompute = ddc::TypeSeq<
         DerivPerp<GridX<1>>,    // Step 1
@@ -63,14 +66,12 @@ using DerivsToCompute = ddc::TypeSeq<
         ...>;                   // ... 
 
 MultipatchSplineBuilder2D<
-        LocalSplineBuilder,                 // Local spline builder templated on the patch.
+        SplineBuilder2DCollection,
         Connectivity,                       // MultipatchConnectivity type. 
         DerivsToCompute,                    // [Default: ddc::TypeSeq<>]
         DerivApproxType::APPROXIMATION>     // [Default: DerivApproxType::APPROXIMATION] 
         builders(
-                builder_P1,
-                builder_P2,
-                ...,                        // List of local builders, or we can provide a InterpolationBuilder2DCollection.
+                builder_collection,
                 deriv_calculator_type1,
                 deriv_calculator_type2,
                 ...);                       // List of derivative calculators (sorted). 
