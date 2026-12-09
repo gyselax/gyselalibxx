@@ -125,17 +125,15 @@ public:
     }
 
     template <ddc::concepts::discrete_element IdxType>
-    requires(std::is_same_v<ddc::coordinate_of_t<IdxType>, CoordArg>)
-            KOKKOS_FUNCTION DTensor<Dims_cov, Dims_cov>
-    operator()(IdxType const& idx) const
+    KOKKOS_FUNCTION DTensor<Dims_cov, Dims_cov> operator()(IdxType const& idx) const
+            requires(std::is_same_v<ddc::coordinate_of_t<IdxType>, CoordArg>)
     {
         return (*this)(ddc::coordinate(idx));
     }
 
     template <ddc::concepts::discrete_element IdxType>
-    requires(std::is_same_v<ddc::coordinate_of_t<IdxType>, CoordArg>)
-            KOKKOS_FUNCTION DTensor<Dims, Dims> inverse(IdxType const& idx)
-    const
+    KOKKOS_FUNCTION DTensor<Dims, Dims> inverse(IdxType const& idx) const
+            requires(std::is_same_v<ddc::coordinate_of_t<IdxType>, CoordArg>)
     {
         return inverse(ddc::coordinate(idx));
     }

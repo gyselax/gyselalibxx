@@ -701,17 +701,15 @@ public:
     }
 
     template &lt;ddc::concepts::discrete_element IdxType&gt;
-    requires(std::is_same_v&lt;ddc::coordinate_of_t&lt;IdxType&gt;, CoordArg&gt;)
-            KOKKOS_FUNCTION DTensor&lt;Dims_cov, Dims_cov&gt;
-    operator()(IdxType const&amp; idx) const
+    KOKKOS_FUNCTION DTensor&lt;Dims_cov, Dims_cov&gt; operator()(IdxType const&amp; idx) const
+            requires(std::is_same_v&lt;ddc::coordinate_of_t&lt;IdxType&gt;, CoordArg&gt;)
     {
         return (*this)(ddc::coordinate(idx));
     }
 
     template &lt;ddc::concepts::discrete_element IdxType&gt;
-    requires(std::is_same_v&lt;ddc::coordinate_of_t&lt;IdxType&gt;, CoordArg&gt;)
-            KOKKOS_FUNCTION DTensor&lt;Dims, Dims&gt; inverse(IdxType const&amp; idx)
-    const
+    KOKKOS_FUNCTION DTensor&lt;Dims, Dims&gt; inverse(IdxType const&amp; idx) const
+            requires(std::is_same_v&lt;ddc::coordinate_of_t&lt;IdxType&gt;, CoordArg&gt;)
     {
         return inverse(ddc::coordinate(idx));
     }

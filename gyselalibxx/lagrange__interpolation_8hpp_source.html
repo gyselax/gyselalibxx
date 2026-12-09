@@ -670,13 +670,13 @@ public:
         : m_min_extrapolation(get_extrapolation&lt;
                               MinExtrapolationRule,
                               DataType,
-                              typename Basis::continuous_dimension_type,
+                              continuous_dimension_type,
                               IdxRange&lt;CoeffGridType&gt;,
                               IdxRange&lt;Basis&gt;&gt;(Extremity::FRONT))
         , m_max_extrapolation(get_extrapolation&lt;
                               MaxExtrapolationRule,
                               DataType,
-                              typename Basis::continuous_dimension_type,
+                              continuous_dimension_type,
                               IdxRange&lt;CoeffGridType&gt;,
                               IdxRange&lt;Basis&gt;&gt;(Extremity::BACK))
         , m_evaluator(m_min_extrapolation, m_max_extrapolation)

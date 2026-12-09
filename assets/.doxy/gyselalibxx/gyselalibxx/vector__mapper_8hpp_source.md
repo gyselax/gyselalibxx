@@ -63,10 +63,6 @@ struct EvaluationCoord<MetricTensorType>
 };
 
 template <concepts::Mapping Mapping>
-requires requires
-{
-    typename Mapping::CoordJacobian;
-}
 struct EvaluationCoord<Mapping>
 {
     using type = typename Mapping::CoordJacobian;
