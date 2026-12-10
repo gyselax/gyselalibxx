@@ -136,7 +136,8 @@ public:
 
 private:
     static_assert(
-            ddc::type_seq_same_v<typename SplineBuilderCollection::PatchOrdering, PatchOrdering>);
+            ddc::type_seq_same_v<typename SplineBuilderCollection::PatchOrdering, PatchOrdering>,
+            "Please provide a builder for each patch defined in the Connectivity class.");
 
     using DerivativeCalculatorSeq = multipatch_spline_builder_details::
             derivative_calculator_seq_t<DerivApprox, Connectivity, DerivList>;

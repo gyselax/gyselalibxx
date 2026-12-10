@@ -247,23 +247,27 @@ public:
     template <class MultipatchIdxRangeBatched>
     using batched_derivs_idx_range_type = MultipatchIdxRangeBatchedDeriv<MultipatchIdxRangeBatched>;
 
-    /// A type alias to get the batched basis index range on a specific patch.
-    template <class Patch, class BatchedIdxRange>
-    using batched_basis_idx_range_type_on_patch =
-            typename Traits<Patch>::template batched_basis_idx_range_type<BatchedIdxRange>;
+private:
+    /// The type of the batched interpolation coefficients.
+    template <class MultipatchValues>
+    using MultipatchCoeffs = MultipatchField<
+            data_type,
+            MultipatchIdxRangeBatchedBasis<typename MultipatchValues::discrete_domain_type>,
+            memory_space>;
 
-    /// A structure to bind a MultipatchType to a per-patch index range transformation.
-    template <
-            template <class Patch, class IdxRangeType>
-            class OnPatch,
-            class MultipatchIdxRangeBatched>
-    struct BindMultipatchIdxRange
-    {
-        /// The transformed index range on a specific patch.
-        template <class Patch>
-        using type
-                = OnPatch<Patch, typename MultipatchIdxRangeBatched::template TypeOnPatch<Patch>>;
-    };
+    /// The type of the batched derivatives along the first dimension.
+    template <class MultipatchValues>
+    using MultipatchDerivs1 = MultipatchConstField<
+            data_type,
+            MultipatchIdxRangeBatchedDeriv1<typename MultipatchValues::discrete_domain_type>,
+            memory_space>;
+
+    /// The type of the batched derivatives along the second dimension.
+    template <class MultipatchValues>
+    using MultipatchDerivs2 = MultipatchConstField<
+            data_type,
+            MultipatchIdxRangeBatchedDeriv2<typename MultipatchValues::discrete_domain_type>,
+            memory_space>;
 
     /// The type of the batched cross-derivatives.
     template <class MultipatchValues>
