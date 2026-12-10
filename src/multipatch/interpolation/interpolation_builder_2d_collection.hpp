@@ -95,8 +95,11 @@ class InterpolationBuilder2DCollection<ddc::TypeSeq<Patches...>, ddc::TypeSeq<Bu
             ((InterpolationBuilderTraits<Builders>::rank() == 2) && ...),
             "All builders must be 2D builders.");
 
+public:
+    /// @brief The patches used in the InterpolationBuilderCollection.
     using PatchOrdering = ddc::TypeSeq<Patches...>;
 
+private:
     using FirstBuilder = ddc::type_seq_element_t<0, ddc::TypeSeq<Builders...>>;
 
 public:

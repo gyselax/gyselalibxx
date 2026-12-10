@@ -88,6 +88,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add a helper function `get_value_on_host` to get an element of a GPU field on CPU.
 - Allow `BslAdvectionPolar` to be used with a multipatch interpolation and foot finder.
 - Add a template parameter to `BslAdvectionPolar` to choose whether `unify_value_at_centre_pt` is called.
+- Add `MultipatchSplineBuilder2D` that computes the interface derivatives and build the splines.
+- Add a `is_deriv_calculator_v<T>` to identify if the `T` computes the interface derivatives.
+- Add a `is_multipatch_deriv_field_v<T>` to identify if the `T` is a `MultipatchDerivField` type.
 
 ### Fixed
 
