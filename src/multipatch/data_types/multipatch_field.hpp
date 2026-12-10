@@ -590,6 +590,21 @@ struct MultipatchDerivFieldFromIdxRange<
             ddc::TypeSeq<DerivField<ElementType, IdxRanges, MemorySpace, LayoutStridedPolicy>...>>;
 };
 
+template <concepts::Patch... Patches, class TypeSeqInternalTypes>
+struct ExtractVectorIndexSet<MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes>> requires(
+        is_vector_field_v<MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes>>)
+{
+private:
+    using Patch0 = ddc::type_seq_element_t<0, ddc::TypeSeq<Patches...>>;
+    using MPVField = MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes>;
+
+public:
+    using type = typename MPVField::TypeOnPatch<Patch0>::NDTypeTag;
+
+    static_assert((std::is_same_v<MPVField::TypeOnPatch<Patches>::NDTypeTag, type> && ...));
+};
+
+
 } // namespace detail
 
 /**

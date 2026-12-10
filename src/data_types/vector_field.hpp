@@ -486,6 +486,18 @@ struct Vectorised<Field<ElementType, SupportType, MemorySpace, Layout>, VectorIn
     using type = VectorField<ElementType, SupportType, VectorIndexSetType, MemorySpace, Layout>;
 };
 
+template <
+        class ElementType,
+        class SupportType,
+        class VectorIndexSetType,
+        class MemorySpace,
+        class Layout>
+struct ExtractVectorIndexSet<
+        VectorField<ElementType, SupportType, VectorIndexSetType, MemorySpace, Layout>>
+{
+    using type = VectorIndexSetType;
+};
+
 } // namespace detail
 
 namespace ddcHelper {

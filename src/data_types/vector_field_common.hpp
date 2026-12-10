@@ -67,6 +67,18 @@ inline constexpr auto get(VectorFieldType& field) noexcept
 
 } // namespace ddcHelper
 
+namespace detail {
+
+template <class VField>
+struct ExtractVectorIndexSet;
+
+template <class FieldType, class NDTypeSeq>
+struct ExtractVectorIndexSet<VectorFieldCommon<FieldType, NDTypeSeq>>
+{
+    using type = NDTypeSeq;
+};
+} // namespace detail
+
 /**
  * @brief A base class containing the functionalities common to VectorField and VectorFieldMem.
  *
@@ -184,3 +196,6 @@ public:
          ...);
     }
 };
+
+template <class VField>
+using vector_index_set_t = typename detail::ExtractVectorIndexSet<VField>::type;
