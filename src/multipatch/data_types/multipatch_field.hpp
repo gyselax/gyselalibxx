@@ -602,8 +602,9 @@ public:
     using type = typename MPVField::template TypeOnPatch<Patch0>::NDTypeTag;
 
     static_assert(
-            (std::is_same_v<typename MPVField::template TypeOnPatch<Patches>::NDTypeTag, type>
-             && ...));
+            (std::is_same_v<
+                     typename MPVField::template TypeOnPatch<Patches>::NDTypeTag,
+                     type> && ...));
 };
 
 
