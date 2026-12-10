@@ -235,11 +235,13 @@ public:
  * so a null extrapolation is used. A periodic extrapolation is used along periodic dimensions,
  * as the interpolations require it.
  *
- * @tparam Dim The continuous dimension.
+ * @tparam BSplines The b-splines dimension.
  */
-template <class Dim>
-using PatchExtrapolationRules = std::
-        conditional_t<Dim::PERIODIC, ExtrapolationRule::Periodic, ExtrapolationRule::Null_Null>;
+template <class BSplines>
+using PatchExtrapolationRules = std::conditional_t<
+        BSplines::is_periodic(),
+        ExtrapolationRule::Periodic,
+        ExtrapolationRule::Null_Null>;
 
 } // namespace detail
 

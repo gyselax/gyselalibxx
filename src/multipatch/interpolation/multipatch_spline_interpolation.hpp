@@ -24,8 +24,8 @@ struct SplineInterpolatorOnPatch
             typename Patch::IdxRangeBS12,
             typename Patch::IdxRange12,
             Solver,
-            PatchExtrapolationRules<typename Patch::Dim1>,
-            PatchExtrapolationRules<typename Patch::Dim2>,
+            PatchExtrapolationRules<typename Patch::BSplines1>,
+            PatchExtrapolationRules<typename Patch::BSplines2>,
             BoundaryClosures1,
             BoundaryClosures2>;
 };
