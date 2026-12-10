@@ -399,7 +399,7 @@ public:
      * @return The field in the specified direction.
      */
     template <class QueryTag>
-    inline constexpr chunk_span_type get() const noexcept
+    KOKKOS_FUNCTION inline constexpr chunk_span_type get() const noexcept
     {
         static_assert(ddc::in_tags_v<QueryTag, NDTypeTag>, "requested Tag absent from Vector");
         return ::get_field(this->m_values[ddc::type_seq_rank_v<QueryTag, NDTypeTag>]);
