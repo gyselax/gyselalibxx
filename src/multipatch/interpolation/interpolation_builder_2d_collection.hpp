@@ -174,26 +174,6 @@ private:
     template <class Patch>
     using IdxRangeCoeffOnPatch = typename Traits<Patch>::coeff_idx_range_type;
 
-<<<<<<< HEAD
-
-public:
-    /// The type of the batched interpolation coefficients.
-    template <class MultipatchValues>
-    using MultipatchCoeffs = detail::MultipatchField<
-            PatchOrdering,
-            ddc::TypeSeq<CoeffsOnPatch<
-                    Patches,
-                    typename MultipatchValues::template TypeOnPatch<Patches>>...>>;
-
-private:
-    /// The type of the batched derivatives along the first dimension.
-    template <class MultipatchValues>
-    using MultipatchDerivs1 = detail::MultipatchField<
-            PatchOrdering,
-            ddc::TypeSeq<Derivs1OnPatch<
-                    Patches,
-                    typename MultipatchValues::template TypeOnPatch<Patches>>...>>;
-=======
     /// A type alias to get the batched basis index range on a specific patch.
     template <class Patch, class BatchedIdxRange>
     using batched_basis_idx_range_type_on_patch =
@@ -211,7 +191,6 @@ private:
         using type
                 = OnPatch<Patch, typename MultipatchIdxRangeBatched::template TypeOnPatch<Patch>>;
     };
->>>>>>> origin/devel
 
     /// A type alias to apply a per-patch index range transformation on every patch of a MultipatchType.
     template <
