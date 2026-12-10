@@ -590,10 +590,11 @@
 <p>This function is useful to avoid calling all the evaluators individually, especially in a multipatch geometry with several patches. It also manages to evaluate the right interpolation at a coordinate physically located on another patch than the storing patch.</p>
 <p>Additionally, methods to compute the first derivatives and cross-derivatives are implemented.</p>
 <p>Any 2D interpolation evaluator (see concepts::InterpolationEvaluator) can be used. Different evaluator types can be used on different patches.</p>
-<p><strong>Warning:</strong></p>
-<p>This operator does not work on batched domain.</p>
+<p>The evaluations can be computed for a batch of points at once: the fields of values (plain fields and <a href="classDerivField.html"><strong>DerivField</strong></a>) may be defined on an index range extended with batch dimensions, e.g. (batch, Grid1, Grid2). In that case, the interpolation coefficients on each patch must be defined on the same index range with the interpolation grids replaced by the bases on which the interpolations are defined (e.g. (batch, BSplines1, BSplines2)), while the fields of coordinates are shared by all the batch points and remain defined on the 2D mesh (Grid1, Grid2) of each patch.</p>
 <p><strong>Warning:</strong></p>
 <p>This operator only works for patches defined on the same continuous dimensions!</p>
+<p><strong>Warning:</strong></p>
+<p>The evaluation on a single coordinate and the integration are only available with unbatched coefficients.</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>PatchSeq</code> A ddc::TypeSeq of the patches. </li>

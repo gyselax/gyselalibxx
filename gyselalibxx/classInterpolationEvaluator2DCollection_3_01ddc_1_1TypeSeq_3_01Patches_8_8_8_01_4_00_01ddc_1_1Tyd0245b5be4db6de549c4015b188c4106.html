@@ -728,11 +728,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-apply_evaluator_deriv_field_impl"><strong>apply_evaluator_deriv_field_impl</strong></a> (Idx&lt; DerivDims... &gt; const &amp; deriv_order, ValuesField const &amp; patch_values, CoordProvider get_coord, MultipatchCoeffs const patches_coeffs) const<br><em>Compute the derivatives of a given patch at the coordinates provided by get_coord.</em></td>
+<td style="text-align: left;"><a href="#function-apply_evaluator_deriv_field_impl"><strong>apply_evaluator_deriv_field_impl</strong></a> (Idx&lt; DerivDims... &gt; const &amp; deriv_order, ValuesField const &amp; patch_values, CoordProvider get_coord, MultipatchCoeffsType const patches_coeffs) const<br><em>Compute the derivatives of a given patch at the coordinates provided by get_coord.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-apply_evaluator_field_impl"><strong>apply_evaluator_field_impl</strong></a> (Idx&lt; DerivDims... &gt; const &amp; deriv_order, ValuesField const &amp; patch_values, CoordProvider get_coord, MultipatchCoeffs const patches_coeffs) const<br><em>Compute the values or the derivatives of a given patch at the coordinates provided by get_coord.</em></td>
+<td style="text-align: left;"><a href="#function-apply_evaluator_field_impl"><strong>apply_evaluator_field_impl</strong></a> (Idx&lt; DerivDims... &gt; const &amp; deriv_order, ValuesField const &amp; patch_values, CoordProvider get_coord, MultipatchCoeffsType const patches_coeffs) const<br><em>Compute the values or the derivatives of a given patch at the coordinates provided by get_coord.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
@@ -744,11 +744,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-deriv-23"><strong>deriv</strong></a> (Idx&lt; DerivDims... &gt; const &amp; deriv_order, MultipatchValues const &amp; patches_deriv, MultipatchCoordField const &amp; patches_coords, MultipatchCoeffs const &amp; patches_coeffs) const<br><em>Differentiate 2D interpolations (described by their interpolation coefficients) on meshes along first dimension of interest.</em></td>
+<td style="text-align: left;"><a href="#function-deriv-23"><strong>deriv</strong></a> (Idx&lt; DerivDims... &gt; const &amp; deriv_order, MultipatchValues const &amp; patches_deriv, MultipatchCoordField const &amp; patches_coords, MultipatchCoeffsType const &amp; patches_coeffs) const<br><em>Differentiate 2D interpolations (described by their interpolation coefficients) on meshes along first dimension of interest.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-deriv-33"><strong>deriv</strong></a> (Idx&lt; DerivDims... &gt; const &amp; deriv_order, MultipatchValues const &amp; patches_deriv, MultipatchCoeffs const &amp; patches_coeffs) const<br><em>Differentiate 2D interpolations (described by their interpolation coefficients) on meshes along dimensions of interest.</em></td>
+<td style="text-align: left;"><a href="#function-deriv-33"><strong>deriv</strong></a> (Idx&lt; DerivDims... &gt; const &amp; deriv_order, MultipatchValues const &amp; patches_deriv, MultipatchCoeffsType const &amp; patches_coeffs) const<br><em>Differentiate 2D interpolations (described by their interpolation coefficients) on meshes along dimensions of interest.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;"><a href="classInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tyd0245b5be4db6de549c4015b188c4106.html#typedef-evaluatoronpatch"><strong>EvaluatorOnPatch</strong></a>&lt; <a href="structPatch.html"><strong>Patch</strong></a> &gt; const &amp;</td>
@@ -764,11 +764,11 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-operator_1"><strong>operator()</strong></a> (MultipatchValues const &amp; patches_values, MultipatchCoordField const &amp; patches_coords, MultipatchCoeffs const &amp; patches_coeffs) const<br><em>Evaluate 2D interpolations (described by their interpolation coefficients) on meshes.</em></td>
+<td style="text-align: left;"><a href="#function-operator_1"><strong>operator()</strong></a> (MultipatchValues const &amp; patches_values, MultipatchCoordField const &amp; patches_coords, MultipatchCoeffsType const &amp; patches_coeffs) const<br><em>Evaluate 2D interpolations (described by their interpolation coefficients) on meshes.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-operator_2"><strong>operator()</strong></a> (MultipatchValues const &amp; patches_values, MultipatchCoeffs const &amp; patches_coeffs) const<br><em>Evaluate 2D interpolations (described by their interpolation coefficients) on meshes.</em></td>
+<td style="text-align: left;"><a href="#function-operator_2"><strong>operator()</strong></a> (MultipatchValues const &amp; patches_values, MultipatchCoeffsType const &amp; patches_coeffs) const<br><em>Evaluate 2D interpolations (described by their interpolation coefficients) on meshes.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">KOKKOS_DEFAULTED_FUNCTION</td>
@@ -1021,12 +1021,12 @@
 
 <h3 id="function-apply_evaluator_deriv_field_impl">function apply_evaluator_deriv_field_impl</h3>
 <p><em>Compute the derivatives of a given patch at the coordinates provided by get_coord.</em> </p>
-<pre><code class="language-C++">template&lt;class StoringPatch, class ValuesField, class CoordProvider, class... DerivDims&gt;
+<pre><code class="language-C++">template&lt;class StoringPatch, class ValuesField, class CoordProvider, class MultipatchCoeffsType, class... DerivDims&gt;
 inline void InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt;::apply_evaluator_deriv_field_impl (
     Idx&lt; DerivDims... &gt; const &amp; deriv_order,
     ValuesField const &amp; patch_values,
     CoordProvider get_coord,
-    MultipatchCoeffs const patches_coeffs
+    MultipatchCoeffsType const patches_coeffs
 ) const
 </code></pre>
 <p>Must be public for Kokkos lambda on GPU.</p>
@@ -1035,6 +1035,7 @@ inline void InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &
 <li><code>StoringPatch</code> <a href="structPatch.html"><strong>Patch</strong></a> type where the values are defined and where the coordinates are stored or computed. They are not especially physically located on this patch. </li>
 <li><code>ValuesField</code> The type of the <a href="classDerivField.html"><strong>DerivField</strong></a> of values. </li>
 <li><code>CoordProvider</code> The type of the tool providing the coordinates: a field of coordinates defined on the StoringPatch, or <a href="structInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tc70659a7308b3bd18c954bafb2537ce4.html"><strong>GridCoordProvider</strong></a> for the default coordinates (ddc::coordinate(idx)). </li>
+<li><code>MultipatchCoeffsType</code> The type of the MultipatchField of interpolation coefficients. </li>
 <li><code>DerivDims</code> Derivative dimension types, it can be on the first dimension, the second or both. </li>
 </ul>
 <p><strong>Parameters:</strong></p>
@@ -1042,26 +1043,27 @@ inline void InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &
 <li><code>deriv_order</code> Order (k,l) of the derivatives (e.g. d_x^k d_y^l f). </li>
 <li><code>patch_values</code> <a href="classDerivField.html"><strong>DerivField</strong></a> of values and derivatives of the function. </li>
 <li><code>get_coord</code> Tool providing, for an index of the mesh on which the values are defined, the coordinate where we want to evaluate the function or derivative. </li>
-<li><code>patches_coeffs</code> MultipatchType of interpolation coefficients on every patches. </li>
+<li><code>patches_coeffs</code> MultipatchType of interpolation coefficients on every patches. The index range of the coefficients on each patch may contain batch dimensions (matching the batch dimensions of the values). </li>
 </ul>
 <hr>
 
 <h3 id="function-apply_evaluator_field_impl">function apply_evaluator_field_impl</h3>
 <p><em>Compute the values or the derivatives of a given patch at the coordinates provided by get_coord.</em> </p>
-<pre><code class="language-C++">template&lt;class StoringPatch, class ValuesField, class CoordProvider, class... DerivDims&gt;
+<pre><code class="language-C++">template&lt;class StoringPatch, class ValuesField, class CoordProvider, class MultipatchCoeffsType, class... DerivDims&gt;
 inline void InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt;::apply_evaluator_field_impl (
     Idx&lt; DerivDims... &gt; const &amp; deriv_order,
     ValuesField const &amp; patch_values,
     CoordProvider get_coord,
-    MultipatchCoeffs const patches_coeffs
+    MultipatchCoeffsType const patches_coeffs
 ) const
 </code></pre>
 <p>Must be public for Kokkos lambda on GPU.</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>StoringPatch</code> <a href="structPatch.html"><strong>Patch</strong></a> type where the values are defined and where the coordinates are stored or computed. They are not especially physically located on this patch. </li>
-<li><code>ValuesField</code> The type of the field of values (DField or <a href="classDerivField.html"><strong>DerivField</strong></a>). </li>
+<li><code>ValuesField</code> The type of the field of values (DField or <a href="classDerivField.html"><strong>DerivField</strong></a>). It may be defined on a batched index range (the 2D evaluation mesh of the patch extended with batch dimensions, the coordinates being shared by all the batch points). </li>
 <li><code>CoordProvider</code> The type of the tool providing the coordinates: a field of coordinates defined on the StoringPatch, or <a href="structInterpolationEvaluator2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Tc70659a7308b3bd18c954bafb2537ce4.html"><strong>GridCoordProvider</strong></a> for the default coordinates (ddc::coordinate(idx)). </li>
+<li><code>MultipatchCoeffsType</code> The type of the MultipatchField of interpolation coefficients. </li>
 <li><code>DerivDims</code> Derivative dimension types, it can be on the first dimension, the second or both. </li>
 </ul>
 <p><strong>Parameters:</strong></p>
@@ -1069,7 +1071,7 @@ inline void InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &
 <li><code>deriv_order</code> Order (k,l) of the derivatives (e.g. d_x^k d_y^l f). </li>
 <li><code>patch_values</code> Field of values of the function or derivative. </li>
 <li><code>get_coord</code> Tool providing, for an index of the mesh on which the values are defined, the coordinate where we want to evaluate the function or derivative. </li>
-<li><code>patches_coeffs</code> MultipatchType of interpolation coefficients on every patches. </li>
+<li><code>patches_coeffs</code> MultipatchType of interpolation coefficients on every patches. The index range of the coefficients on each patch may contain batch dimensions (matching the batch dimensions of the values). </li>
 </ul>
 <hr>
 
@@ -1120,12 +1122,12 @@ inline KOKKOS_FUNCTION data_type InterpolationEvaluator2DCollection&lt; ddc::Typ
 
 <h3 id="function-deriv-23">function deriv [2/3]</h3>
 <p><em>Differentiate 2D interpolations (described by their interpolation coefficients) on meshes along first dimension of interest.</em> </p>
-<pre><code class="language-C++">template&lt;class MultipatchValues, class... DerivDims&gt;
+<pre><code class="language-C++">template&lt;class MultipatchValues, class MultipatchCoeffsType, class... DerivDims&gt;
 inline void InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt;::deriv (
     Idx&lt; DerivDims... &gt; const &amp; deriv_order,
     MultipatchValues const &amp; patches_deriv,
     MultipatchCoordField const &amp; patches_coords,
-    MultipatchCoeffs const &amp; patches_coeffs
+    MultipatchCoeffsType const &amp; patches_coeffs
 ) const
 </code></pre>
 <p>See InterpolationEvaluator2DCollectionOperator.</p>
@@ -1140,21 +1142,22 @@ inline void InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &
 <li><code>deriv_order</code> Order (k,l) of the derivatives (e.g. d_x^k d_y^l f(x,y)). </li>
 <li><code>patches_deriv</code> A MultipatchType of DField or <a href="classDerivField.html"><strong>DerivField</strong></a> to store the derivatives of the interpolations at the given coordinates. </li>
 <li><code>patches_coords</code> A MultipatchType of Field of Coordinate storing the coordinates of the meshes. If patches_deriv is a <a href="classDerivField.html"><strong>DerivField</strong></a>, the given coordinates can be the coordinates for all function values. The operator will select the correct coordinates. </li>
-<li><code>patches_coeffs</code> A MultipatchType of DField storing the 2D interpolation coefficients. </li>
+<li><code>patches_coeffs</code> A MultipatchType of DField storing the 2D interpolation coefficients. The index range of the coefficients on each patch may contain batch dimensions (matching the batch dimensions of the values). </li>
 </ul>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>MultipatchValues</code> A MultipatchField of DField or <a href="classDerivField.html"><strong>DerivField</strong></a>. </li>
+<li><code>MultipatchCoeffsType</code> A MultipatchField of DField storing the 2D interpolation coefficients. </li>
 </ul>
 <hr>
 
 <h3 id="function-deriv-33">function deriv [3/3]</h3>
 <p><em>Differentiate 2D interpolations (described by their interpolation coefficients) on meshes along dimensions of interest.</em> </p>
-<pre><code class="language-C++">template&lt;class MultipatchValues, class... DerivDims&gt;
+<pre><code class="language-C++">template&lt;class MultipatchValues, class MultipatchCoeffsType, class... DerivDims&gt;
 inline void InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt;::deriv (
     Idx&lt; DerivDims... &gt; const &amp; deriv_order,
     MultipatchValues const &amp; patches_deriv,
-    MultipatchCoeffs const &amp; patches_coeffs
+    MultipatchCoeffsType const &amp; patches_coeffs
 ) const
 </code></pre>
 <p>See InterpolationEvaluator2DCollectionOperator. The interpolations are differentiated at the default coordinates: the coordinates of the grid points of the meshes on which the derivatives are defined (ddc::coordinate(idx)).</p>
@@ -1173,6 +1176,7 @@ inline void InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>MultipatchValues</code> A MultipatchField of DField or <a href="classDerivField.html"><strong>DerivField</strong></a>. </li>
+<li><code>MultipatchCoeffsType</code> A MultipatchField of DField storing the 2D interpolation coefficients. </li>
 </ul>
 <hr>
 
@@ -1199,6 +1203,8 @@ inline EvaluatorOnPatch &lt; Patch &gt; const &amp; InterpolationEvaluator2DColl
 </code></pre>
 <p>See InterpolationEvaluator2DCollectionOperator.</p>
 <p>This function is only available if all the evaluators are spline evaluators (ddc::SplineEvaluatorND).</p>
+<p><strong>Warning:</strong></p>
+<p>The integration does not support batched coefficients: the coefficients on each patch must be defined on the 2D interpolation mesh, without batch dimensions, and one integral is computed per patch.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>integrals</code> An Kokkos::View on host containing the integrals of each spline on each patch. </li>
@@ -1225,17 +1231,18 @@ inline EvaluatorOnPatch &lt; Patch &gt; const &amp; InterpolationEvaluator2DColl
 
 <h3 id="function-operator_1">function operator()</h3>
 <p><em>Evaluate 2D interpolations (described by their interpolation coefficients) on meshes.</em> </p>
-<pre><code class="language-C++">template&lt;class MultipatchValues&gt;
+<pre><code class="language-C++">template&lt;class MultipatchValues, class MultipatchCoeffsType&gt;
 inline void InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt;::operator() (
     MultipatchValues const &amp; patches_values,
     MultipatchCoordField const &amp; patches_coords,
-    MultipatchCoeffs const &amp; patches_coeffs
+    MultipatchCoeffsType const &amp; patches_coeffs
 ) const
 </code></pre>
 <p>See InterpolationEvaluator2DCollectionOperator.</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>MultipatchValues</code> A MultipatchField of DField or <a href="classDerivField.html"><strong>DerivField</strong></a>. </li>
+<li><code>MultipatchCoeffsType</code> A MultipatchField of DField storing the 2D interpolation coefficients. The index range of the coefficients on each patch may contain batch dimensions (matching the batch dimensions of the values). </li>
 </ul>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -1247,16 +1254,17 @@ inline void InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &
 
 <h3 id="function-operator_2">function operator()</h3>
 <p><em>Evaluate 2D interpolations (described by their interpolation coefficients) on meshes.</em> </p>
-<pre><code class="language-C++">template&lt;class MultipatchValues&gt;
+<pre><code class="language-C++">template&lt;class MultipatchValues, class MultipatchCoeffsType&gt;
 inline void InterpolationEvaluator2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Evaluators... &gt;, PatchLocator, ExtrapolationRule &gt;::operator() (
     MultipatchValues const &amp; patches_values,
-    MultipatchCoeffs const &amp; patches_coeffs
+    MultipatchCoeffsType const &amp; patches_coeffs
 ) const
 </code></pre>
 <p>See InterpolationEvaluator2DCollectionOperator. The interpolations are evaluated at the default coordinates: the coordinates of the grid points of the meshes on which the values are defined (ddc::coordinate(idx)).</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>MultipatchValues</code> A MultipatchField of DField or <a href="classDerivField.html"><strong>DerivField</strong></a>. </li>
+<li><code>MultipatchCoeffsType</code> A MultipatchField of DField storing the 2D interpolation coefficients. </li>
 </ul>
 <p><strong>Parameters:</strong></p>
 <ul>

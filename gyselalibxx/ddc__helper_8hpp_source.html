@@ -807,6 +807,15 @@ KOKKOS_INLINE_FUNCTION std::size_t get_linear_index_from_idx(
     }
 }
 
+template &lt;ddc::concepts::discrete_dimension... Dims&gt;
+IdxRangeSlice&lt;Dims...&gt; to_strided_idx_range(IdxRange&lt;Dims...&gt; idx_range)
+{
+    return IdxRangeSlice&lt;Dims...&gt;(
+            idx_range.front(),
+            idx_range.extents(),
+            IdxStep&lt;Dims...&gt; {IdxStep&lt;Dims&gt; {1}...});
+}
+
 template &lt;class ElementType, class... Dims, class Layout, class MemorySpace&gt;
 ElementType get_value_on_host(
         ConstField&lt;ElementType, IdxRange&lt;Dims...&gt;, MemorySpace, Layout&gt; field,

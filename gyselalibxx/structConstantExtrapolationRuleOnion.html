@@ -650,7 +650,7 @@ inline KOKKOS_FUNCTION double ConstantExtrapolationRuleOnion::operator() (
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>coord_extrap</code> Coordinate where we want to evaluate. </li>
-<li><code>patches_splines</code> Splines stored in a MultipatchType. </li>
+<li><code>patches_splines</code> Splines stored in a MultipatchType. The coefficients on each patch are always defined on the unbatched coefficient index range of the patch. When the evaluated values are batched, the <a href="classInterpolationEvaluator2DCollection.html"><strong>InterpolationEvaluator2DCollection</strong></a> provides the batch slice of the coefficients corresponding to the evaluated point. </li>
 <li><code>out_of_bounds_idx</code> Index of the localisation of the coordinate. It is supposed to be negative to be considered as outside of the domain. </li>
 </ul>
 <p><strong>Returns:</strong></p>

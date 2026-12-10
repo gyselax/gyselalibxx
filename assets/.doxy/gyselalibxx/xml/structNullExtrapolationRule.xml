@@ -52,7 +52,7 @@
 <parametername direction="in">patches_splines</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Splines stored in a MultipatchType. </para>
+<para>Splines stored in a MultipatchType. The coefficients on each patch are always defined on the unbatched coefficient index range of the patch. When the evaluated values are batched, the <ref refid="classInterpolationEvaluator2DCollection" kindref="compound">InterpolationEvaluator2DCollection</ref> provides the batch slice of the coefficients corresponding to the evaluated point. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -70,7 +70,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/null_extrapolation_rules.hpp" line="27" column="28" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/null_extrapolation_rules.hpp" bodystart="27" bodyend="34"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/null_extrapolation_rules.hpp" line="30" column="28" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/null_extrapolation_rules.hpp" bodystart="30" bodyend="37"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -81,7 +81,7 @@
 </simplesect>
 </para>
     </detaileddescription>
-    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/null_extrapolation_rules.hpp" line="16" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/null_extrapolation_rules.hpp" bodystart="17" bodyend="35"/>
+    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/null_extrapolation_rules.hpp" line="16" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/null_extrapolation_rules.hpp" bodystart="17" bodyend="38"/>
     <listofallmembers>
       <member refid="structNullExtrapolationRule_1adcbc2d5bebf56f87b90fb55fd3e6c973" prot="public" virt="non-virtual"><scope>NullExtrapolationRule</scope><name>operator()</name></member>
     </listofallmembers>

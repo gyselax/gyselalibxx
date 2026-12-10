@@ -770,6 +770,10 @@
 <td style="text-align: left;"><a href="#function-to_coord"><strong>to_coord</strong></a> (<a href="classTensorCommon.html"><strong>TensorCommon</strong></a>&lt; storage_type, ddc::TypeSeq&lt; Dims... &gt; &gt; const &amp; tensor) <br><em>A helper function to convert a vector to a coordinate. This is useful in order to add a Vector to a coordinate to obtain a new coordinate (e.g. when calculating the foot of a characteristic.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">IdxRangeSlice&lt; Dims... &gt;</td>
+<td style="text-align: left;"><a href="#function-to_strided_idx_range"><strong>to_strided_idx_range</strong></a> (IdxRange&lt; Dims... &gt; idx_range) <br><em>Convert an IdxRange to an IdxRangeSlice (with stride 1).</em></td>
+</tr>
+<tr>
 <td style="text-align: right;">std::enable_if_t&lt;!IDim::continuous_dimension_type::PERIODIC, double &gt;</td>
 <td style="text-align: left;"><a href="#function-total_interval_length"><strong>total_interval_length</strong></a> (IdxRange&lt; IDim &gt; const &amp; idx_range) <br></td>
 </tr>
@@ -1241,6 +1245,22 @@ KOKKOS_INLINE_FUNCTION Coord&lt; Dims... &gt; ddcHelper::to_coord (
 </ul>
 <p><strong>Returns:</strong></p>
 <p>The new coordinate. </p>
+<hr>
+
+<h3 id="function-to_strided_idx_range">function to_strided_idx_range</h3>
+<p><em>Convert an IdxRange to an IdxRangeSlice (with stride 1).</em> </p>
+<pre><code class="language-C++">template&lt;ddc::concepts::discrete_dimension... Dims&gt;
+IdxRangeSlice&lt; Dims... &gt; ddcHelper::to_strided_idx_range (
+    IdxRange&lt; Dims... &gt; idx_range
+) 
+</code></pre>
+<p>Convert an IdxRange to an IdxRangeSlice. The stride is set to 1. This conversion is useful to assemble a multi-dimensional IdxRangeSlice but iterating over an IdxRangeSlice is more costly than iterating over an IdxRange.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>idx_range</code> The original index range. </li>
+</ul>
+<p><strong>Returns:</strong></p>
+<p>The equivalent index range slice. </p>
 <hr>
 
 <h3 id="function-total_interval_length">function total_interval_length</h3>

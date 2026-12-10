@@ -773,14 +773,38 @@ private:
     template &lt;class StoringPatch, class ValuesField&gt;
     static constexpr void check_values_field_type()
     {
+        using BatchedEvalDims = ddc::to_type_seq_t&lt;batched_evaluation_idx_range_type&lt;ValuesField&gt;&gt;;
         static_assert(
-                std::is_same_v&lt;
-                        evaluation_idx_range_type&lt;StoringPatch&gt;,
-                        batched_evaluation_idx_range_type&lt;ValuesField&gt;&gt;,
-                "Operator not yet implemented for batched domains.");
+                ((ddc::in_tags_v&lt;typename StoringPatch::Grid1, BatchedEvalDims&gt;)&amp;&amp;(
+                        ddc::in_tags_v&lt;typename StoringPatch::Grid2, BatchedEvalDims&gt;)),
+                "The values fields must be defined on the grids of the patches (Grid1, "
+                "Grid2), possibly with additional batch dimensions.");
         static_assert(
                 std::is_same_v&lt;typename ValuesField::memory_space, memory_space&gt;,
                 "The values fields need to be defined on the same memory space as the "
+                "InterpolationEvaluator2DCollection class.");
+    }
+
+    template &lt;class StoringPatch, class ValuesField, class CoeffsField&gt;
+    static constexpr void check_coeffs_field_type()
+    {
+        static_assert(
+                std::is_same_v&lt;
+                        typename CoeffsField::discrete_domain_type,
+                        typename Traits&lt;StoringPatch&gt;::template batched_coeff_idx_range_type&lt;
+                                batched_evaluation_idx_range_type&lt;ValuesField&gt;&gt;&gt;,
+                "The coefficients fields must be defined on the coefficient index range of the "
+                "patch (with the same batch dimensions as the values field).");
+        static_assert(
+                std::is_same_v&lt;typename CoeffsField::memory_space, memory_space&gt;,
+                "The coefficients fields need to be defined on the same memory space as the "
+                "InterpolationEvaluator2DCollection class.");
+        static_assert(
+                std::is_const_v&lt;typename CoeffsField::element_type&gt;,
+                "The coefficients should be constant.");
+        static_assert(
+                std::is_same_v&lt;std::remove_const_t&lt;typename CoeffsField::element_type&gt;, data_type&gt;,
+                "The coefficients fields need to store the same data type as the "
                 "InterpolationEvaluator2DCollection class.");
     }
 
@@ -825,16 +849,28 @@ public:
     operator()(Coord&lt;CDim1, CDim2&gt; const coord_eval, MultipatchCoeffs const&amp; patches_coeffs) const
     {
         int const patch_idx = get_patch_idx(coord_eval);
-        return recursive_dispatch_patch_function(Idx&lt;&gt;(), coord_eval, patches_coeffs, patch_idx);
+        return recursive_dispatch_patch_function(
+                Idx&lt;&gt;(),
+                coord_eval,
+                patches_coeffs,
+                Idx&lt;&gt;(),
+                patch_idx);
     }
 
-    template &lt;class MultipatchValues&gt;
+    template &lt;class MultipatchValues, class MultipatchCoeffsType&gt;
     void operator()(
             MultipatchValues const&amp; patches_values,
             MultipatchCoordField const&amp; patches_coords,
-            MultipatchCoeffs const&amp; patches_coeffs) const
+            MultipatchCoeffsType const&amp; patches_coeffs) const
             requires(is_multipatch_field_v&lt;MultipatchValues&gt;)
     {
+        static_assert(
+                is_multipatch_field_v&lt;MultipatchCoeffsType&gt;,
+                "The interpolation coefficients must be provided as a MultipatchField.");
+        static_assert(
+                std::is_same_v&lt;typename MultipatchCoeffsType::PatchOrdering, PatchOrdering&gt;,
+                "The coefficients must be provided on the same patches as the values, "
+                "in the same order.");
         (apply_evaluator_field_impl&lt;Patches&gt;(
                  Idx&lt;&gt;(),
                  patches_values.template get&lt;Patches&gt;(),
@@ -843,10 +879,19 @@ public:
          ...);
     }
 
-    template &lt;class MultipatchValues&gt;
-    void operator()(MultipatchValues const&amp; patches_values, MultipatchCoeffs const&amp; patches_coeffs)
-            const requires(is_multipatch_field_v&lt;MultipatchValues&gt;)
+    template &lt;class MultipatchValues, class MultipatchCoeffsType&gt;
+    void operator()(
+            MultipatchValues const&amp; patches_values,
+            MultipatchCoeffsType const&amp; patches_coeffs) const
+            requires(is_multipatch_field_v&lt;MultipatchValues&gt;)
     {
+        static_assert(
+                is_multipatch_field_v&lt;MultipatchCoeffsType&gt;,
+                "The interpolation coefficients must be provided as a MultipatchField.");
+        static_assert(
+                std::is_same_v&lt;typename MultipatchCoeffsType::PatchOrdering, PatchOrdering&gt;,
+                "The coefficients must be provided on the same patches as the values, "
+                "in the same order.");
         (apply_evaluator_field_impl&lt;Patches&gt;(
                  Idx&lt;&gt;(),
                  patches_values.template get&lt;Patches&gt;(),
@@ -876,21 +921,29 @@ public:
                 deriv_order,
                 coord_eval,
                 patches_coeffs,
+                Idx&lt;&gt;(),
                 patch_idx);
     }
 
-    template &lt;class MultipatchValues, class... DerivDims&gt;
+    template &lt;class MultipatchValues, class MultipatchCoeffsType, class... DerivDims&gt;
     void deriv(
             Idx&lt;DerivDims...&gt; const&amp; deriv_order,
             MultipatchValues const&amp; patches_deriv,
             MultipatchCoordField const&amp; patches_coords,
-            MultipatchCoeffs const&amp; patches_coeffs) const
+            MultipatchCoeffsType const&amp; patches_coeffs) const
             requires(is_multipatch_field_v&lt;MultipatchValues&gt;)
     {
         static_assert(
                 (ddc::in_tags_v&lt;DerivDims, ddc::TypeSeq&lt;DerivDim1, DerivDim2&gt;&gt; &amp;&amp; ...),
                 "Please provide a deriv_order indexed on the derivative dimensions of the patches "
                 "(same dimensions for all the patches).");
+        static_assert(
+                is_multipatch_field_v&lt;MultipatchCoeffsType&gt;,
+                "The interpolation coefficients must be provided as a MultipatchField.");
+        static_assert(
+                std::is_same_v&lt;typename MultipatchCoeffsType::PatchOrdering, PatchOrdering&gt;,
+                "The coefficients must be provided on the same patches as the values, "
+                "in the same order.");
         if constexpr ((is_deriv_field_v&lt;
                                typename MultipatchValues::template TypeOnPatch&lt;Patches&gt;&gt; &amp;&amp; ...)) {
             (apply_evaluator_deriv_field_impl&lt;Patches&gt;(
@@ -909,17 +962,24 @@ public:
         }
     }
 
-    template &lt;class MultipatchValues, class... DerivDims&gt;
+    template &lt;class MultipatchValues, class MultipatchCoeffsType, class... DerivDims&gt;
     void deriv(
             Idx&lt;DerivDims...&gt; const&amp; deriv_order,
             MultipatchValues const&amp; patches_deriv,
-            MultipatchCoeffs const&amp; patches_coeffs) const
+            MultipatchCoeffsType const&amp; patches_coeffs) const
             requires(is_multipatch_field_v&lt;MultipatchValues&gt;)
     {
         static_assert(
                 (ddc::in_tags_v&lt;DerivDims, ddc::TypeSeq&lt;DerivDim1, DerivDim2&gt;&gt; &amp;&amp; ...),
                 "Please provide a deriv_order indexed on the derivative dimensions of the patches "
                 "(same dimensions for all the patches).");
+        static_assert(
+                is_multipatch_field_v&lt;MultipatchCoeffsType&gt;,
+                "The interpolation coefficients must be provided as a MultipatchField.");
+        static_assert(
+                std::is_same_v&lt;typename MultipatchCoeffsType::PatchOrdering, PatchOrdering&gt;,
+                "The coefficients must be provided on the same patches as the values, "
+                "in the same order.");
         if constexpr ((is_deriv_field_v&lt;
                                typename MultipatchValues::template TypeOnPatch&lt;Patches&gt;&gt; &amp;&amp; ...)) {
             (apply_evaluator_deriv_field_impl&lt;Patches&gt;(
@@ -962,16 +1022,39 @@ public:
         }
     };
 
-    template &lt;class StoringPatch, class ValuesField, class CoordProvider, class... DerivDims&gt;
+    template &lt;
+            class StoringPatch,
+            class ValuesField,
+            class CoordProvider,
+            class MultipatchCoeffsType,
+            class... DerivDims&gt;
     void apply_evaluator_field_impl(
             Idx&lt;DerivDims...&gt; const&amp; deriv_order,
             ValuesField const&amp; patch_values,
             CoordProvider get_coord,
-            MultipatchCoeffs const patches_coeffs) const
+            MultipatchCoeffsType const patches_coeffs) const
     {
         check_values_field_type&lt;StoringPatch, ValuesField&gt;();
+        check_coeffs_field_type&lt;
+                StoringPatch,
+                ValuesField,
+                typename MultipatchCoeffsType::template TypeOnPatch&lt;StoringPatch&gt;&gt;();
+
+        using PGrid1 = typename StoringPatch::Grid1;
+        using PGrid2 = typename StoringPatch::Grid2;
+
+        // The type of the index of the values range with the grids of the patch removed.
+        // This is the index of the batch dimensions (Idx&lt;&gt; for unbatched values).
+        using IdxRangeBatch = ddc::
+                remove_dims_of_t&lt;batched_evaluation_idx_range_type&lt;ValuesField&gt;, PGrid1, PGrid2&gt;;
+        using IdxBatch = typename IdxRangeBatch::discrete_element_type;
+
+        // The coordinates are defined on the 2D mesh of the storing patch. The values
+        // may carry additional batch dimensions, so only the 2D part of the values
+        // index range is compared with the coordinates index range.
         if constexpr (!std::is_same_v&lt;CoordProvider, GridCoordProvider&gt;) {
-            assert(get_idx_range(patch_values) == get_idx_range(get_coord));
+            assert((IdxRange&lt;PGrid1, PGrid2&gt;(get_idx_range(patch_values))
+                    == get_idx_range(get_coord)));
         }
 
         using Index =
@@ -986,7 +1069,9 @@ public:
                 exec_space(),
                 idx_range,
                 KOKKOS_CLASS_LAMBDA(Index const&amp; idx) {
-                    Coord&lt;CDim1, CDim2&gt; const coord = get_coord(idx);
+                    Idx&lt;PGrid1, PGrid2&gt; idx_2d(idx);
+                    IdxBatch const batch_idx(idx);
+                    Coord&lt;CDim1, CDim2&gt; const coord = get_coord(idx_2d);
                     int const patch_idx = get_patch_idx(coord);
                     if (patch_idx &lt; 0 &amp;&amp; is_derivative) {
                         Kokkos::abort("The evaluation coordinate has to be on a patch."
@@ -996,19 +1081,29 @@ public:
                             deriv_order,
                             coord,
                             patches_coeffs,
+                            batch_idx,
                             patch_idx);
                 });
     }
 
-    template &lt;class StoringPatch, class ValuesField, class CoordProvider, class... DerivDims&gt;
+    template &lt;
+            class StoringPatch,
+            class ValuesField,
+            class CoordProvider,
+            class MultipatchCoeffsType,
+            class... DerivDims&gt;
     void apply_evaluator_deriv_field_impl(
             Idx&lt;DerivDims...&gt; const&amp; deriv_order,
             ValuesField const&amp; patch_values,
             CoordProvider get_coord,
-            MultipatchCoeffs const patches_coeffs) const
+            MultipatchCoeffsType const patches_coeffs) const
     {
         static_assert(is_deriv_field_v&lt;ValuesField&gt;, "The values field must be a DerivField.");
         check_values_field_type&lt;StoringPatch, ValuesField&gt;();
+        check_coeffs_field_type&lt;
+                StoringPatch,
+                ValuesField,
+                typename MultipatchCoeffsType::template TypeOnPatch&lt;StoringPatch&gt;&gt;();
         if constexpr (ddc::in_tags_v&lt;DerivDim1, ddc::TypeSeq&lt;DerivDims...&gt;&gt;) {
             assert((IdxRange&lt;DerivDim1&gt;(patch_values.derivative_idx_range())
                             .contains(Idx&lt;DerivDim1&gt;(deriv_order)))
@@ -1022,6 +1117,17 @@ public:
 
         using PGrid1 = typename StoringPatch::Grid1;
         using PGrid2 = typename StoringPatch::Grid2;
+
+        // The type of the index of the values range with the grids of the patch removed.
+        // This is the index of the batch dimensions (Idx&lt;&gt; for unbatched values).
+        using IdxRangeBatch = ddc::
+                remove_dims_of_t&lt;batched_evaluation_idx_range_type&lt;ValuesField&gt;, PGrid1, PGrid2&gt;;
+        using BatchDims = ddc::to_type_seq_t&lt;IdxRangeBatch&gt;;
+        using IdxRangeSliceBatch
+                = ddc::detail::convert_type_seq_to_strided_discrete_domain_t&lt;BatchDims&gt;;
+        using IdxRangeSliceType = ddc::combine_t&lt;IdxRangeSliceBatch, IdxRangeSlice&lt;PGrid1, PGrid2&gt;&gt;;
+        using IdxType = typename IdxRangeSliceType::discrete_element_type;
+        using IdxBatch = typename IdxRangeBatch::discrete_element_type;
 
         IdxRangeSlice&lt;PGrid1&gt; idx_range_deriv_1
                 = patch_values.template idx_range_for_deriv&lt;PGrid1&gt;();
@@ -1041,22 +1147,53 @@ public:
                 IdxStep&lt;PGrid2&gt;(idx_range_2.size()),
                 IdxStep&lt;PGrid2&gt;(1));
 
-        IdxRangeSlice&lt;PGrid1, PGrid2&gt; idx_range;
-        if constexpr (std::is_same_v&lt;Idx&lt;DerivDims...&gt;, Idx&lt;DerivDim1&gt;&gt;) {
-            idx_range = IdxRangeSlice&lt;PGrid1, PGrid2&gt;(idx_range_deriv_1, idx_range_to_slice_2);
-        } else if constexpr (std::is_same_v&lt;Idx&lt;DerivDims...&gt;, Idx&lt;DerivDim2&gt;&gt;) {
-            idx_range = IdxRangeSlice&lt;PGrid1, PGrid2&gt;(idx_range_to_slice_1, idx_range_deriv_2);
-        } else if constexpr (std::is_same_v&lt;Idx&lt;DerivDims...&gt;, Idx&lt;DerivDim1, DerivDim2&gt;&gt;) {
-            idx_range = IdxRangeSlice&lt;PGrid1, PGrid2&gt;(idx_range_deriv_1, idx_range_deriv_2);
+        IdxRangeSliceBatch idx_range_batch(
+                ddcHelper::to_strided_idx_range(get_idx_range(patch_values)));
+        IdxRangeSliceType idx_range;
+        if constexpr (IdxRangeSliceBatch::rank() == 0) {
+            if constexpr (std::is_same_v&lt;Idx&lt;DerivDims...&gt;, Idx&lt;DerivDim1&gt;&gt;) {
+                idx_range = IdxRangeSliceType(idx_range_deriv_1, idx_range_to_slice_2);
+            } else if constexpr (std::is_same_v&lt;Idx&lt;DerivDims...&gt;, Idx&lt;DerivDim2&gt;&gt;) {
+                idx_range = IdxRangeSliceType(idx_range_to_slice_1, idx_range_deriv_2);
+            } else if constexpr (std::is_same_v&lt;Idx&lt;DerivDims...&gt;, Idx&lt;DerivDim1, DerivDim2&gt;&gt;) {
+                idx_range = IdxRangeSliceType(idx_range_deriv_1, idx_range_deriv_2);
+            } else {
+                idx_range = IdxRangeSliceType(idx_range_to_slice_1, idx_range_to_slice_2);
+            }
         } else {
-            idx_range = IdxRangeSlice&lt;PGrid1, PGrid2&gt;(idx_range_to_slice_1, idx_range_to_slice_2);
+            if constexpr (std::is_same_v&lt;Idx&lt;DerivDims...&gt;, Idx&lt;DerivDim1&gt;&gt;) {
+                idx_range = IdxRangeSliceType(
+                        idx_range_batch,
+                        idx_range_deriv_1,
+                        idx_range_to_slice_2);
+            } else if constexpr (std::is_same_v&lt;Idx&lt;DerivDims...&gt;, Idx&lt;DerivDim2&gt;&gt;) {
+                idx_range = IdxRangeSliceType(
+                        idx_range_batch,
+                        idx_range_to_slice_1,
+                        idx_range_deriv_2);
+            } else if constexpr (std::is_same_v&lt;Idx&lt;DerivDims...&gt;, Idx&lt;DerivDim1, DerivDim2&gt;&gt;) {
+                idx_range
+                        = IdxRangeSliceType(idx_range_batch, idx_range_deriv_1, idx_range_deriv_2);
+            } else {
+                idx_range = IdxRangeSliceType(
+                        idx_range_batch,
+                        idx_range_to_slice_1,
+                        idx_range_to_slice_2);
+            }
         }
 
         const bool is_derivative = (deriv_order != order_zero&lt;DerivDims...&gt;());
 
         // Correction if deriv_order is zero.
         if (!is_derivative) {
-            idx_range = IdxRangeSlice&lt;PGrid1, PGrid2&gt;(idx_range_to_slice_1, idx_range_to_slice_2);
+            if constexpr (IdxRangeSliceBatch::rank() == 0) {
+                idx_range = IdxRangeSliceType(idx_range_to_slice_1, idx_range_to_slice_2);
+            } else {
+                idx_range = IdxRangeSliceType(
+                        idx_range_batch,
+                        idx_range_to_slice_1,
+                        idx_range_to_slice_2);
+            }
         }
 
         const std::source_location location = std::source_location::current();
@@ -1064,8 +1201,10 @@ public:
                 location.function_name(),
                 exec_space(),
                 idx_range,
-                KOKKOS_CLASS_LAMBDA(Idx&lt;PGrid1, PGrid2&gt; const&amp; idx) {
-                    Coord&lt;CDim1, CDim2&gt; const coord = get_coord(idx);
+                KOKKOS_CLASS_LAMBDA(IdxType const&amp; idx) {
+                    Idx&lt;PGrid1, PGrid2&gt; idx_2d(idx);
+                    IdxBatch idx_batch(idx);
+                    Coord&lt;CDim1, CDim2&gt; const coord = get_coord(idx_2d);
                     int const patch_idx = get_patch_idx(coord);
                     if (patch_idx &lt; 0 &amp;&amp; is_derivative) {
                         Kokkos::abort("The evaluation coordinate has to be on a patch."
@@ -1075,6 +1214,7 @@ public:
                             deriv_order,
                             coord,
                             patches_coeffs,
+                            idx_batch,
                             patch_idx);
                 });
     }
@@ -1123,11 +1263,25 @@ public:
 private:
     // Recursive method to dispatch the coordinates on the right patch ---------------------------
 
-    template &lt;class IdxDeriv, int TestPatchIdx = 0&gt;
+    template &lt;class IdxBatchType, class... FieldOnPatchType&gt;
+    KOKKOS_INLINE_FUNCTION auto batch_slice_coeffs(
+            detail::MultipatchField&lt;PatchOrdering, ddc::TypeSeq&lt;FieldOnPatchType...&gt;&gt; const&amp;
+                    patches_coeffs,
+            IdxBatchType const&amp; batch_idx) const
+    {
+        return detail::MultipatchField&lt;
+                PatchOrdering,
+                ddc::TypeSeq&lt;std::remove_cv_t&lt;std::remove_reference_t&lt;
+                        decltype(patches_coeffs.template get&lt;Patches&gt;()[batch_idx])&gt;&gt;...&gt;&gt;(
+                patches_coeffs.template get&lt;Patches&gt;()[batch_idx]...);
+    }
+
+    template &lt;class IdxDeriv, class MultipatchCoeffsType, class IdxBatchType, int TestPatchIdx = 0&gt;
     KOKKOS_INLINE_FUNCTION data_type recursive_dispatch_patch_function(
             IdxDeriv const&amp; deriv_order,
             Coord&lt;CDim1, CDim2&gt; coord,
-            MultipatchCoeffs const&amp; patches_coeffs,
+            MultipatchCoeffsType const&amp; patches_coeffs,
+            IdxBatchType const&amp; batch_idx,
             int const patch_idx) const
     {
         if constexpr (TestPatchIdx == ddc::type_seq_size_v&lt;PatchOrdering&gt;) {
@@ -1145,7 +1299,18 @@ private:
                 */
                 using AnyPatch = ddc::type_seq_element_t&lt;0, PatchOrdering&gt;;
                 replace_periodic_coord_inside&lt;AnyPatch&gt;(coord);
-                return m_extrapolation_rule(coord, patches_coeffs, patch_idx);
+                if constexpr (std::is_same_v&lt;IdxBatchType, Idx&lt;&gt;&gt;) {
+                    // Unbatched coefficients: the rule is called with the coefficients as
+                    // they are.
+                    return m_extrapolation_rule(coord, patches_coeffs, patch_idx);
+                } else {
+                    // Batched coefficients: the rule is called with the batch slice of the
+                    // coefficients of each patch.
+                    return m_extrapolation_rule(
+                            coord,
+                            batch_slice_coeffs(patches_coeffs, batch_idx),
+                            patch_idx);
+                }
             } else {
                 Kokkos::abort( // cppcheck-suppress missingReturn
                         "The derivatives cannot be evaluated at coordinates "
@@ -1156,8 +1321,10 @@ private:
                 using TestPatch = ddc::type_seq_element_t&lt;TestPatchIdx, PatchOrdering&gt;;
                 replace_periodic_coord_inside&lt;TestPatch&gt;(coord);
 
+                // The batch dimensions are the same on all the patches, so the batch
+                // index is valid for the coefficients of every patch.
                 CoeffOnPatch&lt;TestPatch&gt; const test_coeffs
-                        = patches_coeffs.template get&lt;TestPatch&gt;();
+                        = patches_coeffs.template get&lt;TestPatch&gt;()[batch_idx];
                 return evaluate_on_patch(
                         m_evaluators.template get&lt;TestPatch&gt;(),
                         deriv_order,
@@ -1166,7 +1333,9 @@ private:
             } else {
                 return recursive_dispatch_patch_function&lt;
                         IdxDeriv,
-                        TestPatchIdx + 1&gt;(deriv_order, coord, patches_coeffs, patch_idx);
+                        MultipatchCoeffsType,
+                        IdxBatchType,
+                        TestPatchIdx + 1&gt;(deriv_order, coord, patches_coeffs, batch_idx, patch_idx);
             }
         }
     }

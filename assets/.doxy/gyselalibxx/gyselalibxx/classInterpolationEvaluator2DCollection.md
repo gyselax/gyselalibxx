@@ -92,11 +92,7 @@ Additionally, methods to compute the first derivatives and cross-derivatives are
 Any 2D interpolation evaluator (see concepts::InterpolationEvaluator) can be used. Different evaluator types can be used on different patches.
 
 
-
-
-**Warning:**
-
-This operator does not work on batched domain.
+The evaluations can be computed for a batch of points at once: the fields of values (plain fields and [**DerivField**](classDerivField.md)) may be defined on an index range extended with batch dimensions, e.g. (batch, Grid1, Grid2). In that case, the interpolation coefficients on each patch must be defined on the same index range with the interpolation grids replaced by the bases on which the interpolations are defined (e.g. (batch, BSplines1, BSplines2)), while the fields of coordinates are shared by all the batch points and remain defined on the 2D mesh (Grid1, Grid2) of each patch.
 
 
 
@@ -104,6 +100,13 @@ This operator does not work on batched domain.
 **Warning:**
 
 This operator only works for patches defined on the same continuous dimensions!
+
+
+
+
+**Warning:**
+
+The evaluation on a single coordinate and the integration are only available with unbatched coefficients.
 
 
 

@@ -287,7 +287,7 @@
 <parametername direction="in">patches_splines</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>Splines stored in a MultipatchType. </para>
+<para>Splines stored in a MultipatchType. The coefficients on each patch are always defined on the unbatched coefficient index range of the patch. When the evaluated values are batched, the <ref refid="classInterpolationEvaluator2DCollection" kindref="compound">InterpolationEvaluator2DCollection</ref> provides the batch slice of the coefficients corresponding to the evaluated point. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -305,7 +305,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/constant_extrapolation_rules_onion.hpp" line="70" column="28" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/constant_extrapolation_rules_onion.hpp" bodystart="70" bodyend="88"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/constant_extrapolation_rules_onion.hpp" line="73" column="28" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/constant_extrapolation_rules_onion.hpp" bodystart="73" bodyend="91"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -323,7 +323,7 @@
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/constant_extrapolation_rules_onion.hpp" line="20" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/constant_extrapolation_rules_onion.hpp" bodystart="21" bodyend="89"/>
+    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/constant_extrapolation_rules_onion.hpp" line="20" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/spline/constant_extrapolation_rules_onion.hpp" bodystart="21" bodyend="92"/>
     <listofallmembers>
       <member refid="structConstantExtrapolationRuleOnion_1ad0e0220903f478231d959766dea1821e" prot="private" virt="non-virtual"><scope>ConstantExtrapolationRuleOnion</scope><name>bc_r_max</name></member>
       <member refid="structConstantExtrapolationRuleOnion_1a7646e8d4ea6db0f0273dd909521781e3" prot="private" virt="non-virtual"><scope>ConstantExtrapolationRuleOnion</scope><name>bc_r_min</name></member>

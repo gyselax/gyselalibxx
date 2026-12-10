@@ -641,7 +641,7 @@
 <td style="text-align: left;"><a href="#function-interpolationbuilder2dcollection"><strong>InterpolationBuilder2DCollection</strong></a> (Builders const &amp;... builders) <br><em>Instantiate the</em> <a href="classInterpolationBuilder2DCollection.html"><em><strong>InterpolationBuilder2DCollection</strong></em></a> <em>from the builders on each patch.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">MultipatchIdxRangeBatchedBasis&lt; MultipatchIdxRangeBatched &gt; const</td>
+<td style="text-align: right;">MultipatchIdxRangeBatchedBasis&lt; MultipatchIdxRangeBatched &gt;</td>
 <td style="text-align: left;"><a href="#function-batched_basis_idx_range"><strong>batched_basis_idx_range</strong></a> (MultipatchIdxRangeBatched idx_ranges) const<br><em>Get a MultipatchType collecting the index ranges typed on the whole basis dimensions. These index ranges are adapted to allocate interpolation coefficients on the multi-patch domain.</em></td>
 </tr>
 <tr>
@@ -740,7 +740,7 @@
 <h3 id="function-batched_basis_idx_range">function batched_basis_idx_range</h3>
 <p><em>Get a MultipatchType collecting the index ranges typed on the whole basis dimensions. These index ranges are adapted to allocate interpolation coefficients on the multi-patch domain.</em> </p>
 <pre><code class="language-C++">template&lt;class MultipatchIdxRangeBatched&gt;
-inline MultipatchIdxRangeBatchedBasis&lt; MultipatchIdxRangeBatched &gt; const InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;::batched_basis_idx_range (
+inline MultipatchIdxRangeBatchedBasis&lt; MultipatchIdxRangeBatched &gt; InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;::batched_basis_idx_range (
     MultipatchIdxRangeBatched idx_ranges
 ) const
 </code></pre>

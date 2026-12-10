@@ -116,7 +116,7 @@ inline KOKKOS_FUNCTION double NullExtrapolationRule::operator() (
 
 
 * `coord_extrap` Coordinate where we want to evaluate. 
-* `patches_splines` Splines stored in a MultipatchType. 
+* `patches_splines` Splines stored in a MultipatchType. The coefficients on each patch are always defined on the unbatched coefficient index range of the patch. When the evaluated values are batched, the [**InterpolationEvaluator2DCollection**](classInterpolationEvaluator2DCollection.md) provides the batch slice of the coefficients corresponding to the evaluated point. 
 * `out_of_bounds_idx` Index of the localisation of the coordinate. It is supposed to be negative to be considered as outside of the domain. 
 
 

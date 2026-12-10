@@ -99,6 +99,7 @@
 |  KOKKOS\_INLINE\_FUNCTION void | [**restrict\_to\_bspline\_domain**](#function-restrict_to_bspline_domain) (Coord&lt; typename BSpline::continuous\_dimension\_type &gt; & coord) <br>_Calculate the Coordinate inside the domain._  |
 |  KOKKOS\_INLINE\_FUNCTION std::enable\_if\_t&lt; IDim::continuous\_dimension\_type::PERIODIC, Coord&lt; typename IDim::continuous\_dimension\_type &gt; &gt; | [**restrict\_to\_idx\_range**](#function-restrict_to_idx_range) (Coord&lt; typename IDim::continuous\_dimension\_type &gt; coord, IdxRange&lt; IDim &gt; const & idx\_range) <br>_Calculate the Coordinate inside the domain._  |
 |  KOKKOS\_INLINE\_FUNCTION Coord&lt; Dims... &gt; | [**to\_coord**](#function-to_coord) ([**TensorCommon**](classTensorCommon.md)&lt; storage\_type, ddc::TypeSeq&lt; Dims... &gt; &gt; const & tensor) <br>_A helper function to convert a vector to a coordinate. This is useful in order to add a Vector to a coordinate to obtain a new coordinate (e.g. when calculating the foot of a characteristic._  |
+|  IdxRangeSlice&lt; Dims... &gt; | [**to\_strided\_idx\_range**](#function-to_strided_idx_range) (IdxRange&lt; Dims... &gt; idx\_range) <br>_Convert an IdxRange to an IdxRangeSlice (with stride 1)._  |
 |  std::enable\_if\_t&lt;!IDim::continuous\_dimension\_type::PERIODIC, double &gt; | [**total\_interval\_length**](#function-total_interval_length) (IdxRange&lt; IDim &gt; const & idx\_range) <br> |
 |  std::enable\_if\_t&lt; IDim::continuous\_dimension\_type::PERIODIC &&ddc::is\_uniform\_point\_sampling\_v&lt; IDim &gt;, double &gt; | [**total\_interval\_length**](#function-total_interval_length) (IdxRange&lt; IDim &gt; const & idx\_range) <br> |
 |  std::enable\_if\_t&lt; IDim::continuous\_dimension\_type::PERIODIC &&ddc::is\_non\_uniform\_point\_sampling\_v&lt; IDim &gt;, double &gt; | [**total\_interval\_length**](#function-total_interval_length) (IdxRange&lt; IDim &gt; const & idx\_range) <br> |
@@ -1110,6 +1111,44 @@ KOKKOS_INLINE_FUNCTION Coord< Dims... > ddcHelper::to_coord (
 **Returns:**
 
 The new coordinate. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function to\_strided\_idx\_range 
+
+_Convert an IdxRange to an IdxRangeSlice (with stride 1)._ 
+```C++
+template<ddc::concepts::discrete_dimension... Dims>
+IdxRangeSlice< Dims... > ddcHelper::to_strided_idx_range (
+    IdxRange< Dims... > idx_range
+) 
+```
+
+
+
+Convert an IdxRange to an IdxRangeSlice. The stride is set to 1. This conversion is useful to assemble a multi-dimensional IdxRangeSlice but iterating over an IdxRangeSlice is more costly than iterating over an IdxRange.
+
+
+
+
+**Parameters:**
+
+
+* `idx_range` The original index range. 
+
+
+
+**Returns:**
+
+The equivalent index range slice. 
 
 
 

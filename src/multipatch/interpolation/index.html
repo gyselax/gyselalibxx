@@ -660,7 +660,12 @@ the edges.</p>
 <li><code>integrate()</code> to compute the integral on each patch. The integrals are stored in a <code>Kokkos::View</code> defined on host and of the same size as the number of patches.
   This method is only available if all the evaluators are spline evaluators (<code>ddc::SplineEvaluatorND</code>).</li>
 </ul>
-<p><strong>Warning:</strong> The current version of <code>InterpolationEvaluator2DCollection</code> does not work on batched domains.</p>
+<p>The evaluations can also be computed for a batch of points at once.
+In that case, the fields of values (stored in <code>DField</code> or <code>DerivField</code> objects) are defined on an index range extended with batch dimensions, e.g. <code>(batch, Grid1, Grid2)</code>.
+The interpolation coefficients on each patch are then defined on the same index range with the interpolation grids replaced by the bases of the interpolations, e.g. <code>(batch, BSplines1, BSplines2)</code>.
+Such batched coefficients can be built with <code>InterpolationBuilder2DCollection</code> (see <a href="#multipatch-interpolation-builder">Multipatch interpolation builder</a>).
+The fields of coordinates are shared by all the batch points and remain defined on the 2D mesh <code>(Grid1, Grid2)</code> of each patch.
+The evaluation on a single coordinate and the <code>integrate()</code> method are only available with unbatched coefficients.</p>
 <p><strong>Warning:</strong> <code>InterpolationEvaluator2DCollection</code> only works for patches defined on the same continuous dimensions.</p>
 <h3 id="example-of-use-of-interpolationevaluator2dcollection">Example of use of InterpolationEvaluator2DCollection</h3>
 <p>We define all the evaluators for each patch,</p>
