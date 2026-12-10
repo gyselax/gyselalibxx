@@ -199,14 +199,17 @@ private:
     using index_type = typename ddc::type_seq_element_t<IOp, DerivList>::template idx_deriv<
             derivative_calculator_type<IOp>>;
 
-    /// The type of the batched interpolation coefficients.
-    template <class MultipatchValues>
-    using MultipatchCoeffs = SplineBuilderCollection::template MultipatchCoeffs<MultipatchValues>;
-
     template <class MultipatchIdxRangeBatched>
-    using MultipatchIdxRangeBatchedBS
+    using MultipatchIdxRangeBasisBatched
             = SplineBuilderCollection::template batched_basis_idx_range_type<
                     MultipatchIdxRangeBatched>;
+
+    /// The type of the batched interpolation coefficients.
+    template <class MultipatchValues>
+    using MultipatchCoeffs = MultipatchField<
+            data_type,
+            MultipatchIdxRangeBasisBatched<typename MultipatchValues::discrete_domain_type>,
+            memory_space>;
 
 private:
     SplineBuilderCollection const m_builders_collection;
@@ -255,7 +258,7 @@ public:
      * @return a MultipatchType collecting the index ranges typed on the whole B-splines dimensions.
      */
     template <class MultipatchIdxRangeBatched>
-    MultipatchIdxRangeBatchedBS<MultipatchIdxRangeBatched> const batched_basis_idx_range(
+    MultipatchIdxRangeBasisBatched<MultipatchIdxRangeBatched> const batched_basis_idx_range(
             MultipatchIdxRangeBatched idx_ranges) const
     {
         return m_builders_collection.batched_basis_idx_range(idx_ranges);
