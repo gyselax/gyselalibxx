@@ -208,7 +208,8 @@ private:
     template <class MultipatchValues>
     using MultipatchCoeffs = MultipatchField<
             data_type,
-            MultipatchIdxRangeBasisBatched<typename MultipatchValues::discrete_domain_type>,
+            MultipatchIdxRangeBasisBatched<
+                    typename SplineBuilderCollection::interpolation_idx_range_type>,
             memory_space>;
 
 private:
