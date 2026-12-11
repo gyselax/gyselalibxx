@@ -88,6 +88,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add a helper function `get_value_on_host` to get an element of a GPU field on CPU.
 - Allow `BslAdvectionPolar` to be used with a multipatch interpolation and foot finder.
 - Add a template parameter to `BslAdvectionPolar` to choose whether `unify_value_at_centre_pt` is called.
+- Add `vector_index_set_t` to get the `VectorIndexSet` of a `VectorField`, `VectorFieldMem` or multipatch vector field.
+- Allow the `ndEval::evaluate` and `ndEval::deriv` functions to be used with multipatch objects.
 
 ### Fixed
 

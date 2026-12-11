@@ -226,7 +226,7 @@ public:
      * @return The field in the specified direction.
      */
     template <class QueryTag>
-    inline constexpr auto get() const noexcept
+    KOKKOS_INLINE_FUNCTION constexpr auto get() const noexcept
             requires((is_vector_field_v<InternalTypes> && ...) && !is_patch_v<QueryTag>)
     {
         static_assert((ddc::in_tags_v<QueryTag, typename InternalTypes::NDTypeTag> && ...));
@@ -589,6 +589,24 @@ struct MultipatchDerivFieldFromIdxRange<
             ddc::TypeSeq<Patches...>,
             ddc::TypeSeq<DerivField<ElementType, IdxRanges, MemorySpace, LayoutStridedPolicy>...>>;
 };
+
+template <concepts::Patch... Patches, class TypeSeqInternalTypes>
+requires(is_vector_field_v<MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes>>) struct
+        ExtractVectorIndexSet<MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes>>
+{
+private:
+    using Patch0 = ddc::type_seq_element_t<0, ddc::TypeSeq<Patches...>>;
+    using MPVField = MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes>;
+
+public:
+    using type = typename MPVField::template TypeOnPatch<Patch0>::NDTypeTag;
+
+    static_assert(
+            (std::is_same_v<
+                     typename MPVField::template TypeOnPatch<Patches>::NDTypeTag,
+                     type> && ...));
+};
+
 
 } // namespace detail
 
