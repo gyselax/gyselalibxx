@@ -143,12 +143,15 @@ TEST(NewtonInverseMapping, DiscreteCzarny)
     Kokkos::View<CoordXY*, Kokkos::HostSpace> physical_coords("physical_coords", n_points);
     Kokkos::View<CoordRTheta*, Kokkos::HostSpace> logical_coords("logical_coords", n_points);
 
-    std::size_t i = 0;
-    ddc::host_for_each(target_idx_range, [&](IdxRThetaTarget idx) {
-        expected_coords(i) = CoordRTheta(ddc::coordinate(idx));
-        physical_coords(i) = mapping(expected_coords(i));
-        ++i;
-    });
+    Kokkos::parallel_for(
+            "fill_target_coords",
+            Kokkos::RangePolicy<HostExecSpace>(0, n_points),
+            [=](std::size_t i) {
+                IdxRThetaTarget const idx
+                        = ddcHelper::get_idx_from_linear_index(target_idx_range, i);
+                expected_coords(i) = CoordRTheta(ddc::coordinate(idx));
+                physical_coords(i) = mapping(expected_coords(i));
+            });
 
     double const tolerance = 1e-12;
     newton_inverse_mapping(
