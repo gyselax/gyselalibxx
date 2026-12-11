@@ -226,7 +226,7 @@ public:
      * @return The field in the specified direction.
      */
     template <class QueryTag>
-    KOKKOS_FUNCTION inline constexpr auto get() const noexcept
+    KOKKOS_INLINE_FUNCTION constexpr auto get() const noexcept
             requires((is_vector_field_v<InternalTypes> && ...) && !is_patch_v<QueryTag>)
     {
         static_assert((ddc::in_tags_v<QueryTag, typename InternalTypes::NDTypeTag> && ...));
