@@ -131,10 +131,9 @@ TEST(NewtonInverseMapping, DiscreteCzarny)
     IdxStep<GridThetaTarget> const nt_target(20);
     ddc::init_discrete_space<GridRTarget>(
             GridRTarget::init<GridRTarget>(CoordR(0.13), CoordR(0.97), nr_target));
-    ddc::init_discrete_space<GridThetaTarget>(GridThetaTarget::init<GridThetaTarget>(
-            CoordTheta(0.05),
-            CoordTheta(2.0 * M_PI - 0.07),
-            nt_target));
+    ddc::init_discrete_space<GridThetaTarget>(
+            GridThetaTarget::init<
+                    GridThetaTarget>(CoordTheta(0.05), CoordTheta(2.0 * M_PI - 0.07), nt_target));
     IdxRangeRThetaTarget target_idx_range(
             IdxRange<GridRTarget>(Idx<GridRTarget>(0), nr_target),
             IdxRange<GridThetaTarget>(Idx<GridThetaTarget>(0), nt_target));
@@ -168,9 +167,8 @@ TEST(NewtonInverseMapping, DiscreteCzarny)
         EXPECT_NEAR(ddc::get<X>(mapped), ddc::get<X>(physical_coords(j)), tolerance);
         EXPECT_NEAR(ddc::get<Y>(mapped), ddc::get<Y>(physical_coords(j)), tolerance);
         EXPECT_NEAR(ddc::get<R>(calculated), ddc::get<R>(expected), 1e-10);
-        double const theta_diff = std::remainder(
-                ddc::get<Theta>(calculated) - ddc::get<Theta>(expected),
-                2.0 * M_PI);
+        double const theta_diff = std::
+                remainder(ddc::get<Theta>(calculated) - ddc::get<Theta>(expected), 2.0 * M_PI);
         EXPECT_NEAR(theta_diff, 0.0, 1e-10);
     }
 }
