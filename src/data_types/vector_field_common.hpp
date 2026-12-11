@@ -48,7 +48,7 @@ template <
         class QueryTag,
         class VectorFieldType,
         std::enable_if_t<is_vector_field_v<VectorFieldType>, bool> = true>
-inline constexpr auto get(VectorFieldType const& field) noexcept
+KOKKOS_INLINE_FUNCTION constexpr auto get(VectorFieldType const& field) noexcept
 {
     static_assert(is_vector_field_v<VectorFieldType>);
     return field.template get<QueryTag>();
@@ -58,7 +58,7 @@ template <
         class QueryTag,
         class VectorFieldType,
         std::enable_if_t<is_vector_field_v<VectorFieldType>, bool> = true>
-inline constexpr auto get(VectorFieldType& field) noexcept
+KOKKOS_INLINE_FUNCTION constexpr auto get(VectorFieldType& field) noexcept
 {
     static_assert(is_vector_field_v<VectorFieldType>);
     return field.template get<QueryTag>();
