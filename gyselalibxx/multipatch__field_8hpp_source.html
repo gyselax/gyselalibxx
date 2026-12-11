@@ -931,12 +931,12 @@ struct MultipatchDerivFieldFromIdxRange&lt;
 };
 
 template &lt;concepts::Patch... Patches, class TypeSeqInternalTypes&gt;
-requires(is_vector_field_v&lt;MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;, TypeSeqInternalTypes&gt;&gt;) struct
-        ExtractVectorIndexSet&lt;MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;, TypeSeqInternalTypes&gt;&gt;
+struct ExtractVectorIndexSet&lt;MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;, TypeSeqInternalTypes&gt;&gt;
 {
 private:
     using Patch0 = ddc::type_seq_element_t&lt;0, ddc::TypeSeq&lt;Patches...&gt;&gt;;
     using MPVField = MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;, TypeSeqInternalTypes&gt;;
+    static_assert(is_vector_field_v&lt;MPVField&gt;, "The MultipatchField must contain vector fields.");
 
 public:
     using type = typename MPVField::template TypeOnPatch&lt;Patch0&gt;::NDTypeTag;
