@@ -713,7 +713,7 @@ public:
     }
 
     template &lt;class QueryTag&gt;
-    inline constexpr auto get() const noexcept
+    KOKKOS_INLINE_FUNCTION constexpr auto get() const noexcept
             requires((is_vector_field_v&lt;InternalTypes&gt; &amp;&amp; ...) &amp;&amp; !is_patch_v&lt;QueryTag&gt;)
     {
         static_assert((ddc::in_tags_v&lt;QueryTag, typename InternalTypes::NDTypeTag&gt; &amp;&amp; ...));
@@ -929,6 +929,24 @@ struct MultipatchDerivFieldFromIdxRange&lt;
             ddc::TypeSeq&lt;Patches...&gt;,
             ddc::TypeSeq&lt;DerivField&lt;ElementType, IdxRanges, MemorySpace, LayoutStridedPolicy&gt;...&gt;&gt;;
 };
+
+template &lt;concepts::Patch... Patches, class TypeSeqInternalTypes&gt;
+requires(is_vector_field_v&lt;MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;, TypeSeqInternalTypes&gt;&gt;) struct
+        ExtractVectorIndexSet&lt;MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;, TypeSeqInternalTypes&gt;&gt;
+{
+private:
+    using Patch0 = ddc::type_seq_element_t&lt;0, ddc::TypeSeq&lt;Patches...&gt;&gt;;
+    using MPVField = MultipatchField&lt;ddc::TypeSeq&lt;Patches...&gt;, TypeSeqInternalTypes&gt;;
+
+public:
+    using type = typename MPVField::template TypeOnPatch&lt;Patch0&gt;::NDTypeTag;
+
+    static_assert(
+            (std::is_same_v&lt;
+                     typename MPVField::template TypeOnPatch&lt;Patches&gt;::NDTypeTag,
+                     type&gt; &amp;&amp; ...));
+};
+
 
 } // namespace detail
 

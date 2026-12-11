@@ -96,7 +96,7 @@ Inherits the following classes: [VectorFieldCommon](classVectorFieldCommon.md)
 |  KOKKOS\_FUNCTION constexpr | [**VectorField**](#function-vectorfield-1113) ([**VectorField**](classVectorField.md)&lt; OElementType, [**index\_range\_type**](classVectorField.md#typedef-index_range_type), VectorIndexSetType, MemorySpace, LayoutStridedPolicy &gt; const & other) noexcept<br> |
 |  KOKKOS\_FUNCTION | [**VectorField**](#function-vectorfield-1213) ([**index\_range\_type**](classVectorField.md#typedef-index_range_type) const & idx\_range, OElementType \*... ptr) <br> |
 |  KOKKOS\_FUNCTION constexpr | [**VectorField**](#function-vectorfield-1313) (FieldType... fields) <br> |
-|  chunk\_span\_type | [**get**](#function-get) () noexcept const<br>_Get the Field describing the component in the QueryTag direction._  |
+|  KOKKOS\_FUNCTION constexpr chunk\_span\_type | [**get**](#function-get) () noexcept const<br>_Get the Field describing the component in the QueryTag direction._  |
 |  [**view\_type**](classVectorField.md#typedef-view_type) | [**get\_const\_field**](#function-get_const_field) () const<br> |
 |  [**span\_type**](classVectorField.md#typedef-span_type) | [**get\_field**](#function-get_field) () const<br> |
 |  KOKKOS\_FUNCTION [**element\_type**](classVectorField.md#typedef-element_type) const | [**operator()**](#function-operator) (IdxType const &... idx\_dim) noexcept const<br> |
@@ -543,7 +543,7 @@ Constructs a new [**VectorField**](classVectorField.md) containing references to
 _Get the Field describing the component in the QueryTag direction._ 
 ```C++
 template<class QueryTag>
-inline chunk_span_type VectorField::get () noexcept const
+inline KOKKOS_FUNCTION constexpr chunk_span_type VectorField::get () noexcept const
 ```
 
 

@@ -859,7 +859,7 @@ public:
     }
 
     template &lt;class QueryTag&gt;
-    inline constexpr chunk_span_type get() const noexcept
+    KOKKOS_FUNCTION inline constexpr chunk_span_type get() const noexcept
     {
         static_assert(ddc::in_tags_v&lt;QueryTag, NDTypeTag&gt;, "requested Tag absent from Vector");
         return ::get_field(this-&gt;m_values[ddc::type_seq_rank_v&lt;QueryTag, NDTypeTag&gt;]);
@@ -924,6 +924,18 @@ template &lt;
 struct Vectorised&lt;Field&lt;ElementType, SupportType, MemorySpace, Layout&gt;, VectorIndexSetType&gt;
 {
     using type = VectorField&lt;ElementType, SupportType, VectorIndexSetType, MemorySpace, Layout&gt;;
+};
+
+template &lt;
+        class ElementType,
+        class SupportType,
+        class VectorIndexSetType,
+        class MemorySpace,
+        class Layout&gt;
+struct ExtractVectorIndexSet&lt;
+        VectorField&lt;ElementType, SupportType, VectorIndexSetType, MemorySpace, Layout&gt;&gt;
+{
+    using type = VectorIndexSetType;
 };
 
 } // namespace detail

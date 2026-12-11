@@ -947,14 +947,14 @@
         </inbodydescription>
         <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field.hpp" line="391" column="20" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field.hpp" bodystart="391" bodyend="394"/>
       </memberdef>
-      <memberdef kind="function" id="classVectorField_1a32ae690f71304ab13847d8f80e42e576" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="classVectorField_1ab72beb36783020df91d6931e1afa2a6c" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class QueryTag</type>
           </param>
         </templateparamlist>
-        <type>chunk_span_type</type>
-        <definition>chunk_span_type VectorField&lt; ElementType, IdxRangeType, VectorIndexSetType, MemorySpace, LayoutStridedPolicy &gt;::get</definition>
+        <type>KOKKOS_FUNCTION constexpr chunk_span_type</type>
+        <definition>KOKKOS_FUNCTION constexpr chunk_span_type VectorField&lt; ElementType, IdxRangeType, VectorIndexSetType, MemorySpace, LayoutStridedPolicy &gt;::get</definition>
         <argsstring>() const noexcept</argsstring>
         <name>get</name>
         <qualifiedname>VectorField::get</qualifiedname>
@@ -968,7 +968,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field.hpp" line="402" column="38" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field.hpp" bodystart="402" bodyend="406"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field.hpp" line="402" column="54" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field.hpp" bodystart="402" bodyend="406"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1049,7 +1049,7 @@
       <member refid="classVectorField_1a48c0935cdc49c78dfd4ab49469f159bf" prot="public" virt="non-virtual"><scope>VectorField</scope><name>discrete_domain_type</name></member>
       <member refid="classVectorField_1a558d1a564902f587f2be70fa119bedf5" prot="public" virt="non-virtual"><scope>VectorField</scope><name>element_type</name></member>
       <member refid="classVectorField_1a01f8bd0c5d7057416efd5bbade551210" prot="public" virt="non-virtual"><scope>VectorField</scope><name>field_type</name></member>
-      <member refid="classVectorField_1a32ae690f71304ab13847d8f80e42e576" prot="public" virt="non-virtual"><scope>VectorField</scope><name>get</name></member>
+      <member refid="classVectorField_1ab72beb36783020df91d6931e1afa2a6c" prot="public" virt="non-virtual"><scope>VectorField</scope><name>get</name></member>
       <member refid="classVectorField_1aeb7f486875c7d07daae82b75f5ec86df" prot="public" virt="non-virtual"><scope>VectorField</scope><name>get_const_field</name></member>
       <member refid="classVectorField_1a59275acbcdd09c92c188790ac2bfca3e" prot="public" virt="non-virtual"><scope>VectorField</scope><name>get_field</name></member>
       <member refid="classVectorField_1ae13cea18185c70ae4b1ee8ecd967c7a6" prot="private" virt="non-virtual"><scope>VectorField</scope><name>get_slice</name></member>

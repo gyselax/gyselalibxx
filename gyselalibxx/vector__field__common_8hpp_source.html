@@ -634,7 +634,7 @@ template &lt;
         class QueryTag,
         class VectorFieldType,
         std::enable_if_t&lt;is_vector_field_v&lt;VectorFieldType&gt;, bool&gt; = true&gt;
-inline constexpr auto get(VectorFieldType const&amp; field) noexcept
+KOKKOS_INLINE_FUNCTION constexpr auto get(VectorFieldType const&amp; field) noexcept
 {
     static_assert(is_vector_field_v&lt;VectorFieldType&gt;);
     return field.template get&lt;QueryTag&gt;();
@@ -644,7 +644,7 @@ template &lt;
         class QueryTag,
         class VectorFieldType,
         std::enable_if_t&lt;is_vector_field_v&lt;VectorFieldType&gt;, bool&gt; = true&gt;
-inline constexpr auto get(VectorFieldType&amp; field) noexcept
+KOKKOS_INLINE_FUNCTION constexpr auto get(VectorFieldType&amp; field) noexcept
 {
     static_assert(is_vector_field_v&lt;VectorFieldType&gt;);
     return field.template get&lt;QueryTag&gt;();
@@ -652,6 +652,18 @@ inline constexpr auto get(VectorFieldType&amp; field) noexcept
 
 
 } // namespace ddcHelper
+
+namespace detail {
+
+template &lt;class VField&gt;
+struct ExtractVectorIndexSet;
+
+template &lt;class FieldType, class NDTypeSeq&gt;
+struct ExtractVectorIndexSet&lt;VectorFieldCommon&lt;FieldType, NDTypeSeq&gt;&gt;
+{
+    using type = NDTypeSeq;
+};
+} // namespace detail
 
 template &lt;class FieldType, class... DDims&gt;
 class VectorFieldCommon&lt;FieldType, ddc::TypeSeq&lt;DDims...&gt;&gt;
@@ -728,6 +740,9 @@ public:
          ...);
     }
 };
+
+template &lt;class VField&gt;
+using vector_index_set_t = typename detail::ExtractVectorIndexSet&lt;VField&gt;::type;
 </code></pre></div>
               
             </div>

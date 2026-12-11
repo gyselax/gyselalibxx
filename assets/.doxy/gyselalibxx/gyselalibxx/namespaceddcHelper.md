@@ -88,8 +88,8 @@
 |  KOKKOS\_INLINE\_FUNCTION constexpr double | [**get**](#function-get) ([**LeviCivitaTensor**](classLeviCivitaTensor.md)&lt; ElementType, ValidIndexSet &gt; const & tensor) <br>_A helper function to get the value of an element of the tensor._  |
 |  KOKKOS\_INLINE\_FUNCTION storage\_type::element\_type & | [**get**](#function-get) ([**TensorCommon**](classTensorCommon.md)&lt; storage\_type, ValidIndexSet... &gt; & tensor) <br>_A helper function to get a modifiable reference to an element of the tensor._  |
 |  KOKKOS\_INLINE\_FUNCTION storage\_type::element\_type const & | [**get**](#function-get) ([**TensorCommon**](classTensorCommon.md)&lt; storage\_type, ValidIndexSet... &gt; const & tensor) <br>_A helper function to get an element of the tensor._  |
-|  auto | [**get**](#function-get) (VectorFieldType const & field) noexcept<br> |
-|  auto | [**get**](#function-get) (VectorFieldType & field) noexcept<br> |
+|  KOKKOS\_INLINE\_FUNCTION constexpr auto | [**get**](#function-get) (VectorFieldType const & field) noexcept<br> |
+|  KOKKOS\_INLINE\_FUNCTION constexpr auto | [**get**](#function-get) (VectorFieldType & field) noexcept<br> |
 |  KOKKOS\_INLINE\_FUNCTION CoordType | [**get\_coordinate**](#function-get_coordinate) (CoordOrIdxType const & coord\_or\_idx) <br>_Get the coordinate described by a coordinate or an index._  |
 |  KOKKOS\_INLINE\_FUNCTION Idx&lt; Dims... &gt; | [**get\_idx\_from\_linear\_index**](#function-get_idx_from_linear_index) (IdxRange&lt; Dims... &gt; const & idx\_range, std::size\_t linear\_idx) <br>_Get the multi-dimensional index found at a given position in an index range._  |
 |  KOKKOS\_INLINE\_FUNCTION std::size\_t | [**get\_linear\_index\_from\_idx**](#function-get_linear_index_from_idx) (IdxRange&lt; Dims... &gt; const & idx\_range, Idx&lt; Dims... &gt; const & idx) <br>_Get the position of a multi-dimensional index in an index range._  |
@@ -766,7 +766,7 @@ The relevant element of the tensor.
 
 ```C++
 template<class QueryTag, class VectorFieldType, std::enable_if_t< is_vector_field_v< VectorFieldType >, bool >>
-inline auto ddcHelper::get (
+KOKKOS_INLINE_FUNCTION constexpr auto ddcHelper::get (
     VectorFieldType const & field
 ) noexcept
 ```
@@ -782,7 +782,7 @@ inline auto ddcHelper::get (
 
 ```C++
 template<class QueryTag, class VectorFieldType, std::enable_if_t< is_vector_field_v< VectorFieldType >, bool >>
-inline auto ddcHelper::get (
+KOKKOS_INLINE_FUNCTION constexpr auto ddcHelper::get (
     VectorFieldType & field
 ) noexcept
 ```

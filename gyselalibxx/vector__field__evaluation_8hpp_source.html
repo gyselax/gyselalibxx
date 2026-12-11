@@ -592,145 +592,133 @@
 
 namespace ndEval {
 
-template &lt;
-        concepts::InterpolationEvaluator Evaluator,
-        class CoordType,
-        class ElementType,
-        class IdxRangeCoeff,
-        class MemorySpace,
-        class LayoutCoeff,
-        class... VectorDims&gt;
-KOKKOS_FUNCTION Vector&lt;ElementType, VectorDims...&gt; evaluate(
-        Evaluator const&amp; evaluator,
-        CoordType const&amp; coord,
-        VectorField&lt;
-                const ElementType,
-                IdxRangeCoeff,
-                VectorIndexSet&lt;VectorDims...&gt;,
-                MemorySpace,
-                LayoutCoeff&gt; coeffs)
+namespace details {
+
+template &lt;class VectorConstFieldType, concepts::InterpolationEvaluator Evaluator&gt;
+bool constexpr is_vector_coeffs = std::is_same_v&lt;
+        vectorised_t&lt;
+                typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::template FieldMemCoeff&lt;
+                        typename VectorConstFieldType::discrete_domain_type&gt;::view_type,
+                vector_index_set_t&lt;VectorConstFieldType&gt;&gt;,
+        VectorConstFieldType&gt;;
+
+template &lt;class VectorFieldType, concepts::InterpolationEvaluator Evaluator&gt;
+bool constexpr is_vector_eval = std::is_same_v&lt;
+        vectorised_t&lt;
+                typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::template FieldMemEvaluation&lt;
+                        typename VectorFieldType::discrete_domain_type&gt;::span_type,
+                vector_index_set_t&lt;VectorFieldType&gt;&gt;,
+        VectorFieldType&gt;;
+
+template &lt;class VectorConstFieldType, concepts::InterpolationEvaluator Evaluator&gt;
+bool constexpr is_vector_coords = std::is_same_v&lt;
+        vectorised_t&lt;
+                typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::template FieldMemCoords&lt;
+                        typename VectorConstFieldType::discrete_domain_type&gt;::view_type,
+                vector_index_set_t&lt;VectorConstFieldType&gt;&gt;,
+        VectorConstFieldType&gt;;
+
+} // namespace details
+
+template &lt;concepts::InterpolationEvaluator Evaluator, class CoordType, class VectorConstFieldType&gt;
+KOKKOS_FUNCTION Tensor&lt;
+        typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::data_type,
+        vector_index_set_t&lt;VectorConstFieldType&gt;&gt;
+evaluate(Evaluator const&amp; evaluator, CoordType const&amp; coord, VectorConstFieldType coeffs) requires(
+        ddc::detail::is_tagged_vector_v&lt;CoordType&gt;&amp;&amp; is_vector_field_v&lt;VectorConstFieldType&gt;)
 {
-    static_assert(ddc::detail::is_tagged_vector_v&lt;CoordType&gt;);
-    return Vector&lt;ElementType, VectorDims...&gt;(
-            evaluator(coord, ddcHelper::get&lt;VectorDims&gt;(coeffs))...);
+    using DataType = typename InterpolationEvaluatorTraits&lt;Evaluator&gt;::data_type;
+    using NDDims = vector_index_set_t&lt;VectorConstFieldType&gt;;
+
+    static_assert(details::is_vector_coeffs&lt;VectorConstFieldType, Evaluator&gt;);
+
+    return [&amp;]&lt;class... VectorDims&gt;(ddc::TypeSeq&lt;VectorDims...&gt;) {
+        return Vector&lt;DataType, VectorDims...&gt;(
+                evaluator(coord, ddcHelper::get&lt;VectorDims&gt;(coeffs))...);
+    }(NDDims {});
 }
 
 template &lt;
         concepts::InterpolationEvaluator Evaluator,
-        class ElementType,
-        class IdxRangeEval,
-        class IdxRangeCoeff,
-        class MemorySpace,
-        class LayoutOut,
-        class LayoutCoeff,
-        class... VectorDims&gt;
+        class VectorFieldType,
+        class VectorConstFieldType&gt;
 void evaluate(
         Evaluator const&amp; evaluator,
-        VectorField&lt;
-                ElementType,
-                IdxRangeEval,
-                VectorIndexSet&lt;VectorDims...&gt;,
-                MemorySpace,
-                LayoutOut&gt; output,
-        VectorField&lt;
-                const ElementType,
-                IdxRangeCoeff,
-                VectorIndexSet&lt;VectorDims...&gt;,
-                MemorySpace,
-                LayoutCoeff&gt; coeffs)
+        VectorFieldType output,
+        VectorConstFieldType coeffs) requires(is_vector_field_v&lt;VectorFieldType&gt;&amp;&amp;
+                                                      is_vector_field_v&lt;VectorConstFieldType&gt;)
 {
-    (evaluator(ddcHelper::get&lt;VectorDims&gt;(output), ddcHelper::get&lt;VectorDims&gt;(coeffs)), ...);
+    using NDDims = vector_index_set_t&lt;VectorFieldType&gt;;
+
+    static_assert(std::is_same_v&lt;NDDims, vector_index_set_t&lt;VectorConstFieldType&gt;&gt;);
+    static_assert(details::is_vector_eval&lt;VectorFieldType, Evaluator&gt;);
+    static_assert(details::is_vector_coeffs&lt;VectorConstFieldType, Evaluator&gt;);
+
+    [&amp;]&lt;class... VectorDims&gt;(ddc::TypeSeq&lt;VectorDims...&gt;) {
+        (evaluator(ddcHelper::get&lt;VectorDims&gt;(output), ddcHelper::get&lt;VectorDims&gt;(coeffs)), ...);
+    }(NDDims {});
 }
 
 template &lt;
         concepts::InterpolationEvaluator Evaluator,
-        class ElementType,
-        class IdxRangeEval,
-        class CoordType,
-        class IdxRangeCoord,
-        class IdxRangeCoeff,
-        class MemorySpace,
-        class LayoutOut,
-        class LayoutCoords,
-        class LayoutCoeff,
-        class... VectorDims&gt;
+        class VectorFieldType,
+        class CoordFieldType,
+        class VectorConstFieldType&gt;
 void evaluate(
         Evaluator const&amp; evaluator,
-        VectorField&lt;
-                ElementType,
-                IdxRangeEval,
-                VectorIndexSet&lt;VectorDims...&gt;,
-                MemorySpace,
-                LayoutOut&gt; output,
-        ConstField&lt;CoordType, IdxRangeCoord, MemorySpace, LayoutCoords&gt; coords,
-        VectorField&lt;
-                const ElementType,
-                IdxRangeCoeff,
-                VectorIndexSet&lt;VectorDims...&gt;,
-                MemorySpace,
-                LayoutCoeff&gt; coeffs)
+        VectorFieldType output,
+        CoordFieldType coords,
+        VectorConstFieldType coeffs) requires(is_vector_field_v&lt;VectorFieldType&gt;&amp;&amp;
+                                                      is_vector_field_v&lt;VectorConstFieldType&gt;)
 {
-    (evaluator(ddcHelper::get&lt;VectorDims&gt;(output), coords, ddcHelper::get&lt;VectorDims&gt;(coeffs)),
-     ...);
+    using NDDims = vector_index_set_t&lt;VectorFieldType&gt;;
+
+    static_assert(std::is_same_v&lt;NDDims, vector_index_set_t&lt;VectorConstFieldType&gt;&gt;);
+    static_assert(details::is_vector_eval&lt;VectorFieldType, Evaluator&gt;);
+    static_assert(details::is_vector_coeffs&lt;VectorConstFieldType, Evaluator&gt;);
+
+    [&amp;]&lt;class... VectorDims&gt;(ddc::TypeSeq&lt;VectorDims...&gt;) {
+        (evaluator(ddcHelper::get&lt;VectorDims&gt;(output), coords, ddcHelper::get&lt;VectorDims&gt;(coeffs)),
+         ...);
+    }(NDDims {});
+}
+
+template &lt;concepts::InterpolationEvaluator Evaluator, class VectorFieldType, class CoeffFieldType&gt;
+void deriv(Evaluator const&amp; evaluator, VectorFieldType output, CoeffFieldType coeffs) requires(
+        is_vector_field_v&lt;VectorFieldType&gt;)
+{
+    static_assert(details::is_vector_eval&lt;VectorFieldType, Evaluator&gt;);
+    [&amp;]&lt;class... VectorDims&gt;(ddc::TypeSeq&lt;VectorDims...&gt;) {
+        static_assert((VectorDims::IS_COVARIANT &amp;&amp; ...));
+        (evaluator
+                 .deriv(Idx&lt;ddc::Deriv&lt;typename VectorDims::Dual&gt;&gt;(1),
+                        ddcHelper::get&lt;VectorDims&gt;(output),
+                        coeffs),
+         ...);
+    }(vector_index_set_t&lt;VectorFieldType&gt;());
 }
 
 template &lt;
         concepts::InterpolationEvaluator Evaluator,
-        class ElementType,
-        class IdxRangeEval,
-        class IdxRangeCoeff,
-        class MemorySpace,
-        class LayoutOut,
-        class LayoutCoeff,
-        class... VectorDims&gt;
+        class VectorFieldType,
+        class CoordFieldType,
+        class CoeffFieldType&gt;
 void deriv(
         Evaluator const&amp; evaluator,
-        VectorField&lt;
-                ElementType,
-                IdxRangeEval,
-                VectorIndexSet&lt;VectorDims...&gt;,
-                MemorySpace,
-                LayoutOut&gt; output,
-        ConstField&lt;ElementType, IdxRangeCoeff, MemorySpace, LayoutCoeff&gt; coeffs)
+        VectorFieldType output,
+        CoordFieldType coords,
+        CoeffFieldType coeffs) requires(is_vector_field_v&lt;VectorFieldType&gt;)
 {
-    static_assert((VectorDims::IS_COVARIANT &amp;&amp; ...));
-    (evaluator
-             .deriv(Idx&lt;ddc::Deriv&lt;typename VectorDims::Dual&gt;&gt;(1),
-                    ddcHelper::get&lt;VectorDims&gt;(output),
-                    coeffs),
-     ...);
-}
-
-template &lt;
-        concepts::InterpolationEvaluator Evaluator,
-        class ElementType,
-        class IdxRangeEval,
-        class CoordType,
-        class IdxRangeCoord,
-        class IdxRangeCoeff,
-        class MemorySpace,
-        class LayoutOut,
-        class LayoutCoords,
-        class LayoutCoeff,
-        class... VectorDims&gt;
-void deriv(
-        Evaluator const&amp; evaluator,
-        VectorField&lt;
-                ElementType,
-                IdxRangeEval,
-                VectorIndexSet&lt;VectorDims...&gt;,
-                MemorySpace,
-                LayoutOut&gt; output,
-        ConstField&lt;CoordType, IdxRangeCoord, MemorySpace, LayoutCoords&gt; coords,
-        ConstField&lt;ElementType, IdxRangeCoeff, MemorySpace, LayoutCoeff&gt; coeffs)
-{
-    static_assert((VectorDims::IS_COVARIANT &amp;&amp; ...));
-    (evaluator
-             .deriv(Idx&lt;ddc::Deriv&lt;typename VectorDims::Dual&gt;&gt;(1),
-                    ddcHelper::get&lt;VectorDims&gt;(output),
-                    coords,
-                    coeffs),
-     ...);
+    static_assert(details::is_vector_eval&lt;VectorFieldType, Evaluator&gt;);
+    [&amp;]&lt;class... VectorDims&gt;(ddc::TypeSeq&lt;VectorDims...&gt;) {
+        static_assert((VectorDims::IS_COVARIANT &amp;&amp; ...));
+        (evaluator
+                 .deriv(Idx&lt;ddc::Deriv&lt;typename VectorDims::Dual&gt;&gt;(1),
+                        ddcHelper::get&lt;VectorDims&gt;(output),
+                        coords,
+                        coeffs),
+         ...);
+    }(vector_index_set_t&lt;VectorFieldType&gt;());
 }
 
 } // namespace ndEval

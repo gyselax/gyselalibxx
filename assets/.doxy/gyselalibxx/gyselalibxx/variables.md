@@ -529,6 +529,7 @@
 
 * **Vector** ([**tensor.hpp**](tensor_8hpp.md))
 * **VectorConstField** ([**vector\_field.hpp**](vector__field_8hpp.md))
+* **vector\_index\_set\_t** ([**vector\_field\_common.hpp**](vector__field__common_8hpp.md))
 * **vectorised\_t** ([**vector\_field\_mem.hpp**](vector__field__mem_8hpp.md))
 * **VectorIndexSet** ([**vector\_index\_tools.hpp**](vector__index__tools_8hpp.md))
 * **vector\_index\_set\_dual\_t** ([**vector\_index\_tools.hpp**](vector__index__tools_8hpp.md))

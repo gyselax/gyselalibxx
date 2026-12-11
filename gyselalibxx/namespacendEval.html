@@ -594,37 +594,37 @@
 <tbody>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-deriv"><strong>deriv</strong></a> (Evaluator const &amp; evaluator, <a href="classVectorField.html"><strong>VectorField</strong></a>&lt; ElementType, IdxRangeEval, VectorIndexSet&lt; VectorDims... &gt;, MemorySpace, LayoutOut &gt; output, ConstField&lt; ElementType, IdxRangeCoeff, MemorySpace, LayoutCoeff &gt; coeffs) <br><em>Compute first-order partial derivatives of a scalar function as a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-deriv"><strong>deriv</strong></a> (Evaluator const &amp; evaluator, VectorFieldType output, CoeffFieldType coeffs) <br><em>Compute first-order partial derivatives of a scalar function as a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-deriv"><strong>deriv</strong></a> (Evaluator const &amp; evaluator, <a href="classVectorField.html"><strong>VectorField</strong></a>&lt; ElementType, IdxRangeEval, VectorIndexSet&lt; VectorDims... &gt;, MemorySpace, LayoutOut &gt; output, ConstField&lt; CoordType, IdxRangeCoord, MemorySpace, LayoutCoords &gt; coords, ConstField&lt; ElementType, IdxRangeCoeff, MemorySpace, LayoutCoeff &gt; coeffs) <br><em>Compute first-order partial derivatives at explicit coordinates as a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-deriv"><strong>deriv</strong></a> (Evaluator const &amp; evaluator, VectorFieldType output, CoordFieldType coords, CoeffFieldType coeffs) <br><em>Compute first-order partial derivatives at explicit coordinates as a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">KOKKOS_FUNCTION Vector&lt; ElementType, VectorDims... &gt;</td>
-<td style="text-align: left;"><a href="#function-evaluate"><strong>evaluate</strong></a> (Evaluator const &amp; evaluator, CoordType const &amp; coord, <a href="classVectorField.html"><strong>VectorField</strong></a>&lt; const ElementType, IdxRangeCoeff, VectorIndexSet&lt; VectorDims... &gt;, MemorySpace, LayoutCoeff &gt; coeffs) <br><em>Evaluate an ND interpolation at a single coordinate on each component of a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>.</em></td>
-</tr>
-<tr>
-<td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-evaluate"><strong>evaluate</strong></a> (Evaluator const &amp; evaluator, <a href="classVectorField.html"><strong>VectorField</strong></a>&lt; ElementType, IdxRangeEval, VectorIndexSet&lt; VectorDims... &gt;, MemorySpace, LayoutOut &gt; output, <a href="classVectorField.html"><strong>VectorField</strong></a>&lt; const ElementType, IdxRangeCoeff, VectorIndexSet&lt; VectorDims... &gt;, MemorySpace, LayoutCoeff &gt; coeffs) <br><em>Evaluate an ND interpolation on each component of a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>.</em></td>
+<td style="text-align: right;">KOKKOS_FUNCTION <a href="classTensor.html"><strong>Tensor</strong></a>&lt; typename <a href="structInterpolationEvaluatorTraits.html"><strong>InterpolationEvaluatorTraits</strong></a>&lt; Evaluator &gt;::data_type, vector_index_set_t&lt; VectorConstFieldType &gt; &gt;</td>
+<td style="text-align: left;"><a href="#function-evaluate"><strong>evaluate</strong></a> (Evaluator const &amp; evaluator, CoordType const &amp; coord, VectorConstFieldType coeffs) <br><em>Evaluate an ND interpolation at a single coordinate on each component of a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-evaluate"><strong>evaluate</strong></a> (Evaluator const &amp; evaluator, <a href="classVectorField.html"><strong>VectorField</strong></a>&lt; ElementType, IdxRangeEval, VectorIndexSet&lt; VectorDims... &gt;, MemorySpace, LayoutOut &gt; output, ConstField&lt; CoordType, IdxRangeCoord, MemorySpace, LayoutCoords &gt; coords, <a href="classVectorField.html"><strong>VectorField</strong></a>&lt; const ElementType, IdxRangeCoeff, VectorIndexSet&lt; VectorDims... &gt;, MemorySpace, LayoutCoeff &gt; coeffs) <br><em>Evaluate an ND interpolation at explicit coordinates on each component of a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>.</em></td>
+<td style="text-align: left;"><a href="#function-evaluate"><strong>evaluate</strong></a> (Evaluator const &amp; evaluator, VectorFieldType output, VectorConstFieldType coeffs) <br><em>Evaluate an ND interpolation on each component of a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-evaluate"><strong>evaluate</strong></a> (Evaluator const &amp; evaluator, VectorFieldType output, CoordFieldType coords, VectorConstFieldType coeffs) <br><em>Evaluate an ND interpolation at explicit coordinates on each component of a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>.</em></td>
 </tr>
 </tbody>
 </table>
 <h2 id="public-functions-documentation">Public Functions Documentation</h2>
 <h3 id="function-deriv">function deriv</h3>
 <p><em>Compute first-order partial derivatives of a scalar function as a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>.</em></p>
-<pre><code class="language-C++">template&lt;concepts::InterpolationEvaluator Evaluator, class ElementType, class IdxRangeEval, class IdxRangeCoeff, class MemorySpace, class LayoutOut, class LayoutCoeff, class... VectorDims&gt;
+<pre><code class="language-C++">template&lt;concepts::InterpolationEvaluator Evaluator, class VectorFieldType, class CoeffFieldType&gt;
 void ndEval::deriv (
     Evaluator const &amp; evaluator,
-    VectorField &lt; ElementType, IdxRangeEval, VectorIndexSet&lt; VectorDims... &gt;, MemorySpace, LayoutOut &gt; output,
-    ConstField&lt; ElementType, IdxRangeCoeff, MemorySpace, LayoutCoeff &gt; coeffs
+    VectorFieldType output,
+    CoeffFieldType coeffs
 ) 
 </code></pre>
-<p>For each dimension <code>VectorDim</code> in <code>VectorDims</code>..., evaluates the first derivative of the scalar function defined by <code>coeffs</code> in the direction <code>VectorDim::Dual</code>, storing the result in the corresponding component of <code>output:</code> </p>
+<p>For each dimension <code>VectorDim</code> in the vector index set of <code>VectorFieldType</code>, evaluates the first derivative of the scalar function defined by <code>coeffs</code> in the direction <code>VectorDim::Dual</code>, storing the result in the corresponding component of <code>output:</code> </p>
 <pre><code class="language-C++">evaluator.deriv(Idx&lt;ddc::Deriv&lt;typename VectorDim::Dual&gt;&gt;(1),
                 ddcHelper::get&lt;VectorDim&gt;(output), coeffs);
 </code></pre>
@@ -632,7 +632,8 @@ void ndEval::deriv (
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>Evaluator</code> A class satisfying <code>concepts::InterpolationEvaluator</code>. </li>
-<li><code>VectorDims</code> The dimensions labelling the vector components. Each <code>VectorDim</code> must expose a <code>Dual</code> type identifying the continuous dimension in which the derivative is taken.</li>
+<li><code>VectorFieldType</code> A vector field in which the derivatives are saved. Each dimension labelling its components must be covariant and expose a <code>Dual</code> type identifying the continuous dimension in which the derivative is taken. </li>
+<li><code>CoeffFieldType</code> A field of constant scalar interpolation coefficients.</li>
 </ul>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -644,15 +645,15 @@ void ndEval::deriv (
 
 <h3 id="function-deriv_1">function deriv</h3>
 <p><em>Compute first-order partial derivatives at explicit coordinates as a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>.</em></p>
-<pre><code class="language-C++">template&lt;concepts::InterpolationEvaluator Evaluator, class ElementType, class IdxRangeEval, class CoordType, class IdxRangeCoord, class IdxRangeCoeff, class MemorySpace, class LayoutOut, class LayoutCoords, class LayoutCoeff, class... VectorDims&gt;
+<pre><code class="language-C++">template&lt;concepts::InterpolationEvaluator Evaluator, class VectorFieldType, class CoordFieldType, class CoeffFieldType&gt;
 void ndEval::deriv (
     Evaluator const &amp; evaluator,
-    VectorField &lt; ElementType, IdxRangeEval, VectorIndexSet&lt; VectorDims... &gt;, MemorySpace, LayoutOut &gt; output,
-    ConstField&lt; CoordType, IdxRangeCoord, MemorySpace, LayoutCoords &gt; coords,
-    ConstField&lt; ElementType, IdxRangeCoeff, MemorySpace, LayoutCoeff &gt; coeffs
+    VectorFieldType output,
+    CoordFieldType coords,
+    CoeffFieldType coeffs
 ) 
 </code></pre>
-<p>For each dimension <code>VectorDim</code> in <code>VectorDims</code>..., evaluates the first derivative of the scalar function defined by <code>coeffs</code> in the direction <code>VectorDim::Dual</code> at positions given by <code>coords</code>, storing the result in the corresponding component of <code>output:</code> </p>
+<p>For each dimension <code>VectorDim</code> in the vector index set of <code>VectorFieldType</code>, evaluates the first derivative of the scalar function defined by <code>coeffs</code> in the direction <code>VectorDim::Dual</code> at positions given by <code>coords</code>, storing the result in the corresponding component of <code>output:</code> </p>
 <pre><code class="language-C++">evaluator.deriv(Idx&lt;ddc::Deriv&lt;typename VectorDim::Dual&gt;&gt;(1),
                 ddcHelper::get&lt;VectorDim&gt;(output), coords, coeffs);
 </code></pre>
@@ -660,7 +661,9 @@ void ndEval::deriv (
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>Evaluator</code> A class satisfying <code>concepts::InterpolationEvaluator</code>. </li>
-<li><code>VectorDims</code> The dimensions labelling the vector components. Each <code>VectorDim</code> must expose a <code>Dual</code> type identifying the continuous dimension in which the derivative is taken.</li>
+<li><code>VectorFieldType</code> A vector field in which the derivatives are saved. Each dimension labelling its components must be covariant and expose a <code>Dual</code> type identifying the continuous dimension in which the derivative is taken. </li>
+<li><code>CoordFieldType</code> A field of constant evaluation coordinates. </li>
+<li><code>CoeffFieldType</code> A field of constant scalar interpolation coefficients.</li>
 </ul>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -673,14 +676,14 @@ void ndEval::deriv (
 
 <h3 id="function-evaluate">function evaluate</h3>
 <p><em>Evaluate an ND interpolation at a single coordinate on each component of a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>.</em></p>
-<pre><code class="language-C++">template&lt;concepts::InterpolationEvaluator Evaluator, class CoordType, class ElementType, class IdxRangeCoeff, class MemorySpace, class LayoutCoeff, class... VectorDims&gt;
-KOKKOS_FUNCTION Vector&lt; ElementType, VectorDims... &gt; ndEval::evaluate (
+<pre><code class="language-C++">template&lt;concepts::InterpolationEvaluator Evaluator, class CoordType, class VectorConstFieldType&gt;
+KOKKOS_FUNCTION Tensor &lt; typename InterpolationEvaluatorTraits &lt; Evaluator &gt;::data_type, vector_index_set_t&lt; VectorConstFieldType &gt; &gt; ndEval::evaluate (
     Evaluator const &amp; evaluator,
     CoordType const &amp; coord,
-    VectorField &lt; const ElementType, IdxRangeCoeff, VectorIndexSet&lt; VectorDims... &gt;, MemorySpace, LayoutCoeff &gt; coeffs
+    VectorConstFieldType coeffs
 ) 
 </code></pre>
-<p>For each dimension <code>VectorDim</code> in <code>VectorDims</code>..., calls </p>
+<p>For each dimension <code>VectorDim</code> in the vector index set of <code>VectorConstFieldType</code>, calls </p>
 <pre><code class="language-C++">evaluator(coord, ddcHelper::get&lt;VectorDim&gt;(coeffs));
 </code></pre>
 <p>and packs the results into the returned Vector.</p>
@@ -688,7 +691,8 @@ KOKKOS_FUNCTION Vector&lt; ElementType, VectorDims... &gt; ndEval::evaluate (
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>Evaluator</code> A class satisfying <code>concepts::InterpolationEvaluator</code>. </li>
-<li><code>VectorDims</code> The dimensions labelling the vector components (passed to <code>ddcHelper::get</code> to extract the corresponding scalar field).</li>
+<li><code>CoordType</code> The type of the coordinate (a tagged vector). </li>
+<li><code>VectorConstFieldType</code> A vector field of constant interpolation coefficients.</li>
 </ul>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -702,21 +706,22 @@ KOKKOS_FUNCTION Vector&lt; ElementType, VectorDims... &gt; ndEval::evaluate (
 
 <h3 id="function-evaluate_1">function evaluate</h3>
 <p><em>Evaluate an ND interpolation on each component of a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>.</em></p>
-<pre><code class="language-C++">template&lt;concepts::InterpolationEvaluator Evaluator, class ElementType, class IdxRangeEval, class IdxRangeCoeff, class MemorySpace, class LayoutOut, class LayoutCoeff, class... VectorDims&gt;
+<pre><code class="language-C++">template&lt;concepts::InterpolationEvaluator Evaluator, class VectorFieldType, class VectorConstFieldType&gt;
 void ndEval::evaluate (
     Evaluator const &amp; evaluator,
-    VectorField &lt; ElementType, IdxRangeEval, VectorIndexSet&lt; VectorDims... &gt;, MemorySpace, LayoutOut &gt; output,
-    VectorField &lt; const ElementType, IdxRangeCoeff, VectorIndexSet&lt; VectorDims... &gt;, MemorySpace, LayoutCoeff &gt; coeffs
+    VectorFieldType output,
+    VectorConstFieldType coeffs
 ) 
 </code></pre>
-<p>For each dimension <code>VectorDim</code> in <code>VectorDims</code>..., calls </p>
+<p>For each dimension <code>VectorDim</code> in the vector index set of <code>VectorFieldType</code>, calls </p>
 <pre><code class="language-C++">evaluator(ddcHelper::get&lt;VectorDim&gt;(output), ddcHelper::get&lt;VectorDim&gt;(coeffs));
 </code></pre>
 <p>This is the <a href="classVectorField.html"><strong>VectorField</strong></a> counterpart of <code>evaluator.operator()(eval, coeffs)</code>.</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>Evaluator</code> A class satisfying <code>concepts::InterpolationEvaluator</code>. </li>
-<li><code>VectorDims</code> The dimensions labelling the vector components (passed to <code>ddcHelper::get</code> to extract the corresponding scalar field).</li>
+<li><code>VectorFieldType</code> A vector field in which the evaluations are saved. </li>
+<li><code>VectorConstFieldType</code> A vector field of constant interpolation coefficients.</li>
 </ul>
 <p><strong>Parameters:</strong></p>
 <ul>
@@ -728,22 +733,24 @@ void ndEval::evaluate (
 
 <h3 id="function-evaluate_2">function evaluate</h3>
 <p><em>Evaluate an ND interpolation at explicit coordinates on each component of a</em> <a href="classVectorField.html"><em><strong>VectorField</strong></em></a> <em>.</em></p>
-<pre><code class="language-C++">template&lt;concepts::InterpolationEvaluator Evaluator, class ElementType, class IdxRangeEval, class CoordType, class IdxRangeCoord, class IdxRangeCoeff, class MemorySpace, class LayoutOut, class LayoutCoords, class LayoutCoeff, class... VectorDims&gt;
+<pre><code class="language-C++">template&lt;concepts::InterpolationEvaluator Evaluator, class VectorFieldType, class CoordFieldType, class VectorConstFieldType&gt;
 void ndEval::evaluate (
     Evaluator const &amp; evaluator,
-    VectorField &lt; ElementType, IdxRangeEval, VectorIndexSet&lt; VectorDims... &gt;, MemorySpace, LayoutOut &gt; output,
-    ConstField&lt; CoordType, IdxRangeCoord, MemorySpace, LayoutCoords &gt; coords,
-    VectorField &lt; const ElementType, IdxRangeCoeff, VectorIndexSet&lt; VectorDims... &gt;, MemorySpace, LayoutCoeff &gt; coeffs
+    VectorFieldType output,
+    CoordFieldType coords,
+    VectorConstFieldType coeffs
 ) 
 </code></pre>
-<p>For each dimension <code>VectorDim</code> in <code>VectorDims</code>..., calls </p>
+<p>For each dimension <code>VectorDim</code> in the vector index set of <code>VectorFieldType</code>, calls </p>
 <pre><code class="language-C++">evaluator(ddcHelper::get&lt;VectorDim&gt;(output), coords, ddcHelper::get&lt;VectorDim&gt;(coeffs));
 </code></pre>
 <p>This is the <a href="classVectorField.html"><strong>VectorField</strong></a> counterpart of <code>evaluator.operator()(eval, coords, coeffs)</code>.</p>
 <p><strong>Template parameters:</strong></p>
 <ul>
 <li><code>Evaluator</code> A class satisfying <code>concepts::InterpolationEvaluator</code>. </li>
-<li><code>VectorDims</code> The dimensions labelling the vector components (passed to <code>ddcHelper::get</code> to extract the corresponding scalar field).</li>
+<li><code>VectorFieldType</code> A vector field in which the evaluations are saved. </li>
+<li><code>CoordFieldType</code> A field of constant evaluation coordinates. </li>
+<li><code>VectorConstFieldType</code> A vector field of constant interpolation coefficients.</li>
 </ul>
 <p><strong>Parameters:</strong></p>
 <ul>

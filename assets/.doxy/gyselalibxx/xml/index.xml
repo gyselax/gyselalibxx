@@ -3869,7 +3869,7 @@
     <member refid="classVectorField_1a437df4f3145120b38367b5890b45a05d" kind="function"><name>operator()</name></member>
     <member refid="classVectorField_1a91884e95ae7f44dccbd595274f470426" kind="function"><name>operator[]</name></member>
     <member refid="classVectorField_1ad28c3e424b784451e334e370aee4568c" kind="function"><name>operator[]</name></member>
-    <member refid="classVectorField_1a32ae690f71304ab13847d8f80e42e576" kind="function"><name>get</name></member>
+    <member refid="classVectorField_1ab72beb36783020df91d6931e1afa2a6c" kind="function"><name>get</name></member>
   </compound>
   <compound refid="classVectorFieldCommon" kind="class"><name>VectorFieldCommon</name>
   </compound>
@@ -4075,8 +4075,8 @@
     <member refid="vector__field_8hpp_1aa57ad767fdb365aaa4bf5b7e8929c576" kind="function"><name>create_mirror_view_and_copy</name></member>
     <member refid="vector__field_8hpp_1a0a990d73f5440550ebb60058ea19544c" kind="function"><name>assign_vector_field_element</name></member>
     <member refid="vector__field__common_8hpp_1a9a2d3927b6e69a7dee15d2d617bf6655" kind="function"><name>deepcopy</name></member>
-    <member refid="vector__field__common_8hpp_1a3073ccd7095e44121805d560d53db101" kind="function"><name>get</name></member>
-    <member refid="vector__field__common_8hpp_1a7e96ce78fa06b6f47073469aeeb550a4" kind="function"><name>get</name></member>
+    <member refid="vector__field__common_8hpp_1af4b634b85e20e22ebafc8bacf1d41b56" kind="function"><name>get</name></member>
+    <member refid="vector__field__common_8hpp_1a6613d64f301d8a02d89d81cb1734e30f" kind="function"><name>get</name></member>
     <member refid="multipatch__field_8hpp_1a31da737744554381d58610ea67fa9d57" kind="function"><name>deepcopy</name></member>
     <member refid="coord__or__idx_8hpp_1a2d90bcac4932fe1aebc853d86a3953a2" kind="function"><name>get_coordinate</name></member>
     <member refid="ddc__helper_8hpp_1ab85a32309a76aeb021f849ea7bfd2773" kind="function"><name>total_interval_length</name></member>
@@ -4143,11 +4143,11 @@
     <member refid="metric__tensor__evaluator_8hpp_1a4f42f64c194e9afb784b08daecf87fd5" kind="typedef"><name>placeholder_idx_t</name></member>
   </compound>
   <compound refid="namespacendEval" kind="namespace"><name>ndEval</name>
-    <member refid="vector__field__evaluation_8hpp_1a75b746745a54babbfe5fcc8ead376830" kind="function"><name>evaluate</name></member>
-    <member refid="vector__field__evaluation_8hpp_1a8a992683b61bb235f3e51c2156a17f3b" kind="function"><name>evaluate</name></member>
-    <member refid="vector__field__evaluation_8hpp_1a3bdb5731a121215980ed70a5a04b4b97" kind="function"><name>evaluate</name></member>
-    <member refid="vector__field__evaluation_8hpp_1a818816b72818e1a3804d730515a1fb0a" kind="function"><name>deriv</name></member>
-    <member refid="vector__field__evaluation_8hpp_1a709a573949755e197c5d1dd5896f361e" kind="function"><name>deriv</name></member>
+    <member refid="vector__field__evaluation_8hpp_1aeaa4790950b71c82719b8d6e1e0e5d03" kind="function"><name>evaluate</name></member>
+    <member refid="vector__field__evaluation_8hpp_1a7251bba4ef2cd576dca395e4e28bbbe7" kind="function"><name>evaluate</name></member>
+    <member refid="vector__field__evaluation_8hpp_1a283c8bb42ed22d7d7b6f36712a37ee2e" kind="function"><name>evaluate</name></member>
+    <member refid="vector__field__evaluation_8hpp_1a50a2bce3ce867961004ec2b99095e6ec" kind="function"><name>deriv</name></member>
+    <member refid="vector__field__evaluation_8hpp_1aaebcbaa1ef1e476654a9add638864371" kind="function"><name>deriv</name></member>
   </compound>
   <compound refid="namespacepolar__foot__finder__details" kind="namespace"><name>polar_foot_finder_details</name>
   </compound>
@@ -4348,6 +4348,7 @@
     <member refid="vector__field_8hpp_1a7e4ae83702acb9a40f638cdd06739cee" kind="variable"><name>enable_borrowed_vector_field&lt; VectorField&lt; ElementType, IdxRangeType, VectorIndexSetType, MemorySpace, LayoutStridedPolicy &gt; &gt;</name></member>
   </compound>
   <compound refid="vector__field__common_8hpp" kind="file"><name>vector_field_common.hpp</name>
+    <member refid="vector__field__common_8hpp_1a162d17400619dd5940170767c8d0a7d6" kind="typedef"><name>vector_index_set_t</name></member>
     <member refid="vector__field__common_8hpp_1aa29e7e054dd70eed40b662573fef4dce" kind="variable"><name>enable_vector_field</name></member>
     <member refid="vector__field__common_8hpp_1aeda75928d17f75bf8b25e316dbe0eb85" kind="variable"><name>enable_borrowed_vector_field</name></member>
     <member refid="vector__field__common_8hpp_1a8e0e3f2d7807786625013abeddaf6340" kind="variable"><name>is_vector_field_v</name></member>
@@ -4525,6 +4526,30 @@
     <member refid="geometry__vpar__mu_8hpp_1aff964a13fb61d1b733112d19f406a7ff" kind="typedef"><name>ConstFieldSpVpar</name></member>
     <member refid="geometry__vpar__mu_8hpp_1a6e9da85e3513337856b2f4d91575997f" kind="typedef"><name>DConstFieldSpVpar</name></member>
   </compound>
+  <compound refid="geometryVparMu_2initialisation_2iequilibrium_8hpp" kind="file"><name>iequilibrium.hpp</name>
+  </compound>
+  <compound refid="geometryXVx_2initialisation_2iequilibrium_8hpp" kind="file"><name>iequilibrium.hpp</name>
+  </compound>
+  <compound refid="geometryXYVxVy_2initialisation_2iequilibrium_8hpp" kind="file"><name>iequilibrium.hpp</name>
+  </compound>
+  <compound refid="geometryVparMu_2initialisation_2iinitialisation_8hpp" kind="file"><name>iinitialisation.hpp</name>
+  </compound>
+  <compound refid="geometryXVx_2initialisation_2iinitialisation_8hpp" kind="file"><name>iinitialisation.hpp</name>
+  </compound>
+  <compound refid="geometryXYVxVy_2initialisation_2iinitialisation_8hpp" kind="file"><name>iinitialisation.hpp</name>
+  </compound>
+  <compound refid="geometryVparMu_2initialisation_2maxwellianequilibrium_8cpp" kind="file"><name>maxwellianequilibrium.cpp</name>
+  </compound>
+  <compound refid="geometryXVx_2initialisation_2maxwellianequilibrium_8cpp" kind="file"><name>maxwellianequilibrium.cpp</name>
+  </compound>
+  <compound refid="geometryXYVxVy_2initialisation_2maxwellianequilibrium_8cpp" kind="file"><name>maxwellianequilibrium.cpp</name>
+  </compound>
+  <compound refid="geometryVparMu_2initialisation_2maxwellianequilibrium_8hpp" kind="file"><name>maxwellianequilibrium.hpp</name>
+  </compound>
+  <compound refid="geometryXVx_2initialisation_2maxwellianequilibrium_8hpp" kind="file"><name>maxwellianequilibrium.hpp</name>
+  </compound>
+  <compound refid="geometryXYVxVy_2initialisation_2maxwellianequilibrium_8hpp" kind="file"><name>maxwellianequilibrium.hpp</name>
+  </compound>
   <compound refid="noperturbinitialisation_8cpp" kind="file"><name>noperturbinitialisation.cpp</name>
   </compound>
   <compound refid="noperturbinitialisation_8hpp" kind="file"><name>noperturbinitialisation.hpp</name>
@@ -4624,30 +4649,6 @@
   <compound refid="bumpontailequilibrium_8hpp" kind="file"><name>bumpontailequilibrium.hpp</name>
   </compound>
   <compound refid="iequilibrium_8cpp" kind="file"><name>iequilibrium.cpp</name>
-  </compound>
-  <compound refid="geometryVparMu_2initialisation_2iequilibrium_8hpp" kind="file"><name>iequilibrium.hpp</name>
-  </compound>
-  <compound refid="geometryXVx_2initialisation_2iequilibrium_8hpp" kind="file"><name>iequilibrium.hpp</name>
-  </compound>
-  <compound refid="geometryXYVxVy_2initialisation_2iequilibrium_8hpp" kind="file"><name>iequilibrium.hpp</name>
-  </compound>
-  <compound refid="geometryVparMu_2initialisation_2iinitialisation_8hpp" kind="file"><name>iinitialisation.hpp</name>
-  </compound>
-  <compound refid="geometryXVx_2initialisation_2iinitialisation_8hpp" kind="file"><name>iinitialisation.hpp</name>
-  </compound>
-  <compound refid="geometryXYVxVy_2initialisation_2iinitialisation_8hpp" kind="file"><name>iinitialisation.hpp</name>
-  </compound>
-  <compound refid="geometryVparMu_2initialisation_2maxwellianequilibrium_8cpp" kind="file"><name>maxwellianequilibrium.cpp</name>
-  </compound>
-  <compound refid="geometryXVx_2initialisation_2maxwellianequilibrium_8cpp" kind="file"><name>maxwellianequilibrium.cpp</name>
-  </compound>
-  <compound refid="geometryXYVxVy_2initialisation_2maxwellianequilibrium_8cpp" kind="file"><name>maxwellianequilibrium.cpp</name>
-  </compound>
-  <compound refid="geometryVparMu_2initialisation_2maxwellianequilibrium_8hpp" kind="file"><name>maxwellianequilibrium.hpp</name>
-  </compound>
-  <compound refid="geometryXVx_2initialisation_2maxwellianequilibrium_8hpp" kind="file"><name>maxwellianequilibrium.hpp</name>
-  </compound>
-  <compound refid="geometryXYVxVy_2initialisation_2maxwellianequilibrium_8hpp" kind="file"><name>maxwellianequilibrium.hpp</name>
   </compound>
   <compound refid="restartinitialisation_8cpp" kind="file"><name>restartinitialisation.cpp</name>
   </compound>

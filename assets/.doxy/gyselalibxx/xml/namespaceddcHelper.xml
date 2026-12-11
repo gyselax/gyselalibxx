@@ -651,7 +651,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field.hpp" line="499" column="6" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field.hpp" bodystart="499" bodyend="521"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field.hpp" line="511" column="6" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field.hpp" bodystart="511" bodyend="533"/>
       </memberdef>
       <memberdef kind="function" id="vector__field_8hpp_1a0a990d73f5440550ebb60058ea19544c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -723,7 +723,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field.hpp" line="538" column="29" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field.hpp" bodystart="538" bodyend="549"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field.hpp" line="550" column="29" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field.hpp" bodystart="550" bodyend="561"/>
       </memberdef>
       <memberdef kind="function" id="vector__field__common_8hpp_1a9a2d3927b6e69a7dee15d2d617bf6655" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -759,7 +759,7 @@
         </inbodydescription>
         <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field_common.hpp" line="35" column="6" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field_common.hpp" bodystart="35" bodyend="45"/>
       </memberdef>
-      <memberdef kind="function" id="vector__field__common_8hpp_1a3073ccd7095e44121805d560d53db101" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="vector__field__common_8hpp_1af4b634b85e20e22ebafc8bacf1d41b56" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class QueryTag</type>
@@ -772,8 +772,8 @@
             <defval>true</defval>
           </param>
         </templateparamlist>
-        <type>auto</type>
-        <definition>auto ddcHelper::get</definition>
+        <type>KOKKOS_INLINE_FUNCTION constexpr auto</type>
+        <definition>KOKKOS_INLINE_FUNCTION constexpr auto ddcHelper::get</definition>
         <argsstring>(VectorFieldType const &amp;field) noexcept</argsstring>
         <name>get</name>
         <qualifiedname>ddcHelper::get</qualifiedname>
@@ -787,9 +787,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field_common.hpp" line="51" column="23" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field_common.hpp" bodystart="51" bodyend="55"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field_common.hpp" line="51" column="39" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field_common.hpp" bodystart="51" bodyend="55"/>
       </memberdef>
-      <memberdef kind="function" id="vector__field__common_8hpp_1a7e96ce78fa06b6f47073469aeeb550a4" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="vector__field__common_8hpp_1a6613d64f301d8a02d89d81cb1734e30f" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class QueryTag</type>
@@ -802,8 +802,8 @@
             <defval>true</defval>
           </param>
         </templateparamlist>
-        <type>auto</type>
-        <definition>auto ddcHelper::get</definition>
+        <type>KOKKOS_INLINE_FUNCTION constexpr auto</type>
+        <definition>KOKKOS_INLINE_FUNCTION constexpr auto ddcHelper::get</definition>
         <argsstring>(VectorFieldType &amp;field) noexcept</argsstring>
         <name>get</name>
         <qualifiedname>ddcHelper::get</qualifiedname>
@@ -817,7 +817,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field_common.hpp" line="61" column="23" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field_common.hpp" bodystart="61" bodyend="65"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field_common.hpp" line="61" column="39" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/data_types/vector_field_common.hpp" bodystart="61" bodyend="65"/>
       </memberdef>
       <memberdef kind="function" id="multipatch__field_8hpp_1a31da737744554381d58610ea67fa9d57" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -871,7 +871,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" line="680" column="6" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" bodystart="680" bodyend="690"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" line="698" column="6" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" bodystart="698" bodyend="708"/>
       </memberdef>
       <memberdef kind="function" id="coord__or__idx_8hpp_1a2d90bcac4932fe1aebc853d86a3953a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
