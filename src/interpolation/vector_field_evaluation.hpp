@@ -70,7 +70,7 @@ evaluate(Evaluator const& evaluator, CoordType const& coord, VectorConstFieldTyp
     return [&]<class... VectorDims>(ddc::TypeSeq<VectorDims...>) {
         return Vector<DataType, VectorDims...>(
                 evaluator(coord, ddcHelper::get<VectorDims>(coeffs))...);
-    }(NDDims());
+    }(NDDims {});
 }
 
 /**
@@ -109,7 +109,7 @@ void evaluate(
 
     [&]<class... VectorDims>(ddc::TypeSeq<VectorDims...>) {
         (evaluator(ddcHelper::get<VectorDims>(output), ddcHelper::get<VectorDims>(coeffs)), ...);
-    }(NDDims());
+    }(NDDims {});
 }
 
 /**
@@ -153,7 +153,7 @@ void evaluate(
     [&]<class... VectorDims>(ddc::TypeSeq<VectorDims...>) {
         (evaluator(ddcHelper::get<VectorDims>(output), coords, ddcHelper::get<VectorDims>(coeffs)),
          ...);
-    }(NDDims());
+    }(NDDims {});
 }
 
 /**
