@@ -1,0 +1,177 @@
+// SPDX-License-Identifier: MIT
+#include <ddc/ddc.hpp>
+
+#include <gtest/gtest.h>
+
+#include "cartesian_to_circular.hpp"
+#include "czarny_to_cartesian.hpp"
+#include "ddc_alias_inline_functions.hpp"
+#include "ddc_helper.hpp"
+#include "discrete_mapping.hpp"
+#include "geometry_coord_transformations_tests.hpp"
+#include "mesh_builder.hpp"
+#include "newton_inverse_mapping.hpp"
+
+namespace {
+
+struct GridRTarget : UniformGridBase<R>
+{
+};
+struct GridThetaTarget : UniformGridBase<Theta>
+{
+};
+
+using IdxRangeRThetaTarget = IdxRange<GridRTarget, GridThetaTarget>;
+using IdxRThetaTarget = Idx<GridRTarget, GridThetaTarget>;
+
+/**
+ * Approximate inverse of the Czarny mapping: a circular inversion around the O-point.
+ * Near the O-point the Czarny mapping behaves like x = x_0 - r cos(theta), y = y_0 + c r sin(theta),
+ * so the geometric angle is pi - theta.
+ */
+class CircularGuessForCzarny
+{
+    CartesianToCircular<X, Y, R, Theta> m_to_circular;
+
+public:
+    explicit CircularGuessForCzarny(CoordXY const& o_point) : m_to_circular(o_point) {}
+
+    KOKKOS_FUNCTION CoordRTheta operator()(CoordXY const& coord) const
+    {
+        CoordRTheta const circular_coord = m_to_circular(coord);
+        return CoordRTheta(ddc::get<R>(circular_coord), M_PI - ddc::get<Theta>(circular_coord));
+    }
+};
+
+/// Clamp r into [r_min, r_max] and wrap theta into [theta_min, theta_max).
+class RestrictToPolarDomain
+{
+    double m_r_min;
+    double m_r_max;
+    double m_theta_min;
+    double m_theta_max;
+
+public:
+    RestrictToPolarDomain(double r_min, double r_max, double theta_min, double theta_max)
+        : m_r_min(r_min)
+        , m_r_max(r_max)
+        , m_theta_min(theta_min)
+        , m_theta_max(theta_max)
+    {
+    }
+
+    KOKKOS_FUNCTION CoordRTheta operator()(CoordRTheta const& coord) const
+    {
+        double const r = Kokkos::min(Kokkos::max(double(ddc::get<R>(coord)), m_r_min), m_r_max);
+        double const period = m_theta_max - m_theta_min;
+        double theta = Kokkos::fmod(ddc::get<Theta>(coord) - m_theta_min, period);
+        if (theta < 0) {
+            theta += period;
+        }
+        return CoordRTheta(r, theta + m_theta_min);
+    }
+};
+
+} // namespace
+
+TEST(NewtonInverseMapping, DiscreteCzarny)
+{
+    using HostExecSpace = Kokkos::DefaultHostExecutionSpace;
+
+    std::size_t const Nr = 16;
+    std::size_t const Nt = 32;
+    CzarnyToCartesian<R, Theta, X, Y> const analytical_mapping(0.3, 1.4);
+
+    // Build the discrete mapping
+    CoordR const r_min(0.0);
+    CoordR const r_max(1.0);
+    CoordTheta const theta_min(0.0);
+    CoordTheta const theta_max(2.0 * M_PI);
+
+    std::vector<CoordR> r_break_points = build_uniform_break_points(r_min, r_max, IdxStepR(Nr));
+    std::vector<CoordTheta> theta_break_points
+            = build_uniform_break_points(theta_min, theta_max, IdxStepTheta(Nt));
+
+    ddc::init_discrete_space<BSplinesR>(r_break_points);
+    ddc::init_discrete_space<BSplinesTheta>(theta_break_points);
+
+    ddc::init_discrete_space<GridR>(InterpPointsR::get_sampling<GridR>());
+    ddc::init_discrete_space<GridTheta>(InterpPointsTheta::get_sampling<GridTheta>());
+
+    IdxRangeR interpolation_idx_range_r(InterpPointsR::get_domain<GridR>());
+    IdxRangeTheta interpolation_idx_range_theta(InterpPointsTheta::get_domain<GridTheta>());
+    IdxRangeRTheta grid(interpolation_idx_range_r, interpolation_idx_range_theta);
+
+    SplineInterpolatorRTheta_host interpolator(grid);
+    host_t<DVectorFieldMem<IdxRangeRTheta, VectorIndexSet<X, Y>>> anal_vals_alloc(grid);
+    host_t<DVectorField<IdxRangeRTheta, VectorIndexSet<X, Y>>> anal_vals
+            = get_field(anal_vals_alloc);
+
+    ddc::host_for_each(grid, [&](IdxRTheta idx) {
+        CoordXY coord = analytical_mapping(ddc::coordinate(idx));
+        ddcHelper::get<X>(anal_vals)(idx) = ddc::get<X>(coord);
+        ddcHelper::get<Y>(anal_vals)(idx) = ddc::get<Y>(coord);
+    });
+
+    host_t<DVectorFieldMem<IdxRangeBSRTheta, VectorIndexSet<X, Y>>> coeffs_alloc(
+            get_spline_idx_range(interpolator.get_builder()));
+    host_t<DVectorField<IdxRangeBSRTheta, VectorIndexSet<X, Y>>> coeffs = get_field(coeffs_alloc);
+    interpolator.get_builder()(
+            ddcHelper::get<X>(coeffs),
+            get_const_field(ddcHelper::get<X>(anal_vals)));
+    interpolator.get_builder()(
+            ddcHelper::get<Y>(coeffs),
+            get_const_field(ddcHelper::get<Y>(anal_vals)));
+
+    DiscreteMapping<CoordRTheta, CoordXY, typename SplineInterpolatorRTheta_host::EvaluatorType>
+            mapping(coeffs, interpolator.get_evaluator());
+
+    // Build target points which do not lie on the interpolation grid
+    IdxStep<GridRTarget> const nr_target(10);
+    IdxStep<GridThetaTarget> const nt_target(20);
+    ddc::init_discrete_space<GridRTarget>(
+            GridRTarget::init<GridRTarget>(CoordR(0.13), CoordR(0.97), nr_target));
+    ddc::init_discrete_space<GridThetaTarget>(
+            GridThetaTarget::init<
+                    GridThetaTarget>(CoordTheta(0.05), CoordTheta(2.0 * M_PI - 0.07), nt_target));
+    IdxRangeRThetaTarget target_idx_range(
+            IdxRange<GridRTarget>(Idx<GridRTarget>(0), nr_target),
+            IdxRange<GridThetaTarget>(Idx<GridThetaTarget>(0), nt_target));
+
+    std::size_t const n_points = target_idx_range.size();
+    Kokkos::View<CoordRTheta*, Kokkos::HostSpace> expected_coords("expected_coords", n_points);
+    Kokkos::View<CoordXY*, Kokkos::HostSpace> physical_coords("physical_coords", n_points);
+    Kokkos::View<CoordRTheta*, Kokkos::HostSpace> logical_coords("logical_coords", n_points);
+
+    Kokkos::parallel_for(
+            "fill_target_coords",
+            Kokkos::RangePolicy<HostExecSpace>(0, n_points),
+            [=](std::size_t i) {
+                IdxRThetaTarget const idx
+                        = ddcHelper::get_idx_from_linear_index(target_idx_range, i);
+                expected_coords(i) = CoordRTheta(ddc::coordinate(idx));
+                physical_coords(i) = mapping(expected_coords(i));
+            });
+
+    double const tolerance = 1e-12;
+    newton_inverse_mapping(
+            HostExecSpace(),
+            logical_coords,
+            mapping,
+            Kokkos::View<CoordXY const*, Kokkos::HostSpace>(physical_coords),
+            CircularGuessForCzarny(analytical_mapping(CoordRTheta(0.0, 0.0))),
+            RestrictToPolarDomain(r_min, r_max, theta_min, theta_max),
+            tolerance);
+
+    for (std::size_t j = 0; j < n_points; ++j) {
+        CoordRTheta const expected = expected_coords(j);
+        CoordRTheta const calculated = logical_coords(j);
+        CoordXY const mapped = mapping(calculated);
+        EXPECT_NEAR(ddc::get<X>(mapped), ddc::get<X>(physical_coords(j)), tolerance);
+        EXPECT_NEAR(ddc::get<Y>(mapped), ddc::get<Y>(physical_coords(j)), tolerance);
+        EXPECT_NEAR(ddc::get<R>(calculated), ddc::get<R>(expected), 1e-10);
+        double const theta_diff = std::
+                remainder(ddc::get<Theta>(calculated) - ddc::get<Theta>(expected), 2.0 * M_PI);
+        EXPECT_NEAR(theta_diff, 0.0, 1e-10);
+    }
+}
