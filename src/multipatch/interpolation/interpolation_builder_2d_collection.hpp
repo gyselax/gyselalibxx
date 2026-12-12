@@ -348,7 +348,16 @@ public:
      * @tparam MultipatchValues The type of the MultipatchField containing the function values.
      *          The index range of each field may contain batch dimensions.
      */
-    template <class MultipatchValues>
+    // The constraint is expressed as a default template argument rather than a requires-clause
+    // so that it is checked before the parameter types are substituted. Compilers that do not
+    // implement CWG2369 (e.g. clang <= 18) otherwise instantiate MultipatchDerivs1<...> for a
+    // MultipatchDerivField argument, which creates an IdxRange with duplicated dimensions.
+    template <
+            class MultipatchValues,
+            std::enable_if_t<
+                    is_multipatch_field_v<
+                            MultipatchValues> && (!is_deriv_field_v<typename MultipatchValues::template TypeOnPatch<Patches>> && ...),
+                    int> = 0>
     void operator()(
             MultipatchCoeffs<MultipatchValues> coeffs,
             MultipatchValues const& values,
@@ -364,9 +373,6 @@ public:
             = std::nullopt,
             std::optional<MultipatchDerivs12<MultipatchValues>> cross_derivs_max1_max2
             = std::nullopt) const
-            requires(
-                    is_multipatch_field_v<
-                            MultipatchValues> && (!is_deriv_field_v<typename MultipatchValues::template TypeOnPatch<Patches>> && ...))
     {
         (apply_builder<Patches>(
                  coeffs.template get<Patches>(),
