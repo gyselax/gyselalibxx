@@ -414,7 +414,7 @@ TEST(MultipatchConnectivityDetailsTest, CollectGridsOnDim)
 
 TEST(MultipatchConnectivityDetailsTest, PatchesShareDimFalse)
 {
-    using namespace non_periodic_non_uniform_2d_2patches;
+    using namespace non_periodic_non_uniform_2d_3patches;
     using PatchSeq = ddc::TypeSeq<Patch1, Patch2>;
     static_assert(!patches_share_dims_v<PatchSeq>);
 }
@@ -434,7 +434,7 @@ TEST(MultipatchConnectivityDetailsTest, ExtractEdges)
     using Interface_2_3 = Interface<EastEdge<2>, WestEdge<3>, true>;
     using InterfaceSeq = ddc::TypeSeq<Interface_1_2, Interface_2_3>;
 
-    using ExpectedEdgesSeq = ddc::TypeSeq<EastEdge<1>, WestEdge<2>, EastEdge<2>, WestEdge<3>>;
+    using ExpectedEdgesSeq = ddc::TypeSeq<EastEdge<1>, EastEdge<2>, WestEdge<2>, WestEdge<3>>;
     using TestEdgesSeq = extract_edges_t<InterfaceSeq>;
 
     static_assert(std::is_same_v<TestEdgesSeq, ExpectedEdgesSeq>);
