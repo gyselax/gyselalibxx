@@ -7,7 +7,7 @@
 #include "for_each_patch.hpp"
 #include "i_interpolation_evaluator.hpp"
 #include "math_tools.hpp"
-#include "multipatch_field.hpp
+#include "multipatch_field.hpp"
 #include "tensor.hpp"
 #include "tensor_common.hpp"
 #include "vector_field.hpp"
