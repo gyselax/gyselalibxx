@@ -50,9 +50,7 @@ void fill_mapping_values(
             get_idx_range(coords),
             KOKKOS_LAMBDA(IdxRuntimePatch<MultipatchIdxRange> const i) {
                 visit_patch(i, [&]<class Patch>(typename Patch::Idx12 const idx) {
-                    using Dim1 = typename Patch::Dim1;
-                    using Dim2 = typename Patch::Dim2;
-                    Coord<X, Y> const xy = mapping(Coord<Dim1, Dim2>(ddc::coordinate(idx)));
+                    Coord<X, Y> const xy = mapping(ddc::coordinate(idx));
                     coords.template get<Patch>()(idx) = xy;
                     ddcHelper::assign_vector_field_element(
                             values.template get<Patch>(),
