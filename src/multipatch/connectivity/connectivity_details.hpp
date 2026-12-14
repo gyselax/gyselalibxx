@@ -690,7 +690,7 @@ struct FindPatches<ddc::TypeSeq<Grids...>, PatchTypeSeq>
 
 
 /// @brief Struct to identify if all the patches are on the same continuous dimensions.
-template <class PatchSeq>
+template <ddc::concepts::type_seq PatchSeq>
 struct PatchesShareDims;
 
 /// @brief Struct to identify if all the patches are on the same continuous dimensions.
@@ -705,7 +705,7 @@ struct PatchesShareDims<ddc::TypeSeq<Patch0, Patches...>>
 };
 
 /// @brief Struct to extract all the edges of a sequence of interfaces.
-template <class InterfaceSeq>
+template <ddc::concepts::type_seq InterfaceSeq>
 struct ExtractEdges;
 
 /// @brief Struct to extract all the edges of a sequence of interfaces.
