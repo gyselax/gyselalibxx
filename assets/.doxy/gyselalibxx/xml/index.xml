@@ -2002,7 +2002,7 @@
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1afca401396167932c1968e8b876f3e105" kind="function"><name>apply_builder</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a24a916cf1f22f38e4f5545740d4a52d7" kind="function"><name>InterpolationBuilder2DCollection</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a88d2f5c5c44f0721c24f6bda918ab114" kind="function"><name>~InterpolationBuilder2DCollection</name></member>
-    <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a2a9538800ce8117ba2b8f188aedc459c" kind="function"><name>operator()</name></member>
+    <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a590975a31f0c5fe462f0e1fd5772f3c4" kind="function"><name>operator()</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a539a7e38e49367ae4c77c1baeecd12f5" kind="function"><name>operator()</name></member>
     <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a9cb0df340a6d990d6d651503de6ad6da" kind="function"><name>batched_basis_idx_range</name></member>
   </compound>

@@ -755,7 +755,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" line="427" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" bodystart="427" bodyend="454"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" line="433" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" bodystart="433" bodyend="460"/>
       </memberdef>
       <memberdef kind="function" id="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1afca401396167932c1968e8b876f3e105" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -782,7 +782,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" line="457" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" bodystart="457" bodyend="479"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" line="463" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" bodystart="463" bodyend="485"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -831,10 +831,14 @@
         </inbodydescription>
         <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" line="317" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a2a9538800ce8117ba2b8f188aedc459c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a590975a31f0c5fe462f0e1fd5772f3c4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>class MultipatchValues</type>
+          </param>
+          <param>
+            <type>std::enable_if_t&lt; is_multipatch_field_v&lt; MultipatchValues &gt; &amp;&amp;(!is_deriv_field_v&lt; typename MultipatchValues::template TypeOnPatch&lt; Patches &gt; &gt; &amp;&amp;...), int &gt;</type>
+            <defval>0</defval>
           </param>
         </templateparamlist>
         <type>void</type>
@@ -890,7 +894,6 @@
           <declname>cross_derivs_max1_max2</declname>
           <defval>std::nullopt</defval>
         </param>
-    <requiresclause>( is_multipatch_field_v&lt; MultipatchValues&gt; &amp;&amp; (!is_deriv_field_v&lt;typename MultipatchValues::template TypeOnPatch&lt;Patches&gt;&gt; &amp;&amp; ...))    </requiresclause>
         <briefdescription>
 <para>Build the interpolation coefficients of each given function. </para>
         </briefdescription>
@@ -990,7 +993,7 @@ The derivatives are only used by builders which are ddc::SplineBuilder2D. They a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" line="352" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" bodystart="352" bodyend="383"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" line="361" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" bodystart="361" bodyend="389"/>
       </memberdef>
       <memberdef kind="function" id="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a539a7e38e49367ae4c77c1baeecd12f5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
@@ -1032,7 +1035,7 @@ The derivatives are only used by builders which are ddc::SplineBuilder2D. They a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" line="395" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" bodystart="395" bodyend="402"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" line="401" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" bodystart="401" bodyend="408"/>
       </memberdef>
       <memberdef kind="function" id="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a9cb0df340a6d990d6d651503de6ad6da" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -1068,7 +1071,7 @@ The derivatives are only used by builders which are ddc::SplineBuilder2D. They a
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" line="411" column="36" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" bodystart="411" bodyend="417"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" line="417" column="36" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" bodystart="417" bodyend="423"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -1095,7 +1098,7 @@ The derivatives are only used by builders which are ddc::SplineBuilder2D. They a
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" line="88" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" bodystart="89" bodyend="480"/>
+    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" line="88" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/interpolation/interpolation_builder_2d_collection.hpp" bodystart="89" bodyend="486"/>
     <listofallmembers>
       <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a8f03cce9dc37128038f501bcbba379d8" prot="private" virt="non-virtual"><scope>InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;</scope><name>apply_builder</name></member>
       <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1afca401396167932c1968e8b876f3e105" prot="private" virt="non-virtual"><scope>InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;</scope><name>apply_builder</name></member>
@@ -1131,7 +1134,7 @@ The derivatives are only used by builders which are ddc::SplineBuilder2D. They a
       <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1ab68812e50be26bcf7315c50b247fa545" prot="private" virt="non-virtual"><scope>InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;</scope><name>MultipatchIdxRangeBatchedDeriv1</name></member>
       <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a6b2e6a9b8db807faa247611ae2dd510b" prot="private" virt="non-virtual"><scope>InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;</scope><name>MultipatchIdxRangeBatchedDeriv2</name></member>
       <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1ab11c72880d5037b3d5bc261e888cd824" prot="private" virt="non-virtual"><scope>InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;</scope><name>MultipatchIdxRangeTransform</name></member>
-      <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a2a9538800ce8117ba2b8f188aedc459c" prot="public" virt="non-virtual"><scope>InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;</scope><name>operator()</name></member>
+      <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a590975a31f0c5fe462f0e1fd5772f3c4" prot="public" virt="non-virtual"><scope>InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;</scope><name>operator()</name></member>
       <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1a539a7e38e49367ae4c77c1baeecd12f5" prot="public" virt="non-virtual"><scope>InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;</scope><name>operator()</name></member>
       <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1aa8dcd7382b63fddada1e0d58a78118ec" prot="private" virt="non-virtual"><scope>InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;</scope><name>PatchOrdering</name></member>
       <member refid="classInterpolationBuilder2DCollection_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_00_01ddc_1_1Type8e3f4e34d093a5390cc74d679af413db_1ab69acf20c927281464703a608cc055aa" prot="public" virt="non-virtual"><scope>InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;</scope><name>rank</name></member>

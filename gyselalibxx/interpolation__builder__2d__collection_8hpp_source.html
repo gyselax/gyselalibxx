@@ -836,7 +836,16 @@ public:
 
     ~InterpolationBuilder2DCollection() = default;
 
-    template &lt;class MultipatchValues&gt;
+    // The constraint is expressed as a default template argument rather than a requires-clause
+    // so that it is checked before the parameter types are substituted. Compilers that do not
+    // implement CWG2369 (e.g. clang &lt;= 18) otherwise instantiate MultipatchDerivs1&lt;...&gt; for a
+    // MultipatchDerivField argument, which creates an IdxRange with duplicated dimensions.
+    template &lt;
+            class MultipatchValues,
+            std::enable_if_t&lt;
+                    is_multipatch_field_v&lt;
+                            MultipatchValues&gt; &amp;&amp; (!is_deriv_field_v&lt;typename MultipatchValues::template TypeOnPatch&lt;Patches&gt;&gt; &amp;&amp; ...),
+                    int&gt; = 0&gt;
     void operator()(
             MultipatchCoeffs&lt;MultipatchValues&gt; coeffs,
             MultipatchValues const&amp; values,
@@ -852,9 +861,6 @@ public:
             = std::nullopt,
             std::optional&lt;MultipatchDerivs12&lt;MultipatchValues&gt;&gt; cross_derivs_max1_max2
             = std::nullopt) const
-            requires(
-                    is_multipatch_field_v&lt;
-                            MultipatchValues&gt; &amp;&amp; (!is_deriv_field_v&lt;typename MultipatchValues::template TypeOnPatch&lt;Patches&gt;&gt; &amp;&amp; ...))
     {
         (apply_builder&lt;Patches&gt;(
                  coeffs.template get&lt;Patches&gt;(),

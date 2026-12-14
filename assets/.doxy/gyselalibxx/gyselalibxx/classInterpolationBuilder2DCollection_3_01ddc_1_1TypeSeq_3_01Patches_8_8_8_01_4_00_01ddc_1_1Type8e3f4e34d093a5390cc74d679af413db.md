@@ -299,7 +299,7 @@ a MultipatchType collecting the index ranges typed on the whole basis dimensions
 
 _Build the interpolation coefficients of each given function._ 
 ```C++
-template<class MultipatchValues>
+template<class MultipatchValues, std::enable_if_t< is_multipatch_field_v< MultipatchValues > &&(!is_deriv_field_v< typename MultipatchValues::template TypeOnPatch< Patches > > &&...), int >>
 inline void InterpolationBuilder2DCollection< ddc::TypeSeq< Patches... >, ddc::TypeSeq< Builders... > >::operator() (
     MultipatchCoeffs< MultipatchValues > coeffs,
     MultipatchValues const & values,

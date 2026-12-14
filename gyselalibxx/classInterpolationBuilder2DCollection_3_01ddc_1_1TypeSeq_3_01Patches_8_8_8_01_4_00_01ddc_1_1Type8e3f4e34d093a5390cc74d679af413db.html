@@ -754,7 +754,7 @@ inline MultipatchIdxRangeBatchedBasis&lt; MultipatchIdxRangeBatched &gt; Interpo
 
 <h3 id="function-operator">function operator()</h3>
 <p><em>Build the interpolation coefficients of each given function.</em> </p>
-<pre><code class="language-C++">template&lt;class MultipatchValues&gt;
+<pre><code class="language-C++">template&lt;class MultipatchValues, std::enable_if_t&lt; is_multipatch_field_v&lt; MultipatchValues &gt; &amp;&amp;(!is_deriv_field_v&lt; typename MultipatchValues::template TypeOnPatch&lt; Patches &gt; &gt; &amp;&amp;...), int &gt;&gt;
 inline void InterpolationBuilder2DCollection&lt; ddc::TypeSeq&lt; Patches... &gt;, ddc::TypeSeq&lt; Builders... &gt; &gt;::operator() (
     MultipatchCoeffs&lt; MultipatchValues &gt; coeffs,
     MultipatchValues const &amp; values,
