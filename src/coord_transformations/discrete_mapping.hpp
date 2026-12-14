@@ -78,11 +78,10 @@ public:
     using ResultBasis = ddc::to_type_seq_t<EndCoord>;
 
 private:
-    using CoeffField = VectorConstField<
-            DataType,
-            typename InterpolationEvaluatorTraits<NDEvaluator>::coeff_idx_range_type,
-            ResultBasis,
-            typename NDEvaluator::memory_space>;
+    using CoeffField
+            = vectorised_t<typename InterpolationEvaluatorTraits<NDEvaluator>::FieldMemCoeff<
+                    typename InterpolationEvaluatorTraits<NDEvaluator>::coeff_idx_range_type>::
+                                   view_type>;
 
 private:
     CoeffField m_coeff_representation;
@@ -165,6 +164,31 @@ public:
                 KOKKOS_CLASS_LAMBDA(Idx<GridType...> idx) {
                     coords(idx) = (*this)(ddc::coordinate(idx));
                 });
+    }
+
+    /**
+     * @brief Compute the physical coordinates at the points on the logical grid.
+     *
+     * It evaluates the decomposed mapping on B-splines at the coordinate point
+     * with a SplineEvaluator2D.
+     *
+     * @param[in] exec_space
+     *          The execution space where the calculation should be carried out.
+     * @param[out] coords
+     *          The coordinates of the mapping in the physical domain at the grid
+     *          points.
+     *
+     * @see SplineEvaluator2D
+     */
+    template <class ExecSpace, class... GridType>
+    void operator()(
+            ExecSpace exec_space,
+            MultipatchField<CoordResult, IdxRange<GridType...>> coords)
+    {
+        using MPField = MultipatchField<CoordResult, IdxRange<GridType...>>;
+        for_each_patch(typename MPField::PatchOrdering(), [&]<class Patch>() {
+            (*this)(exec_space, coords.template get<Patch>());
+        });
     }
 
     /**
