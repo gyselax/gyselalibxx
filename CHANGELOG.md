@@ -90,6 +90,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add a template parameter to `BslAdvectionPolar` to choose whether `unify_value_at_centre_pt` is called.
 - Add `vector_index_set_t` to get the `VectorIndexSet` of a `VectorField`, `VectorFieldMem` or multipatch vector field.
 - Allow the `ndEval::evaluate` and `ndEval::deriv` functions to be used with multipatch objects.
+- Add `patches_share_dims_v<T>` that returns true if all the patches of the type sequence `T` share the same continuous dimensions.
+- Add `extract_edges_t<T>` that returns a type sequence of `Edge`s defining the `Interface`s of the type sequence `T`.
 - Add `newton_inverse_mapping` to invert a non-analytical mapping (e.g. a `DiscreteMapping`) at a set of points using a Newton iterative scheme. This is expensive and should be avoided where possible.
 
 ### Fixed
