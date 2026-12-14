@@ -4,6 +4,7 @@
 #include <ddc/ddc.hpp>
 
 #include "ddc_aliases.hpp"
+#include "for_each_patch.hpp"
 #include "i_interpolation_evaluator.hpp"
 #include "math_tools.hpp"
 #include "tensor.hpp"
@@ -78,10 +79,11 @@ public:
     using ResultBasis = ddc::to_type_seq_t<EndCoord>;
 
 private:
-    using CoeffField
-            = vectorised_t<typename InterpolationEvaluatorTraits<NDEvaluator>::FieldMemCoeff<
-                    typename InterpolationEvaluatorTraits<NDEvaluator>::coeff_idx_range_type>::
-                                   view_type>;
+    using EvaluatorTraits = InterpolationEvaluatorTraits<NDEvaluator>;
+    using CoeffField = vectorised_t<
+            typename EvaluatorTraits::template FieldMemCoeff<
+                    typename EvaluatorTraits::evaluation_idx_range_type>::view_type,
+            ResultBasis>;
 
 private:
     CoeffField m_coeff_representation;
@@ -175,18 +177,16 @@ public:
      * @param[in] exec_space
      *          The execution space where the calculation should be carried out.
      * @param[out] coords
-     *          The coordinates of the mapping in the physical domain at the grid
-     *          points.
+     *          A MultipatchField containing the coordinates of the mapping in the physical
+     *          domain at the grid points of each patch.
      *
      * @see SplineEvaluator2D
      */
-    template <class ExecSpace, class... GridType>
-    void operator()(
-            ExecSpace exec_space,
-            MultipatchField<CoordResult, IdxRange<GridType...>> coords)
+    template <class ExecSpace, class MultipatchCoordField>
+    void operator()(ExecSpace exec_space, MultipatchCoordField coords)
+        requires is_multipatch_field_v<MultipatchCoordField>
     {
-        using MPField = MultipatchField<CoordResult, IdxRange<GridType...>>;
-        for_each_patch(typename MPField::PatchOrdering(), [&]<class Patch>() {
+        for_each_patch(typename MultipatchCoordField::PatchOrdering(), [&]<class Patch>() {
             (*this)(exec_space, coords.template get<Patch>());
         });
     }
