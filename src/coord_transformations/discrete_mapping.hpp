@@ -183,8 +183,8 @@ public:
      * @see SplineEvaluator2D
      */
     template <class ExecSpace, class MultipatchCoordField>
-    void operator()(ExecSpace exec_space, MultipatchCoordField coords)
-        requires is_multipatch_field_v<MultipatchCoordField>
+    void operator()(ExecSpace exec_space, MultipatchCoordField coords) requires
+            is_multipatch_field_v<MultipatchCoordField>
     {
         for_each_patch(typename MultipatchCoordField::PatchOrdering(), [&]<class Patch>() {
             (*this)(exec_space, coords.template get<Patch>());
