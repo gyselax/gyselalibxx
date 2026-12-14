@@ -53,6 +53,10 @@
     <innerclass refid="structconnectivity__details_1_1PatchIdsAreUnique_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_01_4" prot="public">connectivity_details::PatchIdsAreUnique&lt; ddc::TypeSeq&lt; Patches... &gt; &gt;</innerclass>
     <innerclass refid="structconnectivity__details_1_1FindPatches" prot="public">connectivity_details::FindPatches</innerclass>
     <innerclass refid="structconnectivity__details_1_1FindPatches_3_01ddc_1_1TypeSeq_3_01Grids_8_8_8_01_4_00_01PatchTypeSeq_01_4" prot="public">connectivity_details::FindPatches&lt; ddc::TypeSeq&lt; Grids... &gt;, PatchTypeSeq &gt;</innerclass>
+    <innerclass refid="structconnectivity__details_1_1PatchesShareDims" prot="public">connectivity_details::PatchesShareDims</innerclass>
+    <innerclass refid="structconnectivity__details_1_1PatchesShareDims_3_01ddc_1_1TypeSeq_3_01Patch0_00_01Patches_8_8_8_01_4_01_4" prot="public">connectivity_details::PatchesShareDims&lt; ddc::TypeSeq&lt; Patch0, Patches... &gt; &gt;</innerclass>
+    <innerclass refid="structconnectivity__details_1_1ExtractEdges" prot="public">connectivity_details::ExtractEdges</innerclass>
+    <innerclass refid="structconnectivity__details_1_1ExtractEdges_3_01ddc_1_1TypeSeq_3_01Interfaces_8_8_8_01_4_01_4" prot="public">connectivity_details::ExtractEdges&lt; ddc::TypeSeq&lt; Interfaces... &gt; &gt;</innerclass>
     <sectiondef kind="enum">
       <memberdef kind="enum" id="connectivity__details_8hpp_1a466fdaea6f003eafe6cf608ff6593e35" prot="public" static="no" strong="no">
         <type></type>

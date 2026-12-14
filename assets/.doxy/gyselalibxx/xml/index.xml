@@ -1299,6 +1299,11 @@
     <member refid="classExplicitTimeStepperBuilder_1a0362eb97efb94f6492d39dac041d1a34" kind="function"><name>preallocate</name></member>
     <member refid="classExplicitTimeStepperBuilder_1a6b43c765213ac43bb0682937912301b2" kind="function"><name>preallocate</name></member>
   </compound>
+  <compound refid="structconnectivity__details_1_1ExtractEdges" kind="struct"><name>connectivity_details::ExtractEdges</name>
+  </compound>
+  <compound refid="structconnectivity__details_1_1ExtractEdges_3_01ddc_1_1TypeSeq_3_01Interfaces_8_8_8_01_4_01_4" kind="struct"><name>connectivity_details::ExtractEdges&lt; ddc::TypeSeq&lt; Interfaces... &gt; &gt;</name>
+    <member refid="structconnectivity__details_1_1ExtractEdges_3_01ddc_1_1TypeSeq_3_01Interfaces_8_8_8_01_4_01_4_1a47394f83a1bb81b656cec9903d0a5c43" kind="typedef"><name>type</name></member>
+  </compound>
   <compound refid="structconnectivity__details_1_1ExtractPatches" kind="struct"><name>connectivity_details::ExtractPatches</name>
   </compound>
   <compound refid="structconnectivity__details_1_1ExtractPatches_3_01ddc_1_1TypeSeq_3_01EdgeType1_00_01EdgeTypes_8_8_8_01_4_01_4" kind="struct"><name>connectivity_details::ExtractPatches&lt; ddc::TypeSeq&lt; EdgeType1, EdgeTypes... &gt; &gt;</name>
@@ -3029,6 +3034,11 @@
   </compound>
   <compound refid="structconnectivity__details_1_1PatchConnection_3_01Patch_00_01ddc_1_1TypeSeq_3_4_01_4" kind="struct"><name>connectivity_details::PatchConnection&lt; Patch, ddc::TypeSeq&lt;&gt; &gt;</name>
     <member refid="structconnectivity__details_1_1PatchConnection_3_01Patch_00_01ddc_1_1TypeSeq_3_4_01_4_1abfc7a8a44870667edc88704316285ac7" kind="typedef"><name>type</name></member>
+  </compound>
+  <compound refid="structconnectivity__details_1_1PatchesShareDims" kind="struct"><name>connectivity_details::PatchesShareDims</name>
+  </compound>
+  <compound refid="structconnectivity__details_1_1PatchesShareDims_3_01ddc_1_1TypeSeq_3_01Patch0_00_01Patches_8_8_8_01_4_01_4" kind="struct"><name>connectivity_details::PatchesShareDims&lt; ddc::TypeSeq&lt; Patch0, Patches... &gt; &gt;</name>
+    <member refid="structconnectivity__details_1_1PatchesShareDims_3_01ddc_1_1TypeSeq_3_01Patch0_00_01Patches_8_8_8_01_4_01_4_1a6ae54b543107968fd1722e7ab8e2857c" kind="variable"><name>value</name></member>
   </compound>
   <compound refid="structconnectivity__details_1_1PatchIdsAreUnique" kind="struct"><name>connectivity_details::PatchIdsAreUnique</name>
   </compound>
@@ -5092,7 +5102,9 @@
     <member refid="connectivity__details_8hpp_1a3be5672c2a928eed62d61ca5a8cce907" kind="typedef"><name>collect_grids_on_dim_t</name></member>
     <member refid="connectivity__details_8hpp_1aef5bdc1f2a1cc43a1cee47df915c1f67" kind="typedef"><name>collect_interfaces_on_dim_t</name></member>
     <member refid="connectivity__details_8hpp_1ac57bb1180561f7444e70a154d5d191ad" kind="typedef"><name>find_relevant_idx_range_t</name></member>
+    <member refid="connectivity__details_8hpp_1a375eafc4b14fbae26e8e8233df590364" kind="typedef"><name>extract_edges_t</name></member>
     <member refid="connectivity__details_8hpp_1a1003b224d45522028f95a61007528ac0" kind="variable"><name>patch_ids_are_unique_v</name></member>
+    <member refid="connectivity__details_8hpp_1a20a81acfe3b01e5505d28eb318570325" kind="variable"><name>patches_share_dims_v</name></member>
   </compound>
   <compound refid="edge_8hpp" kind="file"><name>edge.hpp</name>
     <member refid="edge_8hpp_1a2dff2af50a9a8b54fee7e5886d65a409" kind="variable"><name>is_edge_v</name></member>

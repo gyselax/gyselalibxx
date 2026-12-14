@@ -667,6 +667,10 @@
 </tr>
 <tr>
 <td style="text-align: right;">struct</td>
+<td style="text-align: left;"><a href="structconnectivity__details_1_1ExtractEdges_3_01ddc_1_1TypeSeq_3_01Interfaces_8_8_8_01_4_01_4.html"><strong>ExtractEdges&lt; ddc::TypeSeq&lt; Interfaces... &gt; &gt;</strong></a> &lt;Interfaces&gt;<br><em>Struct to extract all the edges of a sequence of interfaces.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">struct</td>
 <td style="text-align: left;"><a href="structconnectivity__details_1_1ExtractPatches_3_01ddc_1_1TypeSeq_3_01EdgeType1_00_01EdgeTypes_8_8_8_01_4_01_4.html"><strong>ExtractPatches&lt; ddc::TypeSeq&lt; EdgeType1, EdgeTypes... &gt; &gt;</strong></a> &lt;EdgeType1, EdgeTypes&gt;<br><em>Specialisation of</em> <a href="structconnectivity__details_1_1ExtractPatches.html"><em><strong>ExtractPatches</strong></em></a> <em>to iterate recursively over the edge type sequence.</em></td>
 </tr>
 <tr>
@@ -735,6 +739,10 @@
 </tr>
 <tr>
 <td style="text-align: right;">struct</td>
+<td style="text-align: left;"><a href="structconnectivity__details_1_1PatchesShareDims_3_01ddc_1_1TypeSeq_3_01Patch0_00_01Patches_8_8_8_01_4_01_4.html"><strong>PatchesShareDims&lt; ddc::TypeSeq&lt; Patch0, Patches... &gt; &gt;</strong></a> &lt;class Patch0, Patches&gt;<br><em>Struct to identify if all the patches are on the same continuous dimensions.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">struct</td>
 <td style="text-align: left;"><a href="structconnectivity__details_1_1SelectRelevantIdxRangeType_3_01QueryGrid1D_00_01IdxRange_3_01IdxRangeGrids_8_8_8_01_4_01_4.html"><strong>SelectRelevantIdxRangeType&lt; QueryGrid1D, IdxRange&lt; IdxRangeGrids... &gt; &gt;</strong></a> &lt;QueryGrid1D, IdxRangeGrids&gt;<br><em>Specialisation of</em> <a href="structconnectivity__details_1_1SelectRelevantIdxRangeType.html"><em><strong>SelectRelevantIdxRangeType</strong></em></a> <em>to get access to the grids in the index range.</em></td>
 </tr>
 <tr>
@@ -779,6 +787,10 @@
 <tr>
 <td style="text-align: right;">typedef typename connectivity_details:: FindInterface&lt; StartEdge, InterfaceTypeSeq &gt;::type::template OtherEdge&lt; StartEdge &gt;</td>
 <td style="text-align: left;"><a href="#typedef-equivalent_edge_t"><strong>equivalent_edge_t</strong></a>  <br><em>A utility to get the other edge in an interface.</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">typedef typename <a href="structconnectivity__details_1_1ExtractEdges.html"><strong>connectivity_details::ExtractEdges</strong></a>&lt; InterfaceSeq &gt;::type</td>
+<td style="text-align: left;"><a href="#typedef-extract_edges_t"><strong>extract_edges_t</strong></a>  <br><em>A tool to find all the edges defining various interfaces.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">typedef typename <a href="structconnectivity__details_1_1ExtractPatches.html"><strong>connectivity_details::ExtractPatches</strong></a>&lt; EdgeTypeSeq &gt;::type</td>
@@ -827,6 +839,10 @@
 <td style="text-align: right;">bool</td>
 <td style="text-align: left;"><a href="#variable-patch_ids_are_unique_v"><strong>patch_ids_are_unique_v</strong></a>   = <code>[**connectivity\_details::PatchIdsAreUnique**](structconnectivity__details_1_1PatchIdsAreUnique.md)&amp;lt;PatchTypeSeq&amp;gt;::value</code><br><em>A tool to check that all the patches in a type sequence have different ids.</em></td>
 </tr>
+<tr>
+<td style="text-align: right;">bool</td>
+<td style="text-align: left;"><a href="#variable-patches_share_dims_v"><strong>patches_share_dims_v</strong></a>   = <code>[**connectivity\_details::PatchesShareDims**](structconnectivity__details_1_1PatchesShareDims.md)&amp;lt;PatchSeq&amp;gt;::value</code><br><em>True if all the patches are on the same continuous dimensions.</em></td>
+</tr>
 </tbody>
 </table>
 <h2 id="public-types-documentation">Public Types Documentation</h2>
@@ -854,6 +870,12 @@
 <li><code>StartEdge</code> The edge whose equivalent we are looking for. </li>
 <li><code>InterfaceTypeSeq</code> The DDC type sequence describing all possible interfaces which might contain the start edge. </li>
 </ul>
+<hr>
+
+<h3 id="typedef-extract_edges_t">typedef extract_edges_t</h3>
+<p><em>A tool to find all the edges defining various interfaces.</em> </p>
+<pre><code class="language-C++">using extract_edges_t =  typename connectivity_details::ExtractEdges&lt;InterfaceSeq&gt;::type;
+</code></pre>
 <hr>
 
 <h3 id="typedef-extract_patches_t">typedef extract_patches_t</h3>
@@ -912,6 +934,12 @@
 <h3 id="variable-patch_ids_are_unique_v">variable patch_ids_are_unique_v</h3>
 <p><em>A tool to check that all the patches in a type sequence have different ids.</em> </p>
 <pre><code class="language-C++">bool patch_ids_are_unique_v;
+</code></pre>
+<hr>
+
+<h3 id="variable-patches_share_dims_v">variable patches_share_dims_v</h3>
+<p><em>True if all the patches are on the same continuous dimensions.</em> </p>
+<pre><code class="language-C++">bool patches_share_dims_v;
 </code></pre>
 <hr>
 

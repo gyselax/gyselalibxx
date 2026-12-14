@@ -170,6 +170,8 @@
     <innerclass refid="structconnectivity__details_1_1FindRelevantIdxRangeType_3_01QueryGrid1D_00_01std_1_1tuple_3_01Id3b131c802b30082f4412eb4689d6d53b" prot="public">connectivity_details::FindRelevantIdxRangeType&lt; QueryGrid1D, std::tuple&lt; IdxRangeHead, IdxRangeTypes... &gt; &gt;</innerclass>
     <innerclass refid="structconnectivity__details_1_1PatchIdsAreUnique_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_01_4" prot="public">connectivity_details::PatchIdsAreUnique&lt; ddc::TypeSeq&lt; Patches... &gt; &gt;</innerclass>
     <innerclass refid="structconnectivity__details_1_1FindPatches_3_01ddc_1_1TypeSeq_3_01Grids_8_8_8_01_4_00_01PatchTypeSeq_01_4" prot="public">connectivity_details::FindPatches&lt; ddc::TypeSeq&lt; Grids... &gt;, PatchTypeSeq &gt;</innerclass>
+    <innerclass refid="structconnectivity__details_1_1PatchesShareDims_3_01ddc_1_1TypeSeq_3_01Patch0_00_01Patches_8_8_8_01_4_01_4" prot="public">connectivity_details::PatchesShareDims&lt; ddc::TypeSeq&lt; Patch0, Patches... &gt; &gt;</innerclass>
+    <innerclass refid="structconnectivity__details_1_1ExtractEdges_3_01ddc_1_1TypeSeq_3_01Interfaces_8_8_8_01_4_01_4" prot="public">connectivity_details::ExtractEdges&lt; ddc::TypeSeq&lt; Interfaces... &gt; &gt;</innerclass>
     <innernamespace refid="namespaceconnectivity__details">connectivity_details</innernamespace>
     <sectiondef kind="typedef">
       <memberdef kind="typedef" id="connectivity__details_8hpp_1a924956c5ab6975d2df5e9cf717ddf69e" prot="public" static="no">
@@ -236,7 +238,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="700" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="700" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="728" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="728" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="connectivity__details_8hpp_1a72a5a4e238dabeec69094915ca20b64a" prot="public" static="no">
         <templateparamlist>
@@ -258,7 +260,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="704" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="704" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="732" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="732" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="connectivity__details_8hpp_1ac0e27c4ce03299870b4db397def7d3ed" prot="public" static="no">
         <templateparamlist>
@@ -279,7 +281,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="709" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="709" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="737" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="737" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="connectivity__details_8hpp_1ada81085a19e12938b46dc3c897e52684" prot="public" static="no">
         <templateparamlist>
@@ -306,7 +308,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="713" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="713" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="741" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="741" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="connectivity__details_8hpp_1af60f84a4f37ef4ecf968d8cb0d99ba18" prot="public" static="no">
         <templateparamlist>
@@ -332,7 +334,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="718" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="718" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="746" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="746" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="connectivity__details_8hpp_1adeeb834a3773306ead3dd5dec5fe6f5c" prot="public" static="no">
         <templateparamlist>
@@ -358,7 +360,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="722" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="722" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="750" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="750" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="connectivity__details_8hpp_1ac8922f6f376d246c8254497c5402b842" prot="public" static="no">
         <templateparamlist>
@@ -385,7 +387,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="726" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="726" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="754" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="754" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="connectivity__details_8hpp_1a3be5672c2a928eed62d61ca5a8cce907" prot="public" static="no">
         <templateparamlist>
@@ -417,7 +419,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="734" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="734" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="762" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="762" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="connectivity__details_8hpp_1aef5bdc1f2a1cc43a1cee47df915c1f67" prot="public" static="no">
         <templateparamlist>
@@ -449,7 +451,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="742" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="742" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="770" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="770" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="connectivity__details_8hpp_1ac57bb1180561f7444e70a154d5d191ad" prot="public" static="no">
         <templateparamlist>
@@ -475,7 +477,28 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="747" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="747" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="775" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="775" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="connectivity__details_8hpp_1a375eafc4b14fbae26e8e8233df590364" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>ddc::concepts::type_seq</type>
+            <declname>InterfaceSeq</declname>
+            <defname>InterfaceSeq</defname>
+          </param>
+        </templateparamlist>
+        <type>typename <ref refid="structconnectivity__details_1_1ExtractEdges" kindref="compound">connectivity_details::ExtractEdges</ref>&lt; InterfaceSeq &gt;::type</type>
+        <definition>using extract_edges_t =  typename connectivity_details::ExtractEdges&lt;InterfaceSeq&gt;::type</definition>
+        <argsstring></argsstring>
+        <name>extract_edges_t</name>
+        <briefdescription>
+<para>A tool to find all the edges defining various interfaces. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="786" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="786" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="var">
@@ -499,7 +522,29 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="695" column="23" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="696" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="723" column="23" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="724" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="connectivity__details_8hpp_1a20a81acfe3b01e5505d28eb318570325" prot="public" static="no" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>ddc::concepts::type_seq</type>
+            <declname>PatchSeq</declname>
+            <defname>PatchSeq</defname>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool patches_share_dims_v</definition>
+        <argsstring></argsstring>
+        <name>patches_share_dims_v</name>
+        <initializer>= <ref refid="structconnectivity__details_1_1PatchesShareDims" kindref="compound">connectivity_details::PatchesShareDims</ref>&lt;PatchSeq&gt;::value</initializer>
+        <briefdescription>
+<para>True if all the patches are on the same continuous dimensions. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="781" column="23" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="782" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -987,54 +1032,83 @@
 <codeline lineno="688" refid="structconnectivity__details_1_1FindPatches_3_01ddc_1_1TypeSeq_3_01Grids_8_8_8_01_4_00_01PatchTypeSeq_01_4_1adea51bdd3e4e9d5dd292c55dd1269a52" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structconnectivity__details_1_1FindPatches_3_01ddc_1_1TypeSeq_3_01Grids_8_8_8_01_4_00_01PatchTypeSeq_01_4_1adea51bdd3e4e9d5dd292c55dd1269a52" kindref="member">type</ref><sp/>=<sp/>ddc::TypeSeq&lt;typename<sp/>FindPatch&lt;Grids,<sp/>PatchTypeSeq&gt;::type...&gt;;</highlight></codeline>
 <codeline lineno="689"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="690"><highlight class="normal"></highlight></codeline>
-<codeline lineno="691"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>end<sp/>namespace<sp/>connectivity_details</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="692"><highlight class="normal"></highlight></codeline>
-<codeline lineno="694"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::type_seq<sp/>PatchTypeSeq&gt;</highlight></codeline>
-<codeline lineno="695"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>patch_ids_are_unique_v</highlight></codeline>
-<codeline lineno="696"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structconnectivity__details_1_1PatchIdsAreUnique" kindref="compound">connectivity_details::PatchIdsAreUnique&lt;PatchTypeSeq&gt;::value</ref>;</highlight></codeline>
-<codeline lineno="697"><highlight class="normal"></highlight></codeline>
-<codeline lineno="699"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::type_seq<sp/>TypeSeq&gt;</highlight></codeline>
-<codeline lineno="700"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">to_tuple_t<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1ToTuple" kindref="compound">connectivity_details::ToTuple&lt;TypeSeq&gt;::type</ref>;</highlight></codeline>
-<codeline lineno="701"><highlight class="normal"></highlight></codeline>
-<codeline lineno="703"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<ref refid="conceptconcepts_1_1Edge" kindref="compound">concepts::Edge</ref>...<sp/>EdgeType&gt;</highlight></codeline>
-<codeline lineno="704"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">strip_outside_edges_t<sp/>=</highlight></codeline>
-<codeline lineno="705"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1StripOutsideEdges" kindref="compound">connectivity_details::StripOutsideEdges</ref>&lt;ddc::TypeSeq&lt;EdgeType...&gt;&gt;::type;</highlight></codeline>
+<codeline lineno="691"><highlight class="normal"></highlight></codeline>
+<codeline lineno="693"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::type_seq<sp/>PatchSeq&gt;</highlight></codeline>
+<codeline lineno="694" refid="structconnectivity__details_1_1PatchesShareDims" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structconnectivity__details_1_1PatchesShareDims" kindref="compound">PatchesShareDims</ref>;</highlight></codeline>
+<codeline lineno="695"><highlight class="normal"></highlight></codeline>
+<codeline lineno="697"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">Patch0,<sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal">...<sp/>Patches&gt;</highlight></codeline>
+<codeline lineno="698" refid="structconnectivity__details_1_1PatchesShareDims_3_01ddc_1_1TypeSeq_3_01Patch0_00_01Patches_8_8_8_01_4_01_4" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structconnectivity__details_1_1PatchesShareDims" kindref="compound">PatchesShareDims</ref>&lt;ddc::TypeSeq&lt;Patch0,<sp/>Patches...&gt;&gt;</highlight></codeline>
+<codeline lineno="699"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="701" refid="structconnectivity__details_1_1PatchesShareDims_3_01ddc_1_1TypeSeq_3_01Patch0_00_01Patches_8_8_8_01_4_01_4_1a6ae54b543107968fd1722e7ab8e2857c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1PatchesShareDims_3_01ddc_1_1TypeSeq_3_01Patch0_00_01Patches_8_8_8_01_4_01_4_1a6ae54b543107968fd1722e7ab8e2857c" kindref="member">value</ref></highlight></codeline>
+<codeline lineno="702"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>(((std::is_same_v&lt;typename<sp/>Patch0::Dim1,<sp/>typename<sp/>Patches::Dim1&gt;)&amp;&amp;(</highlight></codeline>
+<codeline lineno="703"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::is_same_v&lt;typename<sp/>Patch0::Dim2,<sp/>typename<sp/>Patches::Dim2&gt;))</highlight></codeline>
+<codeline lineno="704"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&amp;&amp;<sp/>...);</highlight></codeline>
+<codeline lineno="705"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="706"><highlight class="normal"></highlight></codeline>
-<codeline lineno="708"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::type_seq<sp/>EdgeTypeSeq&gt;</highlight></codeline>
-<codeline lineno="709"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">extract_patches_t<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1ExtractPatches" kindref="compound">connectivity_details::ExtractPatches&lt;EdgeTypeSeq&gt;::type</ref>;</highlight></codeline>
+<codeline lineno="708"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::type_seq<sp/>InterfaceSeq&gt;</highlight></codeline>
+<codeline lineno="709" refid="structconnectivity__details_1_1ExtractEdges" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structconnectivity__details_1_1ExtractEdges" kindref="compound">ExtractEdges</ref>;</highlight></codeline>
 <codeline lineno="710"><highlight class="normal"></highlight></codeline>
-<codeline lineno="712"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;concepts::Patch<sp/>StartPatch,<sp/>ddc::concepts::type_seq<sp/>InterfaceTypeSeq&gt;</highlight></codeline>
-<codeline lineno="713"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">interfaces_of_patch_t<sp/>=</highlight></codeline>
-<codeline lineno="714"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1PatchConnection" kindref="compound">connectivity_details::PatchConnection&lt;StartPatch, InterfaceTypeSeq&gt;::type</ref>;</highlight></codeline>
-<codeline lineno="715"><highlight class="normal"></highlight></codeline>
-<codeline lineno="717"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::discrete_dimension<sp/>Gr</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">1D,<sp/>ddc::concepts::type_seq<sp/>PatchTypeSeq&gt;</highlight></codeline>
-<codeline lineno="718"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">find_patch_t<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1FindPatch" kindref="compound">connectivity_details::FindPatch&lt;Grid1D, PatchTypeSeq&gt;::type</ref>;</highlight></codeline>
-<codeline lineno="719"><highlight class="normal"></highlight></codeline>
-<codeline lineno="721"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::type_seq<sp/>Gr</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">TypeSeq,<sp/>ddc::concepts::type_seq<sp/>PatchTypeSeq&gt;</highlight></codeline>
-<codeline lineno="722"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">find_patches_t<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1FindPatches" kindref="compound">connectivity_details::FindPatches&lt;GridTypeSeq, PatchTypeSeq&gt;::type</ref>;</highlight></codeline>
-<codeline lineno="723"><highlight class="normal"></highlight></codeline>
-<codeline lineno="725"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;concepts::Edge<sp/>EdgeType,<sp/>ddc::concepts::type_seq<sp/>InterfaceTypeSeq&gt;</highlight></codeline>
-<codeline lineno="726"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">find_associated_interface_t<sp/>=</highlight></codeline>
-<codeline lineno="727"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1FindInterface" kindref="compound">connectivity_details::FindInterface&lt;EdgeType, InterfaceTypeSeq&gt;::type</ref>;</highlight></codeline>
-<codeline lineno="728"><highlight class="normal"></highlight></codeline>
-<codeline lineno="730"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight></codeline>
-<codeline lineno="731"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="conceptconcepts_1_1Patch" kindref="compound">concepts::Patch</ref><sp/>StartPatch,</highlight></codeline>
-<codeline lineno="732"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::concepts::discrete_dimension<sp/>Grid1D,</highlight></codeline>
-<codeline lineno="733"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::concepts::type_seq<sp/>InterfaceTypeSeq&gt;</highlight></codeline>
-<codeline lineno="734"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">collect_grids_on_dim_t<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>connectivity_details::</highlight></codeline>
-<codeline lineno="735"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CollectAllGridsOnDim&lt;StartPatch,<sp/>Grid1D,<sp/>InterfaceTypeSeq&gt;::type;</highlight></codeline>
-<codeline lineno="736"><highlight class="normal"></highlight></codeline>
-<codeline lineno="738"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight></codeline>
-<codeline lineno="739"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="conceptconcepts_1_1Patch" kindref="compound">concepts::Patch</ref><sp/>StartPatch,</highlight></codeline>
-<codeline lineno="740"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::concepts::discrete_dimension<sp/>Grid1D,</highlight></codeline>
-<codeline lineno="741"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::concepts::type_seq<sp/>InterfaceTypeSeq&gt;</highlight></codeline>
-<codeline lineno="742"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">collect_interfaces_on_dim_t<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>connectivity_details::</highlight></codeline>
-<codeline lineno="743"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CollectAllInterfacesOnDim&lt;StartPatch,<sp/>Grid1D,<sp/>InterfaceTypeSeq&gt;::type;</highlight></codeline>
-<codeline lineno="744"><highlight class="normal"></highlight></codeline>
-<codeline lineno="746"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::discrete_dimension<sp/>QueryGr</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">1D,<sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>IdxRangeTuple&gt;</highlight></codeline>
-<codeline lineno="747"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">find_relevant_idx_range_t<sp/>=<sp/>ddc::type_seq_element_t&lt;</highlight></codeline>
-<codeline lineno="748"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0,</highlight></codeline>
-<codeline lineno="749"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1FindRelevantIdxRangeType" kindref="compound">connectivity_details::FindRelevantIdxRangeType&lt;QueryGrid1D, IdxRangeTuple&gt;::type</ref>&gt;;</highlight></codeline>
+<codeline lineno="712"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">class</highlight><highlight class="normal">...<sp/>Interfaces&gt;</highlight></codeline>
+<codeline lineno="713" refid="structconnectivity__details_1_1ExtractEdges_3_01ddc_1_1TypeSeq_3_01Interfaces_8_8_8_01_4_01_4" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structconnectivity__details_1_1ExtractEdges" kindref="compound">ExtractEdges</ref>&lt;ddc::TypeSeq&lt;Interfaces...&gt;&gt;</highlight></codeline>
+<codeline lineno="714"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="716" refid="structconnectivity__details_1_1ExtractEdges_3_01ddc_1_1TypeSeq_3_01Interfaces_8_8_8_01_4_01_4_1a47394f83a1bb81b656cec9903d0a5c43" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="structconnectivity__details_1_1ExtractEdges_3_01ddc_1_1TypeSeq_3_01Interfaces_8_8_8_01_4_01_4_1a47394f83a1bb81b656cec9903d0a5c43" kindref="member">type</ref><sp/>=<sp/>ddc::TypeSeq&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Interfaces::Edge1...,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Interfaces::Edge2...&gt;;</highlight></codeline>
+<codeline lineno="717"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="718"><highlight class="normal"></highlight></codeline>
+<codeline lineno="719"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>end<sp/>namespace<sp/>connectivity_details</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="720"><highlight class="normal"></highlight></codeline>
+<codeline lineno="722"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::type_seq<sp/>PatchTypeSeq&gt;</highlight></codeline>
+<codeline lineno="723"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>patch_ids_are_unique_v</highlight></codeline>
+<codeline lineno="724"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structconnectivity__details_1_1PatchIdsAreUnique" kindref="compound">connectivity_details::PatchIdsAreUnique&lt;PatchTypeSeq&gt;::value</ref>;</highlight></codeline>
+<codeline lineno="725"><highlight class="normal"></highlight></codeline>
+<codeline lineno="727"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::type_seq<sp/>TypeSeq&gt;</highlight></codeline>
+<codeline lineno="728"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">to_tuple_t<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1ToTuple" kindref="compound">connectivity_details::ToTuple&lt;TypeSeq&gt;::type</ref>;</highlight></codeline>
+<codeline lineno="729"><highlight class="normal"></highlight></codeline>
+<codeline lineno="731"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;<ref refid="conceptconcepts_1_1Edge" kindref="compound">concepts::Edge</ref>...<sp/>EdgeType&gt;</highlight></codeline>
+<codeline lineno="732"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">strip_outside_edges_t<sp/>=</highlight></codeline>
+<codeline lineno="733"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1StripOutsideEdges" kindref="compound">connectivity_details::StripOutsideEdges</ref>&lt;ddc::TypeSeq&lt;EdgeType...&gt;&gt;::type;</highlight></codeline>
+<codeline lineno="734"><highlight class="normal"></highlight></codeline>
+<codeline lineno="736"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::type_seq<sp/>EdgeTypeSeq&gt;</highlight></codeline>
+<codeline lineno="737"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">extract_patches_t<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1ExtractPatches" kindref="compound">connectivity_details::ExtractPatches&lt;EdgeTypeSeq&gt;::type</ref>;</highlight></codeline>
+<codeline lineno="738"><highlight class="normal"></highlight></codeline>
+<codeline lineno="740"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;concepts::Patch<sp/>StartPatch,<sp/>ddc::concepts::type_seq<sp/>InterfaceTypeSeq&gt;</highlight></codeline>
+<codeline lineno="741"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">interfaces_of_patch_t<sp/>=</highlight></codeline>
+<codeline lineno="742"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1PatchConnection" kindref="compound">connectivity_details::PatchConnection&lt;StartPatch, InterfaceTypeSeq&gt;::type</ref>;</highlight></codeline>
+<codeline lineno="743"><highlight class="normal"></highlight></codeline>
+<codeline lineno="745"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::discrete_dimension<sp/>Gr</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">1D,<sp/>ddc::concepts::type_seq<sp/>PatchTypeSeq&gt;</highlight></codeline>
+<codeline lineno="746"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">find_patch_t<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1FindPatch" kindref="compound">connectivity_details::FindPatch&lt;Grid1D, PatchTypeSeq&gt;::type</ref>;</highlight></codeline>
+<codeline lineno="747"><highlight class="normal"></highlight></codeline>
+<codeline lineno="749"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::type_seq<sp/>Gr</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">TypeSeq,<sp/>ddc::concepts::type_seq<sp/>PatchTypeSeq&gt;</highlight></codeline>
+<codeline lineno="750"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">find_patches_t<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1FindPatches" kindref="compound">connectivity_details::FindPatches&lt;GridTypeSeq, PatchTypeSeq&gt;::type</ref>;</highlight></codeline>
+<codeline lineno="751"><highlight class="normal"></highlight></codeline>
+<codeline lineno="753"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;concepts::Edge<sp/>EdgeType,<sp/>ddc::concepts::type_seq<sp/>InterfaceTypeSeq&gt;</highlight></codeline>
+<codeline lineno="754"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">find_associated_interface_t<sp/>=</highlight></codeline>
+<codeline lineno="755"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1FindInterface" kindref="compound">connectivity_details::FindInterface&lt;EdgeType, InterfaceTypeSeq&gt;::type</ref>;</highlight></codeline>
+<codeline lineno="756"><highlight class="normal"></highlight></codeline>
+<codeline lineno="758"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight></codeline>
+<codeline lineno="759"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="conceptconcepts_1_1Patch" kindref="compound">concepts::Patch</ref><sp/>StartPatch,</highlight></codeline>
+<codeline lineno="760"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::concepts::discrete_dimension<sp/>Grid1D,</highlight></codeline>
+<codeline lineno="761"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::concepts::type_seq<sp/>InterfaceTypeSeq&gt;</highlight></codeline>
+<codeline lineno="762"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">collect_grids_on_dim_t<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>connectivity_details::</highlight></codeline>
+<codeline lineno="763"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CollectAllGridsOnDim&lt;StartPatch,<sp/>Grid1D,<sp/>InterfaceTypeSeq&gt;::type;</highlight></codeline>
+<codeline lineno="764"><highlight class="normal"></highlight></codeline>
+<codeline lineno="766"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight></codeline>
+<codeline lineno="767"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="conceptconcepts_1_1Patch" kindref="compound">concepts::Patch</ref><sp/>StartPatch,</highlight></codeline>
+<codeline lineno="768"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::concepts::discrete_dimension<sp/>Grid1D,</highlight></codeline>
+<codeline lineno="769"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ddc::concepts::type_seq<sp/>InterfaceTypeSeq&gt;</highlight></codeline>
+<codeline lineno="770"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">collect_interfaces_on_dim_t<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>connectivity_details::</highlight></codeline>
+<codeline lineno="771"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CollectAllInterfacesOnDim&lt;StartPatch,<sp/>Grid1D,<sp/>InterfaceTypeSeq&gt;::type;</highlight></codeline>
+<codeline lineno="772"><highlight class="normal"></highlight></codeline>
+<codeline lineno="774"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::discrete_dimension<sp/>QueryGr</highlight><highlight class="keywordtype">id</highlight><highlight class="normal">1D,<sp/></highlight><highlight class="keyword">class</highlight><highlight class="normal"><sp/>IdxRangeTuple&gt;</highlight></codeline>
+<codeline lineno="775"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">find_relevant_idx_range_t<sp/>=<sp/>ddc::type_seq_element_t&lt;</highlight></codeline>
+<codeline lineno="776"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0,</highlight></codeline>
+<codeline lineno="777"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1FindRelevantIdxRangeType" kindref="compound">connectivity_details::FindRelevantIdxRangeType&lt;QueryGrid1D, IdxRangeTuple&gt;::type</ref>&gt;;</highlight></codeline>
+<codeline lineno="778"><highlight class="normal"></highlight></codeline>
+<codeline lineno="780"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::type_seq<sp/>PatchSeq&gt;</highlight></codeline>
+<codeline lineno="781"><highlight class="normal"></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>patches_share_dims_v</highlight></codeline>
+<codeline lineno="782"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structconnectivity__details_1_1PatchesShareDims" kindref="compound">connectivity_details::PatchesShareDims&lt;PatchSeq&gt;::value</ref>;</highlight></codeline>
+<codeline lineno="783"><highlight class="normal"></highlight></codeline>
+<codeline lineno="785"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;ddc::concepts::type_seq<sp/>InterfaceSeq&gt;</highlight></codeline>
+<codeline lineno="786"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">extract_edges_t<sp/>=<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="structconnectivity__details_1_1ExtractEdges" kindref="compound">connectivity_details::ExtractEdges&lt;InterfaceSeq&gt;::type</ref>;</highlight></codeline>
     </programlisting>
     <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp"/>
   </compounddef>

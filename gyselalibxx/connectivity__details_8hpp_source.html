@@ -1064,6 +1064,28 @@ struct FindPatches&lt;ddc::TypeSeq&lt;Grids...&gt;, PatchTypeSeq&gt;
     using type = ddc::TypeSeq&lt;typename FindPatch&lt;Grids, PatchTypeSeq&gt;::type...&gt;;
 };
 
+
+template &lt;ddc::concepts::type_seq PatchSeq&gt;
+struct PatchesShareDims;
+
+template &lt;class Patch0, class... Patches&gt;
+struct PatchesShareDims&lt;ddc::TypeSeq&lt;Patch0, Patches...&gt;&gt;
+{
+    static constexpr bool value
+            = (((std::is_same_v&lt;typename Patch0::Dim1, typename Patches::Dim1&gt;)&amp;&amp;(
+                       std::is_same_v&lt;typename Patch0::Dim2, typename Patches::Dim2&gt;))
+               &amp;&amp; ...);
+};
+
+template &lt;ddc::concepts::type_seq InterfaceSeq&gt;
+struct ExtractEdges;
+
+template &lt;class... Interfaces&gt;
+struct ExtractEdges&lt;ddc::TypeSeq&lt;Interfaces...&gt;&gt;
+{
+    using type = ddc::TypeSeq&lt;typename Interfaces::Edge1..., typename Interfaces::Edge2...&gt;;
+};
+
 } // end namespace connectivity_details
 
 template &lt;ddc::concepts::type_seq PatchTypeSeq&gt;
@@ -1112,6 +1134,13 @@ template &lt;ddc::concepts::discrete_dimension QueryGrid1D, class IdxRangeTuple&
 using find_relevant_idx_range_t = ddc::type_seq_element_t&lt;
         0,
         typename connectivity_details::FindRelevantIdxRangeType&lt;QueryGrid1D, IdxRangeTuple&gt;::type&gt;;
+
+template &lt;ddc::concepts::type_seq PatchSeq&gt;
+inline constexpr bool patches_share_dims_v
+        = connectivity_details::PatchesShareDims&lt;PatchSeq&gt;::value;
+
+template &lt;ddc::concepts::type_seq InterfaceSeq&gt;
+using extract_edges_t = typename connectivity_details::ExtractEdges&lt;InterfaceSeq&gt;::type;
 </code></pre></div>
               
             </div>

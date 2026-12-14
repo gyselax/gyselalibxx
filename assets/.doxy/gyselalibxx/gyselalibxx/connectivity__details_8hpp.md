@@ -53,6 +53,7 @@
 | struct | [**CollectInterfacesAlongDim&lt; StartEdge, InterfaceTypeSeq, insert\_pos, FoundInterfaces, OutsideEdge, false &gt;**](structconnectivity__details_1_1CollectInterfacesAlongDim_3_01StartEdge_00_01InterfaceTypeSeq_00_ebd86d7b2345baf351562d16964c47d9.md) &lt;StartEdge, InterfaceTypeSeq, insert\_pos, class FoundInterfaces&gt;<br>_Specialisation of_ [_**CollectInterfacesAlongDim**_](structconnectivity__details_1_1CollectInterfacesAlongDim.md) _to stop when there are no more interfaces._ |
 | struct | [**EnforceFirstInterfaceEdge&lt;::Interface&lt; Edge2, FirstEdge, Orientations &gt;, FirstEdge &gt;**](structconnectivity__details_1_1EnforceFirstInterfaceEdge_3_1_1Interface_3_01Edge2_00_01FirstEdged69ce672ec5713276e61b0743e3351f4.md) &lt;FirstEdge, Edge2, Orientations&gt;<br>_Specialisation of_ [_**EnforceFirstInterfaceEdge**_](structconnectivity__details_1_1EnforceFirstInterfaceEdge.md) _for an interface which needs rearranging._ |
 | struct | [**EnforceFirstInterfaceEdge&lt;::Interface&lt; FirstEdge, Edge2, Orientations &gt;, FirstEdge &gt;**](structconnectivity__details_1_1EnforceFirstInterfaceEdge_3_1_1Interface_3_01FirstEdge_00_01Edge250b3559d62afd5e1fb475939efa70e42.md) &lt;FirstEdge, Edge2, Orientations&gt;<br>_Specialisation of_ [_**EnforceFirstInterfaceEdge**_](structconnectivity__details_1_1EnforceFirstInterfaceEdge.md) _for an interface which is already correctly arranged._ |
+| struct | [**ExtractEdges&lt; ddc::TypeSeq&lt; Interfaces... &gt; &gt;**](structconnectivity__details_1_1ExtractEdges_3_01ddc_1_1TypeSeq_3_01Interfaces_8_8_8_01_4_01_4.md) &lt;Interfaces&gt;<br>_Struct to extract all the edges of a sequence of interfaces._  |
 | struct | [**ExtractPatches&lt; ddc::TypeSeq&lt; EdgeType1, EdgeTypes... &gt; &gt;**](structconnectivity__details_1_1ExtractPatches_3_01ddc_1_1TypeSeq_3_01EdgeType1_00_01EdgeTypes_8_8_8_01_4_01_4.md) &lt;EdgeType1, EdgeTypes&gt;<br>_Specialisation of_ [_**ExtractPatches**_](structconnectivity__details_1_1ExtractPatches.md) _to iterate recursively over the edge type sequence._ |
 | struct | [**ExtractPatches&lt; ddc::TypeSeq&lt;&gt; &gt;**](structconnectivity__details_1_1ExtractPatches_3_01ddc_1_1TypeSeq_3_4_01_4.md) &lt;&gt;<br>_Specialisation of_ [_**ExtractPatches**_](structconnectivity__details_1_1ExtractPatches.md) _for an empty patch list._ |
 | struct | [**FindInterface&lt; Edge, ddc::TypeSeq&lt; Interface1, RemainingInterfaceTypes... &gt; &gt;**](structconnectivity__details_1_1FindInterface_3_01Edge_00_01ddc_1_1TypeSeq_3_01Interface1_00_01Re9a613ed41c91d250bbda6f232579e462.md) &lt;Edge, class Interface1, RemainingInterfaceTypes&gt;<br>_Specialisation of_ [_**FindInterface**_](structconnectivity__details_1_1FindInterface.md) _to iterate recursively over the interface type sequence._ |
@@ -70,6 +71,7 @@
 | struct | [**PatchConnection&lt; Patch, ddc::TypeSeq&lt; InterfaceType1, RemainingInterfaceTypes... &gt; &gt;**](structconnectivity__details_1_1PatchConnection_3_01Patch_00_01ddc_1_1TypeSeq_3_01InterfaceType1_06c0add68931ef7e3252d237eeb2c9f3.md) &lt;Patch, class InterfaceType1, RemainingInterfaceTypes&gt;<br>_Specialisation of_ [_**PatchConnection**_](structconnectivity__details_1_1PatchConnection.md) _to iterate recursively over the interface type sequence._ |
 | struct | [**PatchConnection&lt; Patch, ddc::TypeSeq&lt;&gt; &gt;**](structconnectivity__details_1_1PatchConnection_3_01Patch_00_01ddc_1_1TypeSeq_3_4_01_4.md) &lt;Patch&gt;<br>_Specialisation of_ [_**PatchConnection**_](structconnectivity__details_1_1PatchConnection.md) _for an empty interface list._ |
 | struct | [**PatchIdsAreUnique&lt; ddc::TypeSeq&lt; Patches... &gt; &gt;**](structconnectivity__details_1_1PatchIdsAreUnique_3_01ddc_1_1TypeSeq_3_01Patches_8_8_8_01_4_01_4.md) &lt;Patches&gt;<br>_Specialisation of_ [_**PatchIdsAreUnique**_](structconnectivity__details_1_1PatchIdsAreUnique.md) _to unpack the patches._ |
+| struct | [**PatchesShareDims&lt; ddc::TypeSeq&lt; Patch0, Patches... &gt; &gt;**](structconnectivity__details_1_1PatchesShareDims_3_01ddc_1_1TypeSeq_3_01Patch0_00_01Patches_8_8_8_01_4_01_4.md) &lt;class Patch0, Patches&gt;<br>_Struct to identify if all the patches are on the same continuous dimensions._  |
 | struct | [**SelectRelevantIdxRangeType&lt; QueryGrid1D, IdxRange&lt; IdxRangeGrids... &gt; &gt;**](structconnectivity__details_1_1SelectRelevantIdxRangeType_3_01QueryGrid1D_00_01IdxRange_3_01IdxRangeGrids_8_8_8_01_4_01_4.md) &lt;QueryGrid1D, IdxRangeGrids&gt;<br>_Specialisation of_ [_**SelectRelevantIdxRangeType**_](structconnectivity__details_1_1SelectRelevantIdxRangeType.md) _to get access to the grids in the index range._ |
 | struct | [**StripOutsideEdges&lt; ddc::TypeSeq&lt; EdgeType1, RemainingEdgeTypes... &gt; &gt;**](structconnectivity__details_1_1StripOutsideEdges_3_01ddc_1_1TypeSeq_3_01EdgeType1_00_01RemainingEdgeTypes_8_8_8_01_4_01_4.md) &lt;EdgeType1, RemainingEdgeTypes&gt;<br>_Specialisation of_ [_**StripOutsideEdges**_](structconnectivity__details_1_1StripOutsideEdges.md) _to iterate recursively over the edge type sequence._ |
 | struct | [**StripOutsideEdges&lt; ddc::TypeSeq&lt;&gt; &gt;**](structconnectivity__details_1_1StripOutsideEdges_3_01ddc_1_1TypeSeq_3_4_01_4.md) &lt;&gt;<br>_Specialisation of_ [_**StripOutsideEdges**_](structconnectivity__details_1_1StripOutsideEdges.md) _for an empty list of edges._ |
@@ -85,6 +87,7 @@
 | typedef typename connectivity\_details:: CollectAllGridsOnDim&lt; StartPatch, Grid1D, InterfaceTypeSeq &gt;::type | [**collect\_grids\_on\_dim\_t**](#typedef-collect_grids_on_dim_t)  <br>_A tool to collect all grids along a given line including the specified grid._  |
 | typedef typename connectivity\_details:: CollectAllInterfacesOnDim&lt; StartPatch, Grid1D, InterfaceTypeSeq &gt;::type | [**collect\_interfaces\_on\_dim\_t**](#typedef-collect_interfaces_on_dim_t)  <br>_A tool to collect all interfaces along a given line including the specified grid._  |
 | typedef typename connectivity\_details:: FindInterface&lt; StartEdge, InterfaceTypeSeq &gt;::type::template OtherEdge&lt; StartEdge &gt; | [**equivalent\_edge\_t**](#typedef-equivalent_edge_t)  <br>_A utility to get the other edge in an interface._  |
+| typedef typename [**connectivity\_details::ExtractEdges**](structconnectivity__details_1_1ExtractEdges.md)&lt; InterfaceSeq &gt;::type | [**extract\_edges\_t**](#typedef-extract_edges_t)  <br>_A tool to find all the edges defining various interfaces._  |
 | typedef typename [**connectivity\_details::ExtractPatches**](structconnectivity__details_1_1ExtractPatches.md)&lt; EdgeTypeSeq &gt;::type | [**extract\_patches\_t**](#typedef-extract_patches_t)  <br>_A tool to find all the patches used by the various edges._  |
 | typedef typename [**connectivity\_details::FindInterface**](structconnectivity__details_1_1FindInterface.md)&lt; EdgeType, InterfaceTypeSeq &gt;::type | [**find\_associated\_interface\_t**](#typedef-find_associated_interface_t)  <br>_A tool to find the interface which contains a specified edge._  |
 | typedef typename [**connectivity\_details::FindPatch**](structconnectivity__details_1_1FindPatch.md)&lt; Grid1D, PatchTypeSeq &gt;::type | [**find\_patch\_t**](#typedef-find_patch_t)  <br>_A tool to find a patch which contains the specified grid._  |
@@ -102,6 +105,7 @@
 | Type | Name |
 | ---: | :--- |
 |  bool | [**patch\_ids\_are\_unique\_v**](#variable-patch_ids_are_unique_v)   = `[**connectivity\_details::PatchIdsAreUnique**](structconnectivity__details_1_1PatchIdsAreUnique.md)&lt;PatchTypeSeq&gt;::value`<br>_A tool to check that all the patches in a type sequence have different ids._  |
+|  bool | [**patches\_share\_dims\_v**](#variable-patches_share_dims_v)   = `[**connectivity\_details::PatchesShareDims**](structconnectivity__details_1_1PatchesShareDims.md)&lt;PatchSeq&gt;::value`<br>_True if all the patches are on the same continuous dimensions._  |
 
 
 
@@ -203,6 +207,20 @@ using equivalent_edge_t =  typename connectivity_details::
 
 
         
+
+<hr>
+
+
+
+### typedef extract\_edges\_t 
+
+_A tool to find all the edges defining various interfaces._ 
+```C++
+using extract_edges_t =  typename connectivity_details::ExtractEdges<InterfaceSeq>::type;
+```
+
+
+
 
 <hr>
 
@@ -332,6 +350,20 @@ using to_tuple_t =  typename connectivity_details::ToTuple<TypeSeq>::type;
 _A tool to check that all the patches in a type sequence have different ids._ 
 ```C++
 bool patch_ids_are_unique_v;
+```
+
+
+
+
+<hr>
+
+
+
+### variable patches\_share\_dims\_v 
+
+_True if all the patches are on the same continuous dimensions._ 
+```C++
+bool patches_share_dims_v;
 ```
 
 

@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structconnectivity__details_1_1ExtractEdges_3_01ddc_1_1TypeSeq_3_01Interfaces_8_8_8_01_4_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>connectivity_details::ExtractEdges&lt; ddc::TypeSeq&lt; Interfaces... &gt; &gt;</compoundname>
+    <includes refid="connectivity__details_8hpp" local="no">connectivity_details.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>class...</type>
+        <declname>Interfaces</declname>
+        <defname>Interfaces</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structconnectivity__details_1_1ExtractEdges_3_01ddc_1_1TypeSeq_3_01Interfaces_8_8_8_01_4_01_4_1a47394f83a1bb81b656cec9903d0a5c43" prot="public" static="no">
+        <type>ddc::TypeSeq&lt; typename Interfaces::Edge1..., typename Interfaces::Edge2... &gt;</type>
+        <definition>using connectivity_details::ExtractEdges&lt; ddc::TypeSeq&lt; Interfaces... &gt; &gt;::type =  ddc::TypeSeq&lt;typename Interfaces::Edge1..., typename Interfaces::Edge2...&gt;</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>connectivity_details::ExtractEdges&lt; ddc::TypeSeq&lt; Interfaces... &gt; &gt;::type</qualifiedname>
+        <briefdescription>
+<para>A type sequence of edges from the interfaces. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="716" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="716" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Struct to extract all the edges of a sequence of interfaces. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" line="713" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/connectivity/connectivity_details.hpp" bodystart="714" bodyend="717"/>
+    <listofallmembers>
+      <member refid="structconnectivity__details_1_1ExtractEdges_3_01ddc_1_1TypeSeq_3_01Interfaces_8_8_8_01_4_01_4_1a47394f83a1bb81b656cec9903d0a5c43" prot="public" virt="non-virtual"><scope>connectivity_details::ExtractEdges&lt; ddc::TypeSeq&lt; Interfaces... &gt; &gt;</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -189,6 +189,7 @@
 * **enable\_vector\_field&lt; VectorFieldMem&lt; ElementType, IdxRangeType, DimSeq, MemSpace &gt; &gt;** ([**vector\_field\_mem.hpp**](vector__field__mem_8hpp.md))
 * **extrapolation\_rule\_t** ([**extrapolation\_rule\_choice.hpp**](extrapolation__rule__choice_8hpp.md))
 * **equivalent\_edge\_t** ([**connectivity\_details.hpp**](connectivity__details_8hpp.md))
+* **extract\_edges\_t** ([**connectivity\_details.hpp**](connectivity__details_8hpp.md))
 * **extract\_patches\_t** ([**connectivity\_details.hpp**](connectivity__details_8hpp.md))
 * **enable\_multipatch\_field** ([**multipatch\_field.hpp**](multipatch__field_8hpp.md))
 * **enable\_multipatch\_field\_mem** ([**multipatch\_field\_mem.hpp**](multipatch__field__mem_8hpp.md))
@@ -468,6 +469,7 @@
 * **PolarSplineMemRTheta** ([**spline\_definitions\_r\_theta.hpp**](spline__definitions__r__theta_8hpp.md))
 * **PolarSplineRTheta** ([**spline\_definitions\_r\_theta.hpp**](spline__definitions__r__theta_8hpp.md))
 * **patch\_ids\_are\_unique\_v** ([**connectivity\_details.hpp**](connectivity__details_8hpp.md))
+* **patches\_share\_dims\_v** ([**connectivity\_details.hpp**](connectivity__details_8hpp.md))
 * **pos** ([**gauss\_legendre\_integration.cpp**](gauss__legendre__integration_8cpp.md))
 
 
