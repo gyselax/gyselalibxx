@@ -65,6 +65,18 @@ private:
     // The distributed index range handled by an active process (rank 0 used as reference).
     distributed_idx_range_type1 m_nonempty_distributed_idx_range_1;
     distributed_idx_range_type2 m_nonempty_distributed_idx_range_2;
+    mutable Kokkos::View<std::byte*> m_send_storage;
+    mutable Kokkos::View<std::byte*> m_recv_storage;
+
+    static void ensure_capacity(
+            Kokkos::View<std::byte*>& buf,
+            std::size_t nbytes,
+            char const* label)
+    {
+        if (buf.extent(0) < nbytes) {
+            buf = Kokkos::View<std::byte*>(label, nbytes);
+        }
+    }
 
 public:
     /**
@@ -360,10 +372,27 @@ public:
          *****************************************************************/
         // Create views or copies of the function inputs such that they are laid out on the
         // index range used during the alltoall call
-        auto alltoall_send_buffer = ddcHelper::create_transpose_mirror_view_and_copy<
+        auto alltoall_send_buffer_ = ddcHelper::create_transpose_mirror_view_and_copy<
                 input_alltoall_idx_range_type>(execution_space, send_mpi_field);
-        auto alltoall_recv_buffer = ddcHelper::create_transpose_mirror<
+        auto alltoall_recv_buffer_ = ddcHelper::create_transpose_mirror<
                 output_alltoall_idx_range_type>(execution_space, recv_mpi_field);
+
+        ensure_capacity(
+                m_send_storage,
+                alltoall_send_buffer_.mapping().required_span_size(),
+                "alltoall_send");
+        decltype(alltoall_send_buffer_.span_view()) alltoall_send_buffer(
+                reinterpret_cast<ElementType*>(m_send_storage.data()),
+                alltoall_send_buffer_.domain());
+        ddc::parallel_deepcopy(alltoall_send_buffer, alltoall_send_buffer_);
+        ensure_capacity(
+                m_recv_storage,
+                alltoall_recv_buffer_.mapping().required_span_size(),
+                "alltoall_recv");
+        decltype(alltoall_recv_buffer_.span_view()) alltoall_recv_buffer(
+                reinterpret_cast<ElementType*>(m_recv_storage.data()),
+                alltoall_recv_buffer_.domain());
+        ddc::parallel_deepcopy(alltoall_recv_buffer, alltoall_recv_buffer_);
 
         // Call the MPI AlltoAll routine
         call_all_to_all(
