@@ -74,7 +74,7 @@ public:
 
 } // namespace
 
-TEST(NewtonInverseMapping, DiscreteCzarny)
+void test_NewtonInverseMapping__DiscreteCzarny()
 {
     using HostExecSpace = Kokkos::DefaultHostExecutionSpace;
 
@@ -146,7 +146,7 @@ TEST(NewtonInverseMapping, DiscreteCzarny)
     Kokkos::parallel_for(
             "fill_target_coords",
             Kokkos::RangePolicy<HostExecSpace>(0, n_points),
-            [=](std::size_t i) {
+            KOKKOS_LAMBDA(std::size_t i) {
                 IdxRThetaTarget const idx
                         = ddcHelper::get_idx_from_linear_index(target_idx_range, i);
                 expected_coords(i) = CoordRTheta(ddc::coordinate(idx));
@@ -174,4 +174,9 @@ TEST(NewtonInverseMapping, DiscreteCzarny)
                 remainder(ddc::get<Theta>(calculated) - ddc::get<Theta>(expected), 2.0 * M_PI);
         EXPECT_NEAR(theta_diff, 0.0, 1e-10);
     }
+}
+
+TEST(NewtonInverseMapping, DiscreteCzarny)
+{
+    test_NewtonInverseMapping__DiscreteCzarny();
 }
