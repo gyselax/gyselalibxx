@@ -688,6 +688,34 @@ struct FindPatches<ddc::TypeSeq<Grids...>, PatchTypeSeq>
     using type = ddc::TypeSeq<typename FindPatch<Grids, PatchTypeSeq>::type...>;
 };
 
+
+/// @brief Struct to identify if all the patches are on the same continuous dimensions.
+template <class PatchSeq>
+struct PatchesShareDims;
+
+/// @brief Struct to identify if all the patches are on the same continuous dimensions.
+template <class Patch0, class... Patches>
+struct PatchesShareDims<ddc::TypeSeq<Patch0, Patches...>>
+{
+    /// True if the patches are on the same continuous dimensions.
+    static constexpr bool value
+            = (((std::is_same_v<typename Patch0::Dim1, typename Patches::Dim1>)&&(
+                       std::is_same_v<typename Patch0::Dim2, typename Patches::Dim2>))
+               && ...);
+};
+
+/// @brief Struct to extract all the edges of a sequence of interfaces.
+template <class InterfaceSeq>
+struct ExtractEdges;
+
+/// @brief Struct to extract all the edges of a sequence of interfaces.
+template <class... Interfaces>
+struct ExtractEdges<ddc::TypeSeq<Interfaces...>>
+{
+    /// @brief A type sequence of edges from the interfaces.
+    using type = ddc::TypeSeq<typename Interfaces::Edge1..., typename Interfaces::Edge2...>;
+};
+
 } // end namespace connectivity_details
 
 /// A tool to check that all the patches in a type sequence have different ids.
@@ -747,3 +775,12 @@ template <ddc::concepts::discrete_dimension QueryGrid1D, class IdxRangeTuple>
 using find_relevant_idx_range_t = ddc::type_seq_element_t<
         0,
         typename connectivity_details::FindRelevantIdxRangeType<QueryGrid1D, IdxRangeTuple>::type>;
+
+/// True if all the patches are on the same continuous dimensions.
+template <ddc::concepts::type_seq PatchSeq>
+inline constexpr bool patches_share_dims_v
+        = connectivity_details::PatchesShareDims<PatchSeq>::value;
+
+/// A tool to find all the edges defining various interfaces.
+template <ddc::concepts::type_seq InterfaceSeq>
+using extract_edges_t = typename connectivity_details::ExtractEdges<InterfaceSeq>::type;

@@ -5,6 +5,7 @@
 #include <gtest/gtest.h>
 
 #include "2patches_2d_non_periodic_uniform.hpp"
+#include "2patches_2d_onion_shape_non_uniform.hpp"
 #include "3patches_2d_non_periodic_non_uniform.hpp"
 #include "5patches_figure_of_eight.hpp"
 #include "9patches_2d_periodic_strips_uniform.hpp"
@@ -409,4 +410,32 @@ TEST(MultipatchConnectivityDetailsTest, CollectGridsOnDim)
     static_assert(ddc::in_tags_v<GridX<1>, Grid1DSeq3>);
     static_assert(ddc::in_tags_v<GridX<2>, Grid1DSeq3>);
     static_assert(ddc::in_tags_v<GridX<3>, Grid1DSeq3>);
+}
+
+TEST(MultipatchConnectivityDetailsTest, PatchesShareDimFalse)
+{
+    using namespace non_periodic_non_uniform_2d_2patches;
+    using PatchSeq = ddc::TypeSeq<Patch1, Patch2>;
+    static_assert(!patches_share_dims_v<PatchSeq>);
+}
+
+TEST(MultipatchConnectivityDetailsTest, PatchesShareDimTrue)
+{
+    using namespace onion_shape_non_uniform_2d_2patches;
+    using PatchSeq = ddc::TypeSeq<Patch1, Patch2>;
+    static_assert(patches_share_dims_v<PatchSeq>);
+}
+
+TEST(MultipatchConnectivityDetailsTest, ExtractEdges)
+{
+    using namespace non_periodic_non_uniform_2d_3patches;
+
+    using Interface_1_2 = Interface<EastEdge<1>, WestEdge<2>, true>;
+    using Interface_2_3 = Interface<EastEdge<2>, WestEdge<3>, true>;
+    using InterfaceSeq = ddc::TypeSeq<Interface_1_2, Interface_2_3>;
+
+    using ExpectedEdgesSeq = ddc::TypeSeq<EastEdge<1>, WestEdge<2>, EastEdge<2>, WestEdge<3>>;
+    using TestEdgesSeq = extract_edges_t<InterfaceSeq>;
+
+    static_assert(std::is_same_v<TestEdgesSeq, ExpectedEdgesSeq>);
 }
