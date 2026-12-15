@@ -80,8 +80,10 @@ class MultipatchInterpolation2DImpl<
             ((Interpolations::rank() == 2) && ...),
             "The interpolations must be 2D interpolations on every patch.");
 
+public:
     using PatchOrdering = ddc::TypeSeq<Patches...>;
 
+private:
     using InterpolationSeq = ddc::TypeSeq<Interpolations...>;
 
     template <class Patch>
