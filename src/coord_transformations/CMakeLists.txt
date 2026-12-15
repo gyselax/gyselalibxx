@@ -39,6 +39,7 @@ target_link_libraries("coord_transformations"
         gyselalibxx::data_types
         gyselalibxx::math_tools
         gyselalibxx::utils
+        gyselalibxx::multipatch_utils
 )
 
 add_library("gyselalibxx::coord_transformations" ALIAS "coord_transformations")
