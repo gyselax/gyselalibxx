@@ -48,7 +48,7 @@ template <
         class QueryTag,
         class VectorFieldType,
         std::enable_if_t<is_vector_field_v<VectorFieldType>, bool> = true>
-inline constexpr auto get(VectorFieldType const& field) noexcept
+KOKKOS_INLINE_FUNCTION constexpr auto get(VectorFieldType const& field) noexcept
 {
     static_assert(is_vector_field_v<VectorFieldType>);
     return field.template get<QueryTag>();
@@ -58,7 +58,7 @@ template <
         class QueryTag,
         class VectorFieldType,
         std::enable_if_t<is_vector_field_v<VectorFieldType>, bool> = true>
-inline constexpr auto get(VectorFieldType& field) noexcept
+KOKKOS_INLINE_FUNCTION constexpr auto get(VectorFieldType& field) noexcept
 {
     static_assert(is_vector_field_v<VectorFieldType>);
     return field.template get<QueryTag>();
@@ -66,6 +66,18 @@ inline constexpr auto get(VectorFieldType& field) noexcept
 
 
 } // namespace ddcHelper
+
+namespace detail {
+
+template <class VField>
+struct ExtractVectorIndexSet;
+
+template <class FieldType, class NDTypeSeq>
+struct ExtractVectorIndexSet<VectorFieldCommon<FieldType, NDTypeSeq>>
+{
+    using type = NDTypeSeq;
+};
+} // namespace detail
 
 /**
  * @brief A base class containing the functionalities common to VectorField and VectorFieldMem.
@@ -184,3 +196,6 @@ public:
          ...);
     }
 };
+
+template <class VField>
+using vector_index_set_t = typename detail::ExtractVectorIndexSet<VField>::type;

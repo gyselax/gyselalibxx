@@ -5,6 +5,7 @@ add_executable("${test_name_gtest}"
         interpolation_builder_2d_collection.cpp
         interpolation_builder_collection.cpp
         interpolation_evaluator_2d_collection.cpp
+        vector_field_evaluation.cpp
         ../spline/spline_testing_tools.cpp
         ../../main.cpp
 )
