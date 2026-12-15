@@ -60,7 +60,7 @@ public:
     {
     }
 
-    KOKKOS_FUNCTION CoordRTheta operator()(CoordRTheta const& coord) const
+    KOKKOS_FUNCTION CoordRTheta operator()(CoordRTheta const& coord, CoordXY) const
     {
         double const r = Kokkos::min(Kokkos::max(double(ddc::get<R>(coord)), m_r_min), m_r_max);
         double const period = m_theta_max - m_theta_min;

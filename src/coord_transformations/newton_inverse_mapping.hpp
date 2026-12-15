@@ -66,8 +66,9 @@ KOKKOS_INLINE_FUNCTION bool all_finite(DVector<Dims...> const& vec)
  *              Mapping::CoordResult and returns an approximation of its preimage
  *              (a Mapping::CoordArg).
  * @param[in] restrict_to_domain A functor callable on the execution space which takes a
- *              Mapping::CoordArg and returns an equivalent (periodic dimensions) or nearby
- *              (non-periodic dimensions) Mapping::CoordArg inside the domain of the mapping.
+ *              Mapping::CoordArg and a Mapping::CoordResult and returns an equivalent
+ *              Mapping::CoordArg defined inside the domain of the mapping (e.g. considering
+ *              periodicity).
  * @param[in] tolerance The tolerance on the infinity norm of the residual
  *              @f$ \mathcal{F}(q) - x^* @f$. The result coordinates of the mapping must be
  *              orthonormal (e.g. Cartesian) so that this is a distance in physical space.
@@ -102,7 +103,7 @@ void newton_inverse_mapping(
             std::is_invocable_r_v<CoordArg, InitialGuess const&, CoordResult const&>,
             "The initial guess must map a Mapping::CoordResult to a Mapping::CoordArg.");
     static_assert(
-            std::is_invocable_r_v<CoordArg, DomainRestriction const&, CoordArg const&>,
+            std::is_invocable_r_v<CoordArg, DomainRestriction const&, CoordArg const&, CoordResult const&>,
             "The domain restriction must map a Mapping::CoordArg to a Mapping::CoordArg.");
 
     using ResultVector = to_tensor_t<double, ddc::TypeSeq<ddc::to_type_seq_t<CoordResult>>>;
@@ -126,7 +127,7 @@ void newton_inverse_mapping(
                 CoordResult const target = coords_in(idx);
                 ResultVector const target_vec(target);
 
-                CoordArg q = restrict_to_domain(initial_guess(target));
+                CoordArg q = restrict_to_domain(initial_guess(target), target);
                 ResultVector residual = ResultVector(mapping(q)) - target_vec;
                 double residual_norm = norm_inf(residual);
 
@@ -149,13 +150,13 @@ void newton_inverse_mapping(
 
                     // Take the Newton step, halving it while the residual does not decrease.
                     double step = 1.0;
-                    CoordArg q_new = restrict_to_domain(q - delta_q);
+                    CoordArg q_new = restrict_to_domain(q - delta_q, target);
                     ResultVector residual_new = ResultVector(mapping(q_new)) - target_vec;
                     double residual_norm_new = norm_inf(residual_new);
                     for (int i(0); i < max_step_halvings && residual_norm_new >= residual_norm;
                          ++i) {
                         step *= 0.5;
-                        q_new = restrict_to_domain(q - step * delta_q);
+                        q_new = restrict_to_domain(q - step * delta_q, target);
                         residual_new = ResultVector(mapping(q_new)) - target_vec;
                         residual_norm_new = norm_inf(residual_new);
                     }
