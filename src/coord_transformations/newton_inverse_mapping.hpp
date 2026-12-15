@@ -32,13 +32,12 @@ KOKKOS_INLINE_FUNCTION bool all_finite(DVector<Dims...> const& vec)
  * @f$ q @f$ such that @f$ \mathcal{F}(q) = x^* @f$, where @f$ \mathcal{F} @f$ is the mapping.
  * The Newton iteration is:
  * @f$ q_{n+1} = q_n - J^{-1}(q_n) (\mathcal{F}(q_n) - x^*) @f$,
- * where @f$ J @f$ is the Jacobian matrix of the mapping. If a step does not decrease the residual,
- * then the step is halved (at most a few times).
+ * where @f$ J @f$ is the Jacobian matrix of the mapping.
  *
- * The iteration starts from initial_guess(@f$ x^* @f$). After each step (and on the initial
- * guess) the iterate is passed through restrict_to_domain, which must bring it back into the
- * domain of definition of the mapping (e.g. by clamping along non-periodic dimensions and
- * wrapping along periodic dimensions). This is necessary because derivatives of interpolated
+ * The iteration starts from initial_guess(@f$ x^* @f$). After each step the coordinate
+ * @f$ q_n @f$ is passed through restrict_to_domain, which must bring it back into the
+ * domain of definition of the mapping (e.g. by clamping along non-periodic dimensions).
+ * This is necessary because derivatives of interpolated
  * functions cannot be evaluated outside their domain.
  *
  * @warning This function is **very expensive** and its use is **strongly discouraged**.
