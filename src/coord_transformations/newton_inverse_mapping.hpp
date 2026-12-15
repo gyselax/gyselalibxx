@@ -103,16 +103,17 @@ void newton_inverse_mapping(
             std::is_invocable_r_v<CoordArg, InitialGuess const&, CoordResult const&>,
             "The initial guess must map a Mapping::CoordResult to a Mapping::CoordArg.");
     static_assert(
-            std::is_invocable_r_v<CoordArg, DomainRestriction const&, CoordArg const&, CoordResult const&>,
+            std::is_invocable_r_v<
+                    CoordArg,
+                    DomainRestriction const&,
+                    CoordArg const&,
+                    CoordResult const&>,
             "The domain restriction must map a Mapping::CoordArg to a Mapping::CoordArg.");
 
     using ResultVector = to_tensor_t<double, ddc::TypeSeq<ddc::to_type_seq_t<CoordResult>>>;
 
     /// The threshold below which the determinant of a Jacobian matrix is considered to be singular.
     constexpr double singular_jacobian_threshold = 1e-12;
-
-    /// The maximum number of times a Newton step is halved when the residual does not decrease.
-    constexpr int max_step_halvings = 5;
 
     assert(coords_out.extent(0) == coords_in.extent(0));
     assert(tolerance > 0);
@@ -148,22 +149,11 @@ void newton_inverse_mapping(
                         Kokkos::abort("newton_inverse_mapping: the Newton step is not finite.");
                     }
 
-                    // Take the Newton step, halving it while the residual does not decrease.
-                    double step = 1.0;
-                    CoordArg q_new = restrict_to_domain(q - delta_q, target);
-                    ResultVector residual_new = ResultVector(mapping(q_new)) - target_vec;
-                    double residual_norm_new = norm_inf(residual_new);
-                    for (int i(0); i < max_step_halvings && residual_norm_new >= residual_norm;
-                         ++i) {
-                        step *= 0.5;
-                        q_new = restrict_to_domain(q - step * delta_q, target);
-                        residual_new = ResultVector(mapping(q_new)) - target_vec;
-                        residual_norm_new = norm_inf(residual_new);
-                    }
+                    // Take the Newton step
+                    q = restrict_to_domain(q - delta_q, target);
+                    residual = ResultVector(mapping(q) - target_vec);
+                    residual_norm = norm_inf(residual);
 
-                    q = q_new;
-                    residual = residual_new;
-                    residual_norm = residual_norm_new;
                     ++iteration;
                 }
                 coords_out(idx) = q;
