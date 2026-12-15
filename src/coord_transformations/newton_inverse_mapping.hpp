@@ -74,7 +74,11 @@ KOKKOS_INLINE_FUNCTION bool all_finite(DVector<Dims...> const& vec)
  *              orthonormal (e.g. Cartesian) so that this is a distance in physical space.
  * @param[in] max_iterations The maximum number of Newton iterations allowed for each point.
  */
-template <class ExecSpace, class Mapping, class InitialGuess, class DomainRestriction>
+template <
+        class ExecSpace,
+        concepts::MappingWithJacobian Mapping,
+        class InitialGuess,
+        class DomainRestriction>
 void newton_inverse_mapping(
         ExecSpace exec_space,
         Kokkos::View<typename Mapping::CoordArg*, typename ExecSpace::memory_space> coords_out,
@@ -89,9 +93,6 @@ void newton_inverse_mapping(
     using CoordArg = typename Mapping::CoordArg;
     using CoordResult = typename Mapping::CoordResult;
 
-    static_assert(
-            has_jacobian_v<Mapping>,
-            "The Newton method requires a mapping which provides a Jacobian matrix.");
     static_assert(
             !is_analytical_mapping_v<Mapping>,
             "The mapping is analytical. Please use get_inverse_mapping() instead of the "
@@ -110,7 +111,7 @@ void newton_inverse_mapping(
                     CoordResult const&>,
             "The domain restriction must map a Mapping::CoordArg to a Mapping::CoordArg.");
 
-    using ResultVector = to_tensor_t<double, ddc::TypeSeq<ddc::to_type_seq_t<CoordResult>>>;
+    using ResultVector = Tensor<double, ddc::to_type_seq_t<CoordResult>>;
 
     /// The threshold below which the determinant of a Jacobian matrix is considered to be singular.
     constexpr double singular_jacobian_threshold = 1e-12;
