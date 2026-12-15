@@ -71,6 +71,7 @@ _A mapping whose values are only known at the mesh points of a grid, evaluated e
 |  KOKKOS\_FUNCTION [**Tensor**](classTensor.md)&lt; [**DataType**](classDiscreteMapping.md#typedef-datatype), [**ResultBasis**](classDiscreteMapping.md#typedef-resultbasis), get\_covariant\_dims\_t&lt; [**ArgBasis**](classDiscreteMapping.md#typedef-argbasis) &gt; &gt; | [**jacobian\_matrix**](#function-jacobian_matrix) ([**CoordJacobian**](classDiscreteMapping.md#typedef-coordjacobian) const & coord) const<br>_Compute full Jacobian matrix._  |
 |  KOKKOS\_FUNCTION [**CoordResult**](classDiscreteMapping.md#typedef-coordresult) | [**operator()**](#function-operator) ([**CoordArg**](classDiscreteMapping.md#typedef-coordarg) const & coord) const<br>_Compute the target coordinates from the start coordinates._  |
 |  void | [**operator()**](#function-operator_1) (ExecSpace exec\_space, Field&lt; [**CoordResult**](classDiscreteMapping.md#typedef-coordresult), IdxRange&lt; GridType... &gt; &gt; coords) <br>_Compute the physical coordinates at the points on the logical grid._  |
+|  void | [**operator()**](#function-operator_2) (ExecSpace exec\_space, MultipatchCoordField coords) <br>_Compute the physical coordinates at the points on the logical grid._  |
 
 
 
@@ -440,6 +441,42 @@ It evaluates the decomposed mapping on B-splines at the coordinate point with a 
 
 * `exec_space` The execution space where the calculation should be carried out. 
 * `coords` The coordinates of the mapping in the physical domain at the grid points.
+
+
+
+**See also:** SplineEvaluator2D 
+
+
+
+        
+
+<hr>
+
+
+
+### function operator() 
+
+_Compute the physical coordinates at the points on the logical grid._ 
+```C++
+template<class ExecSpace, class MultipatchCoordField>
+inline void DiscreteMapping::operator() (
+    ExecSpace exec_space,
+    MultipatchCoordField coords
+) 
+```
+
+
+
+It evaluates the decomposed mapping on B-splines at the coordinate point with a SplineEvaluator2D.
+
+
+
+
+**Parameters:**
+
+
+* `exec_space` The execution space where the calculation should be carried out. 
+* `coords` A MultipatchField containing the coordinates of the mapping in the physical domain at the grid points of each patch.
 
 
 

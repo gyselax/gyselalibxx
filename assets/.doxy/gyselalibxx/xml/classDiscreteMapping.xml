@@ -30,7 +30,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="67" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="67" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="69" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="69" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classDiscreteMapping_1a3b25d1195f6c9cd01842961ca0c3e4bc" prot="public" static="no">
         <type>EndCoord</type>
@@ -45,7 +45,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="69" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="69" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="71" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="71" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classDiscreteMapping_1a006a0b937efbaa8e24d21999ab8805b5" prot="public" static="no">
         <type>StartCoord</type>
@@ -60,7 +60,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="71" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="71" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="73" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="73" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classDiscreteMapping_1a61eee2bf7a2e0c0112edb71269868149" prot="public" static="no">
         <type>typename <ref refid="structInterpolationEvaluatorTraits" kindref="compound">InterpolationEvaluatorTraits</ref>&lt; NDEvaluator &gt;::data_type</type>
@@ -75,7 +75,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="74" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="74" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="76" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="76" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classDiscreteMapping_1ac14c59e2bfb7ee641f01e00e98ec41da" prot="public" static="no">
         <type>ddc::to_type_seq_t&lt; StartCoord &gt;</type>
@@ -90,7 +90,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="76" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="76" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="78" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="78" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="classDiscreteMapping_1aca28c1bacac69d3ce652f312470ff15e" prot="public" static="no">
         <type>ddc::to_type_seq_t&lt; EndCoord &gt;</type>
@@ -105,17 +105,30 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="78" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="78" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="80" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="80" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-type">
-      <memberdef kind="typedef" id="classDiscreteMapping_1a162cc6728c23405e728f14bceb2c5466" prot="private" static="no">
-        <type>VectorConstField&lt; <ref refid="classDiscreteMapping_1a61eee2bf7a2e0c0112edb71269868149" kindref="member">DataType</ref>, typename <ref refid="structInterpolationEvaluatorTraits" kindref="compound">InterpolationEvaluatorTraits</ref>&lt; NDEvaluator &gt;<ref refid="structInterpolationBuilderTraits" kindref="compound">::coeff_idx_range_type</ref>, <ref refid="classDiscreteMapping_1aca28c1bacac69d3ce652f312470ff15e" kindref="member">ResultBasis</ref>, typename NDEvaluator::memory_space &gt;</type>
-        <definition>using DiscreteMapping&lt; StartCoord, EndCoord, NDEvaluator &gt;::CoeffField =  VectorConstField&lt;
-            DataType,
-            typename InterpolationEvaluatorTraits&lt;NDEvaluator&gt;::coeff_idx_range_type,
-            ResultBasis,
-            typename NDEvaluator::memory_space&gt;</definition>
+      <memberdef kind="typedef" id="classDiscreteMapping_1a3643e6e9961f086b244af340dedcecf9" prot="private" static="no">
+        <type><ref refid="structInterpolationEvaluatorTraits" kindref="compound">InterpolationEvaluatorTraits</ref>&lt; NDEvaluator &gt;</type>
+        <definition>using DiscreteMapping&lt; StartCoord, EndCoord, NDEvaluator &gt;::EvaluatorTraits =  InterpolationEvaluatorTraits&lt;NDEvaluator&gt;</definition>
+        <argsstring></argsstring>
+        <name>EvaluatorTraits</name>
+        <qualifiedname>DiscreteMapping::EvaluatorTraits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="83" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classDiscreteMapping_1a31ad3c4447a0669094409fcf335d6b1f" prot="private" static="no">
+        <type>vectorised_t&lt; typename EvaluatorTraits::template FieldMemCoeff&lt; typename <ref refid="structInterpolationEvaluatorTraits_1a886b49ae248245afc8d0c1f82ad41203" kindref="member">EvaluatorTraits::evaluation_idx_range_type</ref> &gt;::view_type, <ref refid="classDiscreteMapping_1aca28c1bacac69d3ce652f312470ff15e" kindref="member">ResultBasis</ref> &gt;</type>
+        <definition>using DiscreteMapping&lt; StartCoord, EndCoord, NDEvaluator &gt;::CoeffField =  vectorised_t&lt;
+            typename EvaluatorTraits::template FieldMemCoeff&lt;
+                    typename EvaluatorTraits::evaluation_idx_range_type&gt;::view_type,
+            ResultBasis&gt;</definition>
         <argsstring></argsstring>
         <name>CoeffField</name>
         <qualifiedname>DiscreteMapping::CoeffField</qualifiedname>
@@ -125,7 +138,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="81" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="81" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="84" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="84" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -141,7 +154,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="88" column="16" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="88" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="90" column="16" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="90" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classDiscreteMapping_1abde006e357759f39dce3cc50c58ce5e9" prot="private" static="no" mutable="no">
         <type>NDEvaluator</type>
@@ -155,7 +168,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="89" column="17" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="89" bodyend="-1"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="91" column="17" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="91" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -200,7 +213,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="112" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="112" bodyend="116"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="114" column="5" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="114" bodyend="118"/>
       </memberdef>
       <memberdef kind="function" id="classDiscreteMapping_1a1c2c26bb9a1d948319e08da4fbb45905" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>KOKKOS_DEFAULTED_FUNCTION</type>
@@ -229,7 +242,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="122" column="31"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="124" column="31"/>
       </memberdef>
       <memberdef kind="function" id="classDiscreteMapping_1a6c02f8e865581b812a44404bc941d290" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>KOKKOS_FUNCTION <ref refid="classDiscreteMapping_1a3b25d1195f6c9cd01842961ca0c3e4bc" kindref="member">CoordResult</ref></type>
@@ -260,7 +273,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="132" column="33" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="132" bodyend="136"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="134" column="33" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="134" bodyend="138"/>
       </memberdef>
       <memberdef kind="function" id="classDiscreteMapping_1a209d58cb9397f99947edf09578cbff7e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -314,7 +327,60 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="153" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="153" bodyend="168"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="155" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="155" bodyend="170"/>
+      </memberdef>
+      <memberdef kind="function" id="classDiscreteMapping_1aec14ff883fe66f6da38efa834a6c3248" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class ExecSpace</type>
+          </param>
+          <param>
+            <type>class MultipatchCoordField</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void DiscreteMapping&lt; StartCoord, EndCoord, NDEvaluator &gt;::operator()</definition>
+        <argsstring>(ExecSpace exec_space, MultipatchCoordField coords)</argsstring>
+        <name>operator()</name>
+        <qualifiedname>DiscreteMapping::operator()</qualifiedname>
+        <param>
+          <type>ExecSpace</type>
+          <declname>exec_space</declname>
+        </param>
+        <param>
+          <type>MultipatchCoordField</type>
+          <declname>coords</declname>
+        </param>
+    <requiresclause>is_multipatch_field_v&lt;MultipatchCoordField&gt;    </requiresclause>
+        <briefdescription>
+<para>Compute the physical coordinates at the points on the logical grid. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>It evaluates the decomposed mapping on B-splines at the coordinate point with a SplineEvaluator2D.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">exec_space</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The execution space where the calculation should be carried out. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="out">coords</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A MultipatchField containing the coordinates of the mapping in the physical domain at the grid points of each patch.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="see"><para>SplineEvaluator2D </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="187" column="10" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="187" bodyend="193"/>
       </memberdef>
       <memberdef kind="function" id="classDiscreteMapping_1ac399eae20fa2f3cde93b5df4e67a1c30" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>KOKKOS_FUNCTION <ref refid="classTensor" kindref="compound">Tensor</ref>&lt; <ref refid="classDiscreteMapping_1a61eee2bf7a2e0c0112edb71269868149" kindref="member">DataType</ref>, <ref refid="classDiscreteMapping_1aca28c1bacac69d3ce652f312470ff15e" kindref="member">ResultBasis</ref>, get_covariant_dims_t&lt; <ref refid="classDiscreteMapping_1ac14c59e2bfb7ee641f01e00e98ec41da" kindref="member">ArgBasis</ref> &gt; &gt;</type>
@@ -346,7 +412,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="181" column="28" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="181" bodyend="187"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="206" column="28" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="206" bodyend="212"/>
       </memberdef>
       <memberdef kind="function" id="classDiscreteMapping_1a53d6d17d36e21dc310b22b7c79ca761b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
@@ -388,7 +454,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="204" column="35" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="204" bodyend="214"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="229" column="35" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="229" bodyend="239"/>
       </memberdef>
       <memberdef kind="function" id="classDiscreteMapping_1a745a5e6fa66e7ed7d2be455215228134" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>KOKKOS_FUNCTION double</type>
@@ -419,7 +485,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="224" column="28" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="224" bodyend="228"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="249" column="28" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="249" bodyend="253"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -454,16 +520,17 @@
 </parameterlist>
 </para>
     </detaileddescription>
-    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="61" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="62" bodyend="229"/>
+    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" line="63" column="1" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/discrete_mapping.hpp" bodystart="64" bodyend="254"/>
     <listofallmembers>
       <member refid="classDiscreteMapping_1ac14c59e2bfb7ee641f01e00e98ec41da" prot="public" virt="non-virtual"><scope>DiscreteMapping</scope><name>ArgBasis</name></member>
-      <member refid="classDiscreteMapping_1a162cc6728c23405e728f14bceb2c5466" prot="private" virt="non-virtual"><scope>DiscreteMapping</scope><name>CoeffField</name></member>
+      <member refid="classDiscreteMapping_1a31ad3c4447a0669094409fcf335d6b1f" prot="private" virt="non-virtual"><scope>DiscreteMapping</scope><name>CoeffField</name></member>
       <member refid="classDiscreteMapping_1a0770b9cd95c041fc5a8e4942ea5a62f6" prot="public" virt="non-virtual"><scope>DiscreteMapping</scope><name>CoordArg</name></member>
       <member refid="classDiscreteMapping_1a006a0b937efbaa8e24d21999ab8805b5" prot="public" virt="non-virtual"><scope>DiscreteMapping</scope><name>CoordJacobian</name></member>
       <member refid="classDiscreteMapping_1a3b25d1195f6c9cd01842961ca0c3e4bc" prot="public" virt="non-virtual"><scope>DiscreteMapping</scope><name>CoordResult</name></member>
       <member refid="classDiscreteMapping_1a61eee2bf7a2e0c0112edb71269868149" prot="public" virt="non-virtual"><scope>DiscreteMapping</scope><name>DataType</name></member>
       <member refid="classDiscreteMapping_1a60975ab68f80e228f6cf88276bb79cf2" prot="public" virt="non-virtual"><scope>DiscreteMapping</scope><name>DiscreteMapping</name></member>
       <member refid="classDiscreteMapping_1a1c2c26bb9a1d948319e08da4fbb45905" prot="public" virt="non-virtual"><scope>DiscreteMapping</scope><name>DiscreteMapping</name></member>
+      <member refid="classDiscreteMapping_1a3643e6e9961f086b244af340dedcecf9" prot="private" virt="non-virtual"><scope>DiscreteMapping</scope><name>EvaluatorTraits</name></member>
       <member refid="classDiscreteMapping_1a745a5e6fa66e7ed7d2be455215228134" prot="public" virt="non-virtual"><scope>DiscreteMapping</scope><name>jacobian</name></member>
       <member refid="classDiscreteMapping_1a53d6d17d36e21dc310b22b7c79ca761b" prot="public" virt="non-virtual"><scope>DiscreteMapping</scope><name>jacobian_component</name></member>
       <member refid="classDiscreteMapping_1ac399eae20fa2f3cde93b5df4e67a1c30" prot="public" virt="non-virtual"><scope>DiscreteMapping</scope><name>jacobian_matrix</name></member>
@@ -471,6 +538,7 @@
       <member refid="classDiscreteMapping_1abde006e357759f39dce3cc50c58ce5e9" prot="private" virt="non-virtual"><scope>DiscreteMapping</scope><name>m_evaluator</name></member>
       <member refid="classDiscreteMapping_1a6c02f8e865581b812a44404bc941d290" prot="public" virt="non-virtual"><scope>DiscreteMapping</scope><name>operator()</name></member>
       <member refid="classDiscreteMapping_1a209d58cb9397f99947edf09578cbff7e" prot="public" virt="non-virtual"><scope>DiscreteMapping</scope><name>operator()</name></member>
+      <member refid="classDiscreteMapping_1aec14ff883fe66f6da38efa834a6c3248" prot="public" virt="non-virtual"><scope>DiscreteMapping</scope><name>operator()</name></member>
       <member refid="classDiscreteMapping_1aca28c1bacac69d3ce652f312470ff15e" prot="public" virt="non-virtual"><scope>DiscreteMapping</scope><name>ResultBasis</name></member>
     </listofallmembers>
   </compounddef>

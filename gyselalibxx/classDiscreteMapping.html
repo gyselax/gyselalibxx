@@ -660,6 +660,10 @@
 <td style="text-align: right;">void</td>
 <td style="text-align: left;"><a href="#function-operator_1"><strong>operator()</strong></a> (ExecSpace exec_space, Field&lt; <a href="classDiscreteMapping.html#typedef-coordresult"><strong>CoordResult</strong></a>, IdxRange&lt; GridType... &gt; &gt; coords) <br><em>Compute the physical coordinates at the points on the logical grid.</em></td>
 </tr>
+<tr>
+<td style="text-align: right;">void</td>
+<td style="text-align: left;"><a href="#function-operator_2"><strong>operator()</strong></a> (ExecSpace exec_space, MultipatchCoordField coords) <br><em>Compute the physical coordinates at the points on the logical grid.</em></td>
+</tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description</h2>
@@ -808,6 +812,23 @@ inline void DiscreteMapping::operator() (
 <ul>
 <li><code>exec_space</code> The execution space where the calculation should be carried out. </li>
 <li><code>coords</code> The coordinates of the mapping in the physical domain at the grid points.</li>
+</ul>
+<p><strong>See also:</strong> SplineEvaluator2D </p>
+<hr>
+
+<h3 id="function-operator_2">function operator()</h3>
+<p><em>Compute the physical coordinates at the points on the logical grid.</em> </p>
+<pre><code class="language-C++">template&lt;class ExecSpace, class MultipatchCoordField&gt;
+inline void DiscreteMapping::operator() (
+    ExecSpace exec_space,
+    MultipatchCoordField coords
+) 
+</code></pre>
+<p>It evaluates the decomposed mapping on B-splines at the coordinate point with a SplineEvaluator2D.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>exec_space</code> The execution space where the calculation should be carried out. </li>
+<li><code>coords</code> A MultipatchField containing the coordinates of the mapping in the physical domain at the grid points of each patch.</li>
 </ul>
 <p><strong>See also:</strong> SplineEvaluator2D </p>
 <hr>

@@ -353,7 +353,7 @@
 ## e
 
 * **Evaluator2D** ([**BslAdvectionPolar**](classBslAdvectionPolar.md))
-* **EvaluatorTraits** ([**BslAdvectionPolar**](classBslAdvectionPolar.md))
+* **EvaluatorTraits** ([**BslAdvectionPolar**](classBslAdvectionPolar.md), [**DiscreteMapping**](classDiscreteMapping.md))
 * **ExecSpace** ([**BslAdvectionPolar**](classBslAdvectionPolar.md), [**DiscretePoloidalCSSplineMappingBuilder**](classDiscretePoloidalCSSplineMappingBuilder.md), [**PolarFootFinder**](classPolarFootFinder.md), [**RefinedDiscretePoloidalCSSplineMappingBuilder**](classRefinedDiscretePoloidalCSSplineMappingBuilder.md), [**SplinePolarFootFinder**](classSplinePolarFootFinder.md))
 * **epsilon\_bot** ([**BumpontailEquilibrium**](classBumpontailEquilibrium.md))
 * **element\_type** ([**CartesianLeviCivitaTensor**](classCartesianLeviCivitaTensor.md), [**DerivField&lt; ElementType, IdxRange&lt; DDims... &gt;, MemorySpace, LayoutStridedPolicy &gt;**](classDerivField_3_01ElementType_00_01IdxRange_3_01DDims_8_8_8_01_4_00_01MemorySpace_00_01LayoutStridedPolicy_01_4.md), [**DerivFieldCommon&lt; FieldType, IdxRange&lt; DDims... &gt; &gt;**](classDerivFieldCommon_3_01FieldType_00_01IdxRange_3_01DDims_8_8_8_01_4_01_4.md), [**DerivFieldMem&lt; ElementType, IdxRange&lt; DDims... &gt;, NDerivs, MemSpace &gt;**](classDerivFieldMem_3_01ElementType_00_01IdxRange_3_01DDims_8_8_8_01_4_00_01NDerivs_00_01MemSpace_01_4.md), [**IdentityTensor**](classIdentityTensor.md), [**LeviCivitaTensor**](classLeviCivitaTensor.md), [**TensorCommon**](classTensorCommon.md), [**VectorField**](classVectorField.md), [**VectorFieldCommon&lt; FieldType, ddc::TypeSeq&lt; DDims... &gt; &gt;**](classVectorFieldCommon_3_01FieldType_00_01ddc_1_1TypeSeq_3_01DDims_8_8_8_01_4_01_4.md))

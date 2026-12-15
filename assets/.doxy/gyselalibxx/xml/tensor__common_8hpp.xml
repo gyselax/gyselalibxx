@@ -977,6 +977,8 @@
         <link refid="multipatch__field_8hpp_source"/>
         <childnode refid="29" relation="include">
         </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
         <childnode refid="111" relation="include">
         </childnode>
         <childnode refid="40" relation="include">
@@ -1134,6 +1136,8 @@
         <label>/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/utils/for_each_patch.hpp</label>
         <link refid="for__each__patch_8hpp_source"/>
         <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
         </childnode>
       </node>
       <node id="108">

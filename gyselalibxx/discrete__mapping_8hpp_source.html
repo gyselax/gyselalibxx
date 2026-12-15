@@ -590,8 +590,10 @@
 #include &lt;ddc/ddc.hpp&gt;
 
 #include "ddc_aliases.hpp"
+#include "for_each_patch.hpp"
 #include "i_interpolation_evaluator.hpp"
 #include "math_tools.hpp"
+#include "multipatch_field.hpp"
 #include "tensor.hpp"
 #include "tensor_common.hpp"
 #include "vector_field.hpp"
@@ -642,11 +644,11 @@ public:
     using ResultBasis = ddc::to_type_seq_t&lt;EndCoord&gt;;
 
 private:
-    using CoeffField = VectorConstField&lt;
-            DataType,
-            typename InterpolationEvaluatorTraits&lt;NDEvaluator&gt;::coeff_idx_range_type,
-            ResultBasis,
-            typename NDEvaluator::memory_space&gt;;
+    using EvaluatorTraits = InterpolationEvaluatorTraits&lt;NDEvaluator&gt;;
+    using CoeffField = vectorised_t&lt;
+            typename EvaluatorTraits::template FieldMemCoeff&lt;
+                    typename EvaluatorTraits::evaluation_idx_range_type&gt;::view_type,
+            ResultBasis&gt;;
 
 private:
     CoeffField m_coeff_representation;
@@ -683,6 +685,15 @@ public:
                 KOKKOS_CLASS_LAMBDA(Idx&lt;GridType...&gt; idx) {
                     coords(idx) = (*this)(ddc::coordinate(idx));
                 });
+    }
+
+    template &lt;class ExecSpace, class MultipatchCoordField&gt;
+    void operator()(ExecSpace exec_space, MultipatchCoordField coords) requires
+            is_multipatch_field_v&lt;MultipatchCoordField&gt;
+    {
+        for_each_patch(typename MultipatchCoordField::PatchOrdering(), [&amp;]&lt;class Patch&gt;() {
+            (*this)(exec_space, coords.template get&lt;Patch&gt;());
+        });
     }
 
     KOKKOS_FUNCTION Tensor&lt;DataType, ResultBasis, get_covariant_dims_t&lt;ArgBasis&gt;&gt; jacobian_matrix(

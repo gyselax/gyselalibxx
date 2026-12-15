@@ -930,13 +930,15 @@
     <member refid="classDiscreteMapping_1a61eee2bf7a2e0c0112edb71269868149" kind="typedef"><name>DataType</name></member>
     <member refid="classDiscreteMapping_1ac14c59e2bfb7ee641f01e00e98ec41da" kind="typedef"><name>ArgBasis</name></member>
     <member refid="classDiscreteMapping_1aca28c1bacac69d3ce652f312470ff15e" kind="typedef"><name>ResultBasis</name></member>
-    <member refid="classDiscreteMapping_1a162cc6728c23405e728f14bceb2c5466" kind="typedef"><name>CoeffField</name></member>
+    <member refid="classDiscreteMapping_1a3643e6e9961f086b244af340dedcecf9" kind="typedef"><name>EvaluatorTraits</name></member>
+    <member refid="classDiscreteMapping_1a31ad3c4447a0669094409fcf335d6b1f" kind="typedef"><name>CoeffField</name></member>
     <member refid="classDiscreteMapping_1a4ae1bc5a5503271ccd161944ed8a39a8" kind="variable"><name>m_coeff_representation</name></member>
     <member refid="classDiscreteMapping_1abde006e357759f39dce3cc50c58ce5e9" kind="variable"><name>m_evaluator</name></member>
     <member refid="classDiscreteMapping_1a60975ab68f80e228f6cf88276bb79cf2" kind="function"><name>DiscreteMapping</name></member>
     <member refid="classDiscreteMapping_1a1c2c26bb9a1d948319e08da4fbb45905" kind="function"><name>DiscreteMapping</name></member>
     <member refid="classDiscreteMapping_1a6c02f8e865581b812a44404bc941d290" kind="function"><name>operator()</name></member>
     <member refid="classDiscreteMapping_1a209d58cb9397f99947edf09578cbff7e" kind="function"><name>operator()</name></member>
+    <member refid="classDiscreteMapping_1aec14ff883fe66f6da38efa834a6c3248" kind="function"><name>operator()</name></member>
     <member refid="classDiscreteMapping_1ac399eae20fa2f3cde93b5df4e67a1c30" kind="function"><name>jacobian_matrix</name></member>
     <member refid="classDiscreteMapping_1a53d6d17d36e21dc310b22b7c79ca761b" kind="function"><name>jacobian_component</name></member>
     <member refid="classDiscreteMapping_1a745a5e6fa66e7ed7d2be455215228134" kind="function"><name>jacobian</name></member>
