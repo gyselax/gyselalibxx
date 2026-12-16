@@ -1,0 +1,332 @@
+// SPDX-License-Identifier: MIT
+
+#pragma once
+#include <cassert>
+#include <tuple>
+#include <type_traits>
+#include <utility>
+
+#include <ddc/ddc.hpp>
+#include <ddc/kernels/splines.hpp>
+
+#include "ddc_aliases.hpp"
+#include "i_interpolation_builder.hpp"
+#include "interfaces_derivative_calculator.hpp"
+#include "interfaces_exact_derivative_calculator.hpp"
+#include "interpolation_builder_2d_collection.hpp"
+#include "multipatch_type.hpp"
+#include "type_seq_tools.hpp"
+#include "types.hpp"
+
+
+enum class DerivApproxType { APPROXIMATION, EXACT };
+
+/**
+ * @brief Tag to indicate to compute a perpendicular derivative with 
+ * a derivative calculator.
+ */
+template <
+        class Grid1D,
+        ddc::SplineBuilderClosure SBC_bound_min = ddc::SplineBuilderClosure::GREVILLE,
+        ddc::SplineBuilderClosure SBC_bound_max = ddc::SplineBuilderClosure::GREVILLE>
+struct DerivPerp
+{
+    /// @brief Grid 1D given to the class indicating the direction of the mesh line along which the derivatives are computed.
+    using grid_direction = Grid1D;
+    /// @brief Index of the perpendicular derivative.
+    template <class Calculator>
+    using idx_deriv = typename Calculator::idx_deriv_perp;
+
+    /// @brief Closure condition for the bound min on the first patch of the mesh line along Grid1D.
+    static constexpr ddc::SplineBuilderClosure closure_bound_min = SBC_bound_min;
+    /// @brief Closure condition for the bound max on the last patch of the mesh line along Grid1D.
+    static constexpr ddc::SplineBuilderClosure closure_bound_max = SBC_bound_max;
+};
+
+/**
+ * @brief Tag to indicate to compute a cross-derivative with 
+ * a derivative calculator.
+ */
+template <
+        class Grid1D,
+        ddc::SplineBuilderClosure SBC_bound_min = ddc::SplineBuilderClosure::GREVILLE,
+        ddc::SplineBuilderClosure SBC_bound_max = ddc::SplineBuilderClosure::GREVILLE>
+struct CrossDeriv
+{
+    /// @brief Grid 1D given to the class indicating the direction of the mesh line along which the derivatives are computed.
+    using grid_direction = Grid1D;
+    /// @brief Index of the cross-derivative.
+    template <class Calculator>
+    using idx_deriv = typename Calculator::idx_cross_deriv;
+
+    /// @brief Closure condition for the bound min on the first patch of the mesh line along Grid1D.
+    static constexpr ddc::SplineBuilderClosure closure_bound_min = SBC_bound_min;
+    /// @brief Closure condition for the bound max on the last patch of the mesh line along Grid1D.
+    static constexpr ddc::SplineBuilderClosure closure_bound_max = SBC_bound_max;
+};
+
+
+namespace multipatch_spline_builder_details {
+template <
+        DerivApproxType DerivApprox,
+        class Connectivity,
+        ddc::concepts::type_seq DirectionDerivSeq>
+struct ToDerivativeCalculatorSeq;
+
+/**
+ * @brief Struct to convert a sequence of DirectionDerivs into the associated sequence of derivative
+ * interface calculator according to the chosen approximation. 
+ * @tparam DerivApproxType DerivApproxType::APPROXIMATION or DerivApproxType::EXACT.
+ * @tparam Connectivity Connectivity type needed for the derivative calculators.
+ * @tparam DirectionDerivs DerivPerp or CrossDeriv.
+ */
+template <DerivApproxType DerivApprox, class Connectivity, class... DirectionDerivs>
+struct ToDerivativeCalculatorSeq<DerivApprox, Connectivity, ddc::TypeSeq<DirectionDerivs...>>
+{
+    /// @brief Derivative calculator type associated to the given DirectionDeriv.
+    template <class DirectionDeriv>
+    using DerivativeCalculator = std::conditional_t<
+            (DerivApprox == DerivApproxType::APPROXIMATION),
+            InterfacesDerivativeCalculator<Connectivity, typename DirectionDeriv::grid_direction>,
+            InterfacesExactDerivativeCalculator<
+                    Connectivity,
+                    typename DirectionDeriv::grid_direction,
+                    DirectionDeriv::closure_bound_min,
+                    DirectionDeriv::closure_bound_max>>;
+
+    /// @brief TypeSeq of derivative calculator (no duplication).
+    using type = type_seq_unique_t<ddc::TypeSeq<DerivativeCalculator<DirectionDerivs>...>>;
+};
+
+/**
+ * @brief Convert a sequence of DirectionDerivs into the associated sequence of derivative
+ * interface calculator according to the chosen approximation. 
+ * @tparam DerivApproxType DerivApproxType::APPROXIMATION or DerivApproxType::EXACT.
+ * @tparam Connectivity Connectivity type needed for the derivative calculators.
+ * @tparam DirectionDerivs DerivPerp or CrossDeriv.
+ */
+template <DerivApproxType DerivApprox, class Connectivity, class DirectionDerivSeq>
+using derivative_calculator_seq_t =
+        typename ToDerivativeCalculatorSeq<DerivApprox, Connectivity, DirectionDerivSeq>::type;
+
+} // namespace multipatch_spline_builder_details
+
+
+/**
+ * @brief A class to set all the needed interface derivatives and 
+ * to call all the builders of all the patches once.
+ * 
+ * @warning The interface derivative calculators were developed for b-spline interpolation, 
+ * any test was conducted on other interpolation type. 
+ *
+ * @tparam Connectivity A MultipatchConnectivity object describing the interfaces between patches.
+ * @tparam DerivList A TypeSeq that stores the sorted DerivPerp and/or CrossDeriv.
+ *                   Their order acts as an indication on the algorithm to follow to compute all the derivatives. 
+ */
+template <
+        class SplineBuilderCollection,
+        class Connectivity,
+        ddc::concepts::type_seq DerivList = ddc::TypeSeq<>,
+        DerivApproxType DerivApprox = DerivApproxType::APPROXIMATION>
+class MultipatchSplineBuilder2D
+{
+public:
+    /// @brief Non ordered sequence of patches.
+    using PatchOrdering = typename Connectivity::all_patches;
+
+private:
+    static_assert(
+            ddc::type_seq_same_v<typename SplineBuilderCollection::PatchOrdering, PatchOrdering>,
+            "Please provide a builder for each patch defined in the Connectivity class.");
+
+    using DerivativeCalculatorSeq = multipatch_spline_builder_details::
+            derivative_calculator_seq_t<DerivApprox, Connectivity, DerivList>;
+
+    using DerivativeCalculatorCollection = to_tuple_t<
+            type_seq_transform_t<std::add_lvalue_reference_t, DerivativeCalculatorSeq>>;
+
+    template <class DerivativeCalculators>
+    using DerivGridDirection = typename DerivativeCalculators::grid_direction;
+
+    using grid_calculator_seq = type_seq_transform_t<DerivGridDirection, DerivativeCalculatorSeq>;
+
+public:
+    /// @brief Execution space.
+    using exec_space = typename SplineBuilderCollection::exec_space;
+
+    /// @brief Memory space.
+    using memory_space = typename SplineBuilderCollection::memory_space;
+
+    /// @brief The data type that the data is saved on.
+    using data_type = typename SplineBuilderCollection::data_type;
+
+public:
+    /// @brief The ND index range for the interpolation mesh.
+    using interpolation_idx_range_type =
+            typename SplineBuilderCollection::interpolation_idx_range_type;
+
+    /// @brief The index range for the interpolation coefficients.
+    using coeff_idx_range_type = typename SplineBuilderCollection::coeff_idx_range_type;
+
+    /// @brief The number of interpolation dimensions.
+    static constexpr std::size_t rank()
+    {
+        return SplineBuilderCollection::rank;
+    }
+
+    /// @brief Multi-patch batched domain with the interpolation grids replaced by deriv types.
+    template <class MultipatchIdxRangeBatched>
+    using batched_derivs_idx_range_type =
+            typename SplineBuilderCollection::template batched_derivs_idx_range_type<
+                    MultipatchIdxRangeBatched>;
+
+private:
+    /// @brief Number of steps in the algorithm (i.e. of given derivative indices).
+    static constexpr std::size_t size = ddc::type_seq_size_v<DerivList>;
+
+    /// @brief 1D grid indicating the direction to follow at the step IOpth.
+    template <std::size_t IOp>
+    using grid_direction = typename ddc::type_seq_element_t<IOp, DerivList>::grid_direction;
+
+    /// @brief Derivative calculator to use at the step IOpth.
+    template <std::size_t IOp>
+    using derivative_calculator_type = ddc::type_seq_element_t<
+            ddc::type_seq_rank_v<grid_direction<IOp>, grid_calculator_seq>,
+            DerivativeCalculatorSeq>;
+
+    /// @brief Derivative index to apply at the step IOpth.
+    template <std::size_t IOp>
+    using index_type = typename ddc::type_seq_element_t<IOp, DerivList>::template idx_deriv<
+            derivative_calculator_type<IOp>>;
+
+    template <class MultipatchIdxRangeBatched>
+    using MultipatchIdxRangeBasisBatched
+            = SplineBuilderCollection::template batched_basis_idx_range_type<
+                    MultipatchIdxRangeBatched>;
+
+    /// The type of the batched interpolation coefficients.
+    template <class MultipatchValues>
+    using MultipatchCoeffs = MultipatchField<
+            data_type,
+            MultipatchIdxRangeBasisBatched<
+                    typename SplineBuilderCollection::interpolation_idx_range_type>,
+            memory_space>;
+
+private:
+    SplineBuilderCollection const m_builders_collection;
+    DerivativeCalculatorCollection m_deriv_calculator_collection;
+
+public:
+    /**
+     * @brief Instantiate a MultipatchSplineBuilder2D.
+     * 
+     * @param builders_collection A InterpolationBuilder2DCollection type that collects the spline builders.
+     * @param deriv_calculators DerivativeCalculatorCommon types that compute the interface derivatives 
+     *      in a given direction.
+     */
+    template <class... DerivativeCalculators>
+    MultipatchSplineBuilder2D(
+            SplineBuilderCollection const& builders_collection,
+            DerivativeCalculators&... deriv_calculators)
+        : m_builders_collection(builders_collection)
+        , m_deriv_calculator_collection(deriv_calculators...)
+    {
+    }
+
+    /**
+     * @brief Get the spline coefficients of the given function. 
+     * The interface derivatives in the given DerivFields are computed using the derivative calculators
+     * of the class and the builders are called to build the splines. 
+     * @param[out] splines A MultipatchField of splines on each patch.
+     * @param[in, out] functions_and_derivs A MultipatchField of DerivFields on each patch.
+     *      The interface derivatives are modified. 
+     */
+    template <class MultipatchValueField>
+    void operator()(
+            MultipatchCoeffs<MultipatchValueField> splines,
+            MultipatchValueField functions_and_derivs)
+    {
+        static_assert(is_multipatch_field_v<MultipatchValueField>);
+        static_assert(std::is_same_v<typename MultipatchValueField::PatchOrdering, PatchOrdering>);
+        set_all_interface_derivatives(std::make_index_sequence<size> {}, functions_and_derivs);
+        m_builders_collection(splines, get_const_field(functions_and_derivs));
+    }
+
+    /**
+     * @brief Get a MultipatchType collecting the index ranges typed on the whole B-splines dimensions.
+     * These index ranges are adapted to allocate splines on the multi-patch domain. 
+     * @param[in] idx_ranges MultipatchType collecting the index ranges on the grids of the patches. 
+     * @return a MultipatchType collecting the index ranges typed on the whole B-splines dimensions.
+     */
+    template <class MultipatchIdxRangeBatched>
+    MultipatchIdxRangeBasisBatched<MultipatchIdxRangeBatched> const batched_basis_idx_range(
+            MultipatchIdxRangeBatched idx_ranges) const
+    {
+        return m_builders_collection.batched_basis_idx_range(idx_ranges);
+    }
+
+private:
+    /// Loop over all the algorithm steps to set the derivatives.
+    template <
+            std::size_t... IOp,
+            class MultipatchValueField,
+            std::enable_if_t<is_multipatch_deriv_field_v<MultipatchValueField>, bool> = true>
+    void set_all_interface_derivatives(
+            std::integer_sequence<std::size_t, IOp...>,
+            MultipatchValueField functions_and_derivs)
+    {
+        (set_interface_derivatives<IOp>(functions_and_derivs), ...);
+    }
+
+    /// Case where there are not derivatives in the fields.
+    template <
+            std::size_t... IOp,
+            class MultipatchValueField,
+            std::enable_if_t<!is_multipatch_deriv_field_v<MultipatchValueField>, bool> = true>
+    static void set_all_interface_derivatives(
+            std::integer_sequence<std::size_t, IOp...>,
+            MultipatchValueField functions_and_derivs)
+    {
+    }
+
+    /**
+     * @brief Apply the correct derivative calculator 
+     * to set the correct derivatives of the given multi-patch field with derivatives
+     * at the step IOpth of the algorithm. 
+     */
+    template <std::size_t IOp, class MultipatchValueField>
+    void set_interface_derivatives(MultipatchValueField functions_and_derivs)
+    {
+        get<IOp>()(get_index<IOp>(), functions_and_derivs);
+    }
+
+    /**
+     * @brief Get the derivative index at the step IOpth of the algorithm. 
+     */
+    template <std::size_t IOp>
+    static index_type<IOp> get_index()
+    {
+        static_assert((IOp < size), "Index outside of the range.");
+        return order_one<index_type<IOp>>::value;
+    }
+
+    /**
+     * @brief Get a reference to the derivative calculator needed
+     * at the step IOpth of the algorithm. 
+     */
+    template <std::size_t IOp>
+    derivative_calculator_type<IOp>& get()
+    {
+        static_assert((IOp < size), "Index outside of the range.");
+        return std::get<derivative_calculator_type<IOp>&>(m_deriv_calculator_collection);
+    }
+
+    template <class IdxDeriv>
+    struct order_one;
+
+    template <class... DerivDims>
+    struct order_one<Idx<DerivDims...>>
+    {
+        static constexpr Idx<DerivDims...> value = Idx<DerivDims...>(Idx<DerivDims>(1)...);
+    };
+};

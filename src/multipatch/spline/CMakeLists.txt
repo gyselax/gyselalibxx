@@ -9,6 +9,7 @@ target_sources("multipatch_spline"
         FILE_SET HEADERS
             FILES
                 constant_extrapolation_rules_onion.hpp
+                multipatch_spline_builder_2d.hpp
                 null_extrapolation_rules.hpp
 )
 
@@ -16,6 +17,7 @@ target_link_libraries("multipatch_spline" INTERFACE
     DDC::core
     gyselalibxx::multipatch_data_types
     gyselalibxx::multipatch_connectivity
+    gyselalibxx::multipatch_interpolation
     gyselalibxx::utils
 
 )

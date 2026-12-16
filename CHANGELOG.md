@@ -93,6 +93,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `patches_share_dims_v<T>` that returns true if all the patches of the type sequence `T` share the same continuous dimensions.
 - Add `extract_edges_t<T>` that returns a type sequence of `Edge`s defining the `Interface`s of the type sequence `T`.
 - Allow `DiscreteMapping` to be used with a multipatch evaluator (e.g. `InterpolationEvaluator2DCollection`), and add an `operator()` overload to compute the coordinates on the grids of all the patches.
+- Add `MultipatchSplineBuilder2D` that computes the interface derivatives and build the splines.
+- Add a `is_deriv_calculator_v<T>` to identify if the `T` computes the interface derivatives.
+- Add a `is_multipatch_deriv_field_v<T>` to identify if the `T` is a `MultipatchDerivField` type.
 
 ### Fixed
 
