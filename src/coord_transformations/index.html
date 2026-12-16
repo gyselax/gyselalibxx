@@ -778,6 +778,7 @@ J (R, Z, \zeta) =
 <li>InvJacobianOPoint : this tool calculates the inverse Jacobian matrix at the O-point on the specified coordinate system.</li>
 <li>MetricTensorEvaluator : this tool calculates the metric tensor associated with a coordinate transformation.</li>
 <li>VectorMapper : this tool helps when converting vectors stored in a <code>VectorField</code> from one coordinate system to another.</li>
+<li><code>newton_inverse_mapping</code> : this function inverts a non-analytical mapping (e.g. a <code>DiscreteMapping</code>) at a set of points using Newton's method. The caller provides a functor that gives the initial guess and a functor that brings an iterate back into the domain of the mapping. This is very expensive, so avoid it where possible: prefer an analytical mapping, or work in the logical coordinates directly.</li>
 <li>other static analysis tools found in <code>coord_transformation_tools.hpp</code></li>
 </ul>
 <h2 id="orthogonal-coordinate-transformation">Orthogonal coordinate transformation</h2>

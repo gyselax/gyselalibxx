@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="namespacenewton__inverse__mapping__detail" kind="namespace" language="C++">
+    <compoundname>newton_inverse_mapping_detail</compoundname>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="newton__inverse__mapping_8hpp_1a884acb057a55b4a6daea755267ce254f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class...</type>
+            <declname>Dims</declname>
+            <defname>Dims</defname>
+          </param>
+        </templateparamlist>
+        <type>KOKKOS_INLINE_FUNCTION bool</type>
+        <definition>KOKKOS_INLINE_FUNCTION bool newton_inverse_mapping_detail::all_finite</definition>
+        <argsstring>(DVector&lt; Dims... &gt; const &amp;vec)</argsstring>
+        <name>all_finite</name>
+        <qualifiedname>newton_inverse_mapping_detail::all_finite</qualifiedname>
+        <param>
+          <type>DVector&lt; Dims... &gt; const &amp;</type>
+          <declname>vec</declname>
+        </param>
+        <briefdescription>
+<para>Check that all the components of a vector are finite (neither NaN nor infinite). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/newton_inverse_mapping.hpp" line="21" column="29" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/newton_inverse_mapping.hpp" bodystart="21" bodyend="24"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/coord_transformations/newton_inverse_mapping.hpp" line="17" column="1"/>
+  </compounddef>
+</doxygen>

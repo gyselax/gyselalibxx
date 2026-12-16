@@ -373,6 +373,7 @@ Here are the classes, structs, unions and interfaces with brief descriptions:
     * **struct** [**IdxPlaceholder&lt; Coord&lt; Dims... &gt; &gt;**](structmetric__tensor__detail_1_1IdxPlaceholder_3_01Coord_3_01Dims_8_8_8_01_4_01_4.md) _A struct to obtain a Idx containing PlaceholderGrids associated with a coordinate._     
     * **struct** [**PlaceholderGrid**](structmetric__tensor__detail_1_1PlaceholderGrid.md) _A placeholder grid used to check that a metric tensor can be evaluated at an index. It is never instantiated in a discrete space._     
 * **namespace** [**ndEval**](namespacendEval.md)     
+* **namespace** [**newton\_inverse\_mapping\_detail**](namespacenewton__inverse__mapping__detail.md)     
 * **namespace** [**polar\_foot\_finder\_details**](namespacepolar__foot__finder__details.md)     
     * **struct** [**ElementwiseChoice**](structpolar__foot__finder__details_1_1ElementwiseChoice.md) 
     * **struct** [**ElementwiseChoice&lt; FootFindingSpace::LOGICAL, AdvectionFieldSpace::LOGICAL, GridR, GridTheta, IdxRangeOperator, RThetaAdvectionEvaluator, AdvecCoefField, TimeStepperBuilder, LogicalToPhysicalMapping &gt;**](structpolar__foot__finder__details_1_1ElementwiseChoice_3_01FootFindingSpace_1_1LOGICAL_00_01Adv740065543af7658e7ff9fc9e64d77611.md) _Selects_ [_**ElementwiseLogicalAdvLogicalFootFinderMem**_](classpolar__foot__finder__details_1_1ElementwiseLogicalAdvLogicalFootFinderMem.md) _for logical advection with foot-finding in logical space._    

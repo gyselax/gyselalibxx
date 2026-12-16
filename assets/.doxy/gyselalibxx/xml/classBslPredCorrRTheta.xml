@@ -189,7 +189,7 @@
           <declname>steps</declname>
         </param>
         <briefdescription>
-<para>Solves on <formula id="284">$ T = dt*N $</formula> the equations system. </para>
+<para>Solves on <formula id="290">$ T = dt*N $</formula> the equations system. </para>
         </briefdescription>
         <detaileddescription>
 <para><parameterlist kind="param"><parameteritem>
@@ -197,7 +197,7 @@
 <parametername direction="inout">density</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>On input: the initial condition. On output: the solution at <formula id="285">$ dt *N$</formula>. </para>
+<para>On input: the initial condition. On output: the solution at <formula id="291">$ dt *N$</formula>. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -213,7 +213,7 @@
 <parametername direction="in">steps</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The number <formula id="286">$ N$</formula> of time interactions.</para>
+<para>The number <formula id="292">$ N$</formula> of time interactions.</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -232,24 +232,24 @@
     <detaileddescription>
 <para>It solves in time the following Vlasov-Poisson equations system:</para>
 <para><itemizedlist>
-<listitem><para><formula id="254">$  - \nabla \cdot (\alpha \nabla \phi) + \beta \phi = \rho $</formula>,</para>
-</listitem><listitem><para><formula id="255">$ E = - \nabla \phi $</formula>,</para>
-</listitem><listitem><para><formula id="256">$ \partial_t \rho - E_y \partial_x \rho + E_x \partial_y \rho = 0$</formula>,</para>
+<listitem><para><formula id="260">$  - \nabla \cdot (\alpha \nabla \phi) + \beta \phi = \rho $</formula>,</para>
+</listitem><listitem><para><formula id="261">$ E = - \nabla \phi $</formula>,</para>
+</listitem><listitem><para><formula id="262">$ \partial_t \rho - E_y \partial_x \rho + E_x \partial_y \rho = 0$</formula>,</para>
 </listitem></itemizedlist>
 </para>
-<para>we write <formula id="257">$ (A_x, A_y) =  (-E_y, E_x)$</formula>.</para>
+<para>we write <formula id="263">$ (A_x, A_y) =  (-E_y, E_x)$</formula>.</para>
 <para>This method is mainly a Runge-Kutta 2 method:</para>
-<para>for <formula id="258">$ n \geq 0 $</formula>,</para>
+<para>for <formula id="264">$ n \geq 0 $</formula>,</para>
 <para>First, it advects on a half time step:<itemizedlist>
-<listitem><para>1. From <formula id="259">$\rho^n$</formula>, it computes <formula id="260">$\phi^n$</formula> with a PolarPoissonLikeSolver;</para>
-</listitem><listitem><para>2. From <formula id="260">$\phi^n$</formula>, it computes <formula id="261">$A^n$</formula> with a <ref refid="classAdvectionFieldFinder" kindref="compound">AdvectionFieldFinder</ref>;</para>
-</listitem><listitem><para>3. From <formula id="259">$\rho^n$</formula> and <formula id="261">$A^n$</formula>, it computes <formula id="262">$\rho^{n+1/2}$</formula> with a <ref refid="classBslAdvectionPolar" kindref="compound">BslAdvectionPolar</ref> on <formula id="263">$\frac{dt}{2}$</formula>;</para>
+<listitem><para>1. From <formula id="265">$\rho^n$</formula>, it computes <formula id="266">$\phi^n$</formula> with a PolarPoissonLikeSolver;</para>
+</listitem><listitem><para>2. From <formula id="266">$\phi^n$</formula>, it computes <formula id="267">$A^n$</formula> with a <ref refid="classAdvectionFieldFinder" kindref="compound">AdvectionFieldFinder</ref>;</para>
+</listitem><listitem><para>3. From <formula id="265">$\rho^n$</formula> and <formula id="267">$A^n$</formula>, it computes <formula id="268">$\rho^{n+1/2}$</formula> with a <ref refid="classBslAdvectionPolar" kindref="compound">BslAdvectionPolar</ref> on <formula id="269">$\frac{dt}{2}$</formula>;</para>
 </listitem></itemizedlist>
 </para>
 <para>Secondly, it advects on a full time step:<itemizedlist>
-<listitem><para>4. From <formula id="262">$\rho^{n+1/2}$</formula>, it computes <formula id="264">$\phi^{n+1/2}$</formula> with a PolarPoissonLikeSolver;</para>
-</listitem><listitem><para>5. From <formula id="264">$\phi^{n+1/2}$</formula>, it computes <formula id="265">$A^{n+1/2}$</formula> with a <ref refid="classAdvectionFieldFinder" kindref="compound">AdvectionFieldFinder</ref>;</para>
-</listitem><listitem><para>6. From <formula id="259">$\rho^n$</formula> and <formula id="265">$A^{n+1/2}$</formula>, it computes <formula id="266">$\rho^{n+1}$</formula> with a <ref refid="classBslAdvectionPolar" kindref="compound">BslAdvectionPolar</ref> on <formula id="267">$dt$</formula>.</para>
+<listitem><para>4. From <formula id="268">$\rho^{n+1/2}$</formula>, it computes <formula id="270">$\phi^{n+1/2}$</formula> with a PolarPoissonLikeSolver;</para>
+</listitem><listitem><para>5. From <formula id="270">$\phi^{n+1/2}$</formula>, it computes <formula id="271">$A^{n+1/2}$</formula> with a <ref refid="classAdvectionFieldFinder" kindref="compound">AdvectionFieldFinder</ref>;</para>
+</listitem><listitem><para>6. From <formula id="265">$\rho^n$</formula> and <formula id="271">$A^{n+1/2}$</formula>, it computes <formula id="272">$\rho^{n+1}$</formula> with a <ref refid="classBslAdvectionPolar" kindref="compound">BslAdvectionPolar</ref> on <formula id="273">$dt$</formula>.</para>
 </listitem></itemizedlist>
 </para>
 <para><parameterlist kind="templateparam"><parameteritem>

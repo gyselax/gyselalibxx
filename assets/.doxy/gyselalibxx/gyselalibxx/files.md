@@ -44,6 +44,7 @@ Here is a list of all files with brief descriptions:
         * **file** [**inverse\_jacobian\_matrix.hpp**](inverse__jacobian__matrix_8hpp.md)     
         * **file** [**linear\_coord\_transform.hpp**](linear__coord__transform_8hpp.md)     
         * **file** [**metric\_tensor\_evaluator.hpp**](metric__tensor__evaluator_8hpp.md)     
+        * **file** [**newton\_inverse\_mapping.hpp**](newton__inverse__mapping_8hpp.md)     
         * **file** [**orthogonal\_coord\_transforms.hpp**](orthogonal__coord__transforms_8hpp.md)     
         * **file** [**toroidal\_to\_cylindrical.hpp**](toroidal__to__cylindrical_8hpp.md)     
         * **file** [**vector\_mapper.hpp**](vector__mapper_8hpp.md)     

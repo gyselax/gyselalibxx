@@ -96,6 +96,7 @@
 
 ## n
 
+* **newton\_inverse\_mapping** ([**newton\_inverse\_mapping.hpp**](newton__inverse__mapping_8hpp.md))
 * **norm\_L1** ([**l\_norm\_tools.hpp**](l__norm__tools_8hpp.md))
 * **norm\_L2** ([**l\_norm\_tools.hpp**](l__norm__tools_8hpp.md))
 * **norm\_inf** ([**l\_norm\_tools.hpp**](l__norm__tools_8hpp.md), [**multipatch\_math\_tools.hpp**](multipatch__math__tools_8hpp.md))

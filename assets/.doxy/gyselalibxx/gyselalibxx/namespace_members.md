@@ -10,6 +10,7 @@
 * **assign\_vector\_field\_element** ([**ddcHelper**](namespaceddcHelper.md))
 * **as\_batched\_vector\_view** ([**detail\_poisson**](namespacedetail__poisson.md))
 * **AssertionFailure** ([**gslx::error**](namespacegslx_1_1error.md))
+* **all\_finite** ([**newton\_inverse\_mapping\_detail**](namespacenewton__inverse__mapping__detail.md))
 * **are\_contravariant\_v** ([**vector\_mapper\_detail**](namespacevector__mapper__detail.md))
 
 

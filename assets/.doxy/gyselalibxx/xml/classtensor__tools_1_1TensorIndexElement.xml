@@ -13,7 +13,7 @@
       </param>
     </templateparamlist>
     <briefdescription>
-<para>A class describing an index of a tensor. For example for a 2x2 metric tensor on an (x,y) plane the element <formula id="185">$ g_{xx} $</formula> would have the index <ref refid="classtensor__tools_1_1TensorIndexElement" kindref="compound">TensorIndexElement&lt;TensorIndexSetXY, X, X&gt;</ref>. </para>
+<para>A class describing an index of a tensor. For example for a 2x2 metric tensor on an (x,y) plane the element <formula id="192">$ g_{xx} $</formula> would have the index <ref refid="classtensor__tools_1_1TensorIndexElement" kindref="compound">TensorIndexElement&lt;TensorIndexSetXY, X, X&gt;</ref>. </para>
     </briefdescription>
     <detaileddescription>
 <para><parameterlist kind="templateparam"><parameteritem>
