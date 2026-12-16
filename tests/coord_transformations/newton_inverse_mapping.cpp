@@ -175,7 +175,6 @@ void test_NewtonInverseMapping__DiscreteCzarny()
             tolerance);
 
     auto expected_coords_host = ddc::create_mirror_view_and_copy(expected_coords);
-    auto physical_coords_host = ddc::create_mirror_view_and_copy(physical_coords);
     auto logical_coords_host = ddc::create_mirror_view_and_copy(logical_coords);
 
     ddc::host_for_each(target_idx_range, [&](IdxRThetaTarget const j) {
