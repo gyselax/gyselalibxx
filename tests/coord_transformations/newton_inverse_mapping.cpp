@@ -76,8 +76,6 @@ public:
 
 void test_NewtonInverseMapping__DiscreteCzarny()
 {
-    using HostExecSpace = Kokkos::DefaultHostExecutionSpace;
-
     std::size_t const Nr = 16;
     std::size_t const Nt = 32;
     CzarnyToCartesian<R, Theta, X, Y> const analytical_mapping(0.3, 1.4);
@@ -138,42 +136,50 @@ void test_NewtonInverseMapping__DiscreteCzarny()
             IdxRange<GridRTarget>(Idx<GridRTarget>(0), nr_target),
             IdxRange<GridThetaTarget>(Idx<GridThetaTarget>(0), nt_target));
 
-    std::size_t const n_points = target_idx_range.size();
-    Kokkos::View<CoordRTheta*, Kokkos::HostSpace> expected_coords("expected_coords", n_points);
-    Kokkos::View<CoordXY*, Kokkos::HostSpace> physical_coords("physical_coords", n_points);
-    Kokkos::View<CoordRTheta*, Kokkos::HostSpace> logical_coords("logical_coords", n_points);
+    FieldMem<CoordRTheta, IdxRangeRThetaTarget>
+            expected_coords_alloc("expected_coords", target_idx_range);
+    FieldMem<CoordXY, IdxRangeRThetaTarget>
+            physical_coords_alloc("physical_coords", target_idx_range);
+    FieldMem<CoordRTheta, IdxRangeRThetaTarget>
+            logical_coords_alloc("logical_coords", target_idx_range);
+    Field<CoordRTheta, IdxRangeRThetaTarget> expected_coords = get_field(expected_coords_alloc);
+    Field<CoordXY, IdxRangeRThetaTarget> physical_coords = get_field(physical_coords_alloc);
+    Field<CoordRTheta, IdxRangeRThetaTarget> logical_coords = get_field(logical_coords_alloc);
 
-    Kokkos::parallel_for(
+    ddc::parallel_for_each(
             "fill_target_coords",
-            Kokkos::RangePolicy<HostExecSpace>(0, n_points),
-            KOKKOS_LAMBDA(std::size_t i) {
-                IdxRThetaTarget const idx
-                        = ddcHelper::get_idx_from_linear_index(target_idx_range, i);
-                expected_coords(i) = CoordRTheta(ddc::coordinate(idx));
-                physical_coords(i) = mapping(expected_coords(i));
+            Kokkos::DefaultExecutionSpace(),
+            target_idx_range,
+            KOKKOS_LAMBDA(IdxRThetaTarget const idx) {
+                expected_coords(idx) = CoordRTheta(ddc::coordinate(idx));
+                physical_coords(idx) = mapping(expected_coords(idx));
             });
 
     double const tolerance = 1e-12;
     newton_inverse_mapping(
-            HostExecSpace(),
-            logical_coords,
+            Kokkos::DefaultExecutionSpace(),
+            Kokkos::View<CoordRTheta*>(logical_coords.data_handle(), target_idx_range.size()),
             mapping,
-            Kokkos::View<CoordXY const*, Kokkos::HostSpace>(physical_coords),
+            Kokkos::View<const CoordXY*>(physical_coords.data_handle(), target_idx_range.size()),
             CircularGuessForCzarny(analytical_mapping(CoordRTheta(0.0, 0.0))),
             RestrictToPolarDomain(r_min, r_max, theta_min, theta_max),
             tolerance);
 
-    for (std::size_t j = 0; j < n_points; ++j) {
-        CoordRTheta const expected = expected_coords(j);
-        CoordRTheta const calculated = logical_coords(j);
+    auto expected_coords_host = ddc::create_mirror_view_and_copy(expected_coords);
+    auto physical_coords_host = ddc::create_mirror_view_and_copy(physical_coords);
+    auto logical_coords_host = ddc::create_mirror_view_and_copy(logical_coords);
+
+    ddc::host_for_each(target_idx_range, [&](IdxRThetaTarget const j) {
+        CoordRTheta const expected = expected_coords_host(j);
+        CoordRTheta const calculated = logical_coords_host(j);
         CoordXY const mapped = mapping(calculated);
-        EXPECT_NEAR(ddc::get<X>(mapped), ddc::get<X>(physical_coords(j)), tolerance);
-        EXPECT_NEAR(ddc::get<Y>(mapped), ddc::get<Y>(physical_coords(j)), tolerance);
+        EXPECT_NEAR(ddc::get<X>(mapped), ddc::get<X>(physical_coords_host(j)), tolerance);
+        EXPECT_NEAR(ddc::get<Y>(mapped), ddc::get<Y>(physical_coords_host(j)), tolerance);
         EXPECT_NEAR(ddc::get<R>(calculated), ddc::get<R>(expected), 1e-10);
         double const theta_diff = std::
                 remainder(ddc::get<Theta>(calculated) - ddc::get<Theta>(expected), 2.0 * M_PI);
         EXPECT_NEAR(theta_diff, 0.0, 1e-10);
-    }
+    });
 }
 
 TEST(NewtonInverseMapping, DiscreteCzarny)
