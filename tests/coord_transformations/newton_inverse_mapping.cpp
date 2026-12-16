@@ -100,20 +100,23 @@ void test_NewtonInverseMapping__DiscreteCzarny()
     IdxRangeTheta interpolation_idx_range_theta(InterpPointsTheta::get_domain<GridTheta>());
     IdxRangeRTheta grid(interpolation_idx_range_r, interpolation_idx_range_theta);
 
-    SplineInterpolatorRTheta_host interpolator(grid);
-    host_t<DVectorFieldMem<IdxRangeRTheta, VectorIndexSet<X, Y>>> analytical_vals_alloc(grid);
-    host_t<DVectorField<IdxRangeRTheta, VectorIndexSet<X, Y>>> analytical_vals
+    SplineInterpolatorRTheta<Kokkos::DefaultExecutionSpace> interpolator(grid);
+    DVectorFieldMem<IdxRangeRTheta, VectorIndexSet<X, Y>> analytical_vals_alloc(grid);
+    DVectorField<IdxRangeRTheta, VectorIndexSet<X, Y>> analytical_vals
             = get_field(analytical_vals_alloc);
 
-    ddc::host_for_each(grid, [&](IdxRTheta idx) {
-        CoordXY coord = analytical_mapping(ddc::coordinate(idx));
-        ddcHelper::get<X>(analytical_vals)(idx) = ddc::get<X>(coord);
-        ddcHelper::get<Y>(analytical_vals)(idx) = ddc::get<Y>(coord);
-    });
+    ddc::parallel_for_each(
+            Kokkos::DefaultExecutionSpace(),
+            grid,
+            KOKKOS_LAMBDA(IdxRTheta idx) {
+                CoordXY coord = analytical_mapping(ddc::coordinate(idx));
+                ddcHelper::get<X>(analytical_vals)(idx) = ddc::get<X>(coord);
+                ddcHelper::get<Y>(analytical_vals)(idx) = ddc::get<Y>(coord);
+            });
 
-    host_t<DVectorFieldMem<IdxRangeBSRTheta, VectorIndexSet<X, Y>>> coeffs_alloc(
+    DVectorFieldMem<IdxRangeBSRTheta, VectorIndexSet<X, Y>> coeffs_alloc(
             get_spline_idx_range(interpolator.get_builder()));
-    host_t<DVectorField<IdxRangeBSRTheta, VectorIndexSet<X, Y>>> coeffs = get_field(coeffs_alloc);
+    DVectorField<IdxRangeBSRTheta, VectorIndexSet<X, Y>> coeffs = get_field(coeffs_alloc);
     interpolator.get_builder()(
             ddcHelper::get<X>(coeffs),
             get_const_field(ddcHelper::get<X>(analytical_vals)));
@@ -121,8 +124,13 @@ void test_NewtonInverseMapping__DiscreteCzarny()
             ddcHelper::get<Y>(coeffs),
             get_const_field(ddcHelper::get<Y>(analytical_vals)));
 
-    DiscreteMapping<CoordRTheta, CoordXY, typename SplineInterpolatorRTheta_host::EvaluatorType>
-            mapping(coeffs, interpolator.get_evaluator());
+    typename SplineInterpolatorRTheta<Kokkos::DefaultExecutionSpace>::EvaluatorType evaluator = interpolator.get_evaluator();
+
+    DiscreteMapping<
+            CoordRTheta,
+            CoordXY,
+            typename SplineInterpolatorRTheta<Kokkos::DefaultExecutionSpace>::EvaluatorType>
+            mapping(coeffs, evaluator);
 
     // Build target points which do not lie on the interpolation grid
     IdxStep<GridRTarget> const nr_target(10);
