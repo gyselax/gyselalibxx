@@ -101,14 +101,14 @@ void test_NewtonInverseMapping__DiscreteCzarny()
     IdxRangeRTheta grid(interpolation_idx_range_r, interpolation_idx_range_theta);
 
     SplineInterpolatorRTheta_host interpolator(grid);
-    host_t<DVectorFieldMem<IdxRangeRTheta, VectorIndexSet<X, Y>>> anal_vals_alloc(grid);
-    host_t<DVectorField<IdxRangeRTheta, VectorIndexSet<X, Y>>> anal_vals
-            = get_field(anal_vals_alloc);
+    host_t<DVectorFieldMem<IdxRangeRTheta, VectorIndexSet<X, Y>>> analytical_vals_alloc(grid);
+    host_t<DVectorField<IdxRangeRTheta, VectorIndexSet<X, Y>>> analytical_vals
+            = get_field(analytical_vals_alloc);
 
     ddc::host_for_each(grid, [&](IdxRTheta idx) {
         CoordXY coord = analytical_mapping(ddc::coordinate(idx));
-        ddcHelper::get<X>(anal_vals)(idx) = ddc::get<X>(coord);
-        ddcHelper::get<Y>(anal_vals)(idx) = ddc::get<Y>(coord);
+        ddcHelper::get<X>(analytical_vals)(idx) = ddc::get<X>(coord);
+        ddcHelper::get<Y>(analytical_vals)(idx) = ddc::get<Y>(coord);
     });
 
     host_t<DVectorFieldMem<IdxRangeBSRTheta, VectorIndexSet<X, Y>>> coeffs_alloc(
@@ -116,10 +116,10 @@ void test_NewtonInverseMapping__DiscreteCzarny()
     host_t<DVectorField<IdxRangeBSRTheta, VectorIndexSet<X, Y>>> coeffs = get_field(coeffs_alloc);
     interpolator.get_builder()(
             ddcHelper::get<X>(coeffs),
-            get_const_field(ddcHelper::get<X>(anal_vals)));
+            get_const_field(ddcHelper::get<X>(analytical_vals)));
     interpolator.get_builder()(
             ddcHelper::get<Y>(coeffs),
-            get_const_field(ddcHelper::get<Y>(anal_vals)));
+            get_const_field(ddcHelper::get<Y>(analytical_vals)));
 
     DiscreteMapping<CoordRTheta, CoordXY, typename SplineInterpolatorRTheta_host::EvaluatorType>
             mapping(coeffs, interpolator.get_evaluator());
