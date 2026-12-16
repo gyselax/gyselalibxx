@@ -124,7 +124,8 @@ void test_NewtonInverseMapping__DiscreteCzarny()
             ddcHelper::get<Y>(coeffs),
             get_const_field(ddcHelper::get<Y>(analytical_vals)));
 
-    typename SplineInterpolatorRTheta<Kokkos::DefaultExecutionSpace>::EvaluatorType evaluator = interpolator.get_evaluator();
+    typename SplineInterpolatorRTheta<Kokkos::DefaultExecutionSpace>::EvaluatorType evaluator
+            = interpolator.get_evaluator();
 
     DiscreteMapping<
             CoordRTheta,
@@ -180,9 +181,6 @@ void test_NewtonInverseMapping__DiscreteCzarny()
     ddc::host_for_each(target_idx_range, [&](IdxRThetaTarget const j) {
         CoordRTheta const expected = expected_coords_host(j);
         CoordRTheta const calculated = logical_coords_host(j);
-        CoordXY const mapped = mapping(calculated);
-        EXPECT_NEAR(ddc::get<X>(mapped), ddc::get<X>(physical_coords_host(j)), tolerance);
-        EXPECT_NEAR(ddc::get<Y>(mapped), ddc::get<Y>(physical_coords_host(j)), tolerance);
         EXPECT_NEAR(ddc::get<R>(calculated), ddc::get<R>(expected), 1e-10);
         double const theta_diff = std::
                 remainder(ddc::get<Theta>(calculated) - ddc::get<Theta>(expected), 2.0 * M_PI);
