@@ -205,6 +205,7 @@ The tools are:
 - InvJacobianOPoint : this tool calculates the inverse Jacobian matrix at the O-point on the specified coordinate system.
 - MetricTensorEvaluator : this tool calculates the metric tensor associated with a coordinate transformation.
 - VectorMapper : this tool helps when converting vectors stored in a `VectorField` from one coordinate system to another.
+- `newton_inverse_mapping` : this function inverts a non-analytical mapping (e.g. a `DiscreteMapping`) at a set of points using Newton's method. The caller provides a functor that gives the initial guess and a functor that brings an iterate back into the domain of the mapping. This is very expensive, so avoid it where possible: prefer an analytical mapping, or work in the logical coordinates directly.
 - other static analysis tools found in `coord_transformation_tools.hpp`
 
 ## Orthogonal coordinate transformation

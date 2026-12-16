@@ -27,6 +27,7 @@ target_sources("coord_transformations"
                 inverse_jacobian_matrix.hpp
                 linear_coord_transform.hpp
                 metric_tensor_evaluator.hpp
+                newton_inverse_mapping.hpp
                 orthogonal_coord_transforms.hpp
                 toroidal_to_cylindrical.hpp
                 vector_mapper.hpp
