@@ -6,7 +6,7 @@ set -e
 function finish {
     echo "Static analysis failed!"
 }
-trap finish EXIT QUIT ABRT KILL SEGV TERM STOP
+trap finish EXIT QUIT ABRT SEGV TERM
 
 
 # Run static analysis steps manually
@@ -106,4 +106,5 @@ git ls-files -- AUTHORS CMakeLists.txt docs post-process README.md simulations s
 
 echo "Spelling OK!"
 
+trap - EXIT
 echo "Static analysis PASSED!"
