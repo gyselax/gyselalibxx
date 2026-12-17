@@ -11,6 +11,11 @@ trap finish EXIT QUIT ABRT KILL SEGV TERM STOP
 
 # Run static analysis steps manually
 
+remote=$(git for-each-ref --format='%(upstream:remotename)' "$(git symbolic-ref -q HEAD)")
+if [ -z "${remote}" ]; then
+    echo "No remote found pointing to gyselax/gyselalibxx"
+    exit 1
+fi
 gysela_root=$(readlink -f $(dirname "$0")/..)
 
 cd ${gysela_root}
@@ -30,51 +35,71 @@ echo "Markdown OK!"
 docker run --rm -w /myfolder -v $PWD:/myfolder -e PYTHONPATH=./post-process/PythonScripts \
     ghcr.io/gyselax/gyselalibxx_env:latest bash -c '
 set -e
+# The mounted repository is owned by a different user from the container user
+git config --global --add safe.directory /myfolder
 . /ci/spack/share/spack/setup-env.sh && spack env activate gyselalibxx-serial
-pylint $(find tests -iname "*.py")
-pylint $(find docs -path docs/venv_docs -prune -o -iname "*.py" -print)
-pylint $(find bin -iname "*.py")
-# Find all files with no extension or a .py extension in post-process/PythonScripts/
-POST_PROCESS_PYTHON_FILES=$(find post-process/PythonScripts/ -type f ! -name "*.*"; find post-process/PythonScripts -iname "*.py")
-pylint ${POST_PROCESS_PYTHON_FILES}
+# Only lint files tracked by git
+pylint $(git ls-files "tests/*.py")
+pylint $(git ls-files "docs/*.py")
+pylint $(git ls-files "bin/*.py")
+# All files with no extension or a .py extension in post-process/PythonScripts/
+pylint $(git ls-files "post-process/PythonScripts/" | grep -E "(\.py|/[^/.]+)$")
 '
 
 echo "Python OK!"
 
 # Documentation
-cd docs
-if [ ! -d venv_docs ]; then
-    python -m venv venv_docs
+if [ ! -d docs/venv_docs ]; then
+    cd docs
+    python3 -m venv venv_docs
+    cd ..
 fi
-source venv_docs/bin/activate
-pip install -r requirements.txt
-python3 docs/prepare_mkdocs.py . docs/mkdoc vendor/ docs/mkdoc docs/venv_docs > /dev/null 2> /dev/null
-exit 1
-#cd docs
-#mkdocs build
-#cd ..
-#cat docs/doxygen.log
-## Get files which have changed in this merge request
-#git diff origin/devel --no-indent-heuristic --unified=0 --output=pull_new_files.txt --no-color --diff-filter=A
-#python3 bin/ci_tools/check_readme_presence.py pull_new_files.txt
-#deactivate
-#
-## Cppcheck
-#CHANGED_FILES=$(git diff origin/devel --name-only)
-#docker run -w /myfolder -v $PWD:/myfolder ghcr.io/gyselax/gyselalibxx_env:latest python3 bin/ci_tools/gyselalib_static_analysis.py ${CHANGED_FILES} --errors-only
-#set +e
-#docker run -w /myfolder -v $PWD:/myfolder ghcr.io/gyselax/gyselalibxx_env:latest python3 bin/ci_tools/gyselalib_static_analysis.py ${CHANGED_FILES}
-#set -e
-#
-## CMake
-#python3 bin/ci_tools/cmake_checker.py
-#
-## Spelling
-#if [ ! -d typos ]; then
-#    mkdir -p typos
-#    cd typos
-#    wget -qO- https://github.com/crate-ci/typos/releases/download/v1.30.3/typos-v1.30.3-x86_64-unknown-linux-musl.tar.gz | gunzip | tar xvf -
-#    cd ..
-#fi
-#./typos/typos ./CMakeLists.txt ./bin ./doc ./docs ./processing ./README.md ./simulations ./src ./tests/
-#
+source docs/venv_docs/bin/activate
+pip install -r docs/requirements.txt
+python3 docs/prepare_mkdocs.py . docs/mkdoc vendor/ docs/mkdoc docs/venv_docs > /dev/null
+cd docs
+mkdocs build
+cd ..
+cat docs/doxygen.log
+# Get files which have changed in this merge request
+git diff ${remote}/devel...HEAD --no-indent-heuristic --unified=0 --output=pull_new_files.txt --no-color --diff-filter=A
+python3 bin/ci_tools/check_readme_presence.py pull_new_files.txt
+deactivate
+
+echo "Documentation OK!"
+
+# Cppcheck
+docker run --rm -w /myfolder -v $PWD:/myfolder -e remote="${remote}" \
+    ghcr.io/gyselax/gyselalibxx_env:latest bash -c '
+set -e
+# The mounted repository is owned by a different user from the container user
+git config --global --add safe.directory /myfolder
+. /ci/spack/share/spack/setup-env.sh && spack env activate gyselalibxx-serial
+CHANGED_FILES=$(git diff ${remote}/devel...HEAD --name-only)
+python3 bin/ci_tools/gyselalib_static_analysis.py ${CHANGED_FILES} --errors-only
+set +e
+python3 bin/ci_tools/gyselalib_static_analysis.py ${CHANGED_FILES}
+set -e
+'
+
+echo "Cppcheck OK!"
+
+# CMake
+python3 bin/ci_tools/cmake_checker.py
+
+echo "Cmake OK!"
+
+# Spelling
+if [ ! -d typos ]; then
+    mkdir -p typos
+    cd typos
+    wget -qO- https://github.com/crate-ci/typos/releases/download/v1.30.3/typos-v1.30.3-x86_64-unknown-linux-musl.tar.gz | gunzip | tar xvf -
+    cd ..
+fi
+# Only check files tracked by git. --force-exclude keeps the exclusions from .typos.toml for these explicit paths
+git ls-files -- AUTHORS CMakeLists.txt docs post-process README.md simulations src tests bin \
+    | ./typos/typos --file-list - --force-exclude
+
+echo "Spelling OK!"
+
+echo "Static analysis PASSED!"
