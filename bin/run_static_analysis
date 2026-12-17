@@ -27,13 +27,19 @@ python3 bin/ci_tools/markdown_linter.py ${MARKDOWN_FILES} > /dev/null
 echo "Markdown OK!"
 
 # Python
-pylint $(find tests -iname *.py)
-pylint $(find docs -iname *.py)
-pylint $(find bin -iname *.py)
+docker run --rm -w /myfolder -v $PWD:/myfolder -e PYTHONPATH=./post-process/PythonScripts \
+    ghcr.io/gyselax/gyselalibxx_env:latest bash -c '
+set -e
+. /ci/spack/share/spack/setup-env.sh && spack env activate gyselalibxx-serial
+pylint $(find tests -iname "*.py")
+pylint $(find docs -path docs/venv_docs -prune -o -iname "*.py" -print)
+pylint $(find bin -iname "*.py")
 # Find all files with no extension or a .py extension in post-process/PythonScripts/
-POST_PROCESS_PYTHON_FILES=$(find post-process/PythonScripts/ -type f ! -name "*.*"; find post-process/PythonScripts -iname *.py)
-# Get pylint errors without failing
+POST_PROCESS_PYTHON_FILES=$(find post-process/PythonScripts/ -type f ! -name "*.*"; find post-process/PythonScripts -iname "*.py")
 pylint ${POST_PROCESS_PYTHON_FILES}
+'
+
+echo "Python OK!"
 
 # Documentation
 cd docs
