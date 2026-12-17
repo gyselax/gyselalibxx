@@ -11,13 +11,14 @@ trap finish EXIT QUIT ABRT KILL SEGV TERM STOP
 
 # Run static analysis steps manually
 
+# Branch that the changes will be merged into (override by setting TARGET_BRANCH)
 TARGET_BRANCH=${TARGET_BRANCH:-devel}
-remote=$(git for-each-ref --format='%(upstream:remotename)' "$(git symbolic-ref -q HEAD)")
-if [ -z "${remote}" ]; then
-    echo "No upstream branch found. Please push branch."
+# Remote holding TARGET_BRANCH (override by setting REMOTE, defaults to the current branch's upstream remote)
+REMOTE=${REMOTE:-$(git for-each-ref --format='%(upstream:remotename)' "$(git symbolic-ref -q HEAD)")}
+if [ -z "${REMOTE}" ]; then
+    echo "No upstream branch found. Please push branch or set REMOTE."
     exit 1
 fi
-# Branch that the changes will be merged into (override by setting TARGET_BRANCH)
 gysela_root=$(readlink -f $(dirname "$0")/..)
 
 cd ${gysela_root}
@@ -65,20 +66,20 @@ mkdocs build
 cd ..
 cat docs/doxygen.log
 # Get files which have changed in this merge request
-git diff ${remote}/${TARGET_BRANCH}...HEAD --no-indent-heuristic --unified=0 --output=pull_new_files.txt --no-color --diff-filter=A
+git diff ${REMOTE}/${TARGET_BRANCH}...HEAD --no-indent-heuristic --unified=0 --output=pull_new_files.txt --no-color --diff-filter=A
 python3 bin/ci_tools/check_readme_presence.py pull_new_files.txt
 deactivate
 
 echo "Documentation OK!"
 
 # Cppcheck
-docker run --rm -w /myfolder -v $PWD:/myfolder -e remote="${remote}" -e TARGET_BRANCH="${TARGET_BRANCH}" \
+docker run --rm -w /myfolder -v $PWD:/myfolder -e REMOTE="${REMOTE}" -e TARGET_BRANCH="${TARGET_BRANCH}" \
     ghcr.io/gyselax/gyselalibxx_env:latest bash -c '
 set -e
 # The mounted repository is owned by a different user from the container user
 git config --global --add safe.directory /myfolder
 . /ci/spack/share/spack/setup-env.sh && spack env activate gyselalibxx-serial
-CHANGED_FILES=$(git diff ${remote}/${TARGET_BRANCH}...HEAD --name-only)
+CHANGED_FILES=$(git diff ${REMOTE}/${TARGET_BRANCH}...HEAD --name-only)
 python3 bin/ci_tools/gyselalib_static_analysis.py ${CHANGED_FILES} --errors-only
 set +e
 python3 bin/ci_tools/gyselalib_static_analysis.py ${CHANGED_FILES}
