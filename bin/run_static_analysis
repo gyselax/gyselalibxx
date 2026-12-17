@@ -13,7 +13,7 @@ trap finish EXIT QUIT ABRT KILL SEGV TERM STOP
 
 remote=$(git for-each-ref --format='%(upstream:remotename)' "$(git symbolic-ref -q HEAD)")
 if [ -z "${remote}" ]; then
-    echo "No remote found pointing to gyselax/gyselalibxx"
+    echo "No upstream branch found. Please push branch."
     exit 1
 fi
 gysela_root=$(readlink -f $(dirname "$0")/..)
