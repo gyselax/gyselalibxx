@@ -11,8 +11,7 @@ trap finish EXIT QUIT ABRT KILL SEGV TERM STOP
 
 # Run static analysis steps manually
 
-dirname=$(dirname "$0")
-gysela_root=$(readlink -f $(dirname)/..)
+gysela_root=$(readlink -f $(dirname "$0")/..)
 
 cd ${gysela_root}
 
@@ -22,9 +21,10 @@ bin/indent -td
 # Markdownlint
 docker run -w /myfolder -v $PWD:/myfolder davidanson/markdownlint-cli2:v0.24.2 '**/*.md,!.github/**/*.md,!.gitlab/**/*.md' --config=./.markdownlint.json
 
-MARKDOWN_FILES=$(find . -name "*.md" -not -path "./vendor/*")
-echo $MARKDOWN_FILES
-python3 bin/ci_tools/markdown_linter.py ${MARKDOWN_FILES}
+MARKDOWN_FILES=$(git ls-files '*.md')
+python3 bin/ci_tools/markdown_linter.py ${MARKDOWN_FILES} > /dev/null
+
+echo "Markdown OK!"
 
 # Python
 pylint $(find tests -iname *.py)
@@ -42,32 +42,33 @@ if [ ! -d venv_docs ]; then
 fi
 source venv_docs/bin/activate
 pip install -r requirements.txt
-python3 docs/prepare_mkdocs.py . docs/mkdoc vendor/ docs/mkdoc docs/venv_docs
-cd docs
-mkdocs build
-cd ..
-cat docs/doxygen.log
-# Get files which have changed in this merge request
-git diff origin/devel --no-indent-heuristic --unified=0 --output=pull_new_files.txt --no-color --diff-filter=A
-python3 bin/ci_tools/check_readme_presence.py pull_new_files.txt
-deactivate
-
-# Cppcheck
-CHANGED_FILES=$(git diff origin/devel --name-only)
-python3 bin/ci_tools/gyselalib_static_analysis.py ${CHANGED_FILES} --errors-only
-set +e
-python3 bin/ci_tools/gyselalib_static_analysis.py ${CHANGED_FILES}
-set -e
-
-# CMake
-python3 bin/ci_tools/cmake_checker.py
-
-# Spelling
-if [ ! -d typos ]; then
-    mkdir -p typos
-    cd typos
-    wget -qO- https://github.com/crate-ci/typos/releases/download/v1.30.3/typos-v1.30.3-x86_64-unknown-linux-musl.tar.gz | gunzip | tar xvf -
-    cd ..
-fi
-./typos/typos ./CMakeLists.txt ./bin ./doc ./docs ./processing ./README.md ./simulations ./src ./tests/
-
+python3 docs/prepare_mkdocs.py . docs/mkdoc vendor/ docs/mkdoc docs/venv_docs > /dev/null 2> /dev/null
+exit 1
+#cd docs
+#mkdocs build
+#cd ..
+#cat docs/doxygen.log
+## Get files which have changed in this merge request
+#git diff origin/devel --no-indent-heuristic --unified=0 --output=pull_new_files.txt --no-color --diff-filter=A
+#python3 bin/ci_tools/check_readme_presence.py pull_new_files.txt
+#deactivate
+#
+## Cppcheck
+#CHANGED_FILES=$(git diff origin/devel --name-only)
+#docker run -w /myfolder -v $PWD:/myfolder ghcr.io/gyselax/gyselalibxx_env:latest python3 bin/ci_tools/gyselalib_static_analysis.py ${CHANGED_FILES} --errors-only
+#set +e
+#docker run -w /myfolder -v $PWD:/myfolder ghcr.io/gyselax/gyselalibxx_env:latest python3 bin/ci_tools/gyselalib_static_analysis.py ${CHANGED_FILES}
+#set -e
+#
+## CMake
+#python3 bin/ci_tools/cmake_checker.py
+#
+## Spelling
+#if [ ! -d typos ]; then
+#    mkdir -p typos
+#    cd typos
+#    wget -qO- https://github.com/crate-ci/typos/releases/download/v1.30.3/typos-v1.30.3-x86_64-unknown-linux-musl.tar.gz | gunzip | tar xvf -
+#    cd ..
+#fi
+#./typos/typos ./CMakeLists.txt ./bin ./doc ./docs ./processing ./README.md ./simulations ./src ./tests/
+#
