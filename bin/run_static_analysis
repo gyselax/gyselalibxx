@@ -24,9 +24,10 @@ cd ${gysela_root}
 bin/indent -td
 
 # Markdownlint
-docker run -w /myfolder -v $PWD:/myfolder davidanson/markdownlint-cli2:v0.24.2 '**/*.md,!.github/**/*.md,!.gitlab/**/*.md' --config=./.markdownlint.json
+docker run --rm -w /myfolder -v $PWD:/myfolder davidanson/markdownlint-cli2:v0.24.2 \
+    $(git ls-files -- '*.md' ':!.github' ':!.gitlab') --config=./.markdownlint.json
 
-MARKDOWN_FILES=$(git ls-files '*.md')
+MARKDOWN_FILES=$(git ls-files -- '*.md')
 python3 bin/ci_tools/markdown_linter.py ${MARKDOWN_FILES} > /dev/null
 
 echo "Markdown OK!"
