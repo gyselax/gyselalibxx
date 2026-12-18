@@ -319,6 +319,35 @@ TEST_F(MultiPatchField2Patches, BatchSlice)
     });
 }
 
+TEST_F(MultiPatchField2Patches, CreateMirrorViewAndCopy)
+{
+    initialise_non_const_fields(get_field(field_mem1), get_field(field_mem2));
+
+    MultipatchDConstField<MultipatchIdxRange>
+            field(get_const_field(field_mem1), get_const_field(field_mem2));
+
+    auto field_host_alloc
+            = ddcHelper::create_mirror_view_and_copy(Kokkos::DefaultHostExecutionSpace(), field);
+    host_t<MultipatchDConstField<MultipatchIdxRange>> field_host
+            = get_const_field(field_host_alloc);
+
+    EXPECT_EQ(get_idx_range(field_host.get<Patch1>()), index_range_xy1);
+    EXPECT_EQ(get_idx_range(field_host.get<Patch2>()), index_range_xy2);
+
+    ddc::host_for_each(index_range_xy1, [&](Patch1::Idx12 idx) {
+        Patch1::Coord12 const xy = ddc::coordinate(idx);
+        double const x = ddc::get<Patch1::Dim1>(xy);
+        double const y = ddc::get<Patch1::Dim2>(xy);
+        EXPECT_NEAR(field_host.get<Patch1>()(idx), x * x + y * y, 1e-14);
+    });
+    ddc::host_for_each(index_range_xy2, [&](Patch2::Idx12 idx) {
+        Patch2::Coord12 const xy = ddc::coordinate(idx);
+        double const x = ddc::get<Patch2::Dim1>(xy);
+        double const y = ddc::get<Patch2::Dim2>(xy);
+        EXPECT_NEAR(field_host.get<Patch2>()(idx), x * x - y * y, 1e-14);
+    });
+}
+
 TEST_F(MultiPatchField2Patches, DerivField)
 {
     MultipatchIdxRange idx_ranges(index_range_xy1, index_range_xy2);

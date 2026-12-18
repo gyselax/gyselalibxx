@@ -15,7 +15,7 @@ inline constexpr bool is_multipatch_field_mem_v
 
 namespace detail {
 
-template <class TypeSeqPatches, class TypeSeqInternalTypes>
+template <ddc::concepts::type_seq TypeSeqPatches, ddc::concepts::type_seq TypeSeqInternalTypes>
 class MultipatchFieldMem;
 
 /**
@@ -447,3 +447,15 @@ template <
         class MemorySpace = Kokkos::DefaultExecutionSpace::memory_space>
 using MultipatchDDerivFieldMem
         = MultipatchDerivFieldMem<double, MultipatchIdxRange, NDerivs, MemorySpace>;
+
+namespace detail {
+template <class NewMemorySpace, class PatchSeq, class... InternalTypes>
+struct OnMemorySpace<
+        NewMemorySpace,
+        detail::MultipatchFieldMem<PatchSeq, ddc::TypeSeq<InternalTypes...>>>
+{
+    using type = detail::MultipatchFieldMem<
+            PatchSeq,
+            ddc::TypeSeq<on_memory_space_t<NewMemorySpace, InternalTypes>...>>;
+};
+}; // namespace detail

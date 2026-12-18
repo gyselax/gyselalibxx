@@ -18,8 +18,11 @@ inline constexpr bool is_multipatch_field_v
 
 namespace detail {
 
-template <class TypeSeqPatches, class TypeSeqInternalTypes>
+template <ddc::concepts::type_seq TypeSeqPatches, ddc::concepts::type_seq TypeSeqInternalTypes>
 class MultipatchField;
+
+template <ddc::concepts::type_seq TypeSeqPatches, ddc::concepts::type_seq TypeSeqInternalTypes>
+class MultipatchFieldMem;
 
 /**
  * @brief A class to store field objects on patches.
@@ -714,4 +717,53 @@ void deepcopy(
     }
 }
 
+/**
+ * @brief Get a MultipatchField whose data is accessible from the given execution space.
+ *
+ * If the data of the MultipatchField is already accessible from the execution space then
+ * the field itself is returned and no copy is made. Otherwise a MultipatchFieldMem is allocated
+ * in the memory space of the execution space and the data is copied into it.
+ *
+ * @param exec_space The execution space from which the data should be accessible.
+ * @param field The MultipatchField containing the data.
+ *
+ * @returns Either the MultipatchField passed as argument or a MultipatchFieldMem containing
+ *          a copy of its data.
+ */
+template <class ExecSpace, class... Patches, class TypeSeqInternalTypes>
+auto create_mirror_view_and_copy(
+        [[maybe_unused]] ExecSpace exec_space,
+        detail::MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes> field)
+{
+    using MultipatchFieldInput
+            = detail::MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes>;
+    using MemorySpace = typename MultipatchFieldInput::memory_space;
+    if constexpr (Kokkos::SpaceAccessibility<ExecSpace, MemorySpace>::accessible) {
+        return field;
+    } else {
+        detail::MultipatchFieldMem<
+                ddc::TypeSeq<Patches...>,
+                ddc::TypeSeq<FieldMem<
+                        std::remove_const_t<typename MultipatchFieldInput::element_type>,
+                        typename MultipatchFieldInput::template TypeOnPatch<
+                                Patches>::discrete_domain_type,
+                        typename ExecSpace::memory_space>...>>
+                field_alloc(get_idx_range(field));
+        deepcopy(get_field(field_alloc), get_const_field(field));
+        return field_alloc;
+    }
+}
+
 } // namespace ddcHelper
+
+namespace detail {
+template <class NewMemorySpace, class PatchSeq, class... InternalTypes>
+struct OnMemorySpace<
+        NewMemorySpace,
+        detail::MultipatchField<PatchSeq, ddc::TypeSeq<InternalTypes...>>>
+{
+    using type = detail::MultipatchField<
+            PatchSeq,
+            ddc::TypeSeq<on_memory_space_t<NewMemorySpace, InternalTypes>...>>;
+};
+}; // namespace detail
