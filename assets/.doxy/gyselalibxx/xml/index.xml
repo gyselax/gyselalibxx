@@ -4090,6 +4090,7 @@
     <member refid="vector__field__common_8hpp_1af4b634b85e20e22ebafc8bacf1d41b56" kind="function"><name>get</name></member>
     <member refid="vector__field__common_8hpp_1a6613d64f301d8a02d89d81cb1734e30f" kind="function"><name>get</name></member>
     <member refid="multipatch__field_8hpp_1a31da737744554381d58610ea67fa9d57" kind="function"><name>deepcopy</name></member>
+    <member refid="multipatch__field_8hpp_1a766eef71894a65f15022f130e4d8d983" kind="function"><name>create_mirror_view_and_copy</name></member>
     <member refid="coord__or__idx_8hpp_1a2d90bcac4932fe1aebc853d86a3953a2" kind="function"><name>get_coordinate</name></member>
     <member refid="ddc__helper_8hpp_1ab85a32309a76aeb021f849ea7bfd2773" kind="function"><name>total_interval_length</name></member>
     <member refid="ddc__helper_8hpp_1a4d5446b992979ca3b2382c0277626048" kind="function"><name>total_interval_length</name></member>

@@ -871,7 +871,64 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" line="698" column="6" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" bodystart="698" bodyend="708"/>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" line="701" column="6" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" bodystart="701" bodyend="711"/>
+      </memberdef>
+      <memberdef kind="function" id="multipatch__field_8hpp_1a766eef71894a65f15022f130e4d8d983" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>class ExecSpace</type>
+          </param>
+          <param>
+            <type>class...</type>
+            <declname>Patches</declname>
+            <defname>Patches</defname>
+          </param>
+          <param>
+            <type>class TypeSeqInternalTypes</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto ddcHelper::create_mirror_view_and_copy</definition>
+        <argsstring>(ExecSpace exec_space, detail::MultipatchField&lt; ddc::TypeSeq&lt; Patches... &gt;, TypeSeqInternalTypes &gt; field)</argsstring>
+        <name>create_mirror_view_and_copy</name>
+        <qualifiedname>ddcHelper::create_mirror_view_and_copy</qualifiedname>
+        <param>
+          <type>ExecSpace</type>
+          <declname>exec_space</declname>
+        </param>
+        <param>
+          <type>detail::MultipatchField&lt; ddc::TypeSeq&lt; Patches... &gt;, TypeSeqInternalTypes &gt;</type>
+          <declname>field</declname>
+        </param>
+        <briefdescription>
+<para>Get a MultipatchField whose data is accessible from the given execution space. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the data of the MultipatchField is already accessible from the execution space then the field itself is returned and no copy is made. Otherwise a MultipatchFieldMem is allocated in the memory space of the execution space and the data is copied into it.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>exec_space</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The execution space from which the data should be accessible. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>field</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The MultipatchField containing the data.</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Either the MultipatchField passed as argument or a MultipatchFieldMem containing a copy of its data. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" line="727" column="6" bodyfile="/home/runner/work/gyselalibxx/gyselalibxx/code_branch/src/multipatch/data_types/multipatch_field.hpp" bodystart="727" bodyend="748"/>
       </memberdef>
       <memberdef kind="function" id="coord__or__idx_8hpp_1a2d90bcac4932fe1aebc853d86a3953a2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>

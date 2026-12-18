@@ -74,6 +74,7 @@
 |  KOKKOS\_INLINE\_FUNCTION void | [**assign\_elements**](#function-assign_elements) ([**TensorCommon**](classTensorCommon.md)&lt; OutputStorageType, OutputValidIndexSet... &gt; & tensor\_to\_fill, [**TensorCommon**](classTensorCommon.md)&lt; InputStorageType, InputValidIndexSet... &gt; const & tensor\_input) <br>_Assign the elements of a tensor to another tensor._  |
 |  KOKKOS\_INLINE\_FUNCTION void | [**assign\_vector\_field\_element**](#function-assign_vector_field_element) ([**VectorField**](classVectorField.md)&lt; ElementType, IdxRangeType, VectorIndexSet&lt; Dims... &gt;, MemorySpace, LayoutStridedPolicy &gt; field, typename IdxRangeType::discrete\_element\_type idx, Vector&lt; ElementType, Dims... &gt; const & vector) <br>_Copy the elements of a vector into a vector field at a given index._  |
 |  auto | [**create\_mirror\_view\_and\_copy**](#function-create_mirror_view_and_copy) (ExecSpace exec\_space, [**VectorField**](classVectorField.md)&lt; ElementType, IdxRangeType, VectorIndexSet&lt; Dims... &gt;, MemorySpace, LayoutStridedPolicy &gt; field) <br> |
+|  auto | [**create\_mirror\_view\_and\_copy**](#function-create_mirror_view_and_copy) (ExecSpace exec\_space, detail::MultipatchField&lt; ddc::TypeSeq&lt; Patches... &gt;, TypeSeqInternalTypes &gt; field) <br>_Get a MultipatchField whose data is accessible from the given execution space._  |
 |  auto | [**create\_transpose\_mirror**](#function-create_transpose_mirror) (ExecSpace const & execution\_space, Field&lt; ElementType, Domain, MemSpace, FieldLayoutType &gt; src) <br>_Create a data object in the requested dimension ordering using as allocations as possible. This function does not copy data._  |
 |  auto | [**create\_transpose\_mirror\_view\_and\_copy**](#function-create_transpose_mirror_view_and_copy) (ExecSpace const & execution\_space, Field&lt; ElementType, Domain, MemSpace, FieldLayoutType &gt; src) <br>_If necessary transpose data into the requested dimension ordering._  |
 |  auto | [**deepcopy**](#function-deepcopy) (FieldDst && dst, FieldSrc && src) <br>_Copy the contents of one_ [_**DerivField**_](classDerivField.md) _into another._ |
@@ -286,6 +287,46 @@ auto ddcHelper::create_mirror_view_and_copy (
 
 
 
+
+<hr>
+
+
+
+### function create\_mirror\_view\_and\_copy 
+
+_Get a MultipatchField whose data is accessible from the given execution space._ 
+```C++
+template<class ExecSpace, class... Patches, class TypeSeqInternalTypes>
+auto ddcHelper::create_mirror_view_and_copy (
+    ExecSpace exec_space,
+    detail::MultipatchField< ddc::TypeSeq< Patches... >, TypeSeqInternalTypes > field
+) 
+```
+
+
+
+If the data of the MultipatchField is already accessible from the execution space then the field itself is returned and no copy is made. Otherwise a MultipatchFieldMem is allocated in the memory space of the execution space and the data is copied into it.
+
+
+
+
+**Parameters:**
+
+
+* `exec_space` The execution space from which the data should be accessible. 
+* `field` The MultipatchField containing the data.
+
+
+
+**Returns:**
+
+Either the MultipatchField passed as argument or a MultipatchFieldMem containing a copy of its data. 
+
+
+
+
+
+        
 
 <hr>
 
