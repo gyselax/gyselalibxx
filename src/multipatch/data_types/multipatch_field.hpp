@@ -728,7 +728,6 @@ auto create_mirror_view_and_copy(
     if constexpr (Kokkos::SpaceAccessibility<ExecSpace, MemorySpace>::accessible) {
         return field;
     } else {
-        using IdxRange = typename MultipatchFieldInput::discrete_domain_type;
         detail::MultipatchFieldMem<
                 ddc::TypeSeq<Patches...>,
                 ddc::TypeSeq<FieldMem<
@@ -736,10 +735,22 @@ auto create_mirror_view_and_copy(
                         typename MultipatchFieldInput::TypeOnPatch<Patches>::discrete_domain_type,
                         typename ExecSpace::memory_space>...>>
                 field_alloc(get_idx_range(field));
-		deepcopy(get_field(field_alloc), get_const_field(field));
+        deepcopy(get_field(field_alloc), get_const_field(field));
         return field_alloc;
     }
 }
 
-
 } // namespace ddcHelper
+
+namespace detail {
+template <class NewMemorySpace, class PatchSeq, class... InternalTypes>
+struct OnMemorySpace<
+        NewMemorySpace,
+        detail::MultipatchField<PatchSeq, ddc::TypeSeq<InternalTypes...>>>
+{
+    using type = detail::MultipatchField<
+            PatchSeq,
+            ddc::TypeSeq<on_memory_space_t<NewMemorySpace, InternalTypes>...>>;
+};
+}; // namespace detail
+
