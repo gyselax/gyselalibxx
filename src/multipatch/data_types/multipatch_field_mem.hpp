@@ -15,7 +15,7 @@ inline constexpr bool is_multipatch_field_mem_v
 
 namespace detail {
 
-template <class TypeSeqPatches, class TypeSeqInternalTypes>
+template <ddc::concepts::type_seq TypeSeqPatches, ddc::concepts::type_seq TypeSeqInternalTypes>
 class MultipatchFieldMem;
 
 /**
