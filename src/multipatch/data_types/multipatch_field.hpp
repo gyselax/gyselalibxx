@@ -18,8 +18,11 @@ inline constexpr bool is_multipatch_field_v
 
 namespace detail {
 
-template <class TypeSeqPatches, class TypeSeqInternalTypes>
+template <ddc::concepts::type_seq TypeSeqPatches, ddc::concepts::type_seq TypeSeqInternalTypes>
 class MultipatchField;
+
+template <ddc::concepts::type_seq TypeSeqPatches, ddc::concepts::type_seq TypeSeqInternalTypes>
+class MultipatchFieldMem;
 
 /**
  * @brief A class to store field objects on patches.
@@ -713,5 +716,30 @@ void deepcopy(
         (ddcHelper::deepcopy(dst.template get<Patches>(), src.template get<Patches>()), ...);
     }
 }
+
+template <class ExecSpace, class... Patches, class TypeSeqInternalTypes>
+auto create_mirror_view_and_copy(
+        ExecSpace exec_space,
+        detail::MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes> field)
+{
+    using MultipatchFieldInput
+            = detail::MultipatchField<ddc::TypeSeq<Patches...>, TypeSeqInternalTypes>;
+    using MemorySpace = typename MultipatchFieldInput::memory_space;
+    if constexpr (Kokkos::SpaceAccessibility<ExecSpace, MemorySpace>::accessible) {
+        return field;
+    } else {
+        using IdxRange = typename MultipatchFieldInput::discrete_domain_type;
+        detail::MultipatchFieldMem<
+                ddc::TypeSeq<Patches...>,
+                ddc::TypeSeq<FieldMem<
+                        std::remove_const_t<typename MultipatchFieldInput::element_type>,
+                        typename MultipatchFieldInput::TypeOnPatch<Patches>::discrete_domain_type,
+                        typename ExecSpace::memory_space>...>>
+                field_alloc(get_idx_range(field));
+		deepcopy(get_field(field_alloc), get_const_field(field));
+        return field_alloc;
+    }
+}
+
 
 } // namespace ddcHelper
