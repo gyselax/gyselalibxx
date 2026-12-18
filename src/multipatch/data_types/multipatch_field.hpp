@@ -753,4 +753,3 @@ struct OnMemorySpace<
             ddc::TypeSeq<on_memory_space_t<NewMemorySpace, InternalTypes>...>>;
 };
 }; // namespace detail
-
