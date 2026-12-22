@@ -18,18 +18,22 @@ namespace {
 
 using namespace onion_shape_uniform_2d_2patches;
 
-using DMultipatchFieldMemR = MultipatchFieldMem<DFieldMem1OnPatch, Patch1, Patch2>;
-using DMultipatchFieldR = typename DMultipatchFieldMemR::span_type;
-using DMultipatchConstFieldR = typename DMultipatchFieldMemR::view_type;
 using MultipatchIdxRangeR = MultipatchType<IdxRange1OnPatch, Patch1, Patch2>;
+using MultipatchDFieldMemR = MultipatchDFieldMem<MultipatchIdxRangeR>;
+using MultipatchDFieldR = MultipatchDField<MultipatchIdxRangeR>;
+using MultipatchDConstFieldR = MultipatchDConstField<MultipatchIdxRangeR>;
 
-using CMultipatchFieldMemRTheta = MultipatchFieldMem<CoordFieldMemOnPatch, Patch1, Patch2>;
-using CMultipatchFieldRTheta = typename CMultipatchFieldMemRTheta::span_type;
-using CMultipatchConstFieldRTheta = typename CMultipatchFieldMemRTheta::view_type;
 using MultipatchIdxRangeRTheta = MultipatchType<IdxRangeOnPatch, Patch1, Patch2>;
-using CMultipatchVectorFieldMemRTheta = MultipatchFieldMem<DVectorFieldMemOnPatch, Patch1, Patch2>;
-using CMultipatchVectorFieldRTheta = typename CMultipatchVectorFieldMemRTheta::span_type;
-using CMultipatchVectorConstFieldRTheta = typename CMultipatchVectorFieldMemRTheta::view_type;
+using CMultipatchFieldMemRTheta = MultipatchFieldMem<Coord<R, Theta>, MultipatchIdxRangeRTheta>;
+using CMultipatchFieldRTheta = MultipatchField<Coord<R, Theta>, MultipatchIdxRangeRTheta>;
+using CMultipatchConstFieldRTheta = MultipatchConstField<Coord<R, Theta>, MultipatchIdxRangeRTheta>;
+using VectorIndexSetRTheta = VectorIndexSet<R, Theta>;
+using CMultipatchVectorFieldMemRTheta
+        = MultipatchDVectorFieldMem<MultipatchIdxRangeRTheta, VectorIndexSetRTheta>;
+using CMultipatchVectorFieldRTheta
+        = MultipatchDVectorField<MultipatchIdxRangeRTheta, VectorIndexSetRTheta>;
+using CMultipatchVectorConstFieldRTheta
+        = MultipatchDVectorConstField<MultipatchIdxRangeRTheta, VectorIndexSetRTheta>;
 
 using CoordRTheta = Coord<R, Theta>;
 using IdxR1 = Idx<GridR<1>>;
@@ -46,10 +50,12 @@ using CFieldRTheta1 = Field<CoordRTheta, IdxRange<GridR<1>, GridTheta<1>>>;
 using CFieldRTheta2 = Field<CoordRTheta, IdxRange<GridR<2>, GridTheta<2>>>;
 using CConstFieldRTheta1 = ConstField<CoordRTheta, IdxRange<GridR<1>, GridTheta<1>>>;
 using CConstFieldRTheta2 = ConstField<CoordRTheta, IdxRange<GridR<2>, GridTheta<2>>>;
-using VectorFieldRTheta1 = DVectorFieldOnPatch<Patch1>;
-using VectorFieldRTheta2 = DVectorFieldOnPatch<Patch2>;
-using VectorConstFieldRTheta1 = DVectorConstFieldOnPatch<Patch1>;
-using VectorConstFieldRTheta2 = DVectorConstFieldOnPatch<Patch2>;
+using VectorFieldRTheta1 = DVectorField<IdxRange<GridR<1>, GridTheta<1>>, VectorIndexSetRTheta>;
+using VectorFieldRTheta2 = DVectorField<IdxRange<GridR<2>, GridTheta<2>>, VectorIndexSetRTheta>;
+using VectorConstFieldRTheta1
+        = DVectorConstField<IdxRange<GridR<1>, GridTheta<1>>, VectorIndexSetRTheta>;
+using VectorConstFieldRTheta2
+        = DVectorConstField<IdxRange<GridR<2>, GridTheta<2>>, VectorIndexSetRTheta>;
 
 template <class TimeStepper>
 void multipatch_timestepper_test(double expected_order)
@@ -78,8 +84,8 @@ void multipatch_timestepper_test(double expected_order)
     IdxRange<GridR<2>> idx_range_2(idx_start2, ncells_r_patch_2);
     MultipatchIdxRangeR idx_ranges(idx_range_1, idx_range_2);
 
-    DMultipatchFieldMemR vals_alloc(idx_ranges);
-    DMultipatchFieldR vals(vals_alloc);
+    MultipatchDFieldMemR vals_alloc(idx_ranges);
+    MultipatchDFieldR vals(vals_alloc);
 
     TimeStepper timestepper(idx_ranges);
 
@@ -113,7 +119,7 @@ void multipatch_timestepper_test(double expected_order)
                     Kokkos::DefaultExecutionSpace(),
                     vals,
                     dt,
-                    [&](DMultipatchFieldR dy, DMultipatchConstFieldR y) {
+                    [&](MultipatchDFieldR dy, MultipatchDConstFieldR y) {
                         DFieldR1 dy_1 = dy.get<Patch1>();
                         DFieldR2 dy_2 = dy.get<Patch2>();
                         DConstFieldR1 y_1 = y.get<Patch1>();
@@ -127,7 +133,7 @@ void multipatch_timestepper_test(double expected_order)
                                 idx_range_2,
                                 KOKKOS_LAMBDA(IdxR2 idx) { dy_2(idx) = 5.0 * y_2(idx) - 3.0; });
                     },
-                    [&](DMultipatchFieldR y, DMultipatchConstFieldR dy, double dt) {
+                    [&](MultipatchDFieldR y, MultipatchDConstFieldR dy, double dt) {
                         DFieldR1 y_1 = y.get<Patch1>();
                         DFieldR2 y_2 = y.get<Patch2>();
                         DConstFieldR1 dy_1 = dy.get<Patch1>();
@@ -332,27 +338,27 @@ void multipatch_timestepper_2D_test(double expected_order)
 
 TEST(EulerFixture, Multipatch)
 {
-    multipatch_timestepper_test<Euler<DMultipatchFieldMemR>>(1.0);
+    multipatch_timestepper_test<Euler<MultipatchDFieldMemR>>(1.0);
 }
 
 TEST(RK2Fixture, Multipatch)
 {
-    multipatch_timestepper_test<RK2<DMultipatchFieldMemR>>(2.0);
+    multipatch_timestepper_test<RK2<MultipatchDFieldMemR>>(2.0);
 }
 
 TEST(RK3Fixture, Multipatch)
 {
-    multipatch_timestepper_test<RK3<DMultipatchFieldMemR>>(3.0);
+    multipatch_timestepper_test<RK3<MultipatchDFieldMemR>>(3.0);
 }
 
 TEST(RK4Fixture, Multipatch)
 {
-    multipatch_timestepper_test<RK4<DMultipatchFieldMemR>>(4.0);
+    multipatch_timestepper_test<RK4<MultipatchDFieldMemR>>(4.0);
 }
 
 TEST(CrankNicolsonFixture, Multipatch)
 {
-    multipatch_timestepper_test<CrankNicolson<DMultipatchFieldMemR>>(2.0);
+    multipatch_timestepper_test<CrankNicolson<MultipatchDFieldMemR>>(2.0);
 }
 
 TEST(EulerFixture, Multipatch2D)

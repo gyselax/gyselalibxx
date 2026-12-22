@@ -147,7 +147,7 @@ public:
                             get_const_field(
                                     ddcHelper::get<AdvDim2>(m_advection_field_coefs)[idx_batch]));
             // Ensure coord is inside the domain as splines can't extrapolate
-            // derivates (clamping)
+            // derivatives (clamping)
             CoordRTheta advection_location_for_mapping(
                     Kokkos::min(ddc::select<R>(foot), ddc::discrete_space<BSplinesR>().rmax()),
                     ddc::select<Theta>(foot));

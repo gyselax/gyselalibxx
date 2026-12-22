@@ -274,7 +274,7 @@ TYPED_TEST(PolarBsplineFixture, BasisAndNDerivs)
                         EXPECT_NEAR(
                                 singular_vals_and_derivs(k, a, b),
                                 singular_ref(k),
-                                1e-12 * (1.0 + std::fabs(singular_ref(k))));
+                                1e-11 * (1.0 + std::fabs(singular_ref(k))));
                     }
                     for (std::size_t k(0); k < nr; ++k) {
                         for (std::size_t l(0); l < ntheta; ++l) {

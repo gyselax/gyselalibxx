@@ -850,9 +850,7 @@ TYPED_TEST(PartialDerivativeFixture, ConstantPartialDerivativeExternalDim)
 
     const_deriv(get_field(field_alloc));
 
-    auto field_host = ddc::create_mirror_view_and_copy(get_field(field_alloc));
-
     // Partial Derivative in X direction
-    EXPECT_EQ(field_host(Idx<GridX> {0}), 1.0);
+    EXPECT_EQ(ddcHelper::get_value_on_host(get_const_field(field_alloc), Idx<GridX> {0}), 1.0);
 }
 } // namespace

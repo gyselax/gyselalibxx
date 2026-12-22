@@ -4,8 +4,10 @@
 #include <ddc/ddc.hpp>
 
 #include "ddc_aliases.hpp"
+#include "for_each_patch.hpp"
 #include "i_interpolation_evaluator.hpp"
 #include "math_tools.hpp"
+#include "multipatch_field.hpp"
 #include "tensor.hpp"
 #include "tensor_common.hpp"
 #include "vector_field.hpp"
@@ -78,11 +80,11 @@ public:
     using ResultBasis = ddc::to_type_seq_t<EndCoord>;
 
 private:
-    using CoeffField = VectorConstField<
-            DataType,
-            typename InterpolationEvaluatorTraits<NDEvaluator>::coeff_idx_range_type,
-            ResultBasis,
-            typename NDEvaluator::memory_space>;
+    using EvaluatorTraits = InterpolationEvaluatorTraits<NDEvaluator>;
+    using CoeffField = vectorised_t<
+            typename EvaluatorTraits::template FieldMemCoeff<
+                    typename EvaluatorTraits::evaluation_idx_range_type>::view_type,
+            ResultBasis>;
 
 private:
     CoeffField m_coeff_representation;
@@ -165,6 +167,29 @@ public:
                 KOKKOS_CLASS_LAMBDA(Idx<GridType...> idx) {
                     coords(idx) = (*this)(ddc::coordinate(idx));
                 });
+    }
+
+    /**
+     * @brief Compute the physical coordinates at the points on the logical grid.
+     *
+     * It evaluates the decomposed mapping on B-splines at the coordinate point
+     * with a SplineEvaluator2D.
+     *
+     * @param[in] exec_space
+     *          The execution space where the calculation should be carried out.
+     * @param[out] coords
+     *          A MultipatchField containing the coordinates of the mapping in the physical
+     *          domain at the grid points of each patch.
+     *
+     * @see SplineEvaluator2D
+     */
+    template <class ExecSpace, class MultipatchCoordField>
+    void operator()(ExecSpace exec_space, MultipatchCoordField coords) requires
+            is_multipatch_field_v<MultipatchCoordField>
+    {
+        for_each_patch(typename MultipatchCoordField::PatchOrdering(), [&]<class Patch>() {
+            (*this)(exec_space, coords.template get<Patch>());
+        });
     }
 
     /**

@@ -380,4 +380,44 @@ struct OnMemorySpace<
 {
     using type = VectorFieldMem<ElementType, SupportType, VectorIndexSetType, NewMemorySpace>;
 };
+
+/**
+ * @brief A helper to get the vectorised equivalent of a field type.
+ * Specialisations are provided alongside each supported field type.
+ * @tparam FieldType The scalar field type.
+ * @tparam VectorIndexSetType A VectorIndexSet describing the components of the vector field.
+ * @see vectorised_t
+ */
+template <class FieldType, class VectorIndexSetType>
+struct Vectorised;
+
+/**
+ * @brief Get the `VectorFieldMem` equivalent to a `FieldMem`.
+ * @tparam ElementType Type of the elements in the FieldMem.
+ * @tparam SupportType Type of the index range of the FieldMem.
+ * @tparam MemSpace The memory space of the FieldMem.
+ * @tparam VectorIndexSetType A VectorIndexSet describing the components of the vector field.
+ */
+template <class ElementType, class SupportType, class MemSpace, class VectorIndexSetType>
+struct Vectorised<FieldMem<ElementType, SupportType, MemSpace>, VectorIndexSetType>
+{
+    using type = VectorFieldMem<ElementType, SupportType, VectorIndexSetType, MemSpace>;
+};
 } // namespace detail
+
+/**
+ * @brief Alias template helper returning the vectorised equivalent of a field type.
+ *
+ * The supported mappings are:
+ * - FieldMem -> VectorFieldMem
+ * - Field -> VectorField (including ConstField -> VectorConstField)
+ * - MultipatchFieldMem -> MultipatchVectorFieldMem
+ * - MultipatchField -> MultipatchVectorField
+ *
+ * The element type, index range, memory space and layout are preserved.
+ *
+ * @tparam FieldType The scalar field type.
+ * @tparam VectorIndexSetType A VectorIndexSet describing the components of the vector field.
+ */
+template <class FieldType, class VectorIndexSetType>
+using vectorised_t = typename detail::Vectorised<FieldType, VectorIndexSetType>::type;

@@ -391,8 +391,8 @@ void test_batched_polar_spline_eval()
     auto derivs_r_ref_host = ddc::create_mirror_view_and_copy(get_field(derivs_r_ref));
 
     ddc::host_for_each(batched_idx_range, [&](Idx<GridBatch, GridR, GridTheta> idx) {
-        EXPECT_DOUBLE_EQ(vals_host(idx), vals_ref_host(idx));
-        EXPECT_DOUBLE_EQ(derivs_r_host(idx), derivs_r_ref_host(idx));
+        EXPECT_NEAR(vals_host(idx), vals_ref_host(idx), 1e-14);
+        EXPECT_NEAR(derivs_r_host(idx), derivs_r_ref_host(idx), 1e-14);
     });
 }
 

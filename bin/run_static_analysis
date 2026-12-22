@@ -1,0 +1,110 @@
+#!/bin/bash
+# SPDX-License-Identifier: MIT
+
+set -e
+
+function finish {
+    echo "Static analysis failed!"
+}
+trap finish EXIT QUIT ABRT SEGV TERM
+
+
+# Run static analysis steps manually
+
+# Branch that the changes will be merged into (override by setting TARGET_BRANCH)
+TARGET_BRANCH=${TARGET_BRANCH:-devel}
+# Remote holding TARGET_BRANCH (override by setting REMOTE, defaults to the current branch's upstream remote)
+REMOTE=${REMOTE:-$(git for-each-ref --format='%(upstream:remotename)' "$(git symbolic-ref -q HEAD)")}
+if [ -z "${REMOTE}" ]; then
+    echo "No upstream branch found. Please push branch or set REMOTE."
+    exit 1
+fi
+gysela_root=$(readlink -f $(dirname "$0")/..)
+
+cd ${gysela_root}
+
+# Clang format
+bin/indent -td
+
+# Markdownlint
+docker run --rm -w /myfolder -v $PWD:/myfolder davidanson/markdownlint-cli2:v0.24.2 \
+    $(git ls-files -- '*.md' ':!.github' ':!.gitlab') --config=./.markdownlint.json
+
+MARKDOWN_FILES=$(git ls-files -- '*.md')
+python3 bin/ci_tools/markdown_linter.py ${MARKDOWN_FILES} > /dev/null
+
+echo "Markdown OK!"
+
+# Python
+docker run --rm -w /myfolder -v $PWD:/myfolder -e PYTHONPATH=./post-process/PythonScripts \
+    ghcr.io/gyselax/gyselalibxx_env:latest bash -c '
+set -e
+# The mounted repository is owned by a different user from the container user
+git config --global --add safe.directory /myfolder
+. /ci/spack/share/spack/setup-env.sh && spack env activate gyselalibxx-serial
+# Only lint files tracked by git
+pylint $(git ls-files "tests/*.py")
+pylint $(git ls-files "docs/*.py")
+pylint $(git ls-files "bin/*.py")
+# All files with no extension or a .py extension in post-process/PythonScripts/
+pylint $(git ls-files "post-process/PythonScripts/" | grep -E "(\.py|/[^/.]+)$")
+'
+
+echo "Python OK!"
+
+# Documentation
+if [ ! -d docs/venv_docs ]; then
+    cd docs
+    python3 -m venv venv_docs
+    cd ..
+fi
+source docs/venv_docs/bin/activate
+pip install -r docs/requirements.txt
+python3 docs/prepare_mkdocs.py . docs/mkdoc vendor/ docs/mkdoc docs/venv_docs > /dev/null
+cd docs
+mkdocs build
+cd ..
+cat docs/doxygen.log
+# Get files which have changed in this merge request
+git diff ${REMOTE}/${TARGET_BRANCH}...HEAD --no-indent-heuristic --unified=0 --output=pull_new_files.txt --no-color --diff-filter=A
+python3 bin/ci_tools/check_readme_presence.py pull_new_files.txt
+deactivate
+
+echo "Documentation OK!"
+
+# Cppcheck
+docker run --rm -w /myfolder -v $PWD:/myfolder -e REMOTE="${REMOTE}" -e TARGET_BRANCH="${TARGET_BRANCH}" \
+    ghcr.io/gyselax/gyselalibxx_env:latest bash -c '
+set -e
+# The mounted repository is owned by a different user from the container user
+git config --global --add safe.directory /myfolder
+. /ci/spack/share/spack/setup-env.sh && spack env activate gyselalibxx-serial
+CHANGED_FILES=$(git diff ${REMOTE}/${TARGET_BRANCH}...HEAD --name-only)
+python3 bin/ci_tools/gyselalib_static_analysis.py ${CHANGED_FILES} --errors-only
+set +e
+python3 bin/ci_tools/gyselalib_static_analysis.py ${CHANGED_FILES}
+set -e
+'
+
+echo "Cppcheck OK!"
+
+# CMake
+python3 bin/ci_tools/cmake_checker.py
+
+echo "Cmake OK!"
+
+# Spelling
+if [ ! -d typos ]; then
+    mkdir -p typos
+    cd typos
+    wget -qO- https://github.com/crate-ci/typos/releases/download/v1.30.3/typos-v1.30.3-x86_64-unknown-linux-musl.tar.gz | gunzip | tar xvf -
+    cd ..
+fi
+# Only check files tracked by git. --force-exclude keeps the exclusions from .typos.toml for these explicit paths
+git ls-files -- AUTHORS CMakeLists.txt docs post-process README.md simulations src tests bin \
+    | ./typos/typos --file-list - --force-exclude
+
+echo "Spelling OK!"
+
+trap - EXIT
+echo "Static analysis PASSED!"

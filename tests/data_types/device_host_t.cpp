@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+#include <type_traits>
 #include <typeinfo>
 
 #include <ddc/ddc.hpp>
@@ -124,4 +125,28 @@ TEST(MemorySpace, VectorFieldOnHostT)
     VectorFieldMem<double, IdxRangeX, Direction, Kokkos::HostSpace> vector_field_alloc(idx_range_x);
     VectorField vector_field = get_field(vector_field_alloc);
     EXPECT_TRUE(typeid(vector_field_test) == typeid(vector_field));
+}
+
+
+TEST(Vectorised, FieldTypes)
+{
+    static_assert(
+            std::is_same_v<vectorised_t<FieldMemX<double>, Direction>, VectorFieldMemX<double>>);
+    static_assert(std::is_same_v<vectorised_t<FieldX<double>, Direction>, VectorFieldX<double>>);
+    static_assert(std::is_same_v<
+                  vectorised_t<DConstField<IdxRangeX>, Direction>,
+                  VectorConstField<double, IdxRangeX, Direction>>);
+    static_assert(std::is_same_v<
+                  vectorised_t<host_t<FieldMemX<int>>, Direction>,
+                  VectorFieldMem<int, IdxRangeX, Direction, Kokkos::HostSpace>>);
+    static_assert(std::is_same_v<
+                  vectorised_t<
+                          Field<double, IdxRangeX, Kokkos::HostSpace, Kokkos::layout_stride>,
+                          Direction>,
+                  VectorField<
+                          double,
+                          IdxRangeX,
+                          Direction,
+                          Kokkos::HostSpace,
+                          Kokkos::layout_stride>>);
 }

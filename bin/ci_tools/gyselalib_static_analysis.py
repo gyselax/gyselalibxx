@@ -353,36 +353,73 @@ def search_for_bad_memory(file):
     """
     for config in file.configs:
         for line in config.lines:
-            func_idx = next((i for i,v in enumerate(line) if v['str'] in field_mem_functions), None)
-            if func_idx is None:
-                continue
-            func_use_id = line[func_idx]['id']
-            if config.root.find(f"./scopes//function[@tokenDef='{func_use_id}']") is not None:
-                # Function definition
-                continue
-            first_var_idx = next((i for i,v in enumerate(line) if 'variable' in v), None)
-            if first_var_idx is None or line[first_var_idx+1]['str'] not in ('(', '='):
-                # No variable found
-                continue
-            first_var = line[first_var_idx]
-            linenr = first_var['linenr']
-            scope = first_var['scope']
-            var_id = first_var['variable']
-            var_tag = config.root.find(f".//var[@scope='{scope}'][@id='{var_id}']")
-            while var_tag is None:
-                scope = config.root.find(f".//scopes/scope[@id='{scope}']").attrib['nestedIn']
+            func_indices = [i for i,v in enumerate(line) if v['str'] in field_mem_functions]
+            for func_idx in func_indices:
+                func_use_id = line[func_idx]['id']
+                if config.root.find(f"./scopes//function[@tokenDef='{func_use_id}']") is not None:
+                    # Function definition
+                    continue
+                var_idx = _find_assigned_variable(line, func_idx)
+                if var_idx is None:
+                    # No variable found
+                    continue
+                var = line[var_idx]
+                linenr = var['linenr']
+                scope = var['scope']
+                var_id = var['variable']
                 var_tag = config.root.find(f".//var[@scope='{scope}'][@id='{var_id}']")
+                while var_tag is None:
+                    scope = config.root.find(f".//scopes/scope[@id='{scope}']").attrib['nestedIn']
+                    var_tag = config.root.find(f".//var[@scope='{scope}'][@id='{var_id}']")
 
-            var_description = var_tag.attrib
-            start_idx = config.data.index(config.root.find(f".//token[@id='{var_description['typeStartToken']}'][@scope='{scope}']").attrib)
-            end_idx = config.data.index(config.root.find(f".//token[@id='{var_description['typeEndToken']}'][@scope='{scope}']").attrib)
-            type_name = ''.join(v['str'] for v in config.data[start_idx:end_idx+1])
-            if 'Mem' not in type_name:
-                line_str = ' '.join(l['str'] for l in line)
-                msg = ( 'Possible memory error. Mem not found in type where a FieldMem object is saved to.',
-                        'Returned FieldMem object must be saved in a FieldMem else data may be unintentionally deallocated.',
-                        f'({line_str})')
-                report_error(FATAL, file, linenr, msg)
+                var_description = var_tag.attrib
+                start_idx = config.data.index(config.root.find(f".//token[@id='{var_description['typeStartToken']}'][@scope='{scope}']").attrib)
+                end_idx = config.data.index(config.root.find(f".//token[@id='{var_description['typeEndToken']}'][@scope='{scope}']").attrib)
+                type_name = ''.join(v['str'] for v in config.data[start_idx:end_idx+1])
+                if 'Mem' not in type_name:
+                    line_str = ' '.join(l['str'] for l in line)
+                    msg = ( 'Possible memory error. Mem not found in type where a FieldMem object is saved to.',
+                            'Returned FieldMem object must be saved in a FieldMem else data may be unintentionally deallocated.',
+                            f'({line_str})')
+                    report_error(FATAL, file, linenr, msg)
+
+def _find_assigned_variable(line, func_idx):
+    """
+    Find the variable into which the result of the function call at func_idx is saved.
+
+    The tokens before the function call are examined from right to left. Tokens inside
+    brackets which close before the function call (e.g. preceding arguments or preceding
+    member initialisers in a constructor) are skipped. The variable is identified as a
+    variable token directly followed by either an enclosing '(' (e.g. `FieldMem x(func())`
+    or a constructor initialiser `x(func())`) or a '=' (e.g. `FieldMem x = func()`).
+
+    Parameters
+    ----------
+    line : list[dict]
+        The tokens describing the line of code.
+    func_idx : int
+        The index of the function call in the line.
+
+    Returns
+    -------
+    int | None
+        The index of the variable in the line, or None if no variable was found.
+    """
+    depth = 0
+    for i in range(func_idx-1, -1, -1):
+        tok = line[i]['str']
+        if tok in (')', ']'):
+            depth += 1
+        elif tok in ('(', '['):
+            if depth > 0:
+                depth -= 1
+            elif i > 0 and 'variable' in line[i-1]:
+                return i-1
+        elif tok == '=' and depth == 0:
+            if i > 0 and 'variable' in line[i-1]:
+                return i-1
+            return None
+    return None
 
 def search_for_bad_aliases(file):
     """
@@ -414,7 +451,9 @@ def search_for_bad_aliases(file):
                        "can be multi-D. Please use Grid1D")
                 report_error(STYLE, file, linenr, msg)
             # Beginning with verbs is ok as are some specific prefixes
-            valid_start_names = ('Idx', 'MultipatchIdx', 'HasIdx', 'InternalIdx', 'Select', 'Find', 'InputIdx', 'TypeSeq', 'MatchingIdxSlice', 'To', '__')
+            valid_start_names = ('Idx', 'MultipatchIdx', 'HasIdx', 'InternalIdx', 'Select',
+                                 'Find', 'InputIdx', 'TypeSeq', 'MatchingIdxSlice', 'To',
+                                 '__', 'MultipatchField', 'MultipatchVectorField', 'MultipatchDerivField')
             if 'Idx' in a_name and not any(a_name.startswith(valid_start_name) for valid_start_name in valid_start_names):
                 prefix = 'Multipatch' if 'Multipatch' in a_name else ''
                 name = a_name.replace('Multipatch','')

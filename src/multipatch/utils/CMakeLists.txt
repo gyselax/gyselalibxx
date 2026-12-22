@@ -8,6 +8,7 @@ target_sources("multipatch_utils"
     INTERFACE
         FILE_SET HEADERS
             FILES
+                for_each_patch.hpp
                 multipatch_math_tools.hpp
 )
 

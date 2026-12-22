@@ -51,6 +51,7 @@ using namespace onion_shape_non_uniform_2d_global;
 
 
 using HostExecSpace = Kokkos::DefaultHostExecutionSpace;
+using DeviceExecSpace = Kokkos::DefaultExecutionSpace;
 
 
 // Rename edge structures for a better readability in the TEST names.
@@ -138,17 +139,97 @@ using SplineRThetagEvaluator = ddc::SplineEvaluatorND<
 
 
 /// @brief Initialise the function with f(r,theta) = r(3-r)sin(theta).
-template <class Grid1, class Grid2>
-void initialise_2D_function(host_t<DField<IdxRange<Grid1, Grid2>>> function)
+template <class Grid1, class Grid2, class ExecSpace = DeviceExecSpace>
+void initialise_2D_function(
+        DField<IdxRange<Grid1, Grid2>, typename ExecSpace::memory_space> function)
 {
-    ddc::host_for_each(get_idx_range(function), [&](Idx<Grid1, Grid2> idx) {
-        // Get the coordinate on the equivalent global mesh.
-        double const rg = ddc::coordinate(Idx<Grid1>(idx));
-        double const thetag = ddc::coordinate(Idx<Grid2>(idx));
-        function(idx) = rg * (3. - rg) * Kokkos::sin(thetag);
-    });
+    const std::source_location location = std::source_location::current();
+    ddc::parallel_for_each(
+            location.function_name(),
+            ExecSpace(),
+            get_idx_range(function),
+            KOKKOS_LAMBDA(Idx<Grid1, Grid2> idx) {
+                // Get the coordinate on the equivalent global mesh.
+                double const rg = ddc::coordinate(Idx<Grid1>(idx));
+                double const thetag = ddc::coordinate(Idx<Grid2>(idx));
+                function(idx) = rg * (3. - rg) * Kokkos::sin(thetag);
+            });
 }
 
+/// @brief Initialise the function with f(r,theta) = r(3-r)sin(theta).
+template <class Grid1, class Grid2, bool is_deriv>
+void initialise_2D_function_reversed(
+        DField<IdxRange<Grid1, Grid2>> function,
+        double r_min,
+        double r_max,
+        double theta_max)
+{
+    constexpr int sign = !is_deriv - is_deriv;
+    const std::source_location location = std::source_location::current();
+    ddc::parallel_for_each(
+            location.function_name(),
+            DeviceExecSpace(),
+            get_idx_range(function),
+            KOKKOS_LAMBDA(Idx<Grid1, Grid2> idx) {
+                // Get the coordinate on the equivalent global mesh.
+                double const rg = r_min + r_max - ddc::coordinate(Idx<Grid1>(idx));
+                double const thetag = theta_max - ddc::coordinate(Idx<Grid2>(idx));
+                function(idx) = sign * rg * (3. - rg) * Kokkos::sin(thetag);
+            });
+}
+
+/// @brief Initialise the function with f(r,theta) = r(3-r)sin(theta).
+template <class Grid1, class Grid2, bool is_deriv>
+void initialise_2D_function_diff_dim(
+        DField<IdxRange<Grid1, Grid2>> function,
+        double r_min,
+        double theta_max)
+{
+    constexpr int sign = !is_deriv - is_deriv;
+    const std::source_location location = std::source_location::current();
+    ddc::parallel_for_each(
+            location.function_name(),
+            DeviceExecSpace(),
+            get_idx_range(function),
+            KOKKOS_LAMBDA(Idx<Grid1, Grid2> idx) {
+                // Get the coordinate on the equivalent global mesh.
+                double const rg = r_min + ddc::coordinate(Idx<Grid2>(idx));
+                double const thetag = theta_max - ddc::coordinate(Idx<Grid1>(idx));
+                function(idx) = sign * rg * (3. - rg) * Kokkos::sin(thetag);
+            });
+}
+
+/// @brief Initialise the derivatives with +/- 3*sin(theta).
+void set_global_derivatives(
+        host_t<DField<IdxRange<ddc::Deriv<Rg>, GridThetag>>> derivs_rgmin,
+        host_t<DField<IdxRange<ddc::Deriv<Rg>, GridThetag>>> derivs_rgmax)
+{
+    const std::source_location location = std::source_location::current();
+    ddc::parallel_for_each(
+            location.function_name(),
+            HostExecSpace(),
+            IdxRange<GridThetag>(get_idx_range(derivs_rgmin)),
+            KOKKOS_LAMBDA(Idx<GridThetag> const& idx_thetag) {
+                derivs_rgmin(Idx<ddc::Deriv<Rg>>(1), idx_thetag)
+                        = 3 * Kokkos::sin(ddc::coordinate(idx_thetag));
+                derivs_rgmax(Idx<ddc::Deriv<Rg>>(1), idx_thetag)
+                        = -3 * Kokkos::sin(ddc::coordinate(idx_thetag));
+            });
+}
+
+/// @brief Set deriv_changed_sign = - deriv.
+template <class Grid1, class Grid2>
+void change_sign(
+        DField<IdxRange<Grid1, Grid2>> deriv_changed_sign,
+        DField<IdxRange<Grid1, Grid2>> deriv)
+{
+    const std::source_location location = std::source_location::current();
+    ddc::parallel_for_each(
+            location.function_name(),
+            DeviceExecSpace(),
+            get_idx_range(deriv),
+            KOKKOS_LAMBDA(Idx<Grid1, Grid2> idx) { deriv_changed_sign(idx) = -deriv(idx); });
+}
 
 
 template <class T>
@@ -392,8 +473,8 @@ struct InterfaceDerivCoeffsFixture<std::tuple<InterpolationType, Edge_Patch1, Ed
     void check_exact_and_approximation(
             int const n_cells,
             double const approximation_error_bound,
-            host_t<DField<Patch1::IdxRange12>> const& function_1,
-            host_t<DField<Patch2::IdxRange12>> const& function_2,
+            DField<Patch1::IdxRange12> const& function_1,
+            DField<Patch2::IdxRange12> const& function_2,
             SplineRThetagEvaluator const& evaluator_g,
             host_t<DField<IdxRange<BSplinesRg, BSplinesThetag>>> const& function_g_coef,
             EdgeTransformation<Interface_1_2> const& idx_convertor_12)
@@ -764,12 +845,12 @@ TYPED_TEST(InterfaceDerivCoeffsFixture, InterfaceDerivativesExactAndApproximatio
 
     // Initialise functions values ===============================================================
     // --- patch 1
-    host_t<DFieldMem<Patch1::IdxRange12>> function_1_alloc(TestFixture::idx_range_rtheta1);
-    host_t<DField<Patch1::IdxRange12>> function_1 = get_field(function_1_alloc);
+    DFieldMem<Patch1::IdxRange12> function_1_alloc(TestFixture::idx_range_rtheta1);
+    DField<Patch1::IdxRange12> function_1 = get_field(function_1_alloc);
 
     // --- patch 2
-    host_t<DFieldMem<Patch2::IdxRange12>> function_2_alloc(TestFixture::idx_range_etaxi2);
-    host_t<DField<Patch2::IdxRange12>> function_2 = get_field(function_2_alloc);
+    DFieldMem<Patch2::IdxRange12> function_2_alloc(TestFixture::idx_range_etaxi2);
+    DField<Patch2::IdxRange12> function_2 = get_field(function_2_alloc);
 
     // --- global
     host_t<DFieldMem<IdxRange<GridRg, GridThetag>>> function_g_alloc(
@@ -783,13 +864,10 @@ TYPED_TEST(InterfaceDerivCoeffsFixture, InterfaceDerivativesExactAndApproximatio
         initialise_2D_function<Patch1::Grid1, Patch1::Grid2>(function_1);
     } else {
         // Different orientation: global: ↑→ | local: ←↓
-        ddc::host_for_each(get_idx_range(function_1), [&](Idx<Patch1::Grid1, Patch1::Grid2> idx) {
-            // Get the coordinate on the equivalent global domain.
-            double const rg = TestFixture::r1_max - ddc::coordinate(Idx<Patch1::Grid1>(idx));
-            double const thetag
-                    = TestFixture::theta1_max - ddc::coordinate(Idx<Patch1::Grid2>(idx));
-            function_1(idx) = rg * (3. - rg) * Kokkos::sin(thetag);
-        });
+        initialise_2D_function_reversed<
+                Patch1::Grid1,
+                Patch1::Grid2,
+                false>(function_1, 0, TestFixture::r1_max, TestFixture::theta1_max);
     }
 
     // --- patch 2
@@ -798,27 +876,21 @@ TYPED_TEST(InterfaceDerivCoeffsFixture, InterfaceDerivativesExactAndApproximatio
         initialise_2D_function<Patch2::Grid1, Patch2::Grid2>(function_2);
     } else if (std::is_same_v<Edge2, EastEdge2>) {
         // Different orientation: global: ↑→ | local: ←↓
-        ddc::host_for_each(get_idx_range(function_2), [&](Idx<Patch2::Grid1, Patch2::Grid2> idx) {
-            // Get the coordinate on the equivalent global domain.
-            double const rg = TestFixture::eta2_max - ddc::coordinate(Idx<Patch2::Grid1>(idx))
-                              + TestFixture::r1_max;
-            double const thetag = TestFixture::xi2_max - ddc::coordinate(Idx<Patch2::Grid2>(idx));
-            function_2(idx) = rg * (3. - rg) * Kokkos::sin(thetag);
-        });
+        initialise_2D_function_reversed<Patch2::Grid1, Patch2::Grid2, false>(
+                function_2,
+                TestFixture::r1_max,
+                TestFixture::eta2_max,
+                TestFixture::xi2_max);
     } else if (std::is_same_v<Edge2, SouthEdge2>) {
         // Different orientation: global: ↑→ | local: ↓→
-        ddc::host_for_each(get_idx_range(function_2), [&](Idx<Patch2::Grid1, Patch2::Grid2> idx) {
-            // Get the coordinate on the equivalent global domain.
-            double const rg
-                    = double(ddc::coordinate(Idx<Patch2::Grid2>(idx))) + TestFixture::r1_max;
-            double const thetag
-                    = double((TestFixture::eta2_max - ddc::coordinate(Idx<Patch2::Grid1>(idx))));
-            function_2(idx) = rg * (3. - rg) * Kokkos::sin(thetag);
-        });
+        initialise_2D_function_diff_dim<
+                Patch2::Grid1,
+                Patch2::Grid2,
+                false>(function_2, TestFixture::r1_max, TestFixture::eta2_max);
     }
 
     // --- global
-    initialise_2D_function<GridRg, GridThetag>(function_g);
+    initialise_2D_function<GridRg, GridThetag, HostExecSpace>(function_g);
 
 
     // Build an equivalent global spline =========================================================
@@ -851,11 +923,7 @@ TYPED_TEST(InterfaceDerivCoeffsFixture, InterfaceDerivativesExactAndApproximatio
         host_t<DField<IdxRange<ddc::Deriv<Rg>, GridThetag>>> derivs_rgmax
                 = get_field(derivs_rgmax_alloc);
 
-        ddc::host_for_each(TestFixture::idx_range_theta_g, [&](Idx<GridThetag> const& idx_thetag) {
-            derivs_rgmin(first_deriv_rg, idx_thetag) = 3 * Kokkos::sin(ddc::coordinate(idx_thetag));
-            derivs_rgmax(first_deriv_rg, idx_thetag)
-                    = -3 * Kokkos::sin(ddc::coordinate(idx_thetag));
-        });
+        set_global_derivatives(derivs_rgmin, derivs_rgmax);
 
         // --- Spline builder
         builder_g(
@@ -991,16 +1059,15 @@ TYPED_TEST(InterfaceDerivCoeffsFixture, GetAppoxCrossDeriv)
 
     // Initialise functions values ===============================================================
     // --- patch 1
-    host_t<DFieldMem<Patch1::IdxRange12>> deriv_theta_1_alloc(TestFixture::idx_range_rtheta1);
-    host_t<DField<Patch1::IdxRange12>> deriv_theta_1 = get_field(deriv_theta_1_alloc);
+    DFieldMem<Patch1::IdxRange12> deriv_theta_1_alloc(TestFixture::idx_range_rtheta1);
+    DField<Patch1::IdxRange12> deriv_theta_1 = get_field(deriv_theta_1_alloc);
 
     // --- patch 2
-    host_t<DFieldMem<Patch2::IdxRange12>> deriv_theta_2_alloc(TestFixture::idx_range_etaxi2);
-    host_t<DField<Patch2::IdxRange12>> deriv_theta_2 = get_field(deriv_theta_2_alloc);
+    DFieldMem<Patch2::IdxRange12> deriv_theta_2_alloc(TestFixture::idx_range_etaxi2);
+    DField<Patch2::IdxRange12> deriv_theta_2 = get_field(deriv_theta_2_alloc);
 
-    host_t<DFieldMem<Patch2::IdxRange12>> deriv_theta_2_changed_sign_alloc(
-            TestFixture::idx_range_etaxi2);
-    host_t<DField<Patch2::IdxRange12>> deriv_theta_2_changed_sign
+    DFieldMem<Patch2::IdxRange12> deriv_theta_2_changed_sign_alloc(TestFixture::idx_range_etaxi2);
+    DField<Patch2::IdxRange12> deriv_theta_2_changed_sign
             = get_field(deriv_theta_2_changed_sign_alloc);
 
     // Fill in with the correct value.
@@ -1010,16 +1077,10 @@ TYPED_TEST(InterfaceDerivCoeffsFixture, GetAppoxCrossDeriv)
         initialise_2D_function<Patch1::Grid1, Patch1::Grid2>(deriv_theta_1);
     } else {
         // Different orientation: global: ↑→ | local: ←↓
-        ddc::host_for_each(
-                get_idx_range(deriv_theta_1),
-                [&](Idx<Patch1::Grid1, Patch1::Grid2> idx) {
-                    // Get the coordinate on the equivalent global domain.
-                    double const rg
-                            = TestFixture::r1_max - ddc::coordinate(Idx<Patch1::Grid1>(idx));
-                    double const thetag
-                            = TestFixture::theta1_max - ddc::coordinate(Idx<Patch1::Grid2>(idx));
-                    deriv_theta_1(idx) = -rg * (3. - rg) * Kokkos::sin(thetag);
-                });
+        initialise_2D_function_reversed<
+                Patch1::Grid1,
+                Patch1::Grid2,
+                true>(deriv_theta_1, 0, TestFixture::r1_max, TestFixture::theta1_max);
     }
 
     // --- patch 2
@@ -1028,34 +1089,21 @@ TYPED_TEST(InterfaceDerivCoeffsFixture, GetAppoxCrossDeriv)
         initialise_2D_function<Patch2::Grid1, Patch2::Grid2>(deriv_theta_2);
     } else if (std::is_same_v<Edge2, EastEdge2>) {
         // Different orientation: global: ↑→ | local: ←↓
-        ddc::host_for_each(
-                get_idx_range(deriv_theta_2),
-                [&](Idx<Patch2::Grid1, Patch2::Grid2> idx) {
-                    // Get the coordinate on the equivalent global domain.
-                    double const rg = TestFixture::eta2_max
-                                      - ddc::coordinate(Idx<Patch2::Grid1>(idx))
-                                      + TestFixture::r1_max;
-                    double const thetag
-                            = TestFixture::xi2_max - ddc::coordinate(Idx<Patch2::Grid2>(idx));
-                    deriv_theta_2(idx) = -rg * (3. - rg) * Kokkos::sin(thetag);
-                });
+        initialise_2D_function_reversed<Patch2::Grid1, Patch2::Grid2, true>(
+                deriv_theta_2,
+                TestFixture::r1_max,
+                TestFixture::eta2_max,
+                TestFixture::xi2_max);
     } else if (std::is_same_v<Edge2, SouthEdge2>) {
         // Different orientation: global: ↑→ | local: ↓→
-        ddc::host_for_each(
-                get_idx_range(deriv_theta_2),
-                [&](Idx<Patch2::Grid1, Patch2::Grid2> idx) {
-                    // Get the coordinate on the equivalent global domain.
-                    double const rg = double(ddc::coordinate(Idx<Patch2::Grid2>(idx)))
-                                      + TestFixture::r1_max;
-                    double const thetag = double(
-                            (TestFixture::eta2_max - ddc::coordinate(Idx<Patch2::Grid1>(idx))));
-                    deriv_theta_2(idx) = -rg * (3. - rg) * Kokkos::sin(thetag);
-                });
+        initialise_2D_function_diff_dim<
+                Patch2::Grid1,
+                Patch2::Grid2,
+                true>(deriv_theta_2, TestFixture::r1_max, TestFixture::eta2_max);
     }
 
-    ddc::host_for_each(get_idx_range(deriv_theta_2), [&](Patch2::Idx12 idx) {
-        deriv_theta_2_changed_sign(idx) = -deriv_theta_2(idx);
-    });
+    change_sign<Patch2::Grid1, Patch2::Grid2>(deriv_theta_2_changed_sign, deriv_theta_2);
+
 
     // Check get_approx_cross_deriv() ============================================================
     InterfaceDerivCoeffs<Interface_1_2> const deriv_coeffs(

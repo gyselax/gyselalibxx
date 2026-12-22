@@ -10,6 +10,10 @@ target_sources("multipatch_interpolation"
             FILES
                 interpolation_builder_2d_collection.hpp
                 interpolation_builder_collection.hpp
+                interpolation_evaluator_2d_collection.hpp
+                multipatch_interpolation_2d.hpp
+                multipatch_lagrange_interpolation.hpp
+                multipatch_spline_interpolation.hpp
 )
 
 target_link_libraries("multipatch_interpolation"

@@ -7,6 +7,28 @@
 #include "ddc_aliases.hpp"
 #include "extrapolation_rule_choice.hpp"
 
+namespace detail {
+
+/// A tool to check if an evaluator is a ddc::SplineEvaluatorND.
+template <class Evaluator>
+inline constexpr bool is_ddc_spline_evaluator_nd_v = false;
+
+/// Specialisation of is_ddc_spline_evaluator_nd_v for ddc::SplineEvaluatorND.
+template <
+        class ExecSpace,
+        class MemorySpace,
+        class... BSplines,
+        class... EvaluationDDim,
+        class... ExtrapolationRule>
+inline constexpr bool is_ddc_spline_evaluator_nd_v<ddc::SplineEvaluatorND<
+        ExecSpace,
+        MemorySpace,
+        ddc::TypeSeq<BSplines...>,
+        ddc::TypeSeq<EvaluationDDim...>,
+        ddc::TypeSeq<ExtrapolationRule...>>> = true;
+
+} // namespace detail
+
 /**
  * @brief Groups the lower (min) and upper (max) ddc::SplineBuilderClosure of a
  * spline builder into a single non-type template argument.
@@ -89,7 +111,7 @@ private:
     static constexpr ddc::SplineBuilderClosure MinBound = BoundaryClosures::min::value;
     static constexpr ddc::SplineBuilderClosure MaxBound = BoundaryClosures::max::value;
 
-    static constexpr bool is_periodic = continuous_dimension_type::PERIODIC;
+    static constexpr bool is_periodic = Basis::is_periodic();
 
     static_assert(is_periodic == (MinBound == ddc::SplineBuilderClosure::PERIODIC));
     static_assert(is_periodic == (MaxBound == ddc::SplineBuilderClosure::PERIODIC));
@@ -164,13 +186,13 @@ public:
         : m_min_extrapolation(get_extrapolation<
                               MinExtrapolationRule,
                               double,
-                              typename Basis::continuous_dimension_type,
+                              continuous_dimension_type,
                               IdxRange<InterpGrid>,
                               IdxRange<Basis>>(Extremity::FRONT))
         , m_max_extrapolation(get_extrapolation<
                               MaxExtrapolationRule,
                               double,
-                              typename Basis::continuous_dimension_type,
+                              continuous_dimension_type,
                               IdxRange<InterpGrid>,
                               IdxRange<Basis>>(Extremity::BACK))
         , m_builder(label, idx_range)
@@ -202,13 +224,13 @@ public:
         : m_min_extrapolation(get_extrapolation<
                               MinExtrapolationRule,
                               double,
-                              typename Basis::continuous_dimension_type,
+                              continuous_dimension_type,
                               IdxRange<InterpGrid>,
                               IdxRange<Basis>>(Extremity::FRONT))
         , m_max_extrapolation(get_extrapolation<
                               MaxExtrapolationRule,
                               double,
-                              typename Basis::continuous_dimension_type,
+                              continuous_dimension_type,
                               IdxRange<InterpGrid>,
                               IdxRange<Basis>>(Extremity::BACK))
         , m_builder(idx_range)
@@ -353,8 +375,8 @@ private:
     using continuous_dimension_type1 = typename InterpGrid1::continuous_dimension_type;
     using continuous_dimension_type2 = typename InterpGrid2::continuous_dimension_type;
 
-    static constexpr bool is_periodic1 = continuous_dimension_type1::PERIODIC;
-    static constexpr bool is_periodic2 = continuous_dimension_type2::PERIODIC;
+    static constexpr bool is_periodic1 = Basis1::is_periodic();
+    static constexpr bool is_periodic2 = Basis2::is_periodic();
 
     using MinExtrapolationRule1 = ddc::type_seq_element_t<0, ExtrapRules1>;
     using MaxExtrapolationRule1 = ddc::type_seq_element_t<1, ExtrapRules1>;
@@ -459,25 +481,25 @@ public:
         : m_min_extrapolation1(get_extrapolation<
                                MinExtrapolationRule1,
                                double,
-                               typename Basis1::continuous_dimension_type,
+                               continuous_dimension_type1,
                                IdxRange<InterpGrid1, InterpGrid2>,
                                IdxRange<Basis1, Basis2>>(Extremity::FRONT))
         , m_max_extrapolation1(get_extrapolation<
                                MaxExtrapolationRule1,
                                double,
-                               typename Basis1::continuous_dimension_type,
+                               continuous_dimension_type1,
                                IdxRange<InterpGrid1, InterpGrid2>,
                                IdxRange<Basis1, Basis2>>(Extremity::BACK))
         , m_min_extrapolation2(get_extrapolation<
                                MinExtrapolationRule2,
                                double,
-                               typename Basis2::continuous_dimension_type,
+                               continuous_dimension_type2,
                                IdxRange<InterpGrid1, InterpGrid2>,
                                IdxRange<Basis1, Basis2>>(Extremity::FRONT))
         , m_max_extrapolation2(get_extrapolation<
                                MaxExtrapolationRule2,
                                double,
-                               typename Basis2::continuous_dimension_type,
+                               continuous_dimension_type2,
                                IdxRange<InterpGrid1, InterpGrid2>,
                                IdxRange<Basis1, Basis2>>(Extremity::BACK))
         , m_builder(idx_range)
@@ -632,9 +654,9 @@ private:
     using continuous_dimension_type2 = typename InterpGrid2::continuous_dimension_type;
     using continuous_dimension_type3 = typename InterpGrid3::continuous_dimension_type;
 
-    static constexpr bool is_periodic1 = continuous_dimension_type1::PERIODIC;
-    static constexpr bool is_periodic2 = continuous_dimension_type2::PERIODIC;
-    static constexpr bool is_periodic3 = continuous_dimension_type3::PERIODIC;
+    static constexpr bool is_periodic1 = Basis1::is_periodic();
+    static constexpr bool is_periodic2 = Basis2::is_periodic();
+    static constexpr bool is_periodic3 = Basis3::is_periodic();
 
     using MinExtrapolationRule1 = ddc::type_seq_element_t<0, ExtrapRules1>;
     using MaxExtrapolationRule1 = ddc::type_seq_element_t<1, ExtrapRules1>;

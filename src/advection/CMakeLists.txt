@@ -29,6 +29,7 @@ target_link_libraries("advection"
         DDC::core
         gyselalibxx::interpolation
         gyselalibxx::math_tools
+        gyselalibxx::multipatch_utils
         gyselalibxx::speciesinfo
         gyselalibxx::timestepper
         gyselalibxx::utils

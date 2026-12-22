@@ -35,17 +35,65 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add new helper functions `find_point_missing_from_superset` and `points_are_subset`.
 - Add `TensorProductBSplinePoissonAssembler` to assemble a (batched) Poisson-like stiffness matrix on a tensor product B-spline basis.
 - Add an `InterpolationBuilder2DCollection::operator()` which takes a `DerivField`.
-- Add `InterpolationBuilderCollection::batched_basis_idx_ranges()` and `InterpolationBuilder2DCollection::batched_basis_idx_ranges()`.
-- `MultipatchSplineEvaluator2D` works with `DerivField`.
+- Add `InterpolationBuilderCollection::batched_basis_idx_range()` and `InterpolationBuilder2DCollection::batched_basis_idx_range()`.
+- `InterpolationEvaluator2DCollection` works with `DerivField`.
+- `InterpolationEvaluator2DCollection` supports batched values and coefficients.
 - Add `InterfacesDerivativeCalculator` to compute all the coupled interface derivatives along a direction with the approximation formula.
 - Add `DerivativeCalculatorCommon` to avoid code duplication in operators in `src/multipatch/interface_derivatives`.
 - Allow `Quadrature` to use a vector as the data type to integrate over multiple elements of a `VectorField` simultaneously.
 - Add `InterfacesExactDerivativeCalculator` to compute all the coupled interface derivatives along a direction with the exact formula.
 - Added a `concepts::Patch` concept.
 - Added a `concepts::Edge` concept.
-- Add `MultipatchTypeFromSeq` and `MultipatchFieldFromSeq` aliases to define a `MultipatchType`/`MultipatchField` from a `ddc::TypeSeq` of patches.
+- Add `MultipatchTypeFromSeq` and `MultipatchFieldOfFromSeq` aliases to define a `MultipatchType`/`MultipatchFieldOf` from a `ddc::TypeSeq` of patches.
 - Add `MultipatchConnectivity::get_all_patches_along_direction_t` to get the patches along a line which passes through a given grid.
 - Add copy operators for `MultipatchType` and `MultipatchField`.
+- Add `InterpolationEvaluatorTraits::basis_idx_range_type` to get the basis on which an interpolation is defined (e.g. the Lagrange basis instead of its knot grid).
+- Add `type_seq_transform_t` to apply a type template to every element of a `ddc::TypeSeq`.
+- Add `MultipatchInterpolation2D` to construct and own the 2D interpolations of every patch and save references to the matching `InterpolationBuilder2DCollection` and `InterpolationEvaluator2DCollection`.
+- Add `MultipatchSplineInterpolator2D` and `MultipatchLagrangeInterpolator2D` aliases to define a `MultipatchInterpolation2D` using spline or Lagrange interpolation on every patch.
+- Add `InterpolationEvaluator2DCollection::operator()` and `InterpolationEvaluator2DCollection::deriv()` overloads which evaluate the interpolations on meshes at the default coordinates, i.e. the coordinates of the grid points on which the values are defined.
+- Add tolerance to `OnionPatchLocator` near domain boundary.
+- Add an `OnionPatchLocator::operator()` overload taking a logical `Coord<R, Theta>` which locates the patch without round trip through the physical domain.
+- Add multipatch aliases templated like their non-multipatch equivalents:
+  - `MultipatchField`
+  - `MultipatchDField`
+  - `MultipatchConstField`
+  - `MultipatchDConstField`
+  - `MultipatchFieldMem`
+  - `MultipatchDFieldMem`
+  - `MultipatchVectorField`
+  - `MultipatchDVectorField`
+  - `MultipatchVectorConstField`
+  - `MultipatchDVectorConstField`
+  - `MultipatchVectorFieldMem`
+  - `MultipatchDVectorFieldMem`
+  - `MultipatchDerivField`
+  - `MultipatchDDerivField`
+  - `MultipatchDerivConstField`
+  - `MultipatchDDerivConstField`
+  - `MultipatchDerivFieldMem`
+  - `MultipatchDDerivFieldMem`
+- Add `IdxRangeDerivOnPatch` alias describing the index range on which a `DerivField` is defined on a patch.
+- Add `IdxRangeDeriv1Grid2OnPatch`, `IdxRangeGrid1Deriv2OnPatch` and `IdxRangeDeriv12OnPatch` aliases describing the index ranges of the derivatives on a patch.
+- Add `for_each_patch` to call a host function templated on the patch once for each patch.
+- Add `IdxRuntimePatch` to describe an index on a patch which is only known at run time.
+- Add `visit_patch` to call a function templated on the patch with the patch-specific index.
+- Add `parallel_for_each_patch` to run a single kernel over the index ranges of all patches. The functor receives an `IdxRuntimePatch`.
+- Add `is_multipatch_idx_range_v<T>` to check if `T` is a `MultipatchType` of index ranges.
+- Add `vectorised_t` to get the vector field type equivalent to a (multipatch) field type.
+- Add `FieldMemInterpolation`, `FieldMemCoeff` and `FieldMemDerivInterpolation` type calculators to `InterpolationBuilderTraits`, and `FieldMemEvaluation`, `FieldMemCoeff` and `FieldMemCoordEvaluation` type calculators and a `deriv_idx_type` alias to `InterpolationEvaluatorTraits`.
+- Specialise `InterpolationBuilderTraits` and `InterpolationEvaluatorTraits` for `InterpolationBuilder2DCollection` and `InterpolationEvaluator2DCollection` so `MultipatchInterpolation2D` satisfies `concepts::Interpolation`.
+- Add `is_multipatch_interpolation_v` and use it to raise a compile-time error when a multipatch interpolation is passed to an operator which does not support it.
+- Add `MultipatchField::operator[]` to slice the field on every patch (e.g. at a batch index).
+- Add a helper function `get_value_on_host` to get an element of a GPU field on CPU.
+- Allow `BslAdvectionPolar` to be used with a multipatch interpolation and foot finder.
+- Add a template parameter to `BslAdvectionPolar` to choose whether `unify_value_at_centre_pt` is called.
+- Add `vector_index_set_t` to get the `VectorIndexSet` of a `VectorField`, `VectorFieldMem` or multipatch vector field.
+- Allow the `ndEval::evaluate` and `ndEval::deriv` functions to be used with multipatch objects.
+- Add `patches_share_dims_v<T>` that returns true if all the patches of the type sequence `T` share the same continuous dimensions.
+- Add `extract_edges_t<T>` that returns a type sequence of `Edge`s defining the `Interface`s of the type sequence `T`.
+- Allow `DiscreteMapping` to be used with a multipatch evaluator (e.g. `InterpolationEvaluator2DCollection`), and add an `operator()` overload to compute the coordinates on the grids of all the patches.
+- Add `newton_inverse_mapping` to invert a non-analytical mapping (e.g. a `DiscreteMapping`) at a set of points using a Newton iterative scheme. This is expensive and should be avoided where possible.
 
 ### Fixed
 
@@ -54,6 +102,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix Jean-Zay environment with missing environment variables.
 - Fix missing error when using `find_grid_t`.
 - Modify the default non uniformity value of `build_random_non_uniform_break_points()` from 1 to 0.9 to avoid having non-uniform break points too close to each other.
+- Fix incorrect periodicity in `detail::SplineInterpolator`, `detail::SplineInterpolator2D`, and `detail::SplineInterpolator3D`.
 
 ### Changed
 
@@ -65,6 +114,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replace `MultipatchSplineEvaluator::deriv_dim_1()`, `MultipatchSplineEvaluator::deriv_dim_2()`, `MultipatchSplineEvaluator::deriv_1_and_2()`, `MultipatchSplineEvaluator::deriv<InterestDim>()` by `MultipatchSplineEvaluator::deriv()` taking as input the derivative order (similar as `ddc::SplineEvaluator2D`).
 - `MultipatchType`, `MultipatchField` and `MultipatchFieldMem` are now aliases for `detail::` classes templated on `ddc::detail::TypeSeq`s of the patches and of the stored types. Type templates which give the same type on each patch now lead to the same class.
 - The constructor of `MultipatchField` from another multipatch object is now explicit.
+- Rename the aliases `MultipatchField<T, Patches...>` and `MultipatchFieldMem<T, Patches...>` (templated on a type template) to `MultipatchFieldOf` and `MultipatchFieldMemOf`.
 - Rewrite of the `GyroAverageOperator` to enable importing external coefficients for geometries where no inverse mapping is available.
 - The default residual tolerance of `MatrixBatchCsr` is now `1e-8` (instead of `1e-15`).
 - Speed up the matrix assembly and RHS computation of `PolarSplineFEMPoissonLikeSolver`.
@@ -92,6 +142,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Patch` takes a unique unsigned integer identifier as its first template parameter (accessible via `Patch::id`). `MultipatchConnectivity` checks that the ids of its patches are unique.
 - Edges in an `Interface` must be ordered by the associated `Patch::id`.
 - Patches can be defined as subclasses of `Patch` (e.g. `struct Patch1 : Patch<1, GridX, GridY, BSplinesX, BSplinesY> {};`).
+- Rename `MultipatchSplineEvaluator2D` to `InterpolationEvaluator2DCollection` and move it to `src/multipatch/interpolation/`.
+- `InterpolationEvaluator2DCollection` is no longer templated on the values type (the type of the values is deduced in each method).
+- `InterpolationEvaluator2DCollection` accepts any 2D interpolation evaluator (see `concepts::InterpolationEvaluator`) and is now templated on a `ddc::TypeSeq` of the patches, a `ddc::TypeSeq` of the evaluators, the patch locator and the extrapolation rule. The evaluators are passed to the constructor.
+- `InterpolationEvaluator2DCollection` can locate the patch of a coordinate from its logical value instead of round-tripping through the physical domain.
+- `InterfaceDerivCoeffs` is ported to GPU.
 
 ### Deprecated
 
@@ -104,6 +159,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remove `MatrixBatchEll::norm`.
 - Remove `detail::combine_t` (prefer `ddc::combine_t`).
 - Remove `SingleInterfaceDerivativesCalculatorCollection`.
+- Remove the per-patch field, vector field and derivative field aliases from `types.hpp`:
+  - `DFieldMemOnPatch`
+  - `DFieldMem1OnPatch`
+  - `DFieldMem2OnPatch`
+  - `DField1OnPatch`
+  - `DField2OnPatch`
+  - `DConstFieldOnPatch`
+  - `DConstField1OnPatch`
+  - `DConstFieldOnPatch_host`
+  - `CoordFieldMemOnPatch`
+  - `CoordFieldOnPatch`
+  - `CoordConstFieldOnPatch`
+  - `Coord1Field1OnPatch_1D`
+  - `SplineCoeffMemOnPatch_2D`
+  - `SplineCoeffOnPatch_2D`
+  - `ConstSplineCoeffOnPatch_2D`
+  - `SplineCoeff1OnPatch_2D`
+  - `ConstSplineCoeff1OnPatch_2D`
+  - `SplineCoeff1OnPatch_1D`
+  - `ConstSplineCoeff1OnPatch_1D`
+  - `SplineCoeffMemOnPatch_2D_host`
+  - `SplineCoeffOnPatch_2D_host`
+  - `ConstSplineCoeffOnPatch_2D_host`
+  - `DVectorFieldMemOnPatch`
+  - `DVectorFieldOnPatch`
+  - `DVectorConstFieldOnPatch`
+  - `DerivFieldMemOnPatch`
+  - `DerivFieldMemOnPatch_host`
+  - `DerivConstFieldOnPatch`
+  - `DerivConstFieldOnPatch_host`
+  - `DerivFieldOnPatch_host`
+  - `ConstDeriv1_OnPatch_2D`
+  - `ConstDeriv2_OnPatch_2D`
+  - `ConstDeriv12_OnPatch_2D`
 
 ### Dependency requirements
 
@@ -111,6 +200,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Update DDC to [v0.17.0](https://github.com/CExA-project/ddc/releases/tag/v0.17.0).
 - Update GMGPolar dependency to [v2.4.0](https://github.com/SciCompMod/GMGPolar/releases/tag/v2.4.1).
 - Upgrade to koliop@1.1.1.
+- Add Gmsh dependency.
 
 ## [v0.8.0] - 2026-09-09
 

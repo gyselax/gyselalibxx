@@ -399,7 +399,7 @@ public:
      * @return The field in the specified direction.
      */
     template <class QueryTag>
-    inline constexpr chunk_span_type get() const noexcept
+    KOKKOS_FUNCTION inline constexpr chunk_span_type get() const noexcept
     {
         static_assert(ddc::in_tags_v<QueryTag, NDTypeTag>, "requested Tag absent from Vector");
         return ::get_field(this->m_values[ddc::type_seq_rank_v<QueryTag, NDTypeTag>]);
@@ -465,6 +465,37 @@ struct OnMemorySpace<
         VectorField<ElementType, SupportType, VectorIndexSetType, MemorySpace, Layout>>
 {
     using type = VectorField<ElementType, SupportType, VectorIndexSetType, NewMemorySpace, Layout>;
+};
+
+/**
+ * @brief Get the `VectorField` equivalent to a `Field` (or a `ConstField`).
+ * @tparam ElementType Type of the elements in the Field.
+ * @tparam SupportType Type of the index range of the Field.
+ * @tparam MemorySpace The memory space of the Field.
+ * @tparam Layout Layout tag (see Kokkos).
+ * @tparam VectorIndexSetType A VectorIndexSet describing the components of the vector field.
+ */
+template <
+        class ElementType,
+        class SupportType,
+        class MemorySpace,
+        class Layout,
+        class VectorIndexSetType>
+struct Vectorised<Field<ElementType, SupportType, MemorySpace, Layout>, VectorIndexSetType>
+{
+    using type = VectorField<ElementType, SupportType, VectorIndexSetType, MemorySpace, Layout>;
+};
+
+template <
+        class ElementType,
+        class SupportType,
+        class VectorIndexSetType,
+        class MemorySpace,
+        class Layout>
+struct ExtractVectorIndexSet<
+        VectorField<ElementType, SupportType, VectorIndexSetType, MemorySpace, Layout>>
+{
+    using type = VectorIndexSetType;
 };
 
 } // namespace detail

@@ -12,6 +12,7 @@ on:
   merge_group:
     types:
       - checks_requested
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('{0}-{1}', github.workflow, github.event.pull_request.number) || github.run_id }}
@@ -49,11 +50,6 @@ jobs:
         uses: actions/checkout@v7
         with:
           submodules: true
-      - name: Install appropriate Python version
-        if: matrix.os == 'macos-14'
-        uses: actions/setup-python@v7
-        with:
-          python-version: 3.12
       - name: Install spack
         run: |
           mkdir -p spack_setup && cd spack_setup

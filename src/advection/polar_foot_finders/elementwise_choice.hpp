@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 
+#include "coord_transformation_tools.hpp"
+
 enum class FootFindingSpace { LOGICAL, PSEUDO_PHYSICAL, PHYSICAL };
 
 enum class AdvectionFieldSpace { PHYSICAL, LOGICAL };

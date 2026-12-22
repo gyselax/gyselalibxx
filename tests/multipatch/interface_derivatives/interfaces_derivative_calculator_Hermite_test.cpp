@@ -21,6 +21,7 @@
 #include "multipatch_field_mem.hpp"
 #include "non_uniform_interpolation_points.hpp"
 #include "orthogonal_coord_transforms.hpp"
+#include "spline_interpolation.hpp"
 #include "test_utils.hpp"
 #include "types.hpp"
 #include "view.hpp"
@@ -124,20 +125,19 @@ using SplineInterpPointsYg = ddcHelper::NonUniformInterpolationPoints<
         ddc::SplineBuilderClosure::HERMITE>;
 
 // Operators on the equivalent global spline.
-using SplineRThetagBuilder = ddc::SplineBuilder2D<
+using GlobalSplineInterpolator = SplineInterpolator<
         HostExecSpace,
-        typename HostExecSpace::memory_space,
-        BSplinesXg,
-        BSplinesYg,
-        GridXg,
-        GridYg,
-        ddc::SplineBuilderClosure::HERMITE,
-        ddc::SplineBuilderClosure::HERMITE,
-        ddc::SplineBuilderClosure::HERMITE,
-        ddc::SplineBuilderClosure::HERMITE,
-        ddc::SplineSolver::LAPACK>;
+        IdxRange<BSplinesXg, BSplinesYg>,
+        IdxRange<GridXg, GridYg>,
+        ExtrapolationRule::Constant_Constant,
+        ExtrapolationRule::Constant_Constant,
+        SplineBoundaryClosure::Hermite_Hermite,
+        SplineBoundaryClosure::Hermite_Hermite>;
 
-using SplineRThetagBuilderDerivField = SplineBuilderDerivField2D<
+using GlobalSplineBuilder = typename GlobalSplineInterpolator::BuilderType;
+using GlobalSplineEvaluator = typename GlobalSplineInterpolator::EvaluatorType;
+
+using GlobalSplineBuilderApplier = SplineBuilderDerivField2D<
         HostExecSpace,
         BSplinesXg,
         BSplinesYg,
@@ -147,18 +147,6 @@ using SplineRThetagBuilderDerivField = SplineBuilderDerivField2D<
         ddc::SplineBuilderClosure::HERMITE,
         ddc::SplineBuilderClosure::HERMITE,
         ddc::SplineBuilderClosure::HERMITE>;
-
-using SplineRThetagEvaluator = ddc::SplineEvaluator2D<
-        HostExecSpace,
-        typename HostExecSpace::memory_space,
-        BSplinesXg,
-        BSplinesYg,
-        GridXg,
-        GridYg,
-        ddc::ConstantExtrapolationRule<Xg>,
-        ddc::ConstantExtrapolationRule<Xg>,
-        ddc::ConstantExtrapolationRule<Yg>,
-        ddc::ConstantExtrapolationRule<Yg>>;
 
 // INTERFACES ------------------------------------------------------------------------------------
 using NorthInterface1 = Interface<OutsideEdge, NorthEdge<1>, true>;
@@ -613,9 +601,9 @@ TYPED_TEST(InterfacesDerivativeCalculatorHermiteFixture, CheckForHermiteBc)
 
     // Instantiate the derivatives calculators ---------------------------------------------------
     // InterfaceDerivCoeffs for interfaces along y (periodic).
-    InterfaceDerivCoeffs<Interface_1_2> const
+    InterfaceDerivCoeffs<Interface_1_2, Kokkos::DefaultHostExecutionSpace> const
             deriv_coeffs_1_2(this->idx_range_xy1, this->idx_range_xy2);
-    InterfaceDerivCoeffs<Interface_2_3> const
+    InterfaceDerivCoeffs<Interface_2_3, Kokkos::DefaultHostExecutionSpace> const
             deriv_coeffs_2_3(this->idx_range_xy2, this->idx_range_xy3);
 
     // Collect the index ranges ------------------------------------------------------------------
@@ -628,9 +616,10 @@ TYPED_TEST(InterfacesDerivativeCalculatorHermiteFixture, CheckForHermiteBc)
             deriv_calculator(idx_ranges, deriv_coeffs_2_3, deriv_coeffs_1_2);
 
     // Instantiate DerivField ====================================================================
-    MultipatchFieldMem<DerivFieldMemOnPatch_host, Patch1, Patch2, Patch3>
+    using MultipatchIdxRangeDeriv = MultipatchType<IdxRangeDerivOnPatch, Patch1, Patch2, Patch3>;
+    MultipatchDDerivFieldMem<MultipatchIdxRangeDeriv, 1, Kokkos::HostSpace>
             functions_and_derivs_alloc(idx_ranges);
-    MultipatchField<DerivFieldOnPatch_host, Patch1, Patch2, Patch3> functions_and_derivs(
+    MultipatchDDerivField<MultipatchIdxRangeDeriv, Kokkos::HostSpace> functions_and_derivs(
             functions_and_derivs_alloc);
 
     // Instantiate the global function.
@@ -696,8 +685,8 @@ TYPED_TEST(InterfacesDerivativeCalculatorHermiteFixture, CheckForHermiteBc)
 
     // --- the local derivatives from an equivalent global spline.
     // ------- build global spline representation
-    SplineRThetagBuilder builder_g(this->idx_range_xy_g);
-    SplineRThetagBuilderDerivField apply_builder_g(builder_g);
+    GlobalSplineBuilder builder_g(this->idx_range_xy_g);
+    GlobalSplineBuilderApplier apply_builder_g(builder_g);
 
     host_t<DFieldMem<IdxRange<BSplinesXg, BSplinesYg>>> function_g_coef_alloc(
             builder_g.batched_spline_domain(this->idx_range_xy_g));
@@ -714,7 +703,7 @@ TYPED_TEST(InterfacesDerivativeCalculatorHermiteFixture, CheckForHermiteBc)
     ddc::ConstantExtrapolationRule<Yg> bc_ymax_g(this->yg_max);
     ddc::ConstantExtrapolationRule<Xg> bc_xmin_g(this->xg_min);
     ddc::ConstantExtrapolationRule<Xg> bc_xmax_g(this->xg_max);
-    SplineRThetagEvaluator evaluator_g(bc_xmin_g, bc_xmax_g, bc_ymin_g, bc_ymax_g);
+    GlobalSplineEvaluator evaluator_g(bc_xmin_g, bc_xmax_g, bc_ymin_g, bc_ymax_g);
 
     // ------ initialise the boundary first derivatives from the global spline
     // Left X bound ---
